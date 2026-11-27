@@ -1,0 +1,580 @@
+/**
+ * ============================================================================
+ * إعدادات الموقع وحاسبة الأسعار وروابط الواتساب
+ * يمكنك تعديل الأسعار أدناه بسهولة لتناسب تسعيرك الخاص.
+ * ============================================================================
+ */
+const WHATSAPP_NUMBER = "201158430402";
+
+const CURRENCIES = {
+  EGP: { symbol: "ج.م", rate: 1, roundTo: 5 },
+  SAR: { symbol: "ر.س", rate: 0.08, roundTo: 5 },
+  USD: { symbol: "$", rate: 0.022, roundTo: 1 },
+};
+
+const PRICING_CONFIG = {
+  thesis: {
+    name: "تنسيق وورد ورسائل علمية",
+    countLabel: "2. عدد ساعات العمل",
+    summaryCountTitle: "عدد الساعات",
+    unitType: "hour",
+    unitBadge: "ساعة",
+    hint: "150 ج.م للساعة الواحدة (ساعتان = 300 ج.م)",
+    pricingMode: "hourly",
+    baseRateEGP: 150, // 150 جنيه مصري للساعة الواحدة
+    min: 1,
+    max: 50,
+    rangeMax: 20,
+    defaultCount: 1,
+  },
+  ppt: {
+    name: "تصميم باوربوينت",
+    countLabel: "2. عدد ساعات العمل",
+    summaryCountTitle: "عدد الساعات",
+    unitType: "hour",
+    unitBadge: "ساعة",
+    hint: "150 ج.م للساعة الواحدة (ساعتان = 300 ج.م)",
+    pricingMode: "hourly",
+    baseRateEGP: 150, // 150 جنيه مصري للساعة الواحدة
+    min: 1,
+    max: 50,
+    rangeMax: 20,
+    defaultCount: 1,
+  },
+  ats: {
+    name: "سيرة ذاتية ATS",
+    countLabel: "2. عدد صفحات السيرة الذاتية",
+    summaryCountTitle: "عدد الصفحات",
+    unitType: "page",
+    unitBadge: "صفحة",
+    hint: "صفحة: 100 ج.م | صفحتان: 150 ج.م | 3 صفحات: 200 ج.م",
+    pricingMode: "tiered",
+    tiersEGP: {
+      1: 100, // صفحة واحدة = 100 ج.م
+      2: 150, // صفحتان = 150 ج.م
+      3: 200, // 3 صفحات = 200 ج.م
+    },
+    extraPageEGP: 50,
+    min: 1,
+    max: 3,
+    rangeMax: 3,
+    defaultCount: 1,
+  },
+};
+
+/**
+ * تنسيق العدد والوحدة باللغة العربية بشكل طبيعي
+ */
+function formatArabicCount(count, unitType) {
+  if (unitType === "hour") {
+    if (count === 1) return "ساعة واحدة";
+    if (count === 2) return "ساعتان";
+    if (count >= 3 && count <= 10) return `${count} ساعات`;
+    return `${count} ساعة`;
+  }
+  if (count === 1) return "صفحة واحدة";
+  if (count === 2) return "صفحتان";
+  if (count >= 3 && count <= 10) return `${count} صفحات`;
+  return `${count} صفحة`;
+}
+
+/**
+ * حساب السعر الأساسي بالجنيه المصري حسب نوع الخدمة
+ */
+function calculateBaseEGP(cfg, count) {
+  if (cfg.pricingMode === "tiered") {
+    if (cfg.tiersEGP[count] !== undefined) {
+      return cfg.tiersEGP[count];
+    }
+    return cfg.tiersEGP[1] + (count - 1) * cfg.extraPageEGP;
+  }
+  return count * cfg.baseRateEGP;
+}
+
+const URGENCY_CONFIG = {
+  standard: { label: "عادي (3 – 5 أيام)", multiplier: 1.0 },
+  express: { label: "مستعجل (خلال 48 ساعة)", multiplier: 1.3 },
+  urgent: { label: "طارئ جداً (خلال 24 ساعة)", multiplier: 1.6 },
+};
+
+/**
+ * إنشاء رابط واتساب مشفر بشكل صحيح للنصوص العربية
+ */
+function buildWhatsAppUrl(message) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * تقريب السعر بشكل نظيف حسب العملة
+ */
+function formatPrice(amountEGP, currencyCode) {
+  const currency = CURRENCIES[currencyCode] || CURRENCIES.EGP;
+  const raw = amountEGP * currency.rate;
+  const rounded = Math.max(
+    currency.roundTo,
+    Math.round(raw / currency.roundTo) * currency.roundTo
+  );
+  return rounded;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initWhatsAppLinks();
+  initNavbar();
+  initPortfolioAndLightbox();
+  initBeforeAfterSlider();
+  initPriceCalculator();
+  initFooterYear();
+});
+
+/* ============================================================================
+   1. ربط جميع أزرار الواتساب وطلبات قوالب الباوربوينت
+   ============================================================================ */
+function initWhatsAppLinks() {
+  // الروابط العامة التي تحتوي على رسالة جاهزة
+  document.querySelectorAll("[data-wa-message]").forEach((link) => {
+    const msg = link.getAttribute("data-wa-message");
+    if (msg) {
+      link.setAttribute("href", buildWhatsAppUrl(msg));
+    }
+  });
+
+  // أزرار "اطلب هذا القالب" الخاصة بقوالب الباوربوينت
+  document.querySelectorAll("[data-wa-template]").forEach((link) => {
+    const templateName = link.getAttribute("data-wa-template");
+    if (templateName) {
+      const msg = `السلام عليكم، أرغب في طلب قالب الباوربوينت: "${templateName}". يرجى تزويدي بالتفاصيل والخطوات.`;
+      link.setAttribute("href", buildWhatsAppUrl(msg));
+    }
+  });
+}
+
+/* ============================================================================
+   2. شريط التنقل الثابت وقائمة الموبايل
+   ============================================================================ */
+function initNavbar() {
+  const navbar = document.getElementById("navbar");
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+  const links = Array.from(document.querySelectorAll(".nav-link"));
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.classList.toggle("open", isOpen);
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // إغلاق القائمة تلقائياً عند اختيار أي رابط في الموبايل
+    navLinks.querySelectorAll("a").forEach((anchor) => {
+      anchor.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // تأثير الظل عند التمرير وتفعيل الرابط النشط
+  const sections = links
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function onScroll() {
+    if (navbar) {
+      navbar.classList.toggle("scrolled", window.scrollY > 24);
+    }
+
+    const scrollPos = window.scrollY + 130;
+    let currentId = sections[0]?.id || "";
+
+    for (const sec of sections) {
+      if (sec.offsetTop <= scrollPos) {
+        currentId = sec.id;
+      }
+    }
+
+    links.forEach((link) => {
+      const isMatch = link.getAttribute("href") === `#${currentId}`;
+      link.classList.toggle("active", isMatch);
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+/* ============================================================================
+   3. فلترة معرض الأعمال + نافذة العرض المكبر (Lightbox Modal)
+   ============================================================================ */
+function initPortfolioAndLightbox() {
+  const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+  const cards = Array.from(document.querySelectorAll(".portfolio-card"));
+  const emptyStates = Array.from(document.querySelectorAll(".portfolio-empty-state"));
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxDesc = document.getElementById("lightboxDesc");
+  const lightboxCategory = document.getElementById("lightboxCategory");
+  const lightboxCta = document.getElementById("lightboxCta");
+
+  let activeCards = [...cards];
+  let currentIndex = 0;
+  let lastFocusedEl = null;
+
+  // الفلترة التفاعلية
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+
+      filterBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
+
+      cards.forEach((card) => {
+        const category = card.getAttribute("data-category");
+        const shouldShow = filter === "all" || category === filter;
+        card.classList.toggle("is-hidden", !shouldShow);
+      });
+
+      activeCards = cards.filter((card) => !card.classList.contains("is-hidden"));
+
+      // إظهار بطاقة طلب العينات عند عدم وجود نماذج منشورة في التصنيف المختار
+      emptyStates.forEach((panel) => {
+        const targetFilter = panel.getAttribute("data-empty-for");
+        const showEmpty = activeCards.length === 0 && targetFilter === filter;
+        panel.classList.toggle("is-hidden", !showEmpty);
+      });
+    });
+  });
+
+  // تحديث محتوى نافذة المعاينة
+  function renderLightboxItem(index) {
+    if (!activeCards.length) return;
+    currentIndex = (index + activeCards.length) % activeCards.length;
+
+    const card = activeCards[currentIndex];
+    const img = card.querySelector("img");
+    const title = card.querySelector(".card-title")?.textContent?.trim() || "";
+    const desc = card.querySelector(".card-desc")?.textContent?.trim() || "";
+    const badge = card.querySelector(".card-badge")?.textContent?.trim() || "";
+    const actionLink = card.querySelector(".card-actions a");
+
+    if (lightboxImg && img) {
+      lightboxImg.src = img.getAttribute("src") || "";
+      lightboxImg.alt = img.getAttribute("alt") || title;
+    }
+    if (lightboxTitle) lightboxTitle.textContent = title;
+    if (lightboxDesc) lightboxDesc.textContent = desc;
+    if (lightboxCategory) lightboxCategory.textContent = badge;
+
+    if (lightboxCta && actionLink) {
+      lightboxCta.setAttribute("href", actionLink.getAttribute("href") || `https://wa.me/${WHATSAPP_NUMBER}`);
+      lightboxCta.textContent = actionLink.textContent.trim();
+    }
+
+    const hasMultiple = activeCards.length > 1;
+    if (lightboxPrev) lightboxPrev.style.display = hasMultiple ? "inline-flex" : "none";
+    if (lightboxNext) lightboxNext.style.display = hasMultiple ? "inline-flex" : "none";
+  }
+
+  function openLightbox(card) {
+    activeCards = cards.filter((c) => !c.classList.contains("is-hidden"));
+    const idx = activeCards.indexOf(card);
+    if (idx === -1 || !lightbox) return;
+
+    lastFocusedEl = document.activeElement;
+    renderLightboxItem(idx);
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    lightboxClose?.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || !lightbox.classList.contains("open")) return;
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  cards.forEach((card) => {
+    const trigger = card.querySelector("[data-lightbox-trigger]");
+    if (trigger) {
+      trigger.addEventListener("click", () => openLightbox(card));
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(card);
+        }
+      });
+    }
+
+    const secondaryBtn = card.querySelector("[data-lightbox-open-first]");
+    if (secondaryBtn) {
+      secondaryBtn.addEventListener("click", () => openLightbox(card));
+    }
+  });
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxBackdrop?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () => renderLightboxItem(currentIndex - 1));
+  lightboxNext?.addEventListener("click", () => renderLightboxItem(currentIndex + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox || !lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") renderLightboxItem(currentIndex - 1);
+    if (e.key === "ArrowLeft") renderLightboxItem(currentIndex + 1);
+  });
+}
+
+/* ============================================================================
+   4. ميزة المقارنة التفاعلية "قبل وبعد" (Before & After Slider)
+   ============================================================================ */
+function initBeforeAfterSlider() {
+  const slider = document.getElementById("baSlider");
+  const rangeInput = document.getElementById("baRange");
+
+  if (!slider || !rangeInput) return;
+
+  function setPosition(percent) {
+    const clamped = Math.min(100, Math.max(0, Number(percent)));
+    slider.style.setProperty("--ba-pos", `${clamped}%`);
+    rangeInput.value = String(Math.round(clamped));
+  }
+
+  // استجابة فورية لتحريك شريط المدى (المتصفح + الكيبورد + اللمس)
+  rangeInput.addEventListener("input", (e) => {
+    setPosition(e.target.value);
+  });
+
+  // دعم السحب المباشر السلس بالماوس أو اللمس على كامل مساحة الصورة
+  let isDragging = false;
+
+  function updateFromClientX(clientX) {
+    const rect = slider.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setPosition(pct);
+  }
+
+  slider.addEventListener("pointerdown", (e) => {
+    isDragging = true;
+    updateFromClientX(e.clientX);
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!isDragging) return;
+    updateFromClientX(e.clientX);
+  });
+
+  window.addEventListener("pointerup", () => {
+    isDragging = false;
+  });
+
+  setPosition(50);
+}
+
+/* ============================================================================
+   5. حاسبة الأسعار التفاعلية + توليد رسالة واتساب تلقائياً
+   ============================================================================ */
+function initPriceCalculator() {
+  const serviceRadios = Array.from(document.querySelectorAll('input[name="calcService"]'));
+  const urgencyRadios = Array.from(document.querySelectorAll('input[name="calcUrgency"]'));
+  const currencyBtns = Array.from(document.querySelectorAll(".currency-btn"));
+
+  const countLabel = document.getElementById("calcCountLabel");
+  const unitHint = document.getElementById("calcUnitHint");
+  const unitBadge = document.getElementById("calcUnitBadge");
+  const countInput = document.getElementById("calcCountInput");
+  const countRange = document.getElementById("calcCountRange");
+  const decreaseBtn = document.getElementById("countDecrease");
+  const increaseBtn = document.getElementById("countIncrease");
+
+  const summaryPrice = document.getElementById("summaryPrice");
+  const summaryCurrency = document.getElementById("summaryCurrency");
+  const summaryService = document.getElementById("summaryService");
+  const summaryCountTitle = document.getElementById("summaryCountTitle");
+  const summaryCountValue = document.getElementById("summaryCountValue");
+  const summaryUrgency = document.getElementById("summaryUrgency");
+  const summaryUnitRate = document.getElementById("summaryUnitRate");
+  const calcWhatsAppBtn = document.getElementById("calcWhatsAppBtn");
+
+  if (!countInput || !countRange || !calcWhatsAppBtn) return;
+
+  const state = {
+    service: "thesis",
+    count: PRICING_CONFIG.thesis.defaultCount,
+    urgency: "standard",
+    currency: "EGP",
+  };
+
+  function syncServiceFields(resetCount) {
+    const cfg = PRICING_CONFIG[state.service];
+    if (countLabel) countLabel.textContent = cfg.countLabel;
+    if (unitHint) unitHint.textContent = cfg.hint;
+    if (unitBadge) unitBadge.textContent = cfg.unitBadge;
+
+    countInput.min = String(cfg.min);
+    countInput.max = String(cfg.max);
+    countRange.min = String(cfg.min);
+    countRange.max = String(cfg.rangeMax);
+
+    if (resetCount) {
+      state.count = cfg.defaultCount;
+    } else {
+      state.count = Math.min(cfg.max, Math.max(cfg.min, state.count));
+    }
+
+    countInput.value = String(state.count);
+    countRange.value = String(Math.min(cfg.rangeMax, state.count));
+  }
+
+  function updateCalculatorUI() {
+    const cfg = PRICING_CONFIG[state.service];
+    const urgency = URGENCY_CONFIG[state.urgency];
+    const currency = CURRENCIES[state.currency];
+
+    // حساب السعر التقديري (بالساعة للوورد والباوربوينت، وبشرائح الصفحات للسيرة الذاتية)
+    const baseTotalEGP = calculateBaseEGP(cfg, state.count);
+    const totalEGP = baseTotalEGP * urgency.multiplier;
+    const displayTotal = formatPrice(totalEGP, state.currency);
+    const formattedCount = formatArabicCount(state.count, cfg.unitType);
+
+    if (summaryPrice) summaryPrice.textContent = displayTotal.toLocaleString("en-US");
+    if (summaryCurrency) summaryCurrency.textContent = currency.symbol;
+    if (summaryService) summaryService.textContent = cfg.name;
+    if (summaryCountTitle) summaryCountTitle.textContent = cfg.summaryCountTitle;
+    if (summaryCountValue) summaryCountValue.textContent = formattedCount;
+    if (summaryUrgency) summaryUrgency.textContent = urgency.label;
+
+    if (summaryUnitRate) {
+      if (cfg.pricingMode === "hourly") {
+        const displayHourlyRate = formatPrice(
+          cfg.baseRateEGP * urgency.multiplier,
+          state.currency
+        );
+        summaryUnitRate.textContent = `${displayHourlyRate} ${currency.symbol} / ساعة`;
+      } else {
+        const p1 = formatPrice(cfg.tiersEGP[1] * urgency.multiplier, state.currency);
+        const p2 = formatPrice(cfg.tiersEGP[2] * urgency.multiplier, state.currency);
+        const p3 = formatPrice(cfg.tiersEGP[3] * urgency.multiplier, state.currency);
+        summaryUnitRate.textContent = `${p1} / ${p2} / ${p3} ${currency.symbol}`;
+      }
+    }
+
+    // تحديث رسالة الواتساب الجاهزة تلقائياً
+    const waMessage = [
+      "السلام عليكم، أرغب في طلب خدمة بناءً على حاسبة الأسعار في موقعكم:",
+      `• نوع الخدمة: ${cfg.name}`,
+      `• ${cfg.summaryCountTitle}: ${formattedCount}`,
+      `• مستوى الاستعجال: ${urgency.label}`,
+      `• السعر التقديري: ${displayTotal} ${currency.symbol}`,
+      "أرجو تأكيد التكلفة النهائية وموعد البدء.",
+    ].join("\n");
+
+    calcWhatsAppBtn.setAttribute("href", buildWhatsAppUrl(waMessage));
+  }
+
+  // تغيير نوع الخدمة
+  serviceRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      state.service = radio.value;
+      serviceRadios.forEach((r) => {
+        r.closest(".selector-card")?.classList.toggle("active", r.checked);
+      });
+      syncServiceFields(true);
+      updateCalculatorUI();
+    });
+  });
+
+  // تغيير مستوى الاستعجال
+  urgencyRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      state.urgency = radio.value;
+      urgencyRadios.forEach((r) => {
+        r.closest(".urgency-card")?.classList.toggle("active", r.checked);
+      });
+      updateCalculatorUI();
+    });
+  });
+
+  // تغيير العملة
+  currencyBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.currency = btn.getAttribute("data-currency") || "EGP";
+      currencyBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      updateCalculatorUI();
+    });
+  });
+
+  // تغيير العدد عبر الإدخال الرقمي
+  countInput.addEventListener("input", () => {
+    const cfg = PRICING_CONFIG[state.service];
+    const parsed = parseInt(countInput.value, 10);
+    if (!Number.isNaN(parsed)) {
+      state.count = Math.min(cfg.max, Math.max(cfg.min, parsed));
+      countRange.value = String(Math.min(cfg.rangeMax, Math.max(cfg.min, state.count)));
+      updateCalculatorUI();
+    }
+  });
+
+  countInput.addEventListener("blur", () => {
+    const cfg = PRICING_CONFIG[state.service];
+    const parsed = parseInt(countInput.value, 10);
+    state.count = Number.isNaN(parsed)
+      ? cfg.defaultCount
+      : Math.min(cfg.max, Math.max(cfg.min, parsed));
+    countInput.value = String(state.count);
+    countRange.value = String(Math.min(cfg.rangeMax, state.count));
+    updateCalculatorUI();
+  });
+
+  // تغيير العدد عبر شريط التمرير
+  countRange.addEventListener("input", () => {
+    state.count = parseInt(countRange.value, 10);
+    countInput.value = String(state.count);
+    updateCalculatorUI();
+  });
+
+  // أزرار + و − (زيادة أو تقليل بساعة واحدة أو صفحة واحدة)
+  decreaseBtn?.addEventListener("click", () => {
+    const cfg = PRICING_CONFIG[state.service];
+    state.count = Math.max(cfg.min, state.count - 1);
+    countInput.value = String(state.count);
+    countRange.value = String(Math.min(cfg.rangeMax, state.count));
+    updateCalculatorUI();
+  });
+
+  increaseBtn?.addEventListener("click", () => {
+    const cfg = PRICING_CONFIG[state.service];
+    state.count = Math.min(cfg.max, state.count + 1);
+    countInput.value = String(state.count);
+    countRange.value = String(Math.min(cfg.rangeMax, state.count));
+    updateCalculatorUI();
+  });
+
+  // تهيئة أولية
+  syncServiceFields(true);
+  updateCalculatorUI();
+}
+
+/* ============================================================================
+   6. تحديث سنة حقوق النشر تلقائياً
+   ============================================================================ */
+function initFooterYear() {
+  const yearEl = document.getElementById("currentYear");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+}

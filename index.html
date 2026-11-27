@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="خدمات التنسيق الأكاديمي للرسائل العلمية، تصميم قوالب وعروض الباوربوينت الاحترافية، وكتابة السير الذاتية المتوافقة مع أنظمة ATS." />
+  <!--
+    ==========================================================================
+    تعليمات سريعة للتخصيص قبل الرفع على Netlify:
+    1. ضع بقية صور أعمالك الحقيقية داخل مجلد "images" وراجع التعليقات بجانب كل صورة في قسم معرض الأعمال.
+    2. يمكنك تعديل أسعار الخدمات في أعلى ملف script.js بسهولة.
+    ==========================================================================
+  -->
+  <title>Karim Osama | التنسيق الأكاديمي وتصميم العروض والسير الذاتية</title>
+
+  <!-- Google Fonts: Cairo (خط عربي عصري واحترافي) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       شريط التنقل العلوي الثابت (Fixed Navbar)
+       ====================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <!-- شعار واسم البراند: عدّل الاسم أدناه إلى اسمك أو اسم علامتك التجارية -->
+      <a href="#hero" class="brand" aria-label="العودة إلى الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">Karim Osama</span>
+      </a>
+
+      <!-- روابط التنقل السريعة -->
+      <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية">
+        <a href="#hero" class="nav-link active">الرئيسية</a>
+        <a href="#services" class="nav-link">الخدمات</a>
+        <a href="#portfolio" class="nav-link">معرض الأعمال</a>
+        <a href="#before-after" class="nav-link">قبل وبعد</a>
+        <a href="#calculator" class="nav-link">حاسبة الأسعار</a>
+        <!-- زر الطلب داخل قائمة الموبايل -->
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary nav-cta-mobile"
+          data-wa-message="السلام عليكم، أرغب في الاستفسار وطلب إحدى خدماتكم في التنسيق الأكاديمي أو التصميم."
+        >
+          اطلب خدمتك الآن
+        </a>
+      </nav>
+
+      <div class="navbar-actions">
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary nav-cta"
+          data-wa-message="السلام عليكم، أرغب في الاستفسار وطلب إحدى خدماتكم في التنسيق الأكاديمي أو التصميم."
+        >
+          <span>اطلب خدمتك الآن</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="M12 19l-7-7 7-7" />
+          </svg>
+        </a>
+
+        <!-- زر القائمة للشاشات الصغيرة -->
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="فتح قائمة التنقل"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         القسم الرئيسي (Hero Section)
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>دقة أكاديمية ومعايير تصميم احترافية</span>
+          </div>
+
+          <h1 class="hero-title">
+            نُبرز جودة محتواك العلمي والمهني عبر
+            <span class="text-accent">تنسيق الرسائل العلمية</span>،
+            وتصميم <span class="text-accent">قوالب الباوربوينت</span>
+            وكتابة <span class="text-accent">سير ذاتية ATS</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            نقدم حلولاً متكاملة للباحثين وطلاب الدراسات العليا والمهنيين؛ نجمع بين الالتزام التام بالأدلة الجامعية (APA, Chicago, MLA)، والعرض البصري الراقي، وصياغة السير الذاتية القادرة على اجتياز أنظمة الفرز الآلي بثقة.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-light btn-lg">
+              <span>تصفح أعمالي</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </a>
+
+            <a
+              href="https://wa.me/201158430402"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-accent btn-lg"
+              data-wa-message="السلام عليكم، تصفحت موقعكم وأرغب في التواصل بخصوص خدمات التنسيق الأكاديمي أو تصميم العروض والسير الذاتية."
+            >
+              <svg class="wa-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>تواصل عبر واتساب</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="أبرز مؤشرات الجودة">
+            <div class="metric-item">
+              <strong class="metric-value">+250</strong>
+              <span class="metric-label">رسالة وعرض منجز</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong class="metric-value">100%</strong>
+              <span class="metric-label">التزام بدليل الجامعة</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong class="metric-value">ATS</strong>
+              <span class="metric-label">سير ذاتية عالية القبول</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة عرض مرئي منظمة في الجانب الأيسر من القسم الرئيسي -->
+        <div class="hero-visual">
+          <div class="hero-showcase-card">
+            <div class="showcase-header">
+              <span class="showcase-title">معايير التسليم الأكاديمي</span>
+              <span class="showcase-pill">جاهز للطباعة والعرض</span>
+            </div>
+
+            <div class="showcase-list">
+              <div class="showcase-row">
+                <div class="showcase-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>تنسيق رسائل الماجستير والدكتوراه</h3>
+                  <p>هوامش دقيقة، فهارس تلقائية، جداول موحدة، وتوثيق APA 7.</p>
+                </div>
+              </div>
+
+              <div class="showcase-row">
+                <div class="showcase-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>قوالب باوربوينت للمناقشات والمؤتمرات</h3>
+                  <p>شرائح رسمية قابلة للتعديل مع رسوم بيانية وإنفوجرافيك أكاديمي.</p>
+                </div>
+              </div>
+
+              <div class="showcase-row">
+                <div class="showcase-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <rect x="8" y="2" width="8" height="4" rx="1" />
+                    <path d="M9 14l2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>كتابة وتنسيق السير الذاتية (ATS)</h3>
+                  <p>هيكل مقروء آلياً وكلمات مفتاحية مخصصة لرفع فرص المقابلات.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-footer">
+              <span>تعديلات مجانية حتى الرضا التام</span>
+              <a href="#calculator" class="showcase-link">احسب التكلفة الآن ←</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         قسم نظرة سريعة على الخدمات (Services Overview)
+         ==================================================================== -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">تخصصاتنا الأساسية</span>
+          <h2 class="section-title">خدمات مصممة بمعايير أكاديمية ومهنية رفيعة</h2>
+          <p class="section-subtitle">
+            نعتني بالتفاصيل الدقيقة التي تمنح بحثك أو عرضك أو سيرتك الذاتية حضوراً رسمياً مقنعاً من النظرة الأولى.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
+            <h3>تنسيق الرسائل العلمية والأبحاث</h3>
+            <p>
+              ضبط كامل لملفات Word وفق دليل جامعتك: توحيد الخطوط والعناوين، الهوامش والترقيم، الفهارس الآلية، تنسيق الجداول والأشكال، ومراجعة التوثيق (APA / Chicago / Harvard).
+            </p>
+            <ul class="service-list">
+              <li>فهرس محتويات وجداول وأشكال تلقائي</li>
+              <li>ضبط الترويسة والتذييل وترقيم الأقسام</li>
+              <li>تسليم بصيغتي Word قابلة للتعديل + PDF للطباعة</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8" />
+                <path d="M12 17v4" />
+                <path d="M7 10h4" />
+                <path d="M7 13h10" />
+              </svg>
+            </div>
+            <h3>تصميم قوالب وعروض الباوربوينت</h3>
+            <p>
+              عروض تقديمية رسمية لمناقشات الماجستير والدكتوراه وسيمنار خطة البحث والمؤتمرات، بهوية بصرية متزنة وتلخيص ذكي للنصوص والبيانات الإحصائية.
+            </p>
+            <ul class="service-list">
+              <li>قوالب جاهزة ومصممة خصيصاً بمقاس 16:9</li>
+              <li>تحويل الجداول والأرقام إلى رسوم بيانية واضحة</li>
+              <li>حركات انتقال هادئة ورسمية غير مشتتة</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M9 15l2 2 4-4" />
+              </svg>
+            </div>
+            <h3>كتابة وتصميم السير الذاتية ATS</h3>
+            <p>
+              إعداد وصياغة السيرة الذاتية باللغة العربية أو الإنجليزية وفق قواعد أنظمة تتبع المتقدمين (ATS) لإبراز خبراتك وإنجازاتك بالأرقام ورفع نسبة قبولك.
+            </p>
+            <ul class="service-list">
+              <li>هيكل نظيف خالٍ من أخطاء القراءة الآلية</li>
+              <li>تحسين الكلمات المفتاحية حسب المسمى الوظيفي</li>
+              <li>نسخة Word قابلة للتحديث المستقبلي + PDF</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         قسم معرض الأعمال (Portfolio Section) + أزرار الفلترة + Lightbox
+         ==================================================================== -->
+    <section class="section portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">نماذج من أعمالنا</span>
+          <h2 class="section-title">معرض الأعمال</h2>
+          <p class="section-subtitle">
+            تصفح مختارات من قوالب الباوربوينت، نماذج تنسيق الرسائل العلمية، والسير الذاتية. اضغط على أي صورة لمعاينتها بالحجم الكامل.
+          </p>
+        </div>
+
+        <!-- أزرار الفلترة التفاعلية -->
+        <div class="portfolio-filters" role="tablist" aria-label="تصفية الأعمال حسب التصنيف">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            الكل
+          </button>
+          <button type="button" class="filter-btn" data-filter="ppt" role="tab" aria-selected="false">
+            قوالب باوربوينت
+          </button>
+          <button type="button" class="filter-btn" data-filter="thesis" role="tab" aria-selected="false">
+            تنسيق رسائل علمية
+          </button>
+          <button type="button" class="filter-btn" data-filter="ats" role="tab" aria-selected="false">
+            سير ذاتية ATS
+          </button>
+        </div>
+
+        <!-- شبكة بطاقات معرض الأعمال -->
+        <div class="portfolio-grid portfolio-grid--single" id="portfolioGrid">
+          <!-- ==============================================================
+               عملك الحقيقي المميز: عرض تقديمي احترافي (Kiara Hyaluronic Acid Serum)
+               لإضافة أعمال جديدة مستقبلاً: انسخ هذا البلوك (article) وضع صورتك
+               داخل مجلد images ثم حدّث data-category إلى (ppt أو thesis أو ats)
+               وأزل الكلاس portfolio-grid--single من portfolioGrid عند وجود أكثر من عمل.
+               ============================================================== -->
+          <article class="portfolio-card portfolio-card-featured" data-category="ppt">
+            <div class="card-media" data-lightbox-trigger tabindex="0" role="button" aria-label="معاينة عرض تقديمي احترافي Kiara Hyaluronic Acid Serum بالحجم الكامل">
+              <img
+                src="images/kiara-presentation.jpg"
+                alt="عرض تقديمي احترافي — Kiara Hyaluronic Acid Serum"
+                class="img-top-focus"
+              />
+              <span class="card-badge">قوالب باوربوينت</span>
+              <span class="card-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+                <span>اضغط لمعاينة الـ 16 شريحة كاملة</span>
+              </span>
+            </div>
+
+            <div class="card-body">
+              <span class="featured-tag">عرض تقديمي منجز • PowerPoint</span>
+              <h3 class="card-title">عرض تقديمي طبي وتسويقي — Kiara Hyaluronic Acid Serum</h3>
+              <p class="card-desc">
+                تصميم عرض تقديمي احترافي متكامل مكوّن من <strong>16 شريحة</strong> بهوية بصرية فاخرة باللون الكحلي الداكن والفضي، يجمع بين العرض العلمي الدقيق للمكونات الفعّالة والإنفوجرافيك المخصص والمقارنات السريرية الواضحة.
+              </p>
+
+              <ul class="featured-specs">
+                <li>16 شريحة منظمة ومتناسقة بمقاس عريض (16:9)</li>
+                <li>إنفوجرافيك مخصص للمكونات الفعّالة وخطوات الاستخدام</li>
+                <li>شرائح مقارنات علمية ونتائج سريرية واضحة وسهلة القراءة</li>
+                <li>قابل للتعديل الكامل وتطبيق نفس المستوى على محتواك</li>
+              </ul>
+
+              <div class="card-actions featured-actions">
+                <a
+                  href="https://wa.me/201158430402"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                  data-wa-template="عرض تقديمي طبي وتسويقي — Kiara Hyaluronic Acid Serum"
+                >
+                  اطلب هذا القالب
+                </a>
+                <button type="button" class="btn btn-outline" data-lightbox-open-first>
+                  معاينة الشرائح بالحجم الكامل
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- حالات العرض عند اختيار تصنيفات لا تحتوي على نماذج منشورة حالياً (حفاظاً على سرية أعمال العملاء) -->
+        <div class="portfolio-empty-state is-hidden" data-empty-for="thesis" role="status">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </div>
+          <h3>نماذج تنسيق الرسائل العلمية تُعرض عند الطلب</h3>
+          <p>
+            حفاظاً على سرية الأبحاث ورسائل الماجستير والدكتوراه الخاصة بعملائنا، لا ننشر صفحات الرسائل علناً. يمكنك مشاهدة المقارنة التفاعلية <strong>قبل وبعد</strong> بالأسفل أو طلب عينات توضيحية عبر واتساب.
+          </p>
+          <div class="empty-state-actions">
+            <a href="#before-after" class="btn btn-outline">شاهد مقارنة قبل وبعد</a>
+            <a
+              href="https://wa.me/201158430402"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-wa-message="السلام عليكم، أرغب في الاطلاع على عينات من أعمالكم في تنسيق الرسائل العلمية."
+            >
+              اطلب عينات عبر واتساب
+            </a>
+          </div>
+        </div>
+
+        <div class="portfolio-empty-state is-hidden" data-empty-for="ats" role="status">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <path d="M9 15l2 2 4-4" />
+            </svg>
+          </div>
+          <h3>نماذج السير الذاتية ATS تُرسل مباشرة عبر واتساب</h3>
+          <p>
+            حفاظاً على خصوصية البيانات الشخصية والمهنية لعملائنا، نشارك عينات من السير الذاتية المتوافقة مع أنظمة ATS مباشرة عند التواصل معنا.
+          </p>
+          <div class="empty-state-actions">
+            <a
+              href="https://wa.me/201158430402"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-wa-message="السلام عليكم، أرغب في مشاهدة عينات من السير الذاتية ATS التي قمتم بإعدادها."
+            >
+              اطلب عينات ATS عبر واتساب
+            </a>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ميزة المقارنة التفاعلية "قبل وبعد" لتنسيق صفحات الرسائل العلمية
+             ================================================================ -->
+        <div class="before-after-block" id="before-after">
+          <div class="before-after-header">
+            <span class="section-eyebrow">مقارنة تفاعلية مباشرة</span>
+            <h3 class="before-after-title">شاهد الفرق الحقيقي في تنسيق صفحات الرسائل العلمية</h3>
+            <p class="before-after-desc">
+              اسحب المؤشر يميناً أو يساراً لمقارنة نفس الصفحة العلمية <strong>قبل التنسيق</strong> (مسودة غير موحدة) و<strong>بعد التنسيق الاحترافي</strong> (هوامش دقيقة، جداول أكاديمية، ترويسة وترقيم وتوثيق سليم).
+            </p>
+          </div>
+
+          <!--
+            لتغيير صورتي "قبل وبعد" بأعمالك الخاصة:
+            1. ضع صورة الصفحة قبل التنسيق في مجلد images باسم: thesis-before.jpg
+            2. ضع صورة نفس الصفحة بعد التنسيق في مجلد images باسم: thesis-after.jpg
+            3. احرص أن تكون الصورتان بنفس الأبعاد تماماً (مثال: 1200×840 بكسل) ثم حدّث المسارين أدناه.
+          -->
+          <div class="ba-wrapper">
+            <div class="ba-slider" id="baSlider" style="--ba-pos: 50%;">
+              <!-- الطبقة السفلية: بعد التنسيق (تظهر في الجانب الأيسر من الفاصل) -->
+              <img
+                src="images/thesis-after.svg"
+                alt="صفحة رسالة علمية بعد التنسيق الأكاديمي الاحترافي"
+                class="ba-img ba-img-after"
+                draggable="false"
+              />
+
+              <!-- الطبقة العلوية المقصوصة: قبل التنسيق (تظهر في الجانب الأيمن من الفاصل) -->
+              <div class="ba-before-layer" id="baBeforeLayer">
+                <img
+                  src="images/thesis-before.svg"
+                  alt="مسودة صفحة رسالة علمية قبل التنسيق"
+                  class="ba-img ba-img-before"
+                  draggable="false"
+                />
+              </div>
+
+              <!-- الشارات التوضيحية -->
+              <span class="ba-label ba-label-before">قبل التنسيق</span>
+              <span class="ba-label ba-label-after">بعد التنسيق (APA 7)</span>
+
+              <!-- خط ومقبض السحب -->
+              <div class="ba-divider" id="baDivider" aria-hidden="true">
+                <div class="ba-handle">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- عنصر تحكم رقمي متوافق مع لوحة المفاتيح واللمس (اتجاه LTR لمطابقة الحركة الفيزيائية بدقة) -->
+              <input
+                type="range"
+                id="baRange"
+                class="ba-range-input"
+                dir="ltr"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="اسحب للمقارنة بين الصفحة قبل التنسيق وبعد التنسيق"
+              />
+            </div>
+
+            <div class="ba-highlights">
+              <div class="ba-point">
+                <span class="ba-check" aria-hidden="true">✓</span>
+                <span>توحيد الخطوط وتباعد الأسطر والمحاذاة</span>
+              </div>
+              <div class="ba-point">
+                <span class="ba-check" aria-hidden="true">✓</span>
+                <span>إعادة بناء الجداول بهوية أكاديمية رسمية</span>
+              </div>
+              <div class="ba-point">
+                <span class="ba-check" aria-hidden="true">✓</span>
+                <span>إضافة الترويسة، الترقيم، والحواشي السفلية</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         قسم حاسبة الأسعار التفاعلية (Interactive Price Calculator)
+         ==================================================================== -->
+    <section class="section calculator-section" id="calculator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">تقدير فوري وشفاف</span>
+          <h2 class="section-title">حاسبة الأسعار التفاعلية</h2>
+          <p class="section-subtitle">
+            اختر نوع الخدمة وحدد عدد الساعات (لتنسيق الوورد والباوربوينت) أو عدد الصفحات (للسيرة الذاتية ATS) ومستوى الاستعجال للحصول على التكلفة الفورية وإرسالها مباشرة عبر واتساب.
+          </p>
+        </div>
+
+        <div class="calculator-shell">
+          <!-- العمود الأيمن: مدخلات الحاسبة -->
+          <div class="calc-controls">
+            <!-- 1. نوع الخدمة -->
+            <div class="calc-group">
+              <label class="calc-label">1. اختر نوع الخدمة</label>
+              <div class="service-selector" role="radiogroup" aria-label="نوع الخدمة">
+                <label class="selector-card active">
+                  <input type="radio" name="calcService" value="thesis" checked />
+                  <span class="selector-title">تنسيق وورد ورسائل علمية</span>
+                  <span class="selector-meta">150 ج.م / ساعة عمل</span>
+                </label>
+
+                <label class="selector-card">
+                  <input type="radio" name="calcService" value="ppt" />
+                  <span class="selector-title">تصميم باوربوينت</span>
+                  <span class="selector-meta">150 ج.م / ساعة عمل</span>
+                </label>
+
+                <label class="selector-card">
+                  <input type="radio" name="calcService" value="ats" />
+                  <span class="selector-title">سيرة ذاتية ATS</span>
+                  <span class="selector-meta">100 / 150 / 200 ج.م</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2. عدد الساعات أو الصفحات -->
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="calcCountInput" class="calc-label" id="calcCountLabel">2. عدد ساعات العمل</label>
+                <span class="calc-unit-hint" id="calcUnitHint">150 ج.م للساعة الواحدة</span>
+              </div>
+
+              <div class="count-input-wrap">
+                <button type="button" class="stepper-btn" id="countDecrease" aria-label="تقليل العدد">−</button>
+                <input
+                  type="number"
+                  id="calcCountInput"
+                  class="count-number-input"
+                  value="1"
+                  min="1"
+                  max="50"
+                  step="1"
+                />
+                <button type="button" class="stepper-btn" id="countIncrease" aria-label="زيادة العدد">+</button>
+                <span class="count-unit-badge" id="calcUnitBadge">ساعة</span>
+              </div>
+
+              <input
+                type="range"
+                id="calcCountRange"
+                class="calc-range"
+                min="1"
+                max="20"
+                value="1"
+                aria-label="تحديد عدد الساعات أو الصفحات"
+              />
+            </div>
+
+            <!-- 3. مستوى الاستعجال -->
+            <div class="calc-group">
+              <label class="calc-label">3. مستوى الاستعجال وموعد التسليم</label>
+              <div class="urgency-selector" role="radiogroup" aria-label="مستوى الاستعجال">
+                <label class="urgency-card active">
+                  <input type="radio" name="calcUrgency" value="standard" checked />
+                  <span class="urgency-name">عادي</span>
+                  <span class="urgency-time">3 – 5 أيام</span>
+                  <span class="urgency-tag">السعر الأساسي</span>
+                </label>
+
+                <label class="urgency-card">
+                  <input type="radio" name="calcUrgency" value="express" />
+                  <span class="urgency-name">مستعجل</span>
+                  <span class="urgency-time">خلال 48 ساعة</span>
+                  <span class="urgency-tag">+30%</span>
+                </label>
+
+                <label class="urgency-card">
+                  <input type="radio" name="calcUrgency" value="urgent" />
+                  <span class="urgency-name">طارئ جداً</span>
+                  <span class="urgency-time">خلال 24 ساعة</span>
+                  <span class="urgency-tag">+60%</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 4. اختيار العملة (اختياري لراحة العملاء داخل مصر والخليج) -->
+            <div class="calc-group calc-currency-row">
+              <span class="calc-label-inline">عملة العرض:</span>
+              <div class="currency-pills" role="group" aria-label="اختيار العملة">
+                <button type="button" class="currency-btn active" data-currency="EGP">جنيه مصري (ج.م)</button>
+                <button type="button" class="currency-btn" data-currency="SAR">ريال سعودي (ر.س)</button>
+                <button type="button" class="currency-btn" data-currency="USD">دولار ($)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- العمود الأيسر: ملخص السعر وزر الواتساب -->
+          <aside class="calc-summary" aria-live="polite">
+            <div class="summary-top">
+              <span class="summary-eyebrow">ملخص التكلفة التقديرية</span>
+              <div class="summary-price-box">
+                <span class="summary-price" id="summaryPrice">150</span>
+                <span class="summary-currency" id="summaryCurrency">ج.م</span>
+              </div>
+              <p class="summary-note">
+                السعر تقديري ويُؤكد نهائياً بعد الاطلاع على الملف والمتطلبات الخاصة.
+              </p>
+            </div>
+
+            <dl class="summary-details">
+              <div class="summary-row">
+                <dt>نوع الخدمة</dt>
+                <dd id="summaryService">تنسيق وورد ورسائل علمية</dd>
+              </div>
+              <div class="summary-row">
+                <dt id="summaryCountTitle">عدد الساعات</dt>
+                <dd id="summaryCountValue">ساعة واحدة</dd>
+              </div>
+              <div class="summary-row">
+                <dt>مستوى الاستعجال</dt>
+                <dd id="summaryUrgency">عادي (3 – 5 أيام)</dd>
+              </div>
+              <div class="summary-row">
+                <dt id="summaryRateTitle">نظام التسعير</dt>
+                <dd id="summaryUnitRate">150 ج.م / ساعة</dd>
+              </div>
+            </dl>
+
+            <a
+              href="https://wa.me/201158430402"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-accent btn-lg btn-block calc-wa-btn"
+              id="calcWhatsAppBtn"
+            >
+              <svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>إرسال التفاصيل على واتساب</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       التذييل (Footer)
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="brand footer-brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-name">Karim Osama</span>
+        </a>
+        <p class="footer-desc">
+          شريكك الموثوق في تنسيق الرسائل العلمية، تصميم العروض التقديمية الأكاديمية، وكتابة السير الذاتية الاحترافية ATS.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#hero">الرئيسية</a></li>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#portfolio">معرض الأعمال</a></li>
+          <li><a href="#before-after">مقارنة قبل وبعد</a></li>
+          <li><a href="#calculator">حاسبة الأسعار</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>التواصل المباشر</h4>
+        <p>متاحون للرد على استفساراتكم ومراجعة ملفاتكم عبر واتساب يومياً.</p>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+          data-wa-message="السلام عليكم، أود الاستفسار عن خدمات التنسيق الأكاديمي وتصميم العروض."
+        >
+          تواصل عبر واتساب الآن
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="currentYear">2026</span> Karim Osama — جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       نافذة عرض الصور بالحجم الكامل (Lightbox Modal)
+       ====================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق المعاينة">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="العمل السابق">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+
+      <div class="lightbox-stage">
+        <img src="" alt="" id="lightboxImg" />
+      </div>
+
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="العمل التالي">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="lightbox-footer">
+        <div class="lightbox-meta">
+          <span class="lightbox-badge" id="lightboxCategory"></span>
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDesc"></p>
+        </div>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+          id="lightboxCta"
+        >
+          اطلب هذا العمل
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       زر واتساب عائم (Floating WhatsApp Button) — متناسق مع هوية الكحلي والأزرق
+       ====================================================================== -->
+  <a
+    href="https://wa.me/201158430402"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    id="floatingWa"
+    aria-label="تواصل معنا مباشرة عبر واتساب"
+    data-wa-message="السلام عليكم، أرغب في الاستفسار عن خدمات التنسيق الأكاديمي وتصميم الباوربوينت والسير الذاتية."
+  >
+    <span class="floating-wa-tooltip">تواصل عبر واتساب</span>
+    <span class="floating-wa-btn" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+      </svg>
+    </span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
