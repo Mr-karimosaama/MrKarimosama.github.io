@@ -245,6 +245,12 @@ function initPortfolioAndLightbox() {
 
       activeCards = cards.filter((card) => !card.classList.contains("is-hidden"));
 
+      // توسيط البطاقة بشكل أنيق عند وجود نتيجة واحدة فقط بعد الفلترة
+      const grid = document.getElementById("portfolioGrid");
+      if (grid) {
+        grid.classList.toggle("is-single-result", activeCards.length === 1);
+      }
+
       // إظهار بطاقة طلب العينات عند عدم وجود نماذج منشورة في التصنيف المختار
       emptyStates.forEach((panel) => {
         const targetFilter = panel.getAttribute("data-empty-for");
@@ -319,7 +325,7 @@ function initPortfolioAndLightbox() {
       });
     }
 
-    const secondaryBtn = card.querySelector("[data-lightbox-open-first]");
+    const secondaryBtn = card.querySelector("[data-lightbox-open-card], [data-lightbox-open-first]");
     if (secondaryBtn) {
       secondaryBtn.addEventListener("click", () => openLightbox(card));
     }

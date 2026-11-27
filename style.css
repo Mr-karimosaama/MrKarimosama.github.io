@@ -801,7 +801,25 @@ section {
   margin-top: auto;
 }
 
-/* بطاقة العمل المميز (عند عرض عمل واحد بشكل بارز وواسع) */
+/* شبكة عرض الأعمال الحقيقية (عمودين متوازنين بنسبة 16:9 وتوسيط تلقائي عند الفلترة لعمل واحد) */
+.portfolio-grid--two {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.portfolio-grid.is-single-result {
+  grid-template-columns: 1fr;
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.card-media--wide {
+  aspect-ratio: 16 / 9;
+  background-color: var(--navy-950);
+}
+
 .portfolio-grid--single {
   grid-template-columns: 1fr;
   max-width: 1020px;
