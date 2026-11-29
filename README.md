@@ -3,7 +3,8 @@
 هذا الملف يحفظ جميع تفاصيل وإعدادات الموقع حتى يمكن استكمال التطوير أو إضافة أعمال جديدة في أي وقت دون البدء من الصفر.
 
 ## مسار المشروع
-`C:\Users\Kareem\.gemini\antigravity\scratch\academic-portfolio`
+- النسخة الأساسية: `C:\Users\Kareem\.gemini\antigravity\scratch\academic-portfolio`
+- نسخة القرص D: `D:\academic-portfolio`
 
 ## الهوية البصرية والتقنية
 - **اسم البراند**: `Karim Osama`
@@ -26,13 +27,13 @@
   - صفحة واحدة: `100 ج.م`
   - صفحتان: `150 ج.م`
   - 3 صفحات: `200 ج.م`
-- **معامل الاستعجال**: عادي (`×1.0`)، مستعجل 48 ساعة (`+30%`)، طارئ 24 ساعة (`+60%`).
+- **معامل الاستعجال**: عادي (`×1.0`)، مستعجل 48 ساعة (`+30%`)، طارئ جداً 24 ساعة (`250 ج.م / ساعة` لتنسيق الوورد والباوربوينت، و`×250/150` للسيرة الذاتية).
 
 ## الأعمال المعروضة حالياً (`images/`)
-- `images/kiara-presentation.jpg` — عرض تقديمي طبي وتسويقي (Kiara Hyaluronic Acid Serum — 16 شريحة).
-- `images/medical-booklet.jpg` — صورة Showcase بدقة `1600×900` مستخرجة بدقة 300 DPI من صفحات الكتيّب الطبي الحقيقي (`Stop The Stigma` — 137 صفحة، صفحات 1، 16، 102، 121).
-- `images/thesis-before.svg` و `images/thesis-after.svg` — صور أداة المقارنة التفاعلية "قبل وبعد" لتنسيق صفحات الرسائل العلمية.
-- تبويب `سير ذاتية ATS` يعرض حالياً رسالة خصوصية احترافية لطلب العينات عبر واتساب حتى إضافة نماذج جديدة.
+- **قوالب الباوربوينت (11 عملاً)**: `kiara-presentation.jpg` + 10 عروض أكاديمية وطبية وإنسانية (`ppt-periostin-egf.jpg`، `ppt-periodontitis-mmp8.jpg`، `ppt-quercetin-gel.jpg`، `ppt-pediatric-cvc.jpg`، `ppt-andalusia-history.jpg`، `ppt-tinnitus-protocol.jpg`، `ppt-sinus-elevation.jpg`، `ppt-milk-decontamination.jpg`، `ppt-neonatology-vitd.jpg`، `ppt-chitosan-curcumin.jpg`).
+- **تنسيق الرسائل العلمية والكتب (1 عمل)**: `medical-booklet.jpg` (`Stop The Stigma` — 137 صفحة).
+- **قوالب السير الذاتية ATS & CV (3 أعمال)**: `cv-ats-finance.jpg` (صفحتان)، `cv-ats-engineering.jpg` (3 صفحات)، `cv-modern-templates.jpg` (قوالب عصرية ثنائية الأعمدة).
+- **مقارنة قبل وبعد**: `thesis-before.svg` و `thesis-after.svg`.
 
 ## الرفع المجاني على Netlify
 1. سجّل الدخول إلى [app.netlify.com](https://app.netlify.com).

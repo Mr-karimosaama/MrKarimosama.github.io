@@ -94,7 +94,7 @@ function calculateBaseEGP(cfg, count) {
 const URGENCY_CONFIG = {
   standard: { label: "عادي (3 – 5 أيام)", multiplier: 1.0 },
   express: { label: "مستعجل (خلال 48 ساعة)", multiplier: 1.3 },
-  urgent: { label: "طارئ جداً (خلال 24 ساعة)", multiplier: 1.6 },
+  urgent: { label: "طارئ جداً (خلال 24 ساعة)", multiplier: 250 / 150 },
 };
 
 /**
@@ -414,6 +414,7 @@ function initPriceCalculator() {
   const summaryCountValue = document.getElementById("summaryCountValue");
   const summaryUrgency = document.getElementById("summaryUrgency");
   const summaryUnitRate = document.getElementById("summaryUnitRate");
+  const urgentTag = document.getElementById("urgentTag");
   const calcWhatsAppBtn = document.getElementById("calcWhatsAppBtn");
 
   if (!countInput || !countRange || !calcWhatsAppBtn) return;
@@ -476,6 +477,18 @@ function initPriceCalculator() {
         const p2 = formatPrice(cfg.tiersEGP[2] * urgency.multiplier, state.currency);
         const p3 = formatPrice(cfg.tiersEGP[3] * urgency.multiplier, state.currency);
         summaryUnitRate.textContent = `${p1} / ${p2} / ${p3} ${currency.symbol}`;
+      }
+    }
+
+    if (urgentTag) {
+      if (cfg.pricingMode === "hourly") {
+        const urgentHourly = formatPrice(
+          cfg.baseRateEGP * URGENCY_CONFIG.urgent.multiplier,
+          state.currency
+        );
+        urgentTag.textContent = `${urgentHourly} ${currency.symbol} / ساعة`;
+      } else {
+        urgentTag.textContent = "+67%";
       }
     }
 

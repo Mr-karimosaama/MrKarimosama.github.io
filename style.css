@@ -897,8 +897,14 @@ section {
 .featured-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-top: 0;
+}
+
+.portfolio-grid:not(.portfolio-grid--two):not(.portfolio-grid--single) .featured-actions .btn {
+  flex: 1 1 130px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
 }
 
 /* حالة التصنيفات التي تُرسل نماذجها عند الطلب حفاظاً على الخصوصية */
