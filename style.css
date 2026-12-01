@@ -53,6 +53,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 12px);
   font-size: 16px;
   overflow-x: hidden;
 }
@@ -316,8 +317,12 @@ section {
    ========================================================================== */
 .hero {
   position: relative;
-  padding-top: calc(var(--nav-height) + 42px);
-  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-top: calc(var(--nav-height) + 36px);
+  padding-bottom: 48px;
   background: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.14), transparent 44%),
     radial-gradient(circle at 88% 75%, rgba(37, 99, 235, 0.16), transparent 48%),
     linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
@@ -337,6 +342,7 @@ section {
 .hero-inner {
   position: relative;
   z-index: 1;
+  width: 100%;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 44px;
@@ -530,6 +536,16 @@ section {
   padding-block: 84px;
 }
 
+@media (min-width: 1025px) {
+  .section {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(56px, 7vh, 84px);
+  }
+}
+
 .section-header {
   text-align: center;
   max-width: 720px;
@@ -572,15 +588,15 @@ section {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 20px;
 }
 
 .service-card {
   background-color: var(--white);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-lg);
-  padding: 30px 26px;
+  padding: 24px 22px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
@@ -593,29 +609,84 @@ section {
   border-color: #bfdbfe;
 }
 
+.service-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
 .service-icon {
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   border-radius: var(--radius-md);
   background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
   color: var(--sky-400);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.service-price {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--blue-600);
+  background-color: var(--blue-50);
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .service-card h3 {
-  margin: 0 0 10px;
-  font-size: 1.18rem;
+  margin: 0 0 8px;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--navy-900);
+  line-height: 1.45;
 }
 
 .service-card p {
-  margin: 0 0 18px;
-  font-size: 0.94rem;
+  margin: 0 0 14px;
+  font-size: 0.89rem;
   color: var(--slate-600);
+  line-height: 1.7;
+}
+
+.service-sample {
+  position: relative;
+  display: block;
+  margin-bottom: 14px;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--slate-100);
+}
+
+.service-sample img {
+  display: block;
+  width: 100%;
+  height: 136px;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform var(--transition);
+}
+
+.service-sample span {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 22px 12px 9px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--white);
+  background: linear-gradient(to top, rgba(11, 25, 44, 0.94), transparent);
+}
+
+.service-sample:hover img {
+  transform: scale(1.04);
 }
 
 .service-list {
@@ -624,15 +695,15 @@ section {
   margin: auto 0 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   border-top: 1px solid var(--slate-100);
-  padding-top: 16px;
+  padding-top: 14px;
 }
 
 .service-list li {
   position: relative;
-  padding-right: 20px;
-  font-size: 0.88rem;
+  padding-right: 18px;
+  font-size: 0.83rem;
   font-weight: 600;
   color: var(--navy-800);
 }
@@ -820,6 +891,11 @@ section {
   background-color: var(--navy-950);
 }
 
+.card-media--post {
+  aspect-ratio: 4 / 5;
+  background-color: var(--white);
+}
+
 .portfolio-grid--single {
   grid-template-columns: 1fr;
   max-width: 1020px;
@@ -958,10 +1034,14 @@ section {
 /* ==========================================================================
    ميزة المقارنة التفاعلية "قبل وبعد" (Before & After Slider)
    ========================================================================== */
-.before-after-block {
-  margin-top: 76px;
-  padding: 44px 36px;
+.before-after-section {
   background-color: var(--slate-50);
+  border-block: 1px solid var(--slate-200);
+}
+
+.before-after-block {
+  padding: 44px 36px;
+  background-color: var(--white);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-xl);
   scroll-margin-top: calc(var(--nav-height) + 18px);
@@ -1101,7 +1181,7 @@ section {
   display: flex;
   align-items: center;
   gap: 10px;
-  background-color: var(--white);
+  background-color: var(--slate-50);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-md);
   padding: 12px 16px;
@@ -1174,7 +1254,12 @@ section {
   font-weight: 600;
 }
 
-.service-selector,
+.service-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
 .urgency-selector {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1220,6 +1305,21 @@ section {
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--navy-900);
+}
+
+.selector-card {
+  padding: 11px 12px;
+  gap: 2px;
+}
+
+.selector-card .selector-title {
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.selector-card .selector-meta {
+  font-size: 0.74rem;
+  line-height: 1.35;
 }
 
 .selector-meta,
@@ -1383,6 +1483,40 @@ section {
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--sky-400);
+}
+
+.summary-lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--slate-200);
+}
+
+.summary-lock[hidden] {
+  display: none;
+}
+
+/* حالة السعر الخاص: عند طلب سيرة ذاتية أكثر من 3 صفحات */
+.summary-price-box.is-locked {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #64748b, #334155);
+  border: 1px dashed rgba(226, 232, 240, 0.5);
+}
+
+.summary-price-box.is-locked .summary-price {
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--slate-100);
+}
+
+.summary-price-box.is-locked .summary-currency {
+  display: none;
 }
 
 .summary-note {
@@ -1720,7 +1854,71 @@ section {
 /* ==========================================================================
    الاستجابة للشاشات المختلفة (Responsive Design)
    ========================================================================== */
+/* على الشاشات القصيرة: ضغط الهيرو حتى يظل مناسباً لارتفاع الشاشة */
+@media (min-width: 1025px) and (max-height: 840px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + 18px);
+    padding-bottom: 30px;
+  }
+
+  .hero-badge {
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    margin-bottom: 12px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  .hero-buttons {
+    margin-bottom: 20px;
+  }
+
+  .hero-metrics {
+    padding-top: 16px;
+    gap: 18px;
+  }
+
+  .hero-showcase-card {
+    padding: 20px;
+  }
+
+  .showcase-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .showcase-list {
+    gap: 10px;
+  }
+
+  .showcase-row {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .showcase-row p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .showcase-footer {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+}
+
 @media (max-width: 1024px) {
+  .hero {
+    min-height: auto;
+  }
+
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -1750,7 +1948,7 @@ section {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .nav-links {
     position: fixed;
     top: var(--nav-height);
@@ -1833,7 +2031,6 @@ section {
 
   .before-after-block {
     padding: 26px 18px;
-    margin-top: 52px;
   }
 
   .ba-label {

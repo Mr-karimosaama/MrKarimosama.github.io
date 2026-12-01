@@ -7,47 +7,63 @@
 const WHATSAPP_NUMBER = "201158430402";
 
 const CURRENCIES = {
-  EGP: { symbol: "ج.م", rate: 1, roundTo: 5 },
-  SAR: { symbol: "ر.س", rate: 0.08, roundTo: 5 },
-  USD: { symbol: "$", rate: 0.022, roundTo: 1 },
+  EGP: { symbol: "ج.م", rate: 1, roundTo: 1 },
+  SAR: { symbol: "ر.س", rate: 0.08, roundTo: 1 },
 };
 
+/**
+ * إعداد موحد للخدمات التي تُحسب بالساعة (الساعة = 150 ج.م افتراضياً)
+ */
+function hourlyService(name, overrides = {}) {
+  return {
+    name,
+    countLabel: "2. عدد ساعات العمل",
+    summaryCountTitle: "عدد الساعات",
+    unitType: "hour",
+    unitBadge: "ساعة",
+    unitLabel: "ساعة",
+    hint: "150 ج.م للساعة الواحدة (ساعتان = 300 ج.م)",
+    pricingMode: "hourly",
+    baseRateEGP: 150,
+    min: 1,
+    max: 50,
+    rangeMax: 20,
+    defaultCount: 1,
+    ...overrides,
+  };
+}
+
 const PRICING_CONFIG = {
-  thesis: {
-    name: "تنسيق وورد ورسائل علمية",
-    countLabel: "2. عدد ساعات العمل",
-    summaryCountTitle: "عدد الساعات",
-    unitType: "hour",
-    unitBadge: "ساعة",
-    hint: "150 ج.م للساعة الواحدة (ساعتان = 300 ج.م)",
-    pricingMode: "hourly",
-    baseRateEGP: 150, // 150 جنيه مصري للساعة الواحدة
-    min: 1,
-    max: 50,
-    rangeMax: 20,
-    defaultCount: 1,
-  },
-  ppt: {
-    name: "تصميم باوربوينت",
-    countLabel: "2. عدد ساعات العمل",
-    summaryCountTitle: "عدد الساعات",
-    unitType: "hour",
-    unitBadge: "ساعة",
-    hint: "150 ج.م للساعة الواحدة (ساعتان = 300 ج.م)",
-    pricingMode: "hourly",
-    baseRateEGP: 150, // 150 جنيه مصري للساعة الواحدة
-    min: 1,
-    max: 50,
-    rangeMax: 20,
-    defaultCount: 1,
-  },
+  thesis: hourlyService("تنسيق رسائل وأبحاث"),
+  protocol: hourlyService("تنسيق بروتوكولات علمية"),
+  endnote: hourlyService("مراجعة مراجع — EndNote"),
+  books: hourlyService("تنسيق وإخراج كتب ومذكرات"),
+  ppt: hourlyService("تصميم عروض باوربوينت"),
+  pdfword: hourlyService("تحويل PDF إلى Word"),
+  imageedit: hourlyService("تحرير الصور والتعديل عليها"),
+  ads: hourlyService("تصميم محتوى إعلاني"),
+  brochure: hourlyService("تصميم بروشورات طبية"),
+  flipchart: hourlyService("تصميم فليب شارت طبي"),
+  portfolio: hourlyService("تصميم بورتفوليو"),
+  handwriting: hourlyService("كتابة محتوى يدوي", {
+    countLabel: "2. عدد الأوراق",
+    summaryCountTitle: "عدد الأوراق",
+    unitType: "sheet",
+    unitBadge: "ورقة",
+    unitLabel: "ورقة",
+    hint: "12 ج.م للورقة الواحدة",
+    baseRateEGP: 12,
+    max: 100,
+    rangeMax: 50,
+  }),
   ats: {
     name: "سيرة ذاتية ATS",
     countLabel: "2. عدد صفحات السيرة الذاتية",
     summaryCountTitle: "عدد الصفحات",
     unitType: "page",
     unitBadge: "صفحة",
-    hint: "صفحة: 100 ج.م | صفحتان: 150 ج.م | 3 صفحات: 200 ج.م",
+    unitLabel: "صفحة",
+    hint: "صفحة: 100 ج.م | صفحتان: 150 ج.م | 3 صفحات: 200 ج.م | أكثر من 3: تواصل خاص",
     pricingMode: "tiered",
     tiersEGP: {
       1: 100, // صفحة واحدة = 100 ج.م
@@ -56,9 +72,10 @@ const PRICING_CONFIG = {
     },
     extraPageEGP: 50,
     min: 1,
-    max: 3,
-    rangeMax: 3,
+    max: 10,
+    rangeMax: 10,
     defaultCount: 1,
+    customQuoteBeyond: 3, // أكثر من 3 صفحات = تسعير خاص
   },
 };
 
@@ -71,6 +88,12 @@ function formatArabicCount(count, unitType) {
     if (count === 2) return "ساعتان";
     if (count >= 3 && count <= 10) return `${count} ساعات`;
     return `${count} ساعة`;
+  }
+  if (unitType === "sheet") {
+    if (count === 1) return "ورقة واحدة";
+    if (count === 2) return "ورقتان";
+    if (count >= 3 && count <= 10) return `${count} أوراق`;
+    return `${count} ورقة`;
   }
   if (count === 1) return "صفحة واحدة";
   if (count === 2) return "صفحتان";
@@ -89,6 +112,18 @@ function calculateBaseEGP(cfg, count) {
     return cfg.tiersEGP[1] + (count - 1) * cfg.extraPageEGP;
   }
   return count * cfg.baseRateEGP;
+}
+
+/**
+ * هل الخدمة تحتاج تسعيراً خاصاً بدلاً من السعر التلقائي؟
+ * (السيرة الذاتية ATS: أكثر من 3 صفحات)
+ */
+function isCustomQuote(cfg, count) {
+  return (
+    cfg.pricingMode === "tiered" &&
+    cfg.customQuoteBeyond != null &&
+    count > cfg.customQuoteBeyond
+  );
 }
 
 const URGENCY_CONFIG = {
@@ -120,11 +155,57 @@ function formatPrice(amountEGP, currencyCode) {
 document.addEventListener("DOMContentLoaded", () => {
   initWhatsAppLinks();
   initNavbar();
+  initSmoothScroll();
   initPortfolioAndLightbox();
   initBeforeAfterSlider();
   initPriceCalculator();
   initFooterYear();
 });
+
+/* ============================================================================
+   1.5 التمرير السلس بين أقسام الصفحة (Smooth Scrolling)
+   ============================================================================ */
+function initSmoothScroll() {
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+
+    link.addEventListener("click", (event) => {
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      event.preventDefault();
+
+      const navbar = document.getElementById("navbar");
+      const offset = (navbar ? navbar.offsetHeight : 0) + 12;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
+
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+
+      try {
+        history.replaceState(null, "", href);
+      } catch (error) {
+        /* بعض المتصفحات تمنع تعديل التاريخ عند الفتح من الملفات المحلية */
+      }
+
+      // إغلاق قائمة الموبايل بعد اختيار القسم
+      const navLinks = document.getElementById("navLinks");
+      const navToggle = document.getElementById("navToggle");
+      if (navLinks && navLinks.classList.contains("open")) {
+        navLinks.classList.remove("open");
+        navToggle?.classList.remove("open");
+        navToggle?.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+}
 
 /* ============================================================================
    1. ربط جميع أزرار الواتساب وطلبات قوالب الباوربوينت
@@ -257,6 +338,17 @@ function initPortfolioAndLightbox() {
         const showEmpty = activeCards.length === 0 && targetFilter === filter;
         panel.classList.toggle("is-hidden", !showEmpty);
       });
+    });
+  });
+
+  // فتح تصنيف معين في المعرض من داخل بطاقات الخدمات (مثل نموذج المحتوى الإعلاني)
+  document.querySelectorAll("[data-filter-link]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetFilter = link.getAttribute("data-filter-link");
+      const targetBtn = filterBtns.find(
+        (btn) => btn.getAttribute("data-filter") === targetFilter
+      );
+      if (targetBtn) targetBtn.click();
     });
   });
 
@@ -409,6 +501,8 @@ function initPriceCalculator() {
 
   const summaryPrice = document.getElementById("summaryPrice");
   const summaryCurrency = document.getElementById("summaryCurrency");
+  const summaryPriceBox = document.getElementById("summaryPriceBox");
+  const summaryLockIcon = document.getElementById("summaryLockIcon");
   const summaryService = document.getElementById("summaryService");
   const summaryCountTitle = document.getElementById("summaryCountTitle");
   const summaryCountValue = document.getElementById("summaryCountValue");
@@ -457,21 +551,38 @@ function initPriceCalculator() {
     const totalEGP = baseTotalEGP * urgency.multiplier;
     const displayTotal = formatPrice(totalEGP, state.currency);
     const formattedCount = formatArabicCount(state.count, cfg.unitType);
+    const customQuote = isCustomQuote(cfg, state.count);
 
-    if (summaryPrice) summaryPrice.textContent = displayTotal.toLocaleString("en-US");
-    if (summaryCurrency) summaryCurrency.textContent = currency.symbol;
+    if (customQuote) {
+      // أكثر من 3 صفحات في السيرة الذاتية: قفل خانة السعر والتحول لتسعير خاص
+      if (summaryPrice) summaryPrice.textContent = "تواصل خاص";
+      if (summaryPriceBox) summaryPriceBox.classList.add("is-locked");
+      if (summaryLockIcon) summaryLockIcon.hidden = false;
+      if (summaryCurrency) summaryCurrency.style.display = "none";
+    } else {
+      if (summaryPrice) summaryPrice.textContent = displayTotal.toLocaleString("en-US");
+      if (summaryPriceBox) summaryPriceBox.classList.remove("is-locked");
+      if (summaryLockIcon) summaryLockIcon.hidden = true;
+      if (summaryCurrency) {
+        summaryCurrency.style.display = "";
+        summaryCurrency.textContent = currency.symbol;
+      }
+    }
+
     if (summaryService) summaryService.textContent = cfg.name;
     if (summaryCountTitle) summaryCountTitle.textContent = cfg.summaryCountTitle;
     if (summaryCountValue) summaryCountValue.textContent = formattedCount;
     if (summaryUrgency) summaryUrgency.textContent = urgency.label;
 
     if (summaryUnitRate) {
-      if (cfg.pricingMode === "hourly") {
+      if (customQuote) {
+        summaryUnitRate.textContent = "سعر خاص حسب عدد الصفحات";
+      } else if (cfg.pricingMode === "hourly") {
         const displayHourlyRate = formatPrice(
           cfg.baseRateEGP * urgency.multiplier,
           state.currency
         );
-        summaryUnitRate.textContent = `${displayHourlyRate} ${currency.symbol} / ساعة`;
+        summaryUnitRate.textContent = `${displayHourlyRate} ${currency.symbol} / ${cfg.unitLabel}`;
       } else {
         const p1 = formatPrice(cfg.tiersEGP[1] * urgency.multiplier, state.currency);
         const p2 = formatPrice(cfg.tiersEGP[2] * urgency.multiplier, state.currency);
@@ -486,23 +597,34 @@ function initPriceCalculator() {
           cfg.baseRateEGP * URGENCY_CONFIG.urgent.multiplier,
           state.currency
         );
-        urgentTag.textContent = `${urgentHourly} ${currency.symbol} / ساعة`;
+        urgentTag.textContent = `${urgentHourly} ${currency.symbol} / ${cfg.unitLabel}`;
       } else {
         urgentTag.textContent = "+67%";
       }
     }
 
     // تحديث رسالة الواتساب الجاهزة تلقائياً
+    const priceLine = customQuote
+      ? "• التسعير: أرجو تسعيراً خاصاً (السيرة الذاتية أكثر من 3 صفحات)"
+      : `• السعر التقديري: ${displayTotal} ${currency.symbol}`;
+
     const waMessage = [
       "السلام عليكم، أرغب في طلب خدمة بناءً على حاسبة الأسعار في موقعكم:",
       `• نوع الخدمة: ${cfg.name}`,
       `• ${cfg.summaryCountTitle}: ${formattedCount}`,
       `• مستوى الاستعجال: ${urgency.label}`,
-      `• السعر التقديري: ${displayTotal} ${currency.symbol}`,
+      priceLine,
       "أرجو تأكيد التكلفة النهائية وموعد البدء.",
     ].join("\n");
 
     calcWhatsAppBtn.setAttribute("href", buildWhatsAppUrl(waMessage));
+
+    const ctaLabel = calcWhatsAppBtn.querySelector("span");
+    if (ctaLabel) {
+      ctaLabel.textContent = customQuote
+        ? "طلب تسعير خاص"
+        : "إرسال التفاصيل على واتساب";
+    }
   }
 
   // تغيير نوع الخدمة
