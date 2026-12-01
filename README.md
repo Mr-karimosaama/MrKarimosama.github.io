@@ -53,11 +53,12 @@
 - **قوالب الباوربوينت (11 عملاً)**: `kiara-presentation.jpg` + 10 عروض أكاديمية وطبية وإنسانية (`ppt-periostin-egf.jpg`، `ppt-periodontitis-mmp8.jpg`، `ppt-quercetin-gel.jpg`، `ppt-pediatric-cvc.jpg`، `ppt-andalusia-history.jpg`، `ppt-tinnitus-protocol.jpg`، `ppt-sinus-elevation.jpg`، `ppt-milk-decontamination.jpg`، `ppt-neonatology-vitd.jpg`، `ppt-chitosan-curcumin.jpg`).
 - **الكتب والمذكرات (1 عمل)**: `medical-booklet.jpg` (`Stop The Stigma` — 137 صفحة) — تم نقله إلى تصنيف **«الكتب والمذكرات»**.
 - **قوالب السير الذاتية ATS & CV (3 أعمال)**: `cv-ats-finance.jpg` (صفحتان)، `cv-ats-engineering.jpg` (3 صفحات)، `cv-modern-templates.jpg` (قوالب عصرية ثنائية الأعمدة).
-- **المحتوى الإعلاني (1 عمل)**: `ad-content-design.jpg` (تصميم إعلاني — أبعاد 1237×1546).
+- **المحتوى الإعلاني (1 عمل)**: `ad-content-design.jpg` (تصميم إعلاني — أبعاد 1237×1546). ويُعرض نموذجه عند الضغط على بطاقة خدمة «تصميم المحتوى الإعلاني» (البطاقة نفسها لا تعرض الصورة).
+- **البروشورات الطبية (1 عمل)**: `brochure-fracture-front.jpg` (الوش) + `brochure-fracture-back.jpg` (الضهر) + الملف الكامل `brochure-fracture-fayoum.pdf`. عند الضغط على بطاقة خدمة «تصميم البروشورات الطبية» تُفتح المعاينة، ويمكن السحب يميناً/يساراً أو استخدام الأسهم والنقاط للتنقل بين الوش والضهر.
 - **مقارنة قبل وبعد**: `thesis-before.svg` و `thesis-after.svg` (قسم مستقل بمعرّف `#before-after`).
 
 ## تصنيفات معرض الأعمال (الفلاتر)
-`all` / `ppt` / `thesis` / `books` / `ats` / `ads`
+`all` / `ppt` / `thesis` / `books` / `brochures` / `ats` / `ads`
 
 ## الرفع على GitHub Pages (خطوة بخطوة من المتصفح — بدون برامج)
 > الرفع يتم من موقع GitHub نفسه، ولا يحتاج تثبيت Git.

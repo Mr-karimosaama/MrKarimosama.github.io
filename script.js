@@ -302,10 +302,19 @@ function initPortfolioAndLightbox() {
   const lightboxDesc = document.getElementById("lightboxDesc");
   const lightboxCategory = document.getElementById("lightboxCategory");
   const lightboxCta = document.getElementById("lightboxCta");
+  const lightboxStage = document.getElementById("lightboxStage");
+  const lightboxPages = document.getElementById("lightboxPages");
+  const lightboxPagesDots = document.getElementById("lightboxPagesDots");
+  const lightboxPagesHint = document.getElementById("lightboxPagesHint");
 
   let activeCards = [...cards];
   let currentIndex = 0;
   let lastFocusedEl = null;
+  let galleryMode = false;
+  let galleryCount = 0;
+  let galleryIndex = 0;
+  let galleryLabels = [];
+  let galleryFadeTimer = null;
 
   // الفلترة التفاعلية
   filterBtns.forEach((btn) => {
@@ -341,16 +350,128 @@ function initPortfolioAndLightbox() {
     });
   });
 
-  // فتح تصنيف معين في المعرض من داخل بطاقات الخدمات (مثل نموذج المحتوى الإعلاني)
-  document.querySelectorAll("[data-filter-link]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const targetFilter = link.getAttribute("data-filter-link");
-      const targetBtn = filterBtns.find(
-        (btn) => btn.getAttribute("data-filter") === targetFilter
-      );
-      if (targetBtn) targetBtn.click();
+  // إظهار/إخفاء أسهم التنقل حسب نوع العرض (أعمال متعددة أو صفحات نموذج واحد)
+  function updateLightboxNav() {
+    const showNav = galleryMode ? galleryCount > 1 : activeCards.length > 1;
+
+    if (lightboxPrev) {
+      lightboxPrev.style.display = showNav ? "inline-flex" : "none";
+      lightboxPrev.setAttribute("aria-label", galleryMode ? "الصفحة السابقة" : "العمل السابق");
+    }
+    if (lightboxNext) {
+      lightboxNext.style.display = showNav ? "inline-flex" : "none";
+      lightboxNext.setAttribute("aria-label", galleryMode ? "الصفحة التالية" : "العمل التالي");
+    }
+  }
+
+  function updateGalleryDots() {
+    if (!lightboxPagesDots) return;
+    Array.from(lightboxPagesDots.children).forEach((dot, index) => {
+      const isActive = index === galleryIndex;
+      dot.classList.toggle("active", isActive);
+      dot.setAttribute("aria-selected", String(isActive));
     });
-  });
+  }
+
+  function goToGalleryPage(index) {
+    if (!galleryMode || !lightboxPages) return;
+    galleryIndex = Math.max(0, Math.min(index, galleryCount - 1));
+    updateGalleryDots();
+    // الصفحات مرتبة من اليمين لليسار (الوش يميناً ثم الضهر)
+    lightboxPages.scrollTo({
+      left: -galleryIndex * lightboxPages.clientWidth,
+      behavior: "smooth",
+    });
+  }
+
+  function stepGallery(delta) {
+    if (!galleryMode) return;
+    goToGalleryPage((galleryIndex + delta + galleryCount) % galleryCount);
+  }
+
+  // تجهيز نموذج متعدد الصفحات (الوش / الضهر) داخل النافذة المكبرة
+  function setupLightboxGallery(card, title) {
+    const rawSources = (card.getAttribute("data-gallery") || "").trim();
+    const sources = rawSources
+      ? rawSources.split("|").map((src) => src.trim()).filter(Boolean)
+      : [];
+
+    galleryLabels = (card.getAttribute("data-gallery-labels") || "")
+      .split("|")
+      .map((label) => label.trim());
+
+    galleryMode = sources.length > 1;
+    galleryCount = sources.length;
+    galleryIndex = 0;
+
+    if (!galleryMode) {
+      lightboxStage?.classList.remove("has-pages");
+      if (lightboxPages) {
+        lightboxPages.hidden = true;
+        lightboxPages.innerHTML = "";
+      }
+      if (lightboxPagesDots) {
+        lightboxPagesDots.hidden = true;
+        lightboxPagesDots.innerHTML = "";
+      }
+      if (lightboxPagesHint) {
+        lightboxPagesHint.hidden = true;
+        lightboxPagesHint.classList.remove("is-faded");
+      }
+      return;
+    }
+
+    lightboxStage?.classList.add("has-pages");
+
+    if (lightboxPages) {
+      lightboxPages.innerHTML = "";
+      sources.forEach((src, index) => {
+        const page = document.createElement("div");
+        page.className = "lightbox-page";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `${title || "نموذج العمل"} — ${galleryLabels[index] || `صفحة ${index + 1}`}`;
+        img.loading = index === 0 ? "eager" : "lazy";
+        page.appendChild(img);
+
+        if (galleryLabels[index]) {
+          const label = document.createElement("span");
+          label.className = "lightbox-page-label";
+          label.textContent = galleryLabels[index];
+          page.appendChild(label);
+        }
+
+        lightboxPages.appendChild(page);
+      });
+      lightboxPages.hidden = false;
+      lightboxPages.scrollLeft = 0;
+    }
+
+    if (lightboxPagesDots) {
+      lightboxPagesDots.innerHTML = "";
+      sources.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", galleryLabels[index] || `الصفحة ${index + 1}`);
+        dot.addEventListener("click", () => goToGalleryPage(index));
+        lightboxPagesDots.appendChild(dot);
+      });
+      lightboxPagesDots.hidden = false;
+    }
+
+    updateGalleryDots();
+
+    if (lightboxPagesHint) {
+      lightboxPagesHint.hidden = false;
+      lightboxPagesHint.classList.remove("is-faded");
+      clearTimeout(galleryFadeTimer);
+      galleryFadeTimer = setTimeout(() => {
+        lightboxPagesHint.classList.add("is-faded");
+      }, 4500);
+    }
+  }
 
   // تحديث محتوى نافذة المعاينة
   function renderLightboxItem(index) {
@@ -364,9 +485,15 @@ function initPortfolioAndLightbox() {
     const badge = card.querySelector(".card-badge")?.textContent?.trim() || "";
     const actionLink = card.querySelector(".card-actions a");
 
+    setupLightboxGallery(card, title);
+
     if (lightboxImg && img) {
-      lightboxImg.src = img.getAttribute("src") || "";
-      lightboxImg.alt = img.getAttribute("alt") || title;
+      if (galleryMode) {
+        lightboxImg.removeAttribute("src");
+      } else {
+        lightboxImg.src = img.getAttribute("src") || "";
+        lightboxImg.alt = img.getAttribute("alt") || title;
+      }
     }
     if (lightboxTitle) lightboxTitle.textContent = title;
     if (lightboxDesc) lightboxDesc.textContent = desc;
@@ -377,18 +504,40 @@ function initPortfolioAndLightbox() {
       lightboxCta.textContent = actionLink.textContent.trim();
     }
 
-    const hasMultiple = activeCards.length > 1;
-    if (lightboxPrev) lightboxPrev.style.display = hasMultiple ? "inline-flex" : "none";
-    if (lightboxNext) lightboxNext.style.display = hasMultiple ? "inline-flex" : "none";
+    updateLightboxNav();
   }
 
-  function openLightbox(card) {
-    activeCards = cards.filter((c) => !c.classList.contains("is-hidden"));
-    const idx = activeCards.indexOf(card);
-    if (idx === -1 || !lightbox) return;
+  // مزامنة النقاط مع السحب الأفقي (لمس/تراك باد)
+  lightboxPages?.addEventListener(
+    "scroll",
+    () => {
+      if (!galleryMode || !lightboxPages || !lightboxPages.clientWidth) return;
+      const index = Math.round(Math.abs(lightboxPages.scrollLeft) / lightboxPages.clientWidth);
+      if (index !== galleryIndex) {
+        galleryIndex = Math.max(0, Math.min(index, galleryCount - 1));
+        updateGalleryDots();
+      }
+    },
+    { passive: true }
+  );
+
+  function openLightbox(card, { single = false } = {}) {
+    if (!lightbox) return;
+
+    if (single) {
+      // معاينة نموذج واحد مباشرة (مثل نموذج المحتوى الإعلاني من بطاقة الخدمة)
+      activeCards = [card];
+      currentIndex = 0;
+    } else {
+      // المعرض العادي: التنقل بين البطاقات الظاهرة فقط
+      activeCards = cards.filter((c) => !c.classList.contains("is-hidden"));
+      const idx = activeCards.indexOf(card);
+      if (idx === -1) return;
+      currentIndex = idx;
+    }
 
     lastFocusedEl = document.activeElement;
-    renderLightboxItem(idx);
+    renderLightboxItem(currentIndex);
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
@@ -397,6 +546,7 @@ function initPortfolioAndLightbox() {
 
   function closeLightbox() {
     if (!lightbox || !lightbox.classList.contains("open")) return;
+    clearTimeout(galleryFadeTimer);
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
@@ -423,16 +573,45 @@ function initPortfolioAndLightbox() {
     }
   });
 
+  // بطاقة خدمة تفتح معاينة نموذجها داخل النافذة المكبرة (من غير عرض الصورة على الكارت)
+  document.querySelectorAll("[data-preview-category]").forEach((trigger) => {
+    const category = trigger.getAttribute("data-preview-category");
+    const previewCard = cards.find(
+      (card) => card.getAttribute("data-category") === category
+    );
+    if (!previewCard) return;
+
+    const openPreview = () => openLightbox(previewCard, { single: true });
+    trigger.addEventListener("click", openPreview);
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPreview();
+      }
+    });
+  });
+
   lightboxClose?.addEventListener("click", closeLightbox);
   lightboxBackdrop?.addEventListener("click", closeLightbox);
-  lightboxPrev?.addEventListener("click", () => renderLightboxItem(currentIndex - 1));
-  lightboxNext?.addEventListener("click", () => renderLightboxItem(currentIndex + 1));
+  lightboxPrev?.addEventListener("click", () => {
+    if (galleryMode) stepGallery(-1);
+    else renderLightboxItem(currentIndex - 1);
+  });
+  lightboxNext?.addEventListener("click", () => {
+    if (galleryMode) stepGallery(1);
+    else renderLightboxItem(currentIndex + 1);
+  });
 
   document.addEventListener("keydown", (e) => {
     if (!lightbox || !lightbox.classList.contains("open")) return;
     if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowRight") renderLightboxItem(currentIndex - 1);
-    if (e.key === "ArrowLeft") renderLightboxItem(currentIndex + 1);
+    if (galleryMode) {
+      if (e.key === "ArrowRight") stepGallery(-1);
+      if (e.key === "ArrowLeft") stepGallery(1);
+    } else {
+      if (e.key === "ArrowRight") renderLightboxItem(currentIndex - 1);
+      if (e.key === "ArrowLeft") renderLightboxItem(currentIndex + 1);
+    }
   });
 }
 

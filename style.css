@@ -320,6 +320,7 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-height: 100vh; /* احتياطي للمتصفحات القديمة */
   min-height: 100svh;
   padding-top: calc(var(--nav-height) + 36px);
   padding-bottom: 48px;
@@ -538,6 +539,7 @@ section {
 
 @media (min-width: 1025px) {
   .section {
+    min-height: 100vh; /* احتياطي للمتصفحات القديمة */
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -655,38 +657,29 @@ section {
   line-height: 1.7;
 }
 
-.service-sample {
-  position: relative;
-  display: block;
-  margin-bottom: 14px;
-  border: 1px solid var(--slate-200);
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: var(--slate-100);
+/* كارت خدمة قابل للضغط لمعاينة نموذج التصميم */
+.service-card--clickable {
+  cursor: pointer;
 }
 
-.service-sample img {
-  display: block;
-  width: 100%;
-  height: 136px;
-  object-fit: cover;
-  object-position: top center;
-  transition: transform var(--transition);
+.service-card--clickable:focus-visible {
+  outline: 3px solid rgba(56, 189, 248, 0.55);
+  outline-offset: 3px;
 }
 
-.service-sample span {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: 22px 12px 9px;
-  font-size: 0.76rem;
+.service-preview-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.78rem;
   font-weight: 800;
-  color: var(--white);
-  background: linear-gradient(to top, rgba(11, 25, 44, 0.94), transparent);
+  color: var(--blue-600);
+  transition: color var(--transition);
 }
 
-.service-sample:hover img {
-  transform: scale(1.04);
+.service-card--clickable:hover .service-preview-hint {
+  color: var(--navy-900);
 }
 
 .service-list {
@@ -822,6 +815,23 @@ section {
   backdrop-filter: blur(6px);
 }
 
+/* شارة توضح أن العمل متعدد الصفحات (وش + ضهر) */
+.card-pages-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(37, 99, 235, 0.92);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
 .card-zoom-hint {
   position: absolute;
   bottom: 12px;
@@ -870,6 +880,28 @@ section {
 
 .card-actions {
   margin-top: auto;
+}
+
+/* رابط تحميل/عرض ملف PDF كامل داخل بطاقة العمل */
+.card-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px dashed var(--slate-300);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--slate-600);
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.card-pdf-link:hover {
+  color: var(--blue-600);
+  border-color: #bfdbfe;
+  background-color: var(--slate-50);
 }
 
 /* شبكة عرض الأعمال الحقيقية (عمودين متوازنين بنسبة 16:9 وتوسيط تلقائي عند الفلترة لعمل واحد) */
@@ -1667,7 +1699,7 @@ section {
   background-color: var(--navy-900);
   border: 1px solid rgba(148, 163, 184, 0.25);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
@@ -1707,14 +1739,140 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   max-height: 70vh;
   overflow: hidden;
 }
 
 .lightbox-stage img {
-  width: 100%;
-  max-height: 70vh;
+  width: auto;
+  max-width: 100%;
+  max-height: min(70vh, calc(92vh - 210px));
   object-fit: contain;
+}
+
+/* ===== معاينة متعددة الصفحات (الوش / الضهر) داخل النافذة المكبرة ===== */
+.lightbox-pages[hidden],
+.lightbox-pages-dots[hidden],
+.lightbox-pages-hint[hidden] {
+  display: none;
+}
+
+.lightbox-stage.has-pages {
+  display: block;
+}
+
+.lightbox-stage.has-pages > #lightboxImg {
+  display: none;
+}
+
+.lightbox-pages {
+  display: flex;
+  direction: rtl;
+  width: 100%;
+  max-height: min(68vh, calc(92vh - 200px));
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.lightbox-pages::-webkit-scrollbar {
+  display: none;
+}
+
+.lightbox-page {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 12px 44px;
+  direction: rtl;
+}
+
+.lightbox-stage .lightbox-page img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(64vh, calc(92vh - 270px));
+  object-fit: contain;
+}
+
+.lightbox-page-label {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background-color: rgba(7, 18, 34, 0.72);
+  color: var(--white);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-pages-hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background-color: rgba(7, 18, 34, 0.68);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.4s ease;
+}
+
+.lightbox-pages-hint.is-faded {
+  opacity: 0;
+}
+
+.lightbox-pages-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background-color: rgba(7, 18, 34, 0.62);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-pages-dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.lightbox-pages-dots button:hover {
+  transform: scale(1.15);
+}
+
+.lightbox-pages-dots button.active {
+  background-color: var(--sky-400);
+  border-color: var(--sky-400);
 }
 
 .lightbox-nav {
