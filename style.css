@@ -218,17 +218,18 @@ section {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   color: var(--white);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: clamp(1.08rem, 0.85rem + 0.55vw, 1.42rem);
+  letter-spacing: 0.01em;
   min-width: 0;
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   background: linear-gradient(135deg, var(--sky-500), var(--blue-500));
   color: var(--white);
   display: inline-flex;
@@ -236,6 +237,11 @@ section {
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+}
+
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
 }
 
 .brand-name {
@@ -322,8 +328,8 @@ section {
   justify-content: center;
   min-height: 100vh; /* احتياطي للمتصفحات القديمة */
   min-height: 100svh;
-  padding-top: calc(var(--nav-height) + 36px);
-  padding-bottom: 48px;
+  padding-top: calc(var(--nav-height) + clamp(24px, 3.5vh, 52px));
+  padding-bottom: clamp(40px, 5vh, 64px);
   background: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.14), transparent 44%),
     radial-gradient(circle at 88% 75%, rgba(37, 99, 235, 0.16), transparent 48%),
     linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
@@ -344,9 +350,11 @@ section {
   position: relative;
   z-index: 1;
   width: 100%;
+  max-width: 1560px;
+  padding-inline: clamp(24px, 4vw, 64px);
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 44px;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(40px, 5vw, 88px);
   align-items: center;
 }
 
@@ -364,6 +372,53 @@ section {
   margin-bottom: 18px;
 }
 
+/* الاسم الشخصي الكبير أعلى الهيرو */
+.hero-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.16em;
+  margin: 0 0 18px;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 5.2vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  text-shadow: 0 10px 44px rgba(56, 189, 248, 0.22);
+  direction: ltr;
+}
+
+/* خط زخرفي رفيع يملأ الفراغ يسار الاسم على الشاشات الكبيرة */
+@media (min-width: 1025px) {
+  .hero-name::before {
+    content: "";
+    flex: 1 1 auto;
+    min-width: 48px;
+    height: 1px;
+    align-self: center;
+    margin-inline-end: 8px;
+    background: linear-gradient(270deg, rgba(56, 189, 248, 0.5), rgba(56, 189, 248, 0));
+  }
+}
+
+.hero-name-prefix {
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--sky-400);
+  transform: translateY(-0.05em);
+}
+
+.hero-name-text {
+  color: var(--white);
+  background: linear-gradient(96deg, #ffffff 0%, #e8f6ff 48%, #8bdcff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .badge-dot {
   width: 8px;
   height: 8px;
@@ -374,7 +429,7 @@ section {
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+  font-size: clamp(1.7rem, 2.75vw, 2.4rem);
   font-weight: 800;
   line-height: 1.32;
   color: var(--white);
@@ -388,7 +443,7 @@ section {
   margin: 0 0 28px;
   font-size: 1.02rem;
   color: var(--slate-300);
-  max-width: 600px;
+  max-width: 640px;
   line-height: 1.8;
 }
 
@@ -402,8 +457,9 @@ section {
 .hero-metrics {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 20px;
   padding-top: 24px;
   border-top: 1px solid rgba(148, 163, 184, 0.2);
 }
@@ -436,7 +492,7 @@ section {
   background: rgba(15, 35, 66, 0.78);
   border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: var(--radius-xl);
-  padding: 28px;
+  padding: clamp(24px, 2.2vw, 32px);
   box-shadow: 0 24px 60px rgba(7, 18, 34, 0.45);
   backdrop-filter: blur(10px);
 }
@@ -574,6 +630,21 @@ section {
   line-height: 1.35;
 }
 
+/* عنوان عريض على سطر واحد (يُستخدم لعنوان قسم الخدمات) */
+.section-header--wide {
+  max-width: 1060px;
+}
+
+.section-title--nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .section-title--nowrap {
+    white-space: normal;
+  }
+}
+
 .section-subtitle {
   margin: 0;
   font-size: 1rem;
@@ -620,15 +691,86 @@ section {
 }
 
 .service-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
-  color: var(--sky-400);
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background:
+    radial-gradient(130% 130% at 20% 15%, rgba(56, 189, 248, 0.38), transparent 55%),
+    linear-gradient(140deg, #0b192c 0%, #12305a 60%, #1d4ed8 145%);
+  color: #eaf6ff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  isolation: isolate;
+  box-shadow:
+    0 10px 20px -12px rgba(11, 25, 44, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* لمعة زجاجية أعلى الأيقونة */
+.service-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.26), transparent 48%);
+  pointer-events: none;
+}
+
+/* هالة ناعمة حول الأيقونة تظهر عند المرور على البطاقة */
+.service-icon::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: 21px;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  background: linear-gradient(140deg, rgba(56, 189, 248, 0.16), transparent 62%);
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.service-icon svg {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 4px rgba(3, 10, 22, 0.38));
+  transition: transform var(--transition);
+}
+
+/* تنويعات لونية هادئة داخل نفس هوية الكحلي والأزرق */
+.service-card:nth-child(3n + 2) .service-icon {
+  background:
+    radial-gradient(130% 130% at 20% 15%, rgba(56, 189, 248, 0.55), transparent 58%),
+    linear-gradient(140deg, #0f2342 0%, #0b4c7a 60%, #0ea5e9 150%);
+}
+
+.service-card:nth-child(3n) .service-icon {
+  background:
+    radial-gradient(130% 130% at 22% 12%, rgba(125, 211, 252, 0.55), transparent 58%),
+    linear-gradient(140deg, #132a4b 0%, #1e40af 70%, #3b82f6 155%);
+}
+
+.service-card:hover .service-icon {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 16px 28px -12px rgba(37, 99, 235, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.service-card:hover .service-icon::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.service-card:hover .service-icon svg {
+  transform: scale(1.08);
 }
 
 .service-price {
@@ -1104,6 +1246,7 @@ section {
 }
 
 .ba-slider {
+  --ba-pos: 50%;
   position: relative;
   width: 100%;
   aspect-ratio: 1200 / 840;
@@ -2019,6 +2162,11 @@ section {
     padding-bottom: 30px;
   }
 
+  .hero-name {
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+    margin-bottom: 10px;
+  }
+
   .hero-badge {
     margin-bottom: 12px;
   }
@@ -2075,6 +2223,10 @@ section {
 @media (max-width: 1024px) {
   .hero {
     min-height: auto;
+  }
+
+  .hero-name {
+    font-size: clamp(2.2rem, 5.4vw, 3.4rem);
   }
 
   .hero-inner {
@@ -2165,12 +2317,19 @@ section {
     padding-bottom: 56px;
   }
 
+  .hero-name {
+    font-size: clamp(2.05rem, 9.6vw, 3rem);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
   .hero-buttons {
     flex-direction: column;
     align-items: stretch;
   }
 
   .hero-metrics {
+    justify-content: flex-start;
     gap: 16px;
   }
 
@@ -2208,12 +2367,12 @@ section {
   }
 
   .brand {
-    font-size: 0.88rem;
+    font-size: 1.02rem;
   }
 
   .brand-mark {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   .lightbox-footer {

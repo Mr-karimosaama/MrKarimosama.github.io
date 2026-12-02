@@ -6,6 +6,37 @@
  */
 const WHATSAPP_NUMBER = "201158430402";
 
+// منع المتصفح من استعادة آخر موضع تمرير عند إعادة فتح/تحديث الموقع
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+/**
+ * حماية إضافية من تضمين الموقع داخل إطار (Clickjacking).
+ * GitHub Pages لا يسمح بتعيين هيدر X-Frame-Options أو frame-ancestors،
+ * لذا نكسر الإطار إذا كان الموقع مضمّناً من نطاق مختلف.
+ * (تُترك المعاينة المحلية داخل نفس النطاق تعمل بشكل طبيعي.)
+ */
+(function preventClickjacking() {
+  if (window.top === window.self) return;
+
+  const protocol = window.location.protocol;
+  if (protocol !== "https:" && protocol !== "http:") return;
+
+  try {
+    if (window.top.location.origin !== window.location.origin) {
+      window.top.location.replace(window.location.href);
+    }
+  } catch (error) {
+    // الوصول إلى الـ top ممنوع لأنه من نطاق آخر → نكسر الإطار.
+    try {
+      window.top.location.replace(window.location.href);
+    } catch (ignored) {
+      // المتصفح منع إعادة التوجيه؛ لا يوجد إجراء إضافي متاح.
+    }
+  }
+})();
+
 const CURRENCIES = {
   EGP: { symbol: "ج.م", rate: 1, roundTo: 1 },
   SAR: { symbol: "ر.س", rate: 0.08, roundTo: 1 },
@@ -153,6 +184,7 @@ function formatPrice(amountEGP, currencyCode) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  resetInitialScroll();
   initWhatsAppLinks();
   initNavbar();
   initSmoothScroll();
@@ -161,6 +193,27 @@ document.addEventListener("DOMContentLoaded", () => {
   initPriceCalculator();
   initFooterYear();
 });
+
+/* ============================================================================
+   1.4 ضبط بداية الصفحة (فتح الموقع من الأعلى دائماً)
+   ============================================================================ */
+function resetInitialScroll() {
+  // منع المتصفح من استعادة آخر موضع تمرير
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  // إزالة أي #hash قديم كان بيخلي المتصفح يقفز لقسم معيّن عند الفتح
+  if (window.location.hash) {
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (error) {
+      /* بعض المتصفحات تمنع تعديل التاريخ عند الفتح من الملفات المحلية */
+    }
+  }
+
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+}
 
 /* ============================================================================
    1.5 التمرير السلس بين أقسام الصفحة (Smooth Scrolling)
@@ -188,12 +241,6 @@ function initSmoothScroll() {
         top: Math.max(0, targetTop),
         behavior: prefersReducedMotion ? "auto" : "smooth",
       });
-
-      try {
-        history.replaceState(null, "", href);
-      } catch (error) {
-        /* بعض المتصفحات تمنع تعديل التاريخ عند الفتح من الملفات المحلية */
-      }
 
       // إغلاق قائمة الموبايل بعد اختيار القسم
       const navLinks = document.getElementById("navLinks");

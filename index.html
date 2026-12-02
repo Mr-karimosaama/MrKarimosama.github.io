@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    سياسة أمان المحتوى (CSP) عبر الـ meta:
+    تمنع تحميل أي سكربت من خارج الموقع، وتقفل تضمين كائنات/إطارات، وتحدّ من حقن الأكواد (XSS).
+    ملاحظة: GitHub Pages لا يسمح بتعيين هيدرز HTTP مخصصة (HSTS / X-Frame-Options / Permissions-Policy)؛
+    هذه الحماية الاحتياطية تغطي أكبر قدر ممكن من المتصفح.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="خدمات التنسيق الأكاديمي للرسائل العلمية والبروتوكولات والكتب، تنظيم المراجع بـ EndNote، تحويل PDF إلى Word، تصميم عروض الباوربوينت والبروشورات والفليب شارت، وكتابة السير الذاتية المتوافقة مع أنظمة ATS." />
   <!--
     ==========================================================================
@@ -11,12 +23,12 @@
     2. يمكنك تعديل أسعار الخدمات في أعلى ملف script.js بسهولة.
     ==========================================================================
   -->
-  <title>Karim Osama | التنسيق الأكاديمي والكتب وتصميم العروض والسير الذاتية</title>
+  <title>Mr/ Karim Osama | التنسيق الأكاديمي والكتب وتصميم العروض والسير الذاتية</title>
 
   <!-- Google Fonts: Cairo (خط عربي عصري واحترافي) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -26,8 +38,8 @@
        ====================================================================== -->
   <header class="navbar" id="navbar">
     <div class="container navbar-inner">
-      <!-- شعار واسم البراند: عدّل الاسم أدناه إلى اسمك أو اسم علامتك التجارية -->
-      <a href="#hero" class="brand" aria-label="العودة إلى الرئيسية">
+      <!-- شعار البراند: الاسم الكبير موجود في الهيرو، وهنا نكتفي باللوجو -->
+      <a href="#hero" class="brand" aria-label="Mr/ Karim Osama — العودة إلى الرئيسية">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
             <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
@@ -35,7 +47,6 @@
             <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
           </svg>
         </span>
-        <span class="brand-name">Karim Osama</span>
       </a>
 
       <!-- روابط التنقل السريعة -->
@@ -97,17 +108,22 @@
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-content">
+          <h1 class="hero-name" dir="ltr">
+            <span class="hero-name-prefix">Mr/</span>
+            <span class="hero-name-text">Karim Osama</span>
+          </h1>
+
           <div class="hero-badge">
             <span class="badge-dot" aria-hidden="true"></span>
-            <span>دقة أكاديمية ومعايير تصميم احترافية</span>
+            <span>مصمم ومنسّق أكاديمي</span>
           </div>
 
-          <h1 class="hero-title">
+          <h2 class="hero-title">
             نُبرز جودة محتواك العلمي والمهني عبر
             <span class="text-accent">تنسيق الرسائل العلمية</span>،
             وتصميم <span class="text-accent">قوالب الباوربوينت</span>
             وكتابة <span class="text-accent">سير ذاتية ATS</span>
-          </h1>
+          </h2>
 
           <p class="hero-subtitle">
             نقدم حلولاً متكاملة للباحثين وطلاب الدراسات العليا والمهنيين؛ نجمع بين الالتزام التام بالأدلة الجامعية (APA, Chicago, MLA)، والعرض البصري الراقي، وصياغة السير الذاتية القادرة على اجتياز أنظمة الفرز الآلي بثقة.
@@ -223,9 +239,9 @@
          ==================================================================== -->
     <section class="section services-section" id="services">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--wide">
           <span class="section-eyebrow">تخصصاتنا الأساسية</span>
-          <h2 class="section-title">خدمات مصممة بمعايير أكاديمية ومهنية رفيعة</h2>
+          <h2 class="section-title section-title--nowrap">خدمات مصممة بمعايير أكاديمية ومهنية رفيعة</h2>
           <p class="section-subtitle">
             نعتني بالتفاصيل الدقيقة التي تمنح بحثك أو عرضك أو سيرتك الذاتية حضوراً رسمياً مقنعاً من النظرة الأولى.
           </p>
@@ -329,7 +345,6 @@
             <p>عروض رسمية لمناقشات الماجستير والدكتوراه والخطة البحثية والمؤتمرات بهوية بصرية متزنة.</p>
             <ul class="service-list">
               <li>قالب 16:9 قابل للتعديل</li>
-              <li>تحويل الجداول إلى رسوم بيانية واضحة</li>
             </ul>
           </article>
 
@@ -479,8 +494,14 @@
             </span>
           </article>
 
-          <!-- 12. الفليب شارت الطبي -->
-          <article class="service-card">
+          <!-- 12. الفليب شارت الطبي (اضغط على الكارت لمعاينة النماذج) -->
+          <article
+            class="service-card service-card--clickable"
+            data-preview-category="flipcharts"
+            role="button"
+            tabindex="0"
+            aria-label="تصميم الفليب شارت الطبي — اضغط لمعاينة نماذج الفليب شارت"
+          >
             <div class="service-top">
               <div class="service-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
@@ -497,6 +518,13 @@
               <li>رسوم توضيحية واضحة</li>
               <li>مقاسات مناسبة للعرض</li>
             </ul>
+            <span class="service-preview-hint">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              اضغط لمعاينة نماذج الفليب شارت
+            </span>
           </article>
 
           <!-- 13. تصميم البورتفوليو -->
@@ -550,6 +578,9 @@
           </button>
           <button type="button" class="filter-btn" data-filter="brochures" role="tab" aria-selected="false">
             بروشورات طبية
+          </button>
+          <button type="button" class="filter-btn" data-filter="flipcharts" role="tab" aria-selected="false">
+            فليب شارت
           </button>
           <button type="button" class="filter-btn" data-filter="ats" role="tab" aria-selected="false">
             سير ذاتية ATS &amp; CV
@@ -1346,6 +1377,51 @@
               </a>
             </div>
           </article>
+
+          <!-- ==============================================================
+               18. نماذج فليب شارت طبي — تصاميم تعليمية
+               ============================================================== -->
+          <article class="portfolio-card" data-category="flipcharts">
+            <div class="card-media card-media--wide" data-lightbox-trigger tabindex="0" role="button" aria-label="معاينة نماذج فليب شارت طبي بالحجم الكامل">
+              <img
+                src="images/flipchart-samples.jpg"
+                alt="نماذج فليب شارت طبي — تصاميم تعليمية ورسوم توضيحية"
+              />
+              <span class="card-badge">فليب شارت طبي</span>
+              <span class="card-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+                <span>معاينة كاملة</span>
+              </span>
+            </div>
+
+            <div class="card-body">
+              <span class="featured-tag">فليب شارت • تصميم تعليمي</span>
+              <h3 class="card-title">نماذج فليب شارت طبي — تصاميم تعليمية</h3>
+              <p class="card-desc">
+                مجموعة نماذج فليب شارت طبي بتصميم منظم ورسوم توضيحية واضحة، مناسبة للمحاضرات وشرح البروتوكولات الطبية داخل العيادات والقاعات التدريبية.
+              </p>
+
+              <div class="card-actions featured-actions">
+                <a
+                  href="https://wa.me/201158430402"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                  data-wa-message="السلام عليكم، شاهدت نماذج الفليب شارت الطبي في موقعكم وأرغب في طلب تصميم فليب شارت مشابه."
+                >
+                  اطلب فليب شارت مشابهاً
+                </a>
+                <button type="button" class="btn btn-outline" data-lightbox-open-card>
+                  معاينة النماذج
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
 
         <!-- حالة تصنيف "تنسيق رسائل علمية" قبل إضافة نماذج منشورة -->
@@ -1398,7 +1474,7 @@
             3. احرص أن تكون الصورتان بنفس الأبعاد تماماً (مثال: 1200×840 بكسل) ثم حدّث المسارين أدناه.
           -->
           <div class="ba-wrapper">
-            <div class="ba-slider" id="baSlider" style="--ba-pos: 50%;">
+            <div class="ba-slider" id="baSlider">
               <!-- الطبقة السفلية: بعد التنسيق (تظهر في الجانب الأيسر من الفاصل) -->
               <img
                 src="images/thesis-after.svg"
@@ -1704,7 +1780,7 @@
               <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </span>
-          <span class="brand-name">Karim Osama</span>
+          <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
         </a>
         <p class="footer-desc">
           شريكك الموثوق في تنسيق الرسائل العلمية، تصميم العروض التقديمية الأكاديمية، وكتابة السير الذاتية الاحترافية ATS.
@@ -1739,7 +1815,7 @@
 
     <div class="footer-bottom">
       <div class="container">
-        <p>© <span id="currentYear">2026</span> Karim Osama — جميع الحقوق محفوظة.</p>
+        <p>© <span id="currentYear">2026</span> Mr/ Karim Osama — جميع الحقوق محفوظة.</p>
       </div>
     </div>
   </footer>
