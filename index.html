@@ -12,7 +12,7 @@
   -->
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self'; upgrade-insecure-requests"
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="خدمات التنسيق الأكاديمي للرسائل العلمية والبروتوكولات والكتب، تنظيم المراجع بـ EndNote، تحويل PDF إلى Word، تصميم عروض الباوربوينت والبروشورات والفليب شارت، وكتابة السير الذاتية المتوافقة مع أنظمة ATS." />
@@ -55,6 +55,7 @@
         <a href="#services" class="nav-link">الخدمات</a>
         <a href="#portfolio" class="nav-link">معرض الأعمال</a>
         <a href="#before-after" class="nav-link">قبل وبعد</a>
+        <a href="#testimonials" class="nav-link">آراء العملاء</a>
         <a href="#calculator" class="nav-link">حاسبة الأسعار</a>
         <!-- زر الطلب داخل قائمة الموبايل -->
         <a
@@ -366,6 +367,19 @@
               <li>هيكل نظيف بلا أخطاء قراءة آلية</li>
               <li>نسخة Word قابلة للتحديث + PDF</li>
             </ul>
+            <a
+              href="cv-form.html"
+              class="service-link"
+              data-cv-modal
+              aria-haspopup="dialog"
+              aria-controls="cvModal"
+            >
+              <span>املأ نموذج بيانات السيرة الذاتية</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="M12 19l-7-7 7-7" />
+              </svg>
+            </a>
           </article>
 
           <!-- 7. تحويل PDF إلى Word -->
@@ -1542,6 +1556,91 @@
     </section>
 
     <!-- ====================================================================
+         قسم آراء العملاء (Testimonials)
+         ==================================================================== -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">آراء العملاء</span>
+          <h2 class="section-title">ثقة تُبنى بالنتائج</h2>
+          <p class="section-subtitle">
+            كل رأي حقيقي من عميل يساعد غيرك على اتخاذ قراره بثقة.
+            شارك تجربتك، أو اقرأ آراء العملاء المنشورة هنا.
+          </p>
+        </div>
+
+        <!-- تُعرض الآراء الحقيقية هنا تلقائياً عند إضافتها في script.js -->
+        <div class="testimonials-grid" id="testimonialsGrid" aria-live="polite" hidden></div>
+
+        <div class="review-shell" id="testimonialsEmpty">
+          <div class="review-main">
+            <span class="review-quote-mark" aria-hidden="true">”</span>
+            <h3>هذه المساحة مخصصة لآراء العملاء</h3>
+            <p>
+              بعد كل مشروع بنسأل العميل عن تجربته، وبننشر رأيه هنا بعد موافقته.
+              لو اتعاملت معانا قبل كده، رأيك هيفرق جدًا مع اللي بيدور على خدمة موثوقة.
+            </p>
+
+            <div class="review-actions">
+              <a
+                href="https://wa.me/201158430402"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent"
+                data-wa-message="السلام عليكم، حابب أشارك رأيي في تجربتي مع خدمات Mr/ Karim Osama:&#10;&#10;اسمي: &#10;الخدمة: &#10;رأيي: "
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                <span>شارك رأيك على واتساب</span>
+              </a>
+
+              <a href="#services" class="btn btn-outline">اطلب خدمتك الآن</a>
+            </div>
+
+            <p class="review-privacy">
+              الآراء تُنشر بعد موافقة صاحبها، ويمكن نشرها بالاسم أو بشكل مجهول.
+            </p>
+          </div>
+
+          <div class="review-points">
+            <article class="review-point">
+              <span class="review-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+              </span>
+              <h3>رأي حقيقي وموثّق</h3>
+              <p>بننشر الرأي بعد موافقة العميل، وبنوضّح الخدمة اللي اتعملت.</p>
+            </article>
+
+            <article class="review-point">
+              <span class="review-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <h3>خصوصية كاملة</h3>
+              <p>تقدر تشارك رأيك باسمك أو بدون اسم، وبياناتك مش بتنشر.</p>
+            </article>
+
+            <article class="review-point">
+              <span class="review-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-3-6.7" />
+                  <path d="M21 3v6h-6" />
+                </svg>
+              </span>
+              <h3>تحسين مستمر</h3>
+              <p>كل ملاحظة بتساعدنا نطوّر جودة التسليم والخدمة.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          قسم حاسبة الأسعار التفاعلية (Interactive Price Calculator)
          ==================================================================== -->
     <section class="section calculator-section" id="calculator">
@@ -1788,18 +1887,24 @@
       </div>
 
       <div class="footer-links">
-        <h4>روابط سريعة</h4>
+        <h3>روابط سريعة</h3>
         <ul>
           <li><a href="#hero">الرئيسية</a></li>
           <li><a href="#services">الخدمات</a></li>
           <li><a href="#portfolio">معرض الأعمال</a></li>
           <li><a href="#before-after">مقارنة قبل وبعد</a></li>
+          <li><a href="#testimonials">آراء العملاء</a></li>
           <li><a href="#calculator">حاسبة الأسعار</a></li>
+          <li>
+            <a href="cv-form.html" data-cv-modal aria-haspopup="dialog" aria-controls="cvModal">
+              نموذج بيانات السيرة الذاتية
+            </a>
+          </li>
         </ul>
       </div>
 
       <div class="footer-contact">
-        <h4>التواصل المباشر</h4>
+        <h3>التواصل المباشر</h3>
         <p>متاحون للرد على استفساراتكم ومراجعة ملفاتكم عبر واتساب يومياً.</p>
         <a
           href="https://wa.me/201158430402"
@@ -1879,6 +1984,66 @@
   </div>
 
   <!-- ======================================================================
+       نافذة نموذج بيانات السيرة الذاتية (CV Form Modal)
+       ====================================================================== -->
+  <div class="cv-modal" id="cvModal" aria-hidden="true">
+    <div class="cv-modal-backdrop" data-cv-modal-close></div>
+
+    <div
+      class="cv-modal-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cvModalTitle"
+      aria-describedby="cvModalDesc"
+    >
+      <div class="cv-modal-head">
+        <div class="cv-modal-title-wrap">
+          <span class="cv-modal-eyebrow">سيرة ذاتية عربية / English</span>
+          <h2 id="cvModalTitle">نموذج بيانات السيرة الذاتية</h2>
+          <p id="cvModalDesc">املأ بياناتك، ثم راجع رسالة الواتساب قبل إرسالها.</p>
+        </div>
+
+        <div class="cv-modal-tools">
+          <a
+            href="cv-form.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cv-modal-external"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            <span>صفحة مستقلة</span>
+          </a>
+
+          <button
+            type="button"
+            class="cv-modal-close"
+            data-cv-modal-close
+            aria-label="إغلاق نموذج السيرة الذاتية"
+          >
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cv-modal-body">
+        <iframe
+          id="cvModalFrame"
+          title="نموذج بيانات السيرة الذاتية"
+          data-src="cv-form.html?embed=1"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
        زر واتساب عائم (Floating WhatsApp Button) — متناسق مع هوية الكحلي والأزرق
        ====================================================================== -->
   <a
@@ -1901,3 +2066,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+

@@ -6,6 +6,20 @@
  */
 const WHATSAPP_NUMBER = "201158430402";
 
+/**
+ * ============================================================================
+ * آراء العملاء
+ * أضف الآراء الحقيقية هنا فقط (بعد موافقة العميل)، وسيتم عرضها تلقائياً
+ * بدل رسالة «هذه المساحة مخصصة لآراء العملاء».
+ *
+ * مثال:
+ * { name: "أحمد محمد", role: "تنسيق رسالة ماجستير", text: "التنسيق كان دقيق جداً والتسليم في الموعد.", rating: 5 },
+ * ============================================================================
+ */
+const TESTIMONIALS = [
+  // أضف الآراء الحقيقية هنا...
+];
+
 // منع المتصفح من استعادة آخر موضع تمرير عند إعادة فتح/تحديث الموقع
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
@@ -192,6 +206,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initBeforeAfterSlider();
   initPriceCalculator();
   initFooterYear();
+  initTestimonials();
+  initCvModal();
 });
 
 /* ============================================================================
@@ -944,4 +960,154 @@ function initFooterYear() {
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+}
+
+/* ============================================================================
+   7. عرض آراء العملاء الحقيقية (عند إضافتها في TESTIMONIALS)
+   ============================================================================ */
+function initTestimonials() {
+  const grid = document.getElementById("testimonialsGrid");
+  const emptyState = document.getElementById("testimonialsEmpty");
+  if (!grid) return;
+
+  const reviews = TESTIMONIALS.filter((item) => {
+    return item && typeof item.text === "string" && item.text.trim().length > 0;
+  });
+
+  if (reviews.length === 0) {
+    grid.hidden = true;
+    if (emptyState) emptyState.hidden = false;
+    return;
+  }
+
+  grid.textContent = "";
+  if (emptyState) emptyState.hidden = true;
+
+  reviews.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "testimonial-card";
+
+    const rating = Math.min(5, Math.max(1, parseInt(item.rating, 10) || 5));
+    const stars = document.createElement("div");
+    stars.className = "testimonial-stars";
+    stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+    stars.setAttribute("role", "img");
+    stars.setAttribute("aria-label", "تقييم " + rating + " من 5");
+    card.appendChild(stars);
+
+    const text = document.createElement("p");
+    text.className = "testimonial-text";
+    text.textContent = "«" + item.text.trim() + "»";
+    card.appendChild(text);
+
+    const author = document.createElement("div");
+    author.className = "testimonial-author";
+
+    const name = (item.name || "عميل").trim();
+    const avatar = document.createElement("span");
+    avatar.className = "testimonial-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = name.charAt(0);
+    author.appendChild(avatar);
+
+    const authorText = document.createElement("span");
+    const nameEl = document.createElement("span");
+    nameEl.className = "testimonial-name";
+    nameEl.textContent = name;
+    authorText.appendChild(nameEl);
+
+    if (item.role && String(item.role).trim()) {
+      const roleEl = document.createElement("span");
+      roleEl.className = "testimonial-role";
+      roleEl.textContent = String(item.role).trim();
+      authorText.appendChild(roleEl);
+    }
+
+    author.appendChild(authorText);
+    card.appendChild(author);
+    grid.appendChild(card);
+  });
+
+  grid.hidden = false;
+}
+
+/* ============================================================================
+   8. نافذة نموذج بيانات السيرة الذاتية (CV Form Modal)
+   ============================================================================ */
+function initCvModal() {
+  const modal = document.getElementById("cvModal");
+  if (!modal) return;
+
+  const frame = document.getElementById("cvModalFrame");
+  const openers = Array.from(document.querySelectorAll("[data-cv-modal]"));
+  if (openers.length === 0) return;
+
+  const closers = Array.from(modal.querySelectorAll("[data-cv-modal-close]"));
+  const background = Array.from(
+    document.querySelectorAll("body > header, body > main, body > footer, .floating-wa")
+  );
+
+  let lastFocus = null;
+  let frameLoaded = false;
+
+  const openModal = (event) => {
+    event.preventDefault();
+    lastFocus = event.currentTarget || document.activeElement;
+
+    if (frame && !frameLoaded) {
+      frame.src = frame.getAttribute("data-src") || "cv-form.html?embed=1";
+      frameLoaded = true;
+    }
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("cv-modal-open");
+    document.body.classList.add("cv-modal-open");
+    background.forEach((element) => element.setAttribute("inert", ""));
+
+    const closeButton = modal.querySelector(".cv-modal-close");
+    const focusClose = () => {
+      if (closeButton && !modal.contains(document.activeElement)) {
+        closeButton.focus({ preventScroll: true });
+      }
+    };
+
+    if (closeButton) {
+      window.setTimeout(focusClose, 40);
+      window.setTimeout(focusClose, 420);
+    }
+  };
+
+  const closeModal = () => {
+    if (!modal.classList.contains("is-open")) return;
+
+    modal.classList.remove("is-open");
+    document.documentElement.classList.remove("cv-modal-open");
+    document.body.classList.remove("cv-modal-open");
+    background.forEach((element) => element.removeAttribute("inert"));
+
+    if (lastFocus && document.contains(lastFocus)) {
+      lastFocus.focus();
+    }
+
+    modal.setAttribute("aria-hidden", "true");
+  };
+
+  openers.forEach((opener) => opener.addEventListener("click", openModal));
+  closers.forEach((closer) => closer.addEventListener("click", closeModal));
+
+  modal.addEventListener("click", (event) => {
+    if (
+      event.target === modal ||
+      event.target.classList.contains("cv-modal-backdrop")
+    ) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
 }

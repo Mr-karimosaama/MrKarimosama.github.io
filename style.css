@@ -854,6 +854,228 @@ section {
   background-color: var(--blue-500);
 }
 
+/* زر نموذج السيرة الذاتية أسفل بطاقة الخدمة */
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-600), var(--sky-500));
+  color: var(--white);
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+  transition: transform var(--transition), box-shadow var(--transition), gap var(--transition);
+}
+
+.service-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.3);
+  gap: 12px;
+}
+
+.service-link:focus-visible {
+  outline: 3px solid var(--sky-400);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   نافذة نموذج بيانات السيرة الذاتية (CV Form Modal)
+   ========================================================================== */
+.cv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.cv-modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.25s ease, visibility 0s;
+}
+
+.cv-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(7, 18, 34, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.cv-modal-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 100%);
+  height: min(90vh, 880px);
+  max-height: 90vh;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--white);
+  box-shadow: 0 32px 80px rgba(7, 18, 34, 0.45);
+  transform: translateY(16px) scale(0.99);
+  transition: transform 0.25s ease;
+}
+
+.cv-modal.is-open .cv-modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+.cv-modal-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--slate-200);
+  background: linear-gradient(180deg, var(--white), var(--slate-50));
+}
+
+.cv-modal-title-wrap {
+  min-width: 0;
+}
+
+.cv-modal-eyebrow {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--blue-600);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.cv-modal-head h2 {
+  margin: 0;
+  color: var(--navy-900);
+  font-size: clamp(1.08rem, 2vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.cv-modal-head p {
+  margin: 3px 0 0;
+  color: var(--slate-500);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.cv-modal-tools {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cv-modal-external {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  border: 1px solid var(--slate-200);
+  border-radius: 9px;
+  color: var(--slate-600);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.cv-modal-external:hover {
+  color: var(--blue-600);
+  border-color: var(--sky-400);
+  background-color: var(--blue-50);
+}
+
+.cv-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  background-color: var(--white);
+  color: var(--navy-800);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.cv-modal-close:hover {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background-color: #fef2f2;
+  transform: rotate(90deg);
+}
+
+.cv-modal-close:focus-visible,
+.cv-modal-external:focus-visible {
+  outline: 3px solid var(--sky-400);
+  outline-offset: 2px;
+}
+
+.cv-modal-body {
+  flex: 1;
+  min-height: 0;
+  background-color: var(--slate-50);
+}
+
+.cv-modal-body iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: var(--slate-50);
+}
+
+html.cv-modal-open,
+body.cv-modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 720px) {
+  .cv-modal {
+    padding: 0;
+  }
+
+  .cv-modal-panel {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+
+  .cv-modal-head {
+    padding: 14px 16px;
+  }
+
+  .cv-modal-head p {
+    display: none;
+  }
+
+  .cv-modal-external span {
+    display: none;
+  }
+
+  .cv-modal-external {
+    padding: 8px;
+  }
+
+  .cv-modal-tools {
+    gap: 6px;
+  }
+}
+
 /* ==========================================================================
    قسم معرض الأعمال (Portfolio + Filters + Cards)
    ========================================================================== */
@@ -1500,7 +1722,7 @@ section {
 .selector-meta,
 .urgency-time {
   font-size: 0.8rem;
-  color: var(--slate-500);
+  color: var(--slate-600);
   font-weight: 600;
 }
 
@@ -1735,6 +1957,218 @@ section {
 }
 
 /* ==========================================================================
+   قسم آراء العملاء (Testimonials)
+   ========================================================================== */
+.testimonials-section {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.review-shell {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.review-main {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 46px);
+  border-radius: var(--radius-xl);
+  background: radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.2), transparent 46%),
+    linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--navy-800) 100%);
+  color: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+.review-quote-mark {
+  position: absolute;
+  top: -18px;
+  inset-inline-start: 26px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 8rem;
+  line-height: 1;
+  color: rgba(56, 189, 248, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+
+.review-main h3 {
+  position: relative;
+  margin: 0 0 12px;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.review-main > p {
+  position: relative;
+  margin: 0 0 24px;
+  max-width: 580px;
+  color: var(--slate-300);
+  font-size: 0.94rem;
+  line-height: 1.9;
+}
+
+.review-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.review-main .btn-outline {
+  background-color: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.review-main .btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--sky-400);
+  color: var(--white);
+}
+
+.review-privacy {
+  position: relative;
+  margin: 24px 0 0 !important;
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  color: var(--slate-400) !important;
+  font-size: 0.8rem !important;
+  line-height: 1.7 !important;
+}
+
+.review-points {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.review-point {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  align-items: start;
+  padding: 20px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  background-color: var(--slate-50);
+  transition: transform var(--transition), border-color var(--transition),
+    box-shadow var(--transition), background-color var(--transition);
+}
+
+.review-point:hover {
+  transform: translateY(-3px);
+  border-color: var(--sky-400);
+  background-color: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.review-point-icon {
+  grid-row: span 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.review-point h3 {
+  margin: 0 0 3px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.review-point p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+/* بطاقات الآراء التي تُضاف من script.js */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  background-color: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sky-400);
+  box-shadow: var(--shadow-md);
+}
+
+.testimonial-stars {
+  color: #f59e0b;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.testimonial-text {
+  flex: 1;
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.92rem;
+  line-height: 1.95;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--slate-100);
+}
+
+.testimonial-avatar {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--sky-500), var(--blue-500));
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.testimonial-name {
+  display: block;
+  color: var(--navy-900);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.testimonial-role {
+  display: block;
+  color: var(--slate-500);
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
    التذييل (Footer)
    ========================================================================== */
 .footer {
@@ -1762,7 +2196,7 @@ section {
   max-width: 360px;
 }
 
-.footer h4 {
+.footer h3 {
   margin: 0 0 16px;
   font-size: 1.02rem;
   font-weight: 800;
@@ -1798,7 +2232,7 @@ section {
   padding-block: 20px;
   text-align: center;
   font-size: 0.86rem;
-  color: var(--slate-500);
+  color: var(--slate-400);
 }
 
 .footer-bottom p {
@@ -2388,6 +2822,47 @@ section {
 
   .floating-wa-tooltip {
     display: none;
+  }
+}
+
+/* استجابة قسم آراء العملاء */
+@media (max-width: 1024px) {
+  .review-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .review-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .review-points,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-main {
+    padding: 26px 22px;
+  }
+
+  .review-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .review-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .review-quote-mark {
+    font-size: 6rem;
   }
 }
 

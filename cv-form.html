@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    سياسة أمان المحتوى (CSP) — نفس سياسة الصفحة الرئيسية.
+    النموذج لا يرسل البيانات لأي سيرفر؛ بيجهّز رسالة واتساب فقط.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <meta
+    name="description"
+    content="نموذج تجهيز السيرة الذاتية: املأ بياناتك بالعربية أو الإنجليزية وأرسلها مباشرة على واتساب لـ Mr/ Karim Osama."
+  />
+  <meta name="theme-color" content="#0b192c" />
+
+  <title>نموذج تجهيز السيرة الذاتية | Mr/ Karim Osama</title>
+
+  <!-- معاينة نظيفة عند مشاركة الرابط على واتساب -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="Mr/ Karim Osama" />
+  <meta property="og:title" content="نموذج تجهيز السيرة الذاتية | Mr/ Karim Osama" />
+  <meta
+    property="og:description"
+    content="املأ بياناتك في دقيقتين وابعتلي السيرة الذاتية عربي أو English مباشرة على واتساب."
+  />
+  <meta
+    property="og:url"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/cv-form.html"
+  />
+  <meta
+    property="og:image"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/images/cv-modern-templates.jpg"
+  />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="576" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cv-form.css" />
+</head>
+
+<body class="cv-page">
+  <!-- شريط علوي مبسّط -->
+  <header class="cv-topbar">
+    <div class="container cv-topbar-inner">
+      <a href="index.html" class="brand" aria-label="Mr/ Karim Osama — العودة إلى الموقع الرئيسي">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+      </a>
+
+      <div class="cv-topbar-actions">
+        <a href="index.html" class="cv-back-link">العودة للموقع</a>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary cv-top-wa"
+          aria-label="تواصل عبر واتساب"
+          data-wa-message="السلام عليكم، عندي استفسار بخصوص تجهيز السيرة الذاتية."
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span>واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cv-main">
+    <!-- مقدمة الصفحة -->
+    <section class="cv-hero">
+      <div class="container cv-hero-inner">
+        <div class="cv-hero-content">
+          <span class="cv-eyebrow">نموذج تجهيز السيرة الذاتية</span>
+          <h1>ابعتلي بياناتك، وأنا أجهّز <span>السيرة الذاتية</span></h1>
+          <p>
+            املأ البيانات اللي محتاجها في سيرتك الذاتية، واختار اللغة العربية أو English.
+            لما تخلص، هيتم تجهيز رسالة واتساب كاملة بكل بياناتك — تراجعها وتبعتلها في ثانية.
+          </p>
+          <ul class="cv-hero-points">
+            <li>سيرة ذاتية عربية أو English</li>
+            <li>إرسال مباشر على واتساب بدون تسجيل</li>
+            <li>تواريخ تقريبية مقبولة</li>
+          </ul>
+        </div>
+
+        <aside class="cv-steps-card" aria-label="خطوات إرسال البيانات">
+          <h2>إزاي بتشتغل؟</h2>
+          <ol>
+            <li>
+              <span class="cv-step-num">1</span>
+              <div>
+                <strong>املأ البيانات</strong>
+                <p>كل اللي محتاجه لبناء سيرتك الذاتية.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cv-step-num">2</span>
+              <div>
+                <strong>راجع الرسالة</strong>
+                <p>هتتفتح رسالة واتساب فيها كل بياناتك.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cv-step-num">3</span>
+              <div>
+                <strong>ابعت</strong>
+                <p>دوس إرسال، وهرد عليك في أقرب وقت.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="cv-steps-note">
+            بياناتك مش بتتحفظ على الموقع، وبتتبعت على واتساب فقط.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- النموذج -->
+    <section class="cv-form-section">
+      <div class="container cv-form-wrap">
+        <form id="cvForm" class="cv-form" novalidate>
+          <!-- 1. لغة السيرة الذاتية -->
+          <fieldset class="cv-fieldset">
+            <legend class="cv-legend">
+              <span class="cv-step">1</span>
+              لغة السيرة الذاتية
+              <span class="cv-required-note">مطلوب</span>
+            </legend>
+
+            <div class="field field--full" data-field="cvLang">
+              <div class="choice-cards">
+                <label class="choice-card">
+                  <input type="radio" name="cvLang" value="ar" />
+                  <span class="choice-card-body">
+                    <strong>العربية</strong>
+                    <small>سيرة ذاتية بالعربية</small>
+                  </span>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="cvLang" value="en" />
+                  <span class="choice-card-body">
+                    <strong>English</strong>
+                    <small>سيرة ذاتية بالإنجليزية</small>
+                  </span>
+                </label>
+              </div>
+              <p class="field-error" data-error-for="cvLang"></p>
+            </div>
+          </fieldset>
+
+          <!-- 2. البيانات الشخصية -->
+          <fieldset class="cv-fieldset">
+            <legend class="cv-legend">
+              <span class="cv-step">2</span>
+              البيانات الشخصية
+            </legend>
+
+            <div class="cv-fields">
+              <div class="field" data-field="fullName">
+                <label for="fullName">الاسم بالكامل <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  autocomplete="name"
+                  placeholder="مثال: محمد أحمد علي"
+                />
+                <p class="field-error" data-error-for="fullName"></p>
+              </div>
+
+              <div class="field" data-field="birthDate">
+                <label for="birthDate">تاريخ الميلاد <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="birthDate"
+                  name="birthDate"
+                  inputmode="text"
+                  placeholder="مثال: 1998 أو 15 مارس 1998"
+                />
+                <span class="field-hint">التاريخ التقريبي مقبول.</span>
+                <p class="field-error" data-error-for="birthDate"></p>
+              </div>
+
+              <div class="field" data-field="phone1">
+                <label for="phone1">رقم التواصل الأساسي <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="phone1"
+                  name="phone1"
+                  dir="ltr"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="01xxxxxxxxx"
+                />
+                <p class="field-error" data-error-for="phone1"></p>
+              </div>
+
+              <div class="field" data-field="phone2">
+                <label for="phone2">رقم تواصل إضافي <span class="optional">اختياري</span></label>
+                <input
+                  type="tel"
+                  id="phone2"
+                  name="phone2"
+                  dir="ltr"
+                  inputmode="tel"
+                  placeholder="01xxxxxxxxx"
+                />
+              </div>
+
+              <div class="field" data-field="email">
+                <label for="email">البريد الإلكتروني <span class="req">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  dir="ltr"
+                  inputmode="email"
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                />
+                <p class="field-error" data-error-for="email"></p>
+              </div>
+
+              <div class="field" data-field="linkedin">
+                <label for="linkedin">حساب LinkedIn <span class="optional">اختياري</span></label>
+                <input
+                  type="url"
+                  id="linkedin"
+                  name="linkedin"
+                  dir="ltr"
+                  inputmode="url"
+                  placeholder="https://www.linkedin.com/in/username"
+                />
+              </div>
+
+              <div class="field field--full" data-field="address">
+                <label for="address">العنوان <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="address"
+                  name="address"
+                  autocomplete="street-address"
+                  placeholder="المحافظة – المدينة – العنوان بالتفصيل"
+                />
+                <p class="field-error" data-error-for="address"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 3. التعليم -->
+          <fieldset class="cv-fieldset">
+            <legend class="cv-legend">
+              <span class="cv-step">3</span>
+              التعليم
+            </legend>
+
+            <div class="cv-fields">
+              <div class="field" data-field="education">
+                <label for="education">المؤهل الدراسي <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="education"
+                  name="education"
+                  placeholder="مثال: بكالوريوس / ماجستير / دبلوم"
+                />
+                <p class="field-error" data-error-for="education"></p>
+              </div>
+
+              <div class="field" data-field="university">
+                <label for="university">الجامعة / الجهة التعليمية <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="university"
+                  name="university"
+                  placeholder="مثال: جامعة القاهرة"
+                />
+                <p class="field-error" data-error-for="university"></p>
+              </div>
+
+              <div class="field" data-field="department">
+                <label for="department">القسم / التخصص <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="department"
+                  name="department"
+                  placeholder="مثال: كلية الصيدلة – قسم الصيدلانيات"
+                />
+                <p class="field-error" data-error-for="department"></p>
+              </div>
+
+              <div class="field" data-field="grade">
+                <label for="grade">التقدير <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="grade"
+                  name="grade"
+                  placeholder="مثال: ممتاز / جيد جدًا / 3.5 GPA"
+                />
+                <p class="field-error" data-error-for="grade"></p>
+              </div>
+
+              <div class="field" data-field="graduationDate">
+                <label for="graduationDate">سنة التخرج <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="graduationDate"
+                  name="graduationDate"
+                  placeholder="مثال: 2022 أو 2018 – 2022"
+                />
+                <span class="field-hint">التاريخ التقريبي مقبول.</span>
+                <p class="field-error" data-error-for="graduationDate"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 4. الخبرات -->
+          <fieldset class="cv-fieldset">
+            <legend class="cv-legend">
+              <span class="cv-step">4</span>
+              الخبرات العملية
+            </legend>
+
+            <div class="cv-fields">
+              <div class="field field--full" data-field="experience">
+                <label for="experience">الخبرات العملية / الشغل السابق <span class="optional">اختياري</span></label>
+                <textarea
+                  id="experience"
+                  name="experience"
+                  rows="5"
+                  placeholder="اسم الشركة – المسمى الوظيفي – من (سنة) إلى (سنة) – أهم المهام والإنجازات"
+                ></textarea>
+                <span class="field-hint">
+                  اكتب كل خبرة في سطر منفصل. لو لسه طالب أو مفيش خبرة، اكتب «لا يوجد».
+                </span>
+              </div>
+
+              <div class="field field--full" data-field="currentJob">
+                <label for="currentJob">الوظيفة الحالية <span class="optional">اختياري</span></label>
+                <input
+                  type="text"
+                  id="currentJob"
+                  name="currentJob"
+                  placeholder="مثال: صيدلي – صيدلية النور (2023 – حتى الآن)"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 5. المهارات والهوايات -->
+          <fieldset class="cv-fieldset">
+            <legend class="cv-legend">
+              <span class="cv-step">5</span>
+              المهارات والهوايات
+            </legend>
+
+            <div class="cv-fields">
+              <div class="field field--full" data-field="skills">
+                <label for="skills">المهارات <span class="req">*</span></label>
+                <textarea
+                  id="skills"
+                  name="skills"
+                  rows="4"
+                  placeholder="مثال: مهارات التواصل، القيادة، العمل الجماعي، التفاوض، التحليل..."
+                ></textarea>
+                <p class="field-error" data-error-for="skills"></p>
+              </div>
+
+              <div class="field field--full" data-field="hobbies">
+                <label for="hobbies">الهوايات <span class="optional">اختياري</span></label>
+                <textarea
+                  id="hobbies"
+                  name="hobbies"
+                  rows="3"
+                  placeholder="مثال: القراءة، السباحة، التصوير..."
+                ></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 6. اللغات والكمبيوتر -->
+          <fieldset class="cv-fieldset">
+            <legend class="cv-legend">
+              <span class="cv-step">6</span>
+              اللغات والكمبيوتر
+            </legend>
+
+            <div class="cv-fields">
+              <div class="field field--full" data-field="languages">
+                <label for="languages">اللغات ومستوى الإجادة <span class="req">*</span></label>
+                <textarea
+                  id="languages"
+                  name="languages"
+                  rows="3"
+                  placeholder="مثال: العربية (اللغة الأم) – الإنجليزية (جيد جدًا) – الفرنسية (مبتدئ)"
+                ></textarea>
+                <p class="field-error" data-error-for="languages"></p>
+              </div>
+
+              <div class="field field--full" data-field="computer">
+                <label>هل تجيد استخدام الكمبيوتر والإنترنت؟ <span class="req">*</span></label>
+                <div class="choice-inline">
+                  <label class="choice-pill">
+                    <input type="radio" name="computer" value="yes" />
+                    <span>نعم</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="computer" value="no" />
+                    <span>لا</span>
+                  </label>
+                </div>
+                <p class="field-error" data-error-for="computer"></p>
+              </div>
+
+              <div class="field field--full" data-field="computerDetails">
+                <label for="computerDetails">برامج / مهارات كمبيوتر محددة <span class="optional">اختياري</span></label>
+                <input
+                  type="text"
+                  id="computerDetails"
+                  name="computerDetails"
+                  placeholder="مثال: Word – Excel – PowerPoint – Internet – Photoshop"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 7. الشهادات والدورات -->
+          <fieldset class="cv-fieldset">
+            <legend class="cv-legend">
+              <span class="cv-step">7</span>
+              الشهادات والدورات
+            </legend>
+
+            <div class="cv-fields">
+              <div class="field field--full" data-field="certificates">
+                <label for="certificates">الشهادات <span class="optional">اختياري</span></label>
+                <textarea
+                  id="certificates"
+                  name="certificates"
+                  rows="3"
+                  placeholder="اسم الشهادة – الجهة المانحة – سنة الحصول عليها (تقريبية)"
+                ></textarea>
+              </div>
+
+              <div class="field field--full" data-field="courses">
+                <label for="courses">الكورسات أو الدورات التدريبية <span class="optional">اختياري</span></label>
+                <textarea
+                  id="courses"
+                  name="courses"
+                  rows="3"
+                  placeholder="اسم الكورس – الجهة – سنة الحضور (تقريبية)"
+                ></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 8. نبذة + الصورة -->
+          <fieldset class="cv-fieldset">
+            <legend class="cv-legend">
+              <span class="cv-step">8</span>
+              نبذة وصورة شخصية
+            </legend>
+
+            <div class="cv-fields">
+              <div class="field field--full" data-field="bio">
+                <label for="bio">نبذة عنك <span class="optional">اختياري</span></label>
+                <textarea
+                  id="bio"
+                  name="bio"
+                  rows="4"
+                  maxlength="700"
+                  placeholder="جملة أو جملتين تعرّف بنفسك وبتخصصك وأهدافك المهنية..."
+                ></textarea>
+                <span class="field-hint">حد أقصى 700 حرف.</span>
+              </div>
+
+              <div class="field field--full" data-field="photo">
+                <label>هل تريد إضافة صورة شخصية للسيرة الذاتية؟ <span class="req">*</span></label>
+                <div class="choice-inline">
+                  <label class="choice-pill">
+                    <input type="radio" name="photo" value="yes" />
+                    <span>نعم، عندي صورة</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="photo" value="no" />
+                    <span>لا، بدون صورة</span>
+                  </label>
+                </div>
+                <span class="field-hint">
+                  لو اخترت «نعم»، ابعت الصورة على نفس محادثة واتساب بعد إرسال البيانات.
+                </span>
+                <p class="field-error" data-error-for="photo"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- الموافقة -->
+          <div class="cv-consent" data-field="consent">
+            <label class="cv-consent-label">
+              <input type="checkbox" id="consent" name="consent" />
+              <span>
+                أوافق على إرسال البيانات عبر واتساب لتجهيز السيرة الذاتية.
+                البيانات لا تُحفظ على الموقع.
+              </span>
+            </label>
+            <p class="field-error" data-error-for="consent"></p>
+          </div>
+
+          <!-- أزرار الإرسال -->
+          <div class="cv-actions">
+            <button type="submit" class="btn btn-accent btn-lg cv-submit" id="cvSubmitBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+              </svg>
+              <span>إرسال البيانات إلى واتساب</span>
+            </button>
+
+            <button type="reset" class="btn btn-outline cv-reset" id="cvResetBtn">مسح البيانات</button>
+          </div>
+
+          <p class="cv-privacy-note">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            الموقع لا يخزّن بياناتك ولا يرسلها لأي جهة غير واتساب.
+          </p>
+        </form>
+
+        <!-- نتيجة الإرسال -->
+        <section class="cv-result" id="cvResult" aria-live="polite" hidden>
+          <div class="cv-result-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </div>
+          <h2>بياناتك جاهزة للإرسال</h2>
+          <p>
+            لو واتساب ما فتحش تلقائيًا، اضغط على الزر التالي. راجع الرسالة ثم اضغط «إرسال».
+          </p>
+
+          <a
+            href="https://wa.me/201158430402"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent btn-lg cv-result-wa"
+            id="cvOpenWhatsApp"
+          >
+            فتح واتساب وإرسال البيانات
+          </a>
+
+          <div class="cv-result-actions">
+            <button type="button" class="btn btn-outline" id="cvCopyBtn">نسخ البيانات</button>
+            <button type="button" class="btn btn-outline" id="cvDownloadBtn">تحميل نسخة نصية</button>
+          </div>
+
+          <p class="cv-result-photo" id="cvPhotoHint" hidden>
+            اختارت إضافة صورة شخصية — ابعت الصورة على نفس محادثة واتساب بعد إرسال البيانات.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cv-footer">
+    <div class="container cv-footer-inner">
+      <p>© <span id="cvYear">2026</span> Mr/ Karim Osama — جميع الحقوق محفوظة.</p>
+      <a href="index.html">العودة إلى الموقع الرئيسي</a>
+    </div>
+  </footer>
+
+  <script src="cv-form.js" defer></script>
+</body>
+</html>

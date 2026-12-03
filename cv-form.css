@@ -1,0 +1,804 @@
+/* ==========================================================================
+   صفحة نموذج تجهيز السيرة الذاتية — أنماط مستقلة فوق الهوية البصرية الأساسية
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+body.cv-page {
+  background-color: var(--slate-50);
+  color: var(--navy-900);
+}
+
+/* ==========================================================================
+   الشريط العلوي
+   ========================================================================== */
+.cv-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(11, 25, 44, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.cv-topbar-inner {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cv-topbar .brand {
+  font-size: clamp(1rem, 0.85rem + 0.4vw, 1.25rem);
+}
+
+.cv-topbar .brand-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.cv-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.cv-back-link {
+  color: var(--slate-300);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 2px;
+  transition: color var(--transition);
+}
+
+.cv-back-link:hover {
+  color: var(--white);
+}
+
+.cv-top-wa {
+  padding: 9px 16px;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   مقدمة الصفحة
+   ========================================================================== */
+.cv-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(46px, 7vh, 82px) clamp(44px, 6vh, 68px);
+  background: radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.16), transparent 44%),
+    radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.2), transparent 48%),
+    linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+  color: var(--white);
+}
+
+.cv-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 46px 46px;
+  pointer-events: none;
+}
+
+.cv-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.cv-eyebrow {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--sky-400);
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.cv-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.9rem, 4vw, 3.05rem);
+  line-height: 1.34;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.cv-hero h1 span {
+  color: var(--sky-400);
+}
+
+.cv-hero-content > p {
+  margin: 0 0 22px;
+  max-width: 620px;
+  color: var(--slate-300);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.cv-hero-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cv-hero-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: var(--slate-200);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cv-hero-points li::before {
+  content: "✓";
+  color: var(--sky-400);
+  font-weight: 800;
+}
+
+/* كارت الخطوات */
+.cv-steps-card {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 18px 44px rgba(7, 18, 34, 0.28);
+}
+
+.cv-steps-card h2 {
+  margin: 0 0 18px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.cv-steps-card ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.cv-steps-card li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.cv-step-num {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--sky-500), var(--blue-500));
+  color: var(--white);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.cv-steps-card li strong {
+  display: block;
+  color: var(--white);
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.cv-steps-card li p {
+  margin: 0;
+  color: var(--slate-400);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.cv-steps-note {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  color: var(--slate-400);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   منطقة النموذج
+   ========================================================================== */
+.cv-form-section {
+  padding-block: clamp(38px, 6vh, 66px) 80px;
+  background-color: var(--slate-50);
+}
+
+.cv-form-wrap {
+  max-width: 980px;
+}
+
+.cv-form {
+  display: grid;
+  gap: 22px;
+}
+
+/* بطاقة كل مجموعة حقول */
+.cv-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(20px, 3vw, 30px);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--white);
+  box-shadow: 0 0 0 1px var(--slate-200), var(--shadow-sm);
+}
+
+.cv-legend {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 20px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.cv-step {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--blue-50);
+  color: var(--blue-600);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.cv-required-note {
+  margin-inline-start: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.cv-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.req {
+  color: #dc2626;
+  font-weight: 800;
+}
+
+.optional {
+  margin-inline-start: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--slate-100);
+  color: var(--slate-500);
+  font-size: 0.7rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--slate-300);
+  border-radius: 10px;
+  background-color: var(--white);
+  color: var(--navy-900);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: border-color var(--transition), box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--slate-400);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--slate-500);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.field-error {
+  display: none;
+  margin: 6px 0 0;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.has-error input,
+.has-error textarea {
+  border-color: #dc2626;
+  background-color: #fffafa;
+}
+
+.has-error .choice-card-body,
+.has-error .choice-pill span {
+  border-color: #dc2626;
+}
+
+.has-error .choice-card-body {
+  background-color: #fffafa;
+}
+
+.has-error input:focus,
+.has-error textarea:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.has-error .field-error {
+  display: block;
+}
+
+/* اختيار اللغة */
+.choice-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.choice-card {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.choice-card input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--slate-300);
+  border-radius: var(--radius-md);
+  background-color: var(--slate-50);
+  transition: border-color var(--transition), background-color var(--transition),
+    box-shadow var(--transition), transform var(--transition);
+}
+
+.choice-card-body strong {
+  font-size: 1.02rem;
+  color: var(--navy-900);
+}
+
+.choice-card-body small {
+  color: var(--slate-500);
+  font-size: 0.82rem;
+}
+
+.choice-card:hover .choice-card-body {
+  border-color: var(--sky-400);
+  transform: translateY(-1px);
+}
+
+.choice-card input:checked + .choice-card-body {
+  border-color: var(--blue-500);
+  background-color: var(--blue-50);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.choice-card input:checked + .choice-card-body strong {
+  color: var(--blue-600);
+}
+
+.choice-card input:focus-visible + .choice-card-body {
+  outline: 3px solid var(--sky-400);
+  outline-offset: 2px;
+}
+
+/* اختيارات نعم / لا */
+.choice-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.choice-pill {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice-pill input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-pill span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 20px;
+  border: 1.5px solid var(--slate-300);
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--slate-600);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: border-color var(--transition), background-color var(--transition),
+    color var(--transition), box-shadow var(--transition);
+}
+
+.choice-pill:hover span {
+  border-color: var(--sky-400);
+}
+
+.choice-pill input:checked + span {
+  border-color: var(--blue-500);
+  background-color: var(--blue-500);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+}
+
+.choice-pill input:focus-visible + span {
+  outline: 3px solid var(--sky-400);
+  outline-offset: 2px;
+}
+
+/* الموافقة */
+.cv-consent {
+  padding: 16px 18px;
+  border: 1.5px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  background-color: var(--blue-50);
+}
+
+.cv-consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--slate-700);
+}
+
+.cv-consent-label input {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  margin-top: 4px;
+  accent-color: var(--blue-500);
+  cursor: pointer;
+}
+
+.cv-consent.has-error {
+  border-color: #dc2626;
+  background-color: #fffafa;
+}
+
+.cv-consent.has-error .field-error {
+  display: block;
+}
+
+/* أزرار الإرسال */
+.cv-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cv-submit {
+  flex: 1 1 320px;
+  min-height: 54px;
+  font-size: 1.02rem;
+}
+
+.cv-reset {
+  flex: 0 1 auto;
+  min-height: 54px;
+}
+
+.cv-privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--slate-500);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.cv-privacy-note svg {
+  flex-shrink: 0;
+  color: var(--slate-400);
+}
+
+/* ==========================================================================
+   نتيجة الإرسال
+   ========================================================================== */
+.cv-result {
+  margin-top: 26px;
+  padding: clamp(24px, 4vw, 38px);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--white), var(--blue-50));
+  box-shadow: 0 0 0 1px var(--slate-200), var(--shadow-md);
+  animation: cvResultIn 0.35s ease both;
+}
+
+@keyframes cvResultIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cv-result-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.cv-result h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.cv-result > p {
+  margin: 0 auto 20px;
+  max-width: 560px;
+  color: var(--slate-600);
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.cv-result-wa {
+  min-width: min(100%, 300px);
+}
+
+.cv-result-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cv-result-photo {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   التذييل
+   ========================================================================== */
+.cv-footer {
+  padding-block: 24px;
+  background-color: var(--navy-950);
+  color: var(--slate-400);
+  font-size: 0.85rem;
+}
+
+.cv-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cv-footer p {
+  margin: 0;
+}
+
+.cv-footer a {
+  color: var(--slate-300);
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.cv-footer a:hover {
+  color: var(--sky-400);
+}
+
+/* ==========================================================================
+   الاستجابة
+   ========================================================================== */
+@media (max-width: 900px) {
+  .cv-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cv-steps-card {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 720px) {
+  .cv-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-topbar-inner {
+    height: 66px;
+  }
+
+  .cv-topbar .brand-name {
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cv-back-link {
+    display: none;
+  }
+
+  .cv-top-wa span {
+    display: none;
+  }
+
+  .cv-top-wa {
+    padding: 10px 12px;
+  }
+
+  .choice-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cv-submit,
+  .cv-reset {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .cv-legend {
+    flex-wrap: wrap;
+    font-size: 1.04rem;
+  }
+
+  .cv-required-note {
+    margin-inline-start: 0;
+  }
+
+  .cv-hero-points {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-result {
+    animation: none;
+  }
+
+  .choice-card-body,
+  .choice-pill span,
+  .field input,
+  .field textarea {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   وضع العرض داخل نافذة منبثقة في الصفحة الرئيسية (?embed=1)
+   ========================================================================== */
+html.cv-embed .cv-topbar,
+html.cv-embed .cv-hero,
+html.cv-embed .cv-footer {
+  display: none;
+}
+
+html.cv-embed .cv-form-section {
+  padding-block: 16px 26px;
+}
+
+html.cv-embed .cv-form-wrap.container {
+  padding-inline: 18px;
+}
+
+html.cv-embed .cv-result {
+  margin-top: 22px;
+}
+
+@media (max-width: 560px) {
+  html.cv-embed .cv-form-wrap.container {
+    padding-inline: 12px;
+  }
+}
