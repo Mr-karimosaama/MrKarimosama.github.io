@@ -49,19 +49,6 @@
     return form.querySelector('[data-field="' + name + '"]');
   }
 
-  function showError(name, message) {
-    const wrap = getFieldWrap(name);
-    if (!wrap) return;
-
-    wrap.classList.add("has-error");
-    const errorEl = wrap.querySelector('[data-error-for="' + name + '"]');
-    if (errorEl) errorEl.textContent = message;
-
-    wrap.querySelectorAll("input, textarea").forEach(function (input) {
-      input.setAttribute("aria-invalid", "true");
-    });
-  }
-
   function clearError(name) {
     if (!name) return;
     const wrap = getFieldWrap(name);
@@ -88,6 +75,30 @@
     });
   }
 
+  // الحقل الإجباري الوحيد: لغة السيرة الذاتية (عربي / English).
+  function validateLanguage() {
+    if (getRadioValue("cvLang")) return true;
+
+    const wrap = getFieldWrap("cvLang");
+    if (!wrap) return false;
+
+    wrap.classList.add("has-error");
+    const errorEl = wrap.querySelector('[data-error-for="cvLang"]');
+    if (errorEl) errorEl.textContent = "اختار لغة السيرة الذاتية (عربي أو English) قبل الإرسال.";
+
+    wrap.querySelectorAll("input").forEach(function (input) {
+      input.setAttribute("aria-invalid", "true");
+    });
+
+    const firstInput = wrap.querySelector("input");
+    if (firstInput) {
+      firstInput.focus({ preventScroll: true });
+      wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    return false;
+  }
+
   // تحويل الأرقام العربية/الفارسية إلى أرقام إنجليزية لتسهيل النسخ والاتصال.
   function normalizeDigits(value) {
     return String(value)
@@ -103,185 +114,91 @@
     return normalizeDigits(value).replace(/[^\d+]/g, "");
   }
 
-  function isPhoneValid(value) {
-    const digits = cleanPhone(value).replace(/[^\d]/g, "");
-    return digits.length >= 8 && digits.length <= 15;
-  }
-
-  function isEmailValid(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-  }
-
-  /* --------------------------------------------------------------------------
-     التحقق من البيانات
-     -------------------------------------------------------------------------- */
-  function validateForm() {
-    clearAllErrors();
-
-    let firstInvalid = null;
-    const errors = [];
-
-    function invalid(name, message) {
-      errors.push(name);
-      showError(name, message);
-      if (!firstInvalid) {
-        const wrap = getFieldWrap(name);
-        firstInvalid = wrap ? wrap.querySelector("input, textarea") : null;
-      }
-    }
-
-    if (!getRadioValue("cvLang")) {
-      invalid("cvLang", "اختار لغة السيرة الذاتية.");
-    }
-
-    if (!getValue("fullName")) {
-      invalid("fullName", "اكتب الاسم بالكامل.");
-    }
-
-    if (!getValue("birthDate")) {
-      invalid("birthDate", "اكتب تاريخ الميلاد (التقريبي مقبول).");
-    }
-
-    if (!getValue("phone1")) {
-      invalid("phone1", "اكتب رقم التواصل الأساسي.");
-    } else if (!isPhoneValid(getValue("phone1"))) {
-      invalid("phone1", "اكتب رقم تواصل صحيح (8 أرقام على الأقل).");
-    }
-
-    if (!getValue("email")) {
-      invalid("email", "اكتب البريد الإلكتروني.");
-    } else if (!isEmailValid(getValue("email"))) {
-      invalid("email", "اكتب بريدًا إلكترونيًا صحيحًا.");
-    }
-
-    if (!getValue("address")) {
-      invalid("address", "اكتب العنوان.");
-    }
-
-    if (!getValue("education")) {
-      invalid("education", "اكتب المؤهل الدراسي.");
-    }
-
-    if (!getValue("university")) {
-      invalid("university", "اكتب الجامعة أو الجهة التعليمية.");
-    }
-
-    if (!getValue("department")) {
-      invalid("department", "اكتب القسم أو التخصص.");
-    }
-
-    if (!getValue("grade")) {
-      invalid("grade", "اكتب التقدير.");
-    }
-
-    if (!getValue("graduationDate")) {
-      invalid("graduationDate", "اكتب سنة التخرج (التقريبي مقبول).");
-    }
-
-    if (!getValue("skills")) {
-      invalid("skills", "اكتب مهاراتك.");
-    }
-
-    if (!getValue("languages")) {
-      invalid("languages", "اكتب اللغات ومستوى الإجادة.");
-    }
-
-    if (!getRadioValue("computer")) {
-      invalid("computer", "اختار نعم أو لا.");
-    }
-
-    if (!getRadioValue("photo")) {
-      invalid("photo", "اختار هل تضيف صورة شخصية أم لا.");
-    }
-
-    if (!form.elements.consent.checked) {
-      invalid("consent", "لازم توافق على إرسال البيانات عبر واتساب.");
-    }
-
-    if (errors.length > 0 && firstInvalid) {
-      firstInvalid.focus({ preventScroll: true });
-      firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    return errors.length === 0;
-  }
-
   /* --------------------------------------------------------------------------
      بناء رسالة واتساب
+     كل الحقول اختيارية: نضيف فقط ما يملأه العميل، ونرسل حتى لو البيانات ناقصة.
      -------------------------------------------------------------------------- */
   function buildMessage() {
-    const cvLang = getRadioValue("cvLang") === "en" ? "English" : "العربية";
+    const langValue = getRadioValue("cvLang");
+    const cvLang =
+      langValue === "en" ? "English" : langValue === "ar" ? "العربية" : "غير محددة";
+
     const phone1 = cleanPhone(getValue("phone1"));
     const phone2 = cleanPhone(getValue("phone2"));
-    const phones = phone2 ? phone1 + " / " + phone2 : phone1;
+    const phones = [phone1, phone2].filter(Boolean).join(" / ");
 
     const lines = [
       "السلام عليكم أ/ كريم،",
       "دي بيانات السيرة الذاتية:",
       "",
       "*لغة السيرة الذاتية:* " + cvLang,
-      "*الاسم:* " + getValue("fullName"),
-      "*تاريخ الميلاد:* " + getValue("birthDate"),
-      "*أرقام التواصل:* " + phones,
-      "*البريد الإلكتروني:* " + getValue("email"),
     ];
 
-    if (getValue("linkedin")) {
-      lines.push("*LinkedIn:* " + getValue("linkedin"));
+    let hasDetails = false;
+
+    function addLine(label, value) {
+      const clean = String(value || "").trim();
+      if (!clean) return;
+      hasDetails = true;
+      lines.push("*" + label + ":* " + clean);
     }
 
-    lines.push(
-      "*العنوان:* " + getValue("address"),
-      "",
-      "*التعليم:*",
-      "• المؤهل: " + getValue("education"),
-      "• الجامعة / الجهة التعليمية: " + getValue("university"),
-      "• القسم / التخصص: " + getValue("department"),
-      "• التقدير: " + getValue("grade"),
-      "• سنة التخرج: " + getValue("graduationDate")
-    );
-
-    if (getValue("experience")) {
-      lines.push("", "*الخبرات العملية:*", getValue("experience"));
+    function addSection(title, rows) {
+      const body = rows.filter(function (row) {
+        return String(row[1] || "").trim();
+      });
+      if (body.length === 0) return;
+      hasDetails = true;
+      lines.push("", "*" + title + ":*");
+      body.forEach(function (row) {
+        lines.push("• " + row[0] + ": " + String(row[1]).trim());
+      });
     }
 
-    if (getValue("currentJob")) {
-      lines.push("", "*الوظيفة الحالية:* " + getValue("currentJob"));
+    addLine("الاسم", getValue("fullName"));
+    addLine("تاريخ الميلاد", getValue("birthDate"));
+    addLine("أرقام التواصل", phones);
+    addLine("البريد الإلكتروني", getValue("email"));
+    addLine("LinkedIn", getValue("linkedin"));
+    addLine("العنوان", getValue("address"));
+
+    addSection("التعليم", [
+      ["المؤهل", getValue("education")],
+      ["الجامعة / الجهة التعليمية", getValue("university")],
+      ["القسم / التخصص", getValue("department")],
+      ["التقدير", getValue("grade")],
+      ["سنة التخرج", getValue("graduationDate")],
+    ]);
+
+    addSection("الخبرات العملية", [["التفاصيل", getValue("experience")]]);
+    addLine("الوظيفة الحالية", getValue("currentJob"));
+    addSection("المهارات", [["التفاصيل", getValue("skills")]]);
+    addSection("الهوايات", [["التفاصيل", getValue("hobbies")]]);
+    addSection("اللغات", [["التفاصيل", getValue("languages")]]);
+
+    const computer = getRadioValue("computer");
+    if (computer === "yes" || computer === "no") {
+      addLine(
+        "إجادة الكمبيوتر والإنترنت",
+        (computer === "yes" ? "نعم" : "لا") +
+          (getValue("computerDetails") ? " — " + getValue("computerDetails") : "")
+      );
     }
 
-    lines.push("", "*المهارات:*", getValue("skills"));
+    addSection("الشهادات", [["التفاصيل", getValue("certificates")]]);
+    addSection("الكورسات والدورات التدريبية", [["التفاصيل", getValue("courses")]]);
+    addSection("نبذة", [["التفاصيل", getValue("bio")]]);
 
-    if (getValue("hobbies")) {
-      lines.push("", "*الهوايات:*", getValue("hobbies"));
+    const photo = getRadioValue("photo");
+    if (photo === "yes") {
+      addLine("صورة شخصية", "نعم — سأرسل الصورة على نفس المحادثة");
+    } else if (photo === "no") {
+      addLine("صورة شخصية", "لا");
     }
 
-    lines.push("", "*اللغات:*", getValue("languages"));
-
-    const computer = getRadioValue("computer") === "yes" ? "نعم" : "لا";
-    const computerDetails = getValue("computerDetails");
-    lines.push(
-      "",
-      "*إجادة الكمبيوتر والإنترنت:* " + computer + (computerDetails ? " — " + computerDetails : "")
-    );
-
-    if (getValue("certificates")) {
-      lines.push("", "*الشهادات:*", getValue("certificates"));
+    if (!hasDetails) {
+      lines.push("", "لم أملأ باقي البيانات الآن، وسأرسل التفاصيل في رسائل تالية.");
     }
-
-    if (getValue("courses")) {
-      lines.push("", "*الكورسات والدورات التدريبية:*", getValue("courses"));
-    }
-
-    if (getValue("bio")) {
-      lines.push("", "*نبذة:*", getValue("bio"));
-    }
-
-    const wantsPhoto = getRadioValue("photo") === "yes";
-    lines.push(
-      "",
-      "*صورة شخصية:* " +
-        (wantsPhoto ? "نعم — سأرسل الصورة على نفس المحادثة" : "لا")
-    );
 
     lines.push("", "شكرًا 🌟");
 
@@ -385,7 +302,9 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    if (!validateForm()) return;
+    // كل الحقول اختيارية ما عدا لغة السيرة الذاتية.
+    clearAllErrors();
+    if (!validateLanguage()) return;
 
     lastMessage = buildMessage();
 

@@ -243,6 +243,27 @@ body.cv-page {
   gap: 22px;
 }
 
+.cv-form-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background-color: var(--blue-50);
+  color: var(--navy-800);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.cv-form-note svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--blue-600);
+}
+
 /* بطاقة كل مجموعة حقول */
 .cv-fieldset {
   min-width: 0;
@@ -515,7 +536,7 @@ body.cv-page {
   outline-offset: 2px;
 }
 
-/* الموافقة */
+/* ملاحظة الخصوصية */
 .cv-consent {
   padding: 16px 18px;
   border: 1.5px solid var(--slate-200);
@@ -523,32 +544,11 @@ body.cv-page {
   background-color: var(--blue-50);
 }
 
-.cv-consent-label {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  cursor: pointer;
+.cv-consent-note {
+  margin: 0;
   font-size: 0.9rem;
   line-height: 1.7;
   color: var(--slate-700);
-}
-
-.cv-consent-label input {
-  flex-shrink: 0;
-  width: 19px;
-  height: 19px;
-  margin-top: 4px;
-  accent-color: var(--blue-500);
-  cursor: pointer;
-}
-
-.cv-consent.has-error {
-  border-color: #dc2626;
-  background-color: #fffafa;
-}
-
-.cv-consent.has-error .field-error {
-  display: block;
 }
 
 /* أزرار الإرسال */

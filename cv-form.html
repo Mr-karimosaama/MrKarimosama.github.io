@@ -143,6 +143,15 @@
     <section class="cv-form-section">
       <div class="container cv-form-wrap">
         <form id="cvForm" class="cv-form" novalidate>
+          <p class="cv-form-note">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-5" />
+              <path d="M12 8h.01" />
+            </svg>
+            <span>لغة السيرة الذاتية مطلوبة، وباقي الحقول اختيارية — املأ اللي متاح لديك، وتقدر ترسل البيانات حتى لو ناقصة.</span>
+          </p>
+
           <!-- 1. لغة السيرة الذاتية -->
           <fieldset class="cv-fieldset">
             <legend class="cv-legend">
@@ -154,7 +163,7 @@
             <div class="field field--full" data-field="cvLang">
               <div class="choice-cards">
                 <label class="choice-card">
-                  <input type="radio" name="cvLang" value="ar" />
+                  <input type="radio" name="cvLang" value="ar" required aria-required="true" />
                   <span class="choice-card-body">
                     <strong>العربية</strong>
                     <small>سيرة ذاتية بالعربية</small>
@@ -162,7 +171,7 @@
                 </label>
 
                 <label class="choice-card">
-                  <input type="radio" name="cvLang" value="en" />
+                  <input type="radio" name="cvLang" value="en" required aria-required="true" />
                   <span class="choice-card-body">
                     <strong>English</strong>
                     <small>سيرة ذاتية بالإنجليزية</small>
@@ -182,7 +191,7 @@
 
             <div class="cv-fields">
               <div class="field" data-field="fullName">
-                <label for="fullName">الاسم بالكامل <span class="req">*</span></label>
+                <label for="fullName">الاسم بالكامل </label>
                 <input
                   type="text"
                   id="fullName"
@@ -194,7 +203,7 @@
               </div>
 
               <div class="field" data-field="birthDate">
-                <label for="birthDate">تاريخ الميلاد <span class="req">*</span></label>
+                <label for="birthDate">تاريخ الميلاد </label>
                 <input
                   type="text"
                   id="birthDate"
@@ -207,7 +216,7 @@
               </div>
 
               <div class="field" data-field="phone1">
-                <label for="phone1">رقم التواصل الأساسي <span class="req">*</span></label>
+                <label for="phone1">رقم التواصل الأساسي </label>
                 <input
                   type="tel"
                   id="phone1"
@@ -233,7 +242,7 @@
               </div>
 
               <div class="field" data-field="email">
-                <label for="email">البريد الإلكتروني <span class="req">*</span></label>
+                <label for="email">البريد الإلكتروني </label>
                 <input
                   type="email"
                   id="email"
@@ -259,7 +268,7 @@
               </div>
 
               <div class="field field--full" data-field="address">
-                <label for="address">العنوان <span class="req">*</span></label>
+                <label for="address">العنوان </label>
                 <input
                   type="text"
                   id="address"
@@ -281,7 +290,7 @@
 
             <div class="cv-fields">
               <div class="field" data-field="education">
-                <label for="education">المؤهل الدراسي <span class="req">*</span></label>
+                <label for="education">المؤهل الدراسي </label>
                 <input
                   type="text"
                   id="education"
@@ -292,7 +301,7 @@
               </div>
 
               <div class="field" data-field="university">
-                <label for="university">الجامعة / الجهة التعليمية <span class="req">*</span></label>
+                <label for="university">الجامعة / الجهة التعليمية </label>
                 <input
                   type="text"
                   id="university"
@@ -303,7 +312,7 @@
               </div>
 
               <div class="field" data-field="department">
-                <label for="department">القسم / التخصص <span class="req">*</span></label>
+                <label for="department">القسم / التخصص </label>
                 <input
                   type="text"
                   id="department"
@@ -314,7 +323,7 @@
               </div>
 
               <div class="field" data-field="grade">
-                <label for="grade">التقدير <span class="req">*</span></label>
+                <label for="grade">التقدير </label>
                 <input
                   type="text"
                   id="grade"
@@ -325,7 +334,7 @@
               </div>
 
               <div class="field" data-field="graduationDate">
-                <label for="graduationDate">سنة التخرج <span class="req">*</span></label>
+                <label for="graduationDate">سنة التخرج </label>
                 <input
                   type="text"
                   id="graduationDate"
@@ -380,7 +389,7 @@
 
             <div class="cv-fields">
               <div class="field field--full" data-field="skills">
-                <label for="skills">المهارات <span class="req">*</span></label>
+                <label for="skills">المهارات </label>
                 <textarea
                   id="skills"
                   name="skills"
@@ -411,7 +420,7 @@
 
             <div class="cv-fields">
               <div class="field field--full" data-field="languages">
-                <label for="languages">اللغات ومستوى الإجادة <span class="req">*</span></label>
+                <label for="languages">اللغات ومستوى الإجادة </label>
                 <textarea
                   id="languages"
                   name="languages"
@@ -422,7 +431,7 @@
               </div>
 
               <div class="field field--full" data-field="computer">
-                <label>هل تجيد استخدام الكمبيوتر والإنترنت؟ <span class="req">*</span></label>
+                <label>هل تجيد استخدام الكمبيوتر والإنترنت؟ </label>
                 <div class="choice-inline">
                   <label class="choice-pill">
                     <input type="radio" name="computer" value="yes" />
@@ -499,7 +508,7 @@
               </div>
 
               <div class="field field--full" data-field="photo">
-                <label>هل تريد إضافة صورة شخصية للسيرة الذاتية؟ <span class="req">*</span></label>
+                <label>هل تريد إضافة صورة شخصية للسيرة الذاتية؟ </label>
                 <div class="choice-inline">
                   <label class="choice-pill">
                     <input type="radio" name="photo" value="yes" />
@@ -518,16 +527,12 @@
             </div>
           </fieldset>
 
-          <!-- الموافقة -->
-          <div class="cv-consent" data-field="consent">
-            <label class="cv-consent-label">
-              <input type="checkbox" id="consent" name="consent" />
-              <span>
-                أوافق على إرسال البيانات عبر واتساب لتجهيز السيرة الذاتية.
-                البيانات لا تُحفظ على الموقع.
-              </span>
-            </label>
-            <p class="field-error" data-error-for="consent"></p>
+          <!-- ملاحظة الخصوصية -->
+          <div class="cv-consent">
+            <p class="cv-consent-note">
+              بالضغط على «إرسال البيانات إلى واتساب» ستفتح رسالة جاهزة ببياناتك لتجهيز السيرة الذاتية.
+              البيانات لا تُحفظ على الموقع، وتُرسل مباشرة إلى واتساب.
+            </p>
           </div>
 
           <!-- أزرار الإرسال -->
@@ -558,9 +563,10 @@
               <path d="M20 6L9 17l-5-5" />
             </svg>
           </div>
-          <h2>بياناتك جاهزة للإرسال</h2>
+          <h2>الرسالة جاهزة للإرسال</h2>
           <p>
-            لو واتساب ما فتحش تلقائيًا، اضغط على الزر التالي. راجع الرسالة ثم اضغط «إرسال».
+            تقدر ترسلها الآن حتى لو بعض البيانات ناقصة.
+            لو واتساب ما فتحش تلقائيًا، اضغط على الزر التالي، وراجع الرسالة ثم اضغط «إرسال».
           </p>
 
           <a
