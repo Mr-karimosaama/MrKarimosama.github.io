@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    سياسة أمان المحتوى (CSP):
+    - سكربتات محلية فقط؛ لا مكتبات خارجية ولا رفع لأي نص لأي سيرفر.
+    - كل التحليل يتم داخل المتصفح.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0f2942" />
+
+  <meta
+    name="description"
+    content="أداة مجانية تعمل داخل المتصفح لفحص جاهزية السيرة الذاتية لأنظمة ATS: بيانات التواصل، الأقسام، الطول، الأرقام والإنجازات، نظافة التنسيق، وتطابق الوصف الوظيفي — بنسبة فورية ونصائح عملية."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="Mr/ Karim Osama" />
+  <meta property="og:title" content="أداة فحص جاهزية السيرة الذاتية لأنظمة ATS | Mr/ Karim Osama" />
+  <meta
+    property="og:description"
+    content="افحص سيرتك الذاتية في 6 محاور واعرف نسبتها المبدئية ونقاط التحسين — مجانًا وداخل متصفحك."
+  />
+  <meta
+    property="og:url"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/ats-checker.html"
+  />
+  <meta
+    property="og:image"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/images/medical-booklet.jpg"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>أداة فحص جاهزية السيرة الذاتية لأنظمة ATS | Mr/ Karim Osama</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="ats-checker.css" />
+
+  <script src="ats-checker.js" defer></script>
+</head>
+
+<body class="ats-page">
+  <!-- ======================================================================
+       الشريط العلوي
+       ====================================================================== -->
+  <header class="ats-topbar">
+    <div class="container ats-topbar-inner">
+      <a href="index.html" class="brand" aria-label="Mr/ Karim Osama — العودة إلى الموقع الرئيسي">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+      </a>
+
+      <div class="ats-topbar-actions">
+        <a href="index.html" class="ats-back-link" data-i18n="backHome">العودة للموقع</a>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="langToggle"
+          aria-label="التبديل إلى الإنجليزية"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="langToggleLabel" dir="ltr">English</span>
+        </button>
+
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary ats-top-wa"
+          aria-label="تواصل عبر واتساب"
+          data-ats-wa
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span data-i18n="waShort">واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         المقدمة
+         ==================================================================== -->
+    <section class="ats-hero">
+      <div class="container ats-hero-inner">
+        <div class="ats-hero-content">
+          <span class="ats-eyebrow">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span data-i18n="heroBadge">مجاني • يعمل داخل متصفحك • بدون تسجيل</span>
+          </span>
+
+          <h1>
+            <span data-i18n="heroTitle1">أداة فحص جاهزية السيرة الذاتية</span>
+            <span class="ats-accent" data-i18n="heroTitle2">لأنظمة ATS</span>
+          </h1>
+
+          <p data-i18n="heroLead">
+            قيّم سيرتك قبل إرسالها: بيانات التواصل، الأقسام القياسية، الطول، الأرقام
+            والإنجازات، نظافة التنسيق، وتطابق الوصف الوظيفي — بنسبة فورية ونصائح قابلة
+            للتنفيذ.
+          </p>
+
+          <ul class="ats-hero-points">
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint1">6 محاور فحص بنسبة إجمالية واضحة</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint2">يدعم السير العربية والإنجليزية</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint3">تقرير قابل للنسخ ورسالة واتساب جاهزة</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="ats-hero-card" aria-labelledby="heroCardTitle">
+          <h2 id="heroCardTitle" data-i18n="heroCardTitle">المحاور الستة</h2>
+          <ol class="ats-axis-list">
+            <li><span class="ats-axis-num">1</span><span data-i18n="axisContact">بيانات التواصل</span></li>
+            <li><span class="ats-axis-num">2</span><span data-i18n="axisSections">الأقسام القياسية</span></li>
+            <li><span class="ats-axis-num">3</span><span data-i18n="axisLength">الطول وعدد الكلمات</span></li>
+            <li><span class="ats-axis-num">4</span><span data-i18n="axisMetrics">الأرقام والإنجازات</span></li>
+            <li><span class="ats-axis-num">5</span><span data-i18n="axisClean">نظافة التنسيق</span></li>
+            <li><span class="ats-axis-num">6</span><span data-i18n="axisJd">تطابق الوصف الوظيفي</span></li>
+          </ol>
+          <p class="ats-hero-card-note" data-i18n="heroCardNote">
+            لا تسجيل، ولا اشتراك، ولا يُرسل نصك لأي سيرفر.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         الأداة
+         ==================================================================== -->
+    <section class="ats-tool-section" id="tool">
+      <div class="container ats-shell">
+        <article class="ats-card">
+          <header class="ats-card-head">
+            <span class="ats-kicker" data-i18n="toolKicker">أداة مستقلة لفحص ATS</span>
+            <h2 data-i18n="toolTitle">الصق سيرتك واعرف جاهزيتها في ثوانٍ</h2>
+            <p data-i18n="toolSubtitle">
+              الفحص استرشادي مبني على تحليل النص، وليس ضمانًا للقبول الوظيفي. راجع
+              النصائح وعدّل سيرتك ثم أعد الفحص.
+            </p>
+          </header>
+
+          <noscript>
+            <p class="ats-noscript">
+              هذه الأداة تحتاج تفعيل JavaScript في المتصفح لتحليل النص وعرض النتيجة.
+            </p>
+          </noscript>
+
+          <form class="ats-form" id="atsForm" novalidate>
+            <div class="ats-input-grid">
+              <!-- السيرة -->
+              <div class="ats-field">
+                <div class="ats-field-head">
+                  <label class="ats-label" for="cvInput" data-i18n="cvLabel">
+                    نص السيرة الذاتية
+                  </label>
+                  <div class="ats-field-tools">
+                    <button type="button" class="ats-text-btn" id="sampleBtn" data-i18n="sampleBtn">
+                      تجربة نموذج جاهز
+                    </button>
+                    <button type="button" class="ats-text-btn" id="clearCvBtn" data-i18n="clearBtn">
+                      مسح النص
+                    </button>
+                  </div>
+                </div>
+
+                <textarea
+                  id="cvInput"
+                  class="ats-textarea ats-textarea--cv"
+                  rows="14"
+                  maxlength="30000"
+                  dir="auto"
+                  spellcheck="false"
+                  aria-describedby="cvHint cvCounter"
+                  placeholder="الصق هنا محتوى سيرتك الذاتية كاملًا (عربي أو إنجليزي)..."
+                  data-i18n-placeholder="cvPlaceholder"
+                  required
+                ></textarea>
+
+                <div class="ats-field-foot">
+                  <span class="ats-counter" id="cvCounter" aria-live="polite">0 كلمة • 0 حرف</span>
+                  <span class="ats-hint" id="cvHint" data-i18n="cvHint">
+                    كلما كان النص كاملًا كانت النتيجة أدق. الحد الأقصى 30,000 حرف.
+                  </span>
+                </div>
+              </div>
+
+              <!-- الوصف الوظيفي -->
+              <div class="ats-field">
+                <div class="ats-field-head">
+                  <label class="ats-label" for="jdInput">
+                    <span data-i18n="jdLabel">الوصف الوظيفي</span>
+                    <span class="ats-optional" data-i18n="optional">اختياري</span>
+                  </label>
+                  <div class="ats-field-tools">
+                    <button type="button" class="ats-text-btn" id="jdSampleBtn" data-i18n="jdSampleBtn">
+                      تجربة وصف
+                    </button>
+                    <button type="button" class="ats-text-btn" id="clearJdBtn" data-i18n="clearJdBtn">
+                      مسح
+                    </button>
+                  </div>
+                </div>
+
+                <textarea
+                  id="jdInput"
+                  class="ats-textarea ats-textarea--jd"
+                  rows="14"
+                  maxlength="12000"
+                  dir="auto"
+                  spellcheck="false"
+                  aria-describedby="jdHint"
+                  placeholder="الصق الوصف الوظيفي هنا لقياس تطابق الكلمات المفتاحية..."
+                  data-i18n-placeholder="jdPlaceholder"
+                ></textarea>
+
+                <div class="ats-field-foot">
+                  <span class="ats-hint" id="jdHint" data-i18n="jdHint">
+                    أضف الوصف لحساب المحور السادس. بدون وصف تُحسب النسبة على 5 محاور فقط.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ats-alert" id="formError" role="alert" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v5" />
+                <path d="M12 16h.01" />
+              </svg>
+              <span id="formErrorText"></span>
+            </div>
+
+            <div class="ats-controls">
+              <button type="submit" class="btn btn-primary btn-lg ats-scan-btn" id="scanBtn">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.3-4.3" />
+                </svg>
+                <span data-i18n="scanBtn">فحص السيرة الذاتية الآن</span>
+              </button>
+
+              <p class="ats-privacy-note">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span data-i18n="privacyNote">نصك يُحلَّل داخل المتصفح فقط ولا يُرسل لأي سيرفر.</span>
+              </p>
+            </div>
+          </form>
+
+          <!-- ================================================================
+               النتائج
+               ================================================================ -->
+          <section class="ats-results" id="results" aria-labelledby="resultsHeading" hidden>
+            <div class="ats-results-head">
+              <span class="ats-kicker" data-i18n="resultsKicker">نتيجة الفحص</span>
+              <h2 id="resultsHeading" tabindex="-1" data-i18n="resultsTitle">
+                تقرير جاهزية السيرة الذاتية
+              </h2>
+            </div>
+
+            <p class="ats-stale" id="staleNote" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v5" />
+                <path d="M12 16h.01" />
+              </svg>
+              <span data-i18n="staleNote">عدّلت النص بعد الفحص — أعد الفحص لتحديث النتيجة.</span>
+            </p>
+
+            <div class="score-card ats-score" id="scoreCard">
+              <div class="score-number">
+                <span id="scoreValue">0</span>
+                <span class="score-max">/ 100</span>
+              </div>
+              <div class="score-info">
+                <span class="score-badge" id="scoreBadge"></span>
+                <p id="scoreCaption"></p>
+                <progress id="scoreBar" class="ats-progress score-progress" max="100" value="0" aria-label="النسبة الإجمالية"></progress>
+              </div>
+            </div>
+
+            <div class="ats-stats" id="statsGrid"></div>
+
+            <div class="ats-axes" id="axesGrid"></div>
+
+            <div class="ats-disclaimer">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              <div>
+                <strong data-i18n="disclaimerTitle">تنويه مهم</strong>
+                <p data-i18n="disclaimerText">
+                  الأداة تحلل النص فقط ولا ترى التنسيق الفعلي (الخطوط، الهوامش، الجداول،
+                  الصور). النسبة استرشادية وليست ضمانًا للقبول، وقد تختلف قراءة أنظمة ATS
+                  من نظام لآخر.
+                </p>
+              </div>
+            </div>
+
+            <div class="ats-actions">
+              <a
+                id="waCta"
+                href="https://wa.me/201158430402"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent btn-lg ats-request"
+                data-ats-wa
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                <span data-i18n="requestService">اطلب إعادة صياغة سيرتك عبر واتساب</span>
+              </a>
+
+              <button type="button" class="btn btn-outline btn-lg" id="copyBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-i18n="copyReport">نسخ التقرير</span>
+              </button>
+
+              <button type="button" class="btn btn-ghost btn-lg" id="editBtn">
+                <span data-i18n="editResume">تعديل السيرة</span>
+              </button>
+            </div>
+
+            <p class="ats-request-note" data-i18n="requestNote">
+              زر الطلب يفتح واتساب برسالة جاهزة تتضمن نتيجتك وأبرز نقاط التحسين.
+            </p>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         كيف تعمل الأداة
+         ==================================================================== -->
+    <section class="ats-how">
+      <div class="container">
+        <div class="ats-how-head">
+          <span class="ats-kicker" data-i18n="howKicker">كيف تعمل الأداة؟</span>
+          <h2 data-i18n="howTitle">ثلاث خطوات ونتيجة واضحة</h2>
+          <p data-i18n="howLead">
+            لا حاجة لتسجيل أو رفع الملفات؛ كل شيء يتم داخل متصفحك.
+          </p>
+        </div>
+
+        <div class="ats-how-grid">
+          <article class="ats-how-card">
+            <span class="ats-how-num">1</span>
+            <h3 data-i18n="how1Title">الصق السيرة</h3>
+            <p data-i18n="how1Text">انسخ نص سيرتك من Word أو Google Docs والصقه في الحقل.</p>
+          </article>
+          <article class="ats-how-card">
+            <span class="ats-how-num">2</span>
+            <h3 data-i18n="how2Title">أضف الوصف (اختياري)</h3>
+            <p data-i18n="how2Text">الصق الوصف الوظيفي لحساب تطابق الكلمات المفتاحية.</p>
+          </article>
+          <article class="ats-how-card">
+            <span class="ats-how-num">3</span>
+            <h3 data-i18n="how3Title">اقرأ التقرير</h3>
+            <p data-i18n="how3Text">راجع كل محور، عدّل سيرتك، واطلب صياغة احترافية إن احتجت.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         تنويه
+         ==================================================================== -->
+    <section class="ats-note-section">
+      <div class="container">
+        <div class="ats-note-card">
+          <span class="ats-note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+          </span>
+          <div>
+            <h2 data-i18n="noteTitle">الفحص لا يغني عن المراجعة البشرية</h2>
+            <p data-i18n="noteText">
+              أنظمة ATS تختلف في طريقة القراءة، والنتيجة لا تضمن المقابلة. راجع سيرتك
+              يدويًا واحرص على صدق كل معلومة، ولا تضف مهارات لا تملكها.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       الفوتر
+       ====================================================================== -->
+  <footer class="ats-footer">
+    <div class="container ats-footer-inner">
+      <div class="ats-footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+        </a>
+        <p data-i18n="footerAbout">
+          أدوات مجانية تعمل داخل المتصفح لمساعدة الباحثين والمهنيين على تقديم ملفات
+          وسير ذاتية أنظف.
+        </p>
+      </div>
+
+      <div class="ats-footer-links">
+        <h3 data-i18n="footerLinksTitle">روابط سريعة</h3>
+        <ul>
+          <li><a href="index.html" data-i18n="footerLinkHome">الموقع الرئيسي</a></li>
+          <li><a href="cv-form.html" data-i18n="footerLinkCv">نموذج بيانات السيرة الذاتية</a></li>
+          <li><a href="file-checker.html" data-i18n="footerLinkChecker">فحص ملفات Word وPDF</a></li>
+        </ul>
+      </div>
+
+      <div class="ats-footer-contact">
+        <h3 data-i18n="footerContactTitle">تواصل مباشر</h3>
+        <p data-i18n="footerContactText">عندك سؤال عن النتيجة أو محتاج إعادة صياغة احترافية؟</p>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+          data-ats-wa
+        >
+          <span data-i18n="footerWa">تواصل عبر واتساب</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="ats-footer-bottom">
+      <div class="container">
+        <p>© <span id="atsYear">2026</span> Mr/ Karim Osama — <span data-i18n="footerRights">جميع الحقوق محفوظة.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="ats-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

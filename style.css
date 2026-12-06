@@ -883,6 +883,22 @@ section {
   outline-offset: 3px;
 }
 
+/* رابط ثانوي داخل بطاقة الخدمة (مثل نموذج بيانات السيرة) */
+.service-link--ghost {
+  margin-top: 10px;
+  background: transparent;
+  color: var(--navy-900);
+  border: 1.5px solid var(--slate-300);
+  box-shadow: none;
+}
+
+.service-link--ghost:hover {
+  background-color: var(--blue-50);
+  border-color: var(--blue-500);
+  color: var(--blue-600);
+  box-shadow: none;
+}
+
 /* ==========================================================================
    نافذة نموذج بيانات السيرة الذاتية (CV Form Modal)
    ========================================================================== */

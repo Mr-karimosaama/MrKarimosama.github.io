@@ -35,6 +35,23 @@
 - **الخصوصية**: لا يوجد سيرفر ولا قاعدة بيانات؛ الرسالة تُبنى داخل المتصفح فقط. توجد أزرار احتياطية لنسخ البيانات أو تحميلها كملف نصي.
 - **للتعديل**: حقول النموذج في `cv-form.html`، وبناء الرسالة في `cv-form.js`، والتصميم في `cv-form.css`.
 
+## أداة الفحص المبدئي لملفات Word و PDF (`file-checker.html`)
+- **الرابط**:
+  `https://mr-karimosaama.github.io/MrKarimosama.github.io/file-checker.html`
+- **الفكرة**: أداة مستقلة تماماً عن فحص السيرة الذاتية ATS. تفحص ملف `.docx` أو `.pdf` فحصاً مبدئياً خفيفاً داخل المتصفح فقط، وتعرض نسبة استرشادية من 100 مع نقاط القوة والملاحظات.
+- **الملفات**: `file-checker.html` + `file-checker.css` + `file-checker.js`.
+- **الوصول إليها**: رابط «فحص الملفات» في شريط التنقل العلوي، ورابط «أداة فحص ملفات Word وPDF» في الفوتر.
+- **الرفع**: سحب وإفلات أو اختيار ملف واحد فقط، بحد أقصى **25 ميجابايت**، ويقبل `.docx` و`.pdf` فقط.
+- **فحص Word**: عدد الكلمات والحروف، العناوين المكتشفة، الفقرات، الفقرات الفارغة المتكررة (بقراءة XML الملف مباشرة عبر `JSZip`)، المسافات الزائدة/المزدوجة، والرموز غير المعتادة.
+- **فحص PDF**: عدد الصفحات، الصفحات المفحوصة، وجود طبقة نص قابلة للتحديد، وعدد الحروف والكلمات. لو كان الملف ممسوحاً ضوئياً (صور فقط) تظهر **تحذير واضح** بأنه يحتاج OCR أو مراجعة يدوية.
+- **المكتبات**: `mammoth.js` لقراءة Word و`JSZip` لفحص فقرات Word الفارغة بدقة و`pdf.js` لقراءة PDF من **cdnjs** (مفتوحة المصدر ومجانية). لا يتم رفع أي ملف لأي سيرفر.
+- **النتيجة**: نسبة تقريبية + شريط تقدم + نقاط قوة + ملاحظات تحتاج ضبطاً + تنويه صريح بأنها ليست بديلاً عن المراجعة اليدوية للتنسيق أو الفهارس أو الجداول أو المراجع (`EndNote` / `Zotero`).
+- **طلب الخدمة**: زر «طلب خدمة التنسيق / المراجعة» ظاهر في النتائج وفي أعلى الصفحة، يفتح واتساب برسالة جاهزة تتضمن اسم الملف ونوعه والنسبة.
+- **نسخ الملخص**: زر «نسخ ملخص الفحص» مع إشعار Toast، وزر «فحص ملف آخر» لإعادة البدء.
+- **الأخطاء المعالجة**: صيغة غير مدعومة، ملف فارغ، حجم أكبر من 25 ميجابايت، ملف تالف، PDF محمي بكلمة مرور، أو تعذر تحميل مكتبة الفحص — كلها رسائل واضحة دون تعطل الصفحة.
+- **ثنائي اللغة**: عربي RTL / English LTR مع أرقام عربية وإنجليزية، ويُحفظ اختيار اللغة محلياً في المتصفح.
+- **CSP الخاصة بالصفحة**: تسمح فقط بسكربتات `cdnjs.cloudflare.com` و`worker-src` لعامل pdf.js، مع `object-src 'none'` و`form-action 'none'` و`upgrade-insecure-requests`.
+
 ## آراء العملاء (`#testimonials`)
 - القسم جاهز في `index.html` ويظهر حالياً بدعوة **«شارك رأيك على واتساب»**.
 - لإضافة آراء حقيقية: افتح `script.js` وأضف العناصر داخل مصفوفة `TESTIMONIALS` بالشكل:
@@ -90,7 +107,7 @@
 ### أول مرة فقط (لو الموقع مش مرفوع قبل كده)
 1. افتح [github.com](https://github.com) وسجّل الدخول.
 2. **New repository** → اكتب الاسم (مثلاً `academic-portfolio`) → اختَر **Public** → **Create repository**.
-3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` ومجلد `images` كامل) → **Commit changes**.
+3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` و`file-checker.html` و`file-checker.css` و`file-checker.js` ومجلد `images` كامل) → **Commit changes**.
 4. من **Settings → Pages**: اختَر **Source: Deploy from a branch**، والفرع **main**، والمجلد **/ (root)** → **Save**.
 5. انتظر دقيقة، وسيظهر الرابط: `https://USERNAME.github.io/academic-portfolio/`.
 
@@ -102,14 +119,16 @@
    - `script.js`
    - `README.md`
    - `cv-form.html` + `cv-form.css` + `cv-form.js` (صفحة نموذج السيرة الذاتية)
+   - `file-checker.html` + `file-checker.css` + `file-checker.js` (أداة فحص Word وPDF)
    - وأي صور جديدة داخل `images` (مثل `images/ad-content-design.jpg`).
 3. تأكد أن أسماء الملفات مطابقة تمامًا، ثم **Commit changes**.
 4. GitHub Pages يحدّث الموقع تلقائيًا خلال دقيقة تقريبًا (اعمل Refresh مع `Ctrl + F5`).
 
-> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `images/` (+ `README.md` للتوثيق).
+> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `images/` (+ `README.md` للتوثيق).
 
 ## الأمان والخصوصية
 - **سياسة أمان المحتوى (CSP)** داخل `index.html` و`cv-form.html`: تمنع تحميل أي سكربت من خارج الموقع، وتقفل `object`، وتسمح فقط بإطار داخلي من نفس الموقع (`frame-src 'self'`) لعرض نموذج السيرة، وتفرض HTTPS عبر `upgrade-insecure-requests`.
+- **CSP صفحة فحص الملفات** (`file-checker.html`): تسمح بالسكربتات من `cdnjs.cloudflare.com` فقط (mammoth.js وpdf.js) وبـ`worker-src 'self' blob: https://cdnjs.cloudflare.com` لعامل PDF، مع منع `object` و`frame` و`form-action`، ولا توجد أي اتصالات أو رفع للملفات لسيرفر.
 - **Referrer Policy**: `strict-origin-when-cross-origin` لتقليل تسريب روابط الصفحة للمواقع الخارجية.
 - **حماية من Clickjacking**: كود احتياطي في `script.js` يمنع تضمين الموقع داخل إطار من نطاق خارجي (لأن GitHub Pages لا يدعم هيدر `X-Frame-Options`).
 - **الروابط الخارجية**: كل روابط واتساب والـ PDF تفتح بـ `rel="noopener noreferrer"` لمنع وصول الصفحة المفتوحة إلى `window.opener`.

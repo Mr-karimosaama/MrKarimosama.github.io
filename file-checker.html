@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    سياسة أمان المحتوى (CSP):
+    - السكربتات المحلية + مكتبات CDN المحددة فقط (mammoth.js و JSZip و pdf.js).
+    - لا يوجد أي رفع للملفات لأي سيرفر؛ كل الفحص داخل المتصفح.
+    - worker مسموح من CDN أو blob لتحميل عامل pdf.js.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://cdnjs.cloudflare.com; object-src 'none'; worker-src 'self' blob: https://cdnjs.cloudflare.com; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <meta
+    name="description"
+    content="أداة مجانية تعمل داخل المتصفح لفحص ملفات Word (.docx) وPDF (.pdf) فحصًا مبدئيًا خفيفًا: عدد الكلمات، العناوين، المسافات الزائدة، وطبقة النص في PDF — بدون رفع الملفات."
+  />
+  <meta name="theme-color" content="#0f2942" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="Mr/ Karim Osama" />
+  <meta property="og:title" content="أداة الفحص المبدئي الخفيف لملفات Word وPDF | Mr/ Karim Osama" />
+  <meta
+    property="og:description"
+    content="فحص مبدئي سريع لملفات .docx و .pdf داخل المتصفح — بدون رفع الملفات ولا تسجيل."
+  />
+  <meta
+    property="og:url"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/file-checker.html"
+  />
+  <meta
+    property="og:image"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/images/medical-booklet.jpg"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>أداة الفحص المبدئي الخفيف لملفات Word وPDF | Mr/ Karim Osama</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="file-checker.css" />
+
+  <!-- مكتبات مفتوحة المصدر عبر CDN (لا يتم رفع الملفات لأي سيرفر) -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"
+    defer
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+    defer
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+    defer
+  ></script>
+  <script src="file-checker.js" defer></script>
+</head>
+
+<body class="checker-page">
+  <!-- ======================================================================
+       الشريط العلوي
+       ====================================================================== -->
+  <header class="checker-topbar">
+    <div class="container checker-topbar-inner">
+      <a href="index.html" class="brand" aria-label="Mr/ Karim Osama — العودة إلى الموقع الرئيسي">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+      </a>
+
+      <div class="checker-topbar-actions">
+        <a href="index.html" class="checker-back-link" data-i18n="backHome">العودة للموقع</a>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="langToggle"
+          aria-label="التبديل إلى الإنجليزية"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="langToggleLabel" dir="ltr">English</span>
+        </button>
+
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary checker-top-wa"
+          aria-label="تواصل عبر واتساب"
+          data-checker-wa
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span data-i18n="waShort">واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         المقدمة
+         ==================================================================== -->
+    <section class="checker-hero">
+      <div class="container checker-hero-inner">
+        <div class="checker-hero-content">
+          <span class="checker-eyebrow">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span data-i18n="heroBadge">مجاني • يعمل داخل متصفحك</span>
+          </span>
+
+          <h1>
+            <span data-i18n="heroTitle1">أداة الفحص المبدئي الخفيف</span>
+            <span class="checker-accent" data-i18n="heroTitle2">لملفات Word وPDF</span>
+          </h1>
+
+          <p data-i18n="heroLead">
+            فحص سريع واسترشادي للرسائل العلمية والأبحاث والمستندات، يكشف حجم المحتوى،
+            وتنظيم العناوين، والمسافات الزائدة، وما إذا كان PDF يحتوي على نص قابل للتحديد
+            أو ملفًا ممسوحًا ضوئيًا.
+          </p>
+
+          <ul class="checker-hero-points">
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint1">بدون رفع الملفات لأي سيرفر</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint2">يدعم .docx و .pdf فقط</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint3">نسبة مبدئية مع نقاط القوة والملاحظات</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="checker-hero-card" aria-labelledby="heroCardTitle">
+          <h2 id="heroCardTitle" data-i18n="heroCardTitle">3 خطوات فقط</h2>
+          <ol class="checker-mini-steps">
+            <li>
+              <span class="checker-mini-num">1</span>
+              <div>
+                <strong data-i18n="step1Title">ارفع الملف</strong>
+                <p data-i18n="step1Text">اسحبه أو اختاره من جهازك.</p>
+              </div>
+            </li>
+            <li>
+              <span class="checker-mini-num">2</span>
+              <div>
+                <strong data-i18n="step2Title">افحص فورًا</strong>
+                <p data-i18n="step2Text">كل التحليل يتم داخل متصفحك.</p>
+              </div>
+            </li>
+            <li>
+              <span class="checker-mini-num">3</span>
+              <div>
+                <strong data-i18n="step3Title">اطلب التنسيق</strong>
+                <p data-i18n="step3Text">ابعت النتيجة على واتساب في ضغطة.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="checker-hero-card-note" data-i18n="heroCardNote">
+            لا تسجيل، ولا اشتراك، ولا حفظ لملفاتك.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         الأداة
+         ==================================================================== -->
+    <section class="checker-tool-section" id="tool">
+      <div class="container checker-shell">
+        <article class="checker-card">
+          <header class="checker-card-head">
+            <span class="checker-kicker" data-i18n="toolKicker">أداة مستقلة عن فحص السيرة الذاتية ATS</span>
+            <h2 data-i18n="toolTitle">فحص مبدئي لملفات .docx و .pdf</h2>
+            <p data-i18n="toolSubtitle">
+              مناسب للرسائل العلمية والأبحاث والكتب والمستندات. النتيجة مؤشر استرشادي
+              سريع، وليست مراجعة نهائية للتنسيق أو الفهارس أو الجداول أو المراجع.
+            </p>
+          </header>
+
+          <div class="checker-upload">
+            <button
+              type="button"
+              class="dropzone"
+              id="dropzone"
+              aria-describedby="dropHint"
+            >
+              <span class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </span>
+              <span class="dropzone-title" data-i18n="dropTitle">اسحب الملف هنا أو اضغط للاختيار</span>
+              <span class="dropzone-hint" id="dropHint" data-i18n="dropHint">ملف واحد فقط — الحد الأقصى 25 ميجابايت</span>
+              <span class="dropzone-formats" data-i18n="formats">Word (.docx) أو PDF (.pdf)</span>
+            </button>
+
+            <input
+              type="file"
+              id="fileInput"
+              class="visually-hidden"
+              aria-label="اختيار ملف Word أو PDF"
+              accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            />
+
+            <div class="file-card" id="fileCard" hidden>
+              <span class="file-type" id="fileTypeBadge" aria-hidden="true">DOCX</span>
+              <span class="file-info">
+                <strong class="file-name" id="fileName"></strong>
+                <span class="file-meta" id="fileMeta"></span>
+              </span>
+              <button
+                type="button"
+                class="file-remove"
+                id="removeFile"
+                aria-label="إزالة الملف"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6L6 18" />
+                  <path d="M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="checker-alert" id="fileError" role="alert" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v5" />
+                <path d="M12 16h.01" />
+              </svg>
+              <span id="fileErrorText"></span>
+            </div>
+
+            <div class="checker-controls">
+              <button type="button" class="btn btn-primary btn-lg checker-scan-btn" id="scanBtn" disabled>
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.3-4.3" />
+                </svg>
+                <span data-i18n="scanBtn">ابدأ الفحص المبدئي</span>
+              </button>
+              <p class="checker-privacy-note">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span data-i18n="privacyNote">ملفاتك تُقرأ داخل المتصفح فقط.</span>
+              </p>
+            </div>
+
+            <div class="checker-status" id="statusPanel" hidden role="status" aria-live="polite">
+              <span class="checker-spinner" aria-hidden="true"></span>
+              <span class="checker-status-copy">
+                <strong id="statusTitle" data-i18n="statusTitle">جارٍ قراءة الملف وتحليله...</strong>
+                <span id="statusDetail" data-i18n="statusDetail">قد يستغرق بضع ثوانٍ حسب حجم الملف.</span>
+              </span>
+              <progress id="scanProgress" class="checker-progress" max="100" value="0" aria-label="تقدم الفحص"></progress>
+            </div>
+          </div>
+
+          <!-- النتائج -->
+          <section class="checker-results" id="results" aria-labelledby="resultsHeading" hidden>
+            <div class="checker-results-head">
+              <span class="checker-kicker" data-i18n="resultsKicker">نتيجة الفحص المبدئي</span>
+              <h2 id="resultsHeading" tabindex="-1" data-i18n="resultsTitle">ملخص الفحص</h2>
+            </div>
+
+            <div class="score-card" id="scoreCard">
+              <div class="score-number">
+                <span id="scoreValue">0</span>
+                <span class="score-max">/ 100</span>
+              </div>
+              <div class="score-info">
+                <span class="score-badge" id="scoreBadge"></span>
+                <p id="scoreCaption" data-i18n="scoreCaption">
+                  مؤشر استرشادي مبني على فحص خفيف للنص والبنية، وليس تقييمًا نهائيًا للتنسيق.
+                </p>
+                <progress id="scoreBar" class="checker-progress score-progress" max="100" value="0" aria-label="النسبة المبدئية"></progress>
+              </div>
+            </div>
+
+            <div class="checker-stats" id="statsGrid"></div>
+
+            <div class="checker-findings">
+              <article class="finding-card finding-card--good">
+                <h3>
+                  <span class="finding-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span data-i18n="strengthsTitle">نقاط القوة</span>
+                </h3>
+                <ul id="strengthsList"></ul>
+              </article>
+
+              <article class="finding-card finding-card--warn">
+                <h3>
+                  <span class="finding-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 9v4" />
+                      <path d="M12 17h.01" />
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    </svg>
+                  </span>
+                  <span data-i18n="issuesTitle">نقاط تحتاج ضبطًا</span>
+                </h3>
+                <ul id="issuesList"></ul>
+              </article>
+            </div>
+
+            <div class="checker-disclaimer">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              <div>
+                <strong data-i18n="disclaimerTitle">تنويه مهم</strong>
+                <p data-i18n="disclaimerText">
+                  النسبة المئوية مؤشر استرشادي مبدئي فقط، وليست بديلًا عن المراجعة اليدوية
+                  الدقيقة للتنسيق، الفهارس، الجداول، ترقيم الصفحات، أو المراجع
+                  (EndNote / Zotero). الفحص لا يقيّم الهوامش أو الخطوط أو جودة الصور.
+                </p>
+              </div>
+            </div>
+
+            <div class="checker-actions">
+              <a
+                href="https://wa.me/201158430402"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent btn-lg checker-request"
+                data-checker-wa
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.45-.99-.63-1.36-.24-.5-.49-.43-.67-.44h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                <span data-i18n="requestService">طلب خدمة التنسيق / المراجعة</span>
+              </a>
+
+              <button type="button" class="btn btn-outline btn-lg" id="copyBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-i18n="copySummary">نسخ ملخص الفحص</span>
+              </button>
+
+              <button type="button" class="btn btn-ghost btn-lg" id="resetBtn">
+                <span data-i18n="startOver">فحص ملف آخر</span>
+              </button>
+            </div>
+
+            <p class="checker-request-note" data-i18n="requestNote">
+              زر طلب الخدمة يفتح واتساب برسالة جاهزة تتضمن اسم الملف ونوعه والنسبة المبدئية.
+            </p>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         كيف تعمل الأداة
+         ==================================================================== -->
+    <section class="checker-how">
+      <div class="container">
+        <div class="checker-how-head">
+          <span class="checker-kicker" data-i18n="howKicker">بسيطة وآمنة</span>
+          <h2 data-i18n="howTitle">إزاي الأداة بتشتغل؟</h2>
+          <p data-i18n="howLead">
+            لا يتم إرسال الملف إلى أي خادم. يقرأ المتصفح الملف محليًا باستخدام مكتبات
+            مفتوحة المصدر، ثم يعرض ملخصًا سريعًا.
+          </p>
+        </div>
+
+        <div class="checker-how-grid">
+          <article class="how-card">
+            <span class="how-num">1</span>
+            <h3 data-i18n="how1Title">اختر الملف</h3>
+            <p data-i18n="how1Text">اسحب ملف .docx أو .pdf أو اضغط لاختياره من جهازك.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-num">2</span>
+            <h3 data-i18n="how2Title">فحص فوري</h3>
+            <p data-i18n="how2Text">نقرأ النص والبنية داخل المتصفح ونحسب المؤشر المبدئي.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-num">3</span>
+            <h3 data-i18n="how3Title">راجع واطلب</h3>
+            <p data-i18n="how3Text">شوف الملاحظات، وانسخ الملخص أو اطلب مراجعة متخصصة عبر واتساب.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         تنويه
+         ==================================================================== -->
+    <section class="checker-note-section">
+      <div class="container">
+        <div class="checker-note-card">
+          <span class="checker-note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+          </span>
+          <div>
+            <h2 data-i18n="noteTitle">الفحص المبدئي لا يغني عن المراجعة اليدوية</h2>
+            <p data-i18n="noteText">
+              الأداة لا تقرأ التنسيقات البصرية بدقة (الهوامش، الخطوط، الجداول، الفهارس،
+              ترقيم الصفحات، أو المراجع في EndNote / Zotero). استخدم النسبة كمؤشر سريع،
+              وراجع المستند يدويًا أو اطلب مراجعة متخصصة قبل التسليم.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       الفوتر
+       ====================================================================== -->
+  <footer class="checker-footer">
+    <div class="container checker-footer-inner">
+      <div class="checker-footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+        </a>
+        <p data-i18n="footerAbout">
+          التنسيق الأكاديمي، تصميم العروض، والمراجعة المبدئية للمستندات — أدوات مجانية
+          تعمل داخل المتصفح.
+        </p>
+      </div>
+
+      <div class="checker-footer-links">
+        <h3 data-i18n="footerLinksTitle">روابط سريعة</h3>
+        <ul>
+          <li><a href="index.html" data-i18n="footerLinkHome">الموقع الرئيسي</a></li>
+          <li><a href="cv-form.html" data-i18n="footerLinkCv">نموذج بيانات السيرة الذاتية</a></li>
+          <li><a href="ats-checker.html" data-i18n="footerLinkAts">فحص جاهزية السيرة ATS</a></li>
+          <li><a href="index.html#services" data-i18n="footerLinkServices">الخدمات</a></li>
+        </ul>
+      </div>
+
+      <div class="checker-footer-contact">
+        <h3 data-i18n="footerContactTitle">تواصل مباشر</h3>
+        <p data-i18n="footerContactText">عندك سؤال عن النتيجة أو محتاج مراجعة متخصصة؟</p>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+          data-checker-wa
+        >
+          <span data-i18n="footerWa">تواصل عبر واتساب</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="checker-footer-bottom">
+      <div class="container">
+        <p>© <span id="checkerYear">2026</span> Mr/ Karim Osama — <span data-i18n="footerRights">جميع الحقوق محفوظة.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="checker-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
