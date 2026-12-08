@@ -6,12 +6,13 @@
 
   <!--
     سياسة أمان المحتوى (CSP):
-    - سكربتات محلية فقط؛ لا مكتبات خارجية ولا رفع لأي نص لأي سيرفر.
-    - كل التحليل يتم داخل المتصفح.
+    - السكربتات المحلية + مكتبتا قراءة الملفات من cdnjs (mammoth.js و pdf.js) + سكربت Umami.
+    - لا يوجد أي رفع للملفات لأي سيرفر؛ قراءة Word/PDF وتحليل النص داخل المتصفح فقط.
+    - worker مسموح من CDN أو blob لتحميل عامل pdf.js.
   -->
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cdnjs.cloudflare.com https://cloud.umami.is; connect-src 'self' https://cdnjs.cloudflare.com https://gateway.umami.is https://cloud.umami.is; object-src 'none'; worker-src 'self' blob: https://cdnjs.cloudflare.com; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0f2942" />
@@ -51,6 +52,23 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="ats-checker.css" />
+
+  <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
+  <script
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
+  ></script>
+
+  <!-- مكتبات قراءة Word/PDF داخل المتصفح (لا يتم رفع الملف لأي سيرفر) -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"
+    defer
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+    defer
+  ></script>
 
   <script src="ats-checker.js" defer></script>
 </head>
@@ -96,6 +114,8 @@
           class="btn btn-primary ats-top-wa"
           aria-label="تواصل عبر واتساب"
           data-ats-wa
+          data-umami-event="WhatsApp_Click"
+          data-umami-event-location="topbar"
         >
           <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
             <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
@@ -178,7 +198,7 @@
         <article class="ats-card">
           <header class="ats-card-head">
             <span class="ats-kicker" data-i18n="toolKicker">أداة مستقلة لفحص ATS</span>
-            <h2 data-i18n="toolTitle">الصق سيرتك واعرف جاهزيتها في ثوانٍ</h2>
+            <h2 data-i18n="toolTitle">ارفع سيرتك واعرف جاهزيتها في ثوانٍ</h2>
             <p data-i18n="toolSubtitle">
               الفحص استرشادي مبني على تحليل النص، وليس ضمانًا للقبول الوظيفي. راجع
               النصائح وعدّل سيرتك ثم أعد الفحص.
@@ -196,36 +216,62 @@
               <!-- السيرة -->
               <div class="ats-field">
                 <div class="ats-field-head">
-                  <label class="ats-label" for="cvInput" data-i18n="cvLabel">
-                    نص السيرة الذاتية
-                  </label>
-                  <div class="ats-field-tools">
-                    <button type="button" class="ats-text-btn" id="sampleBtn" data-i18n="sampleBtn">
-                      تجربة نموذج جاهز
-                    </button>
-                    <button type="button" class="ats-text-btn" id="clearCvBtn" data-i18n="clearBtn">
-                      مسح النص
-                    </button>
-                  </div>
+                  <span class="ats-label" data-i18n="cvLabel">ملف السيرة الذاتية (Word أو PDF)</span>
                 </div>
 
-                <textarea
-                  id="cvInput"
-                  class="ats-textarea ats-textarea--cv"
-                  rows="14"
-                  maxlength="30000"
-                  dir="auto"
-                  spellcheck="false"
-                  aria-describedby="cvHint cvCounter"
-                  placeholder="الصق هنا محتوى سيرتك الذاتية كاملًا (عربي أو إنجليزي)..."
-                  data-i18n-placeholder="cvPlaceholder"
-                  required
-                ></textarea>
+                <div class="ats-upload">
+                  <button
+                    type="button"
+                    class="ats-dropzone"
+                    id="cvDropzone"
+                    aria-describedby="cvHint"
+                    data-umami-event="ATS_Checker_Use"
+                    data-umami-event-step="select_file"
+                  >
+                    <span class="ats-dropzone-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                      </svg>
+                    </span>
+                    <span class="ats-dropzone-title" data-i18n="cvDropTitle">اسحب ملف السيرة هنا أو اضغط للاختيار</span>
+                    <span class="ats-dropzone-hint" data-i18n="cvDropHint">ملف واحد فقط — الحد الأقصى 15 ميجابايت</span>
+                    <span class="ats-dropzone-formats" data-i18n="cvFormats">Word (.docx) أو PDF (.pdf)</span>
+                  </button>
+
+                  <input
+                    type="file"
+                    id="cvFileInput"
+                    class="ats-file-input"
+                    accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  />
+                </div>
+
+                <div class="ats-file-card" id="cvFileCard" hidden>
+                  <span class="ats-file-type" id="cvFileType">DOCX</span>
+                  <span class="ats-file-info">
+                    <span class="ats-file-name" id="cvFileName"></span>
+                    <span class="ats-file-meta" id="cvFileMeta"></span>
+                  </span>
+                  <button
+                    type="button"
+                    class="ats-file-remove"
+                    id="cvRemove"
+                    aria-label="إزالة الملف"
+                    data-i18n-aria-label="cvRemoveAria"
+                  >
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6L6 18" />
+                      <path d="M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
 
                 <div class="ats-field-foot">
                   <span class="ats-counter" id="cvCounter" aria-live="polite">0 كلمة • 0 حرف</span>
                   <span class="ats-hint" id="cvHint" data-i18n="cvHint">
-                    كلما كان النص كاملًا كانت النتيجة أدق. الحد الأقصى 30,000 حرف.
+                    الملف يُقرأ داخل المتصفح فقط. الحد الأقصى 15 ميجابايت و30,000 حرف بعد الاستخراج.
                   </span>
                 </div>
               </div>
@@ -277,7 +323,7 @@
             </div>
 
             <div class="ats-controls">
-              <button type="submit" class="btn btn-primary btn-lg ats-scan-btn" id="scanBtn">
+              <button type="submit" class="btn btn-primary btn-lg ats-scan-btn" id="scanBtn" data-umami-event="ATS_Checker_Use" data-umami-event-step="scan">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7" />
                   <path d="M21 21l-4.3-4.3" />
@@ -355,6 +401,8 @@
                 rel="noopener noreferrer"
                 class="btn btn-accent btn-lg ats-request"
                 data-ats-wa
+                data-umami-event="WhatsApp_Click"
+                data-umami-event-location="ats_result"
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                   <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
@@ -399,13 +447,13 @@
         <div class="ats-how-grid">
           <article class="ats-how-card">
             <span class="ats-how-num">1</span>
-            <h3 data-i18n="how1Title">الصق السيرة</h3>
-            <p data-i18n="how1Text">انسخ نص سيرتك من Word أو Google Docs والصقه في الحقل.</p>
+            <h3 data-i18n="how1Title">ارفع ملف السيرة</h3>
+            <p data-i18n="how1Text">اختر ملف Word (.docx) أو PDF (.pdf) — يُقرأ النص داخل المتصفح تلقائيًا.</p>
           </article>
           <article class="ats-how-card">
             <span class="ats-how-num">2</span>
             <h3 data-i18n="how2Title">أضف الوصف (اختياري)</h3>
-            <p data-i18n="how2Text">الصق الوصف الوظيفي لحساب تطابق الكلمات المفتاحية.</p>
+            <p data-i18n="how2Text">أضف الوصف الوظيفي اختياريًا لحساب تطابق الكلمات المفتاحية.</p>
           </article>
           <article class="ats-how-card">
             <span class="ats-how-num">3</span>
@@ -467,8 +515,8 @@
         <h3 data-i18n="footerLinksTitle">روابط سريعة</h3>
         <ul>
           <li><a href="index.html" data-i18n="footerLinkHome">الموقع الرئيسي</a></li>
-          <li><a href="cv-form.html" data-i18n="footerLinkCv">نموذج بيانات السيرة الذاتية</a></li>
-          <li><a href="file-checker.html" data-i18n="footerLinkChecker">فحص ملفات Word وPDF</a></li>
+          <li><a href="cv-form.html" data-i18n="footerLinkCv" data-umami-event="CV_Form_Use" data-umami-event-location="footer">نموذج بيانات السيرة الذاتية</a></li>
+          <li><a href="file-checker.html" data-i18n="footerLinkChecker" data-umami-event="Doc_Checker_Use" data-umami-event-location="footer">فحص ملفات Word وPDF</a></li>
         </ul>
       </div>
 
@@ -481,6 +529,8 @@
           rel="noopener noreferrer"
           class="btn btn-accent"
           data-ats-wa
+          data-umami-event="WhatsApp_Click"
+          data-umami-event-location="footer"
         >
           <span data-i18n="footerWa">تواصل عبر واتساب</span>
         </a>

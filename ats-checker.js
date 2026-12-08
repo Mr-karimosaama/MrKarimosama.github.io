@@ -16,6 +16,10 @@
   var MAX_CV_LENGTH = 30000;
   var MIN_CV_WORDS = 15;
   var MIN_JD_LENGTH = 15;
+  var MAX_FILE_SIZE = 15 * 1024 * 1024;
+  var PDF_PAGE_LIMIT = 20;
+  var PDF_WORKER_URL =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
   /* محارف الأرقام العربية/الفارسية (تُستخدم في التطبيع والعرض) */
   var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -68,7 +72,7 @@
       heroPoint2: "يدعم السير العربية والإنجليزية",
       heroPoint3: "تقرير قابل للنسخ ورسالة واتساب جاهزة",
       heroCardTitle: "المحاور الستة",
-      heroCardNote: "لا تسجيل، ولا اشتراك، ولا يُرسل نصك لأي سيرفر.",
+      heroCardNote: "لا تسجيل، ولا اشتراك، ولا يُرسل ملفك لأي سيرفر.",
 
       axisContact: "بيانات التواصل",
       axisSections: "الأقسام القياسية",
@@ -78,15 +82,19 @@
       axisJd: "تطابق الوصف الوظيفي",
 
       toolKicker: "أداة مستقلة لفحص ATS",
-      toolTitle: "الصق سيرتك واعرف جاهزيتها في ثوانٍ",
+      toolTitle: "ارفع سيرتك واعرف جاهزيتها في ثوانٍ",
       toolSubtitle:
-        "الفحص استرشادي مبني على تحليل النص، وليس ضمانًا للقبول الوظيفي. راجع النصائح وعدّل سيرتك ثم أعد الفحص.",
+        "ارفع ملف سيرتك (Word أو PDF) وسيُقرأ النص داخل متصفحك. الفحص استرشادي وليس ضمانًا للقبول الوظيفي؛ راجع النصائح وعدّل سيرتك ثم أعد الفحص.",
 
-      cvLabel: "نص السيرة الذاتية",
-      sampleBtn: "تجربة نموذج جاهز",
-      clearBtn: "مسح النص",
-      cvPlaceholder: "الصق هنا محتوى سيرتك الذاتية كاملًا (عربي أو إنجليزي)...",
-      cvHint: "كلما كان النص كاملًا كانت النتيجة أدق. الحد الأقصى 30,000 حرف.",
+      cvLabel: "ملف السيرة الذاتية (Word أو PDF)",
+      cvDropTitle: "اسحب ملف السيرة هنا أو اضغط للاختيار",
+      cvDropHint: "ملف واحد فقط — الحد الأقصى 15 ميجابايت",
+      cvFormats: "Word (.docx) أو PDF (.pdf)",
+      cvRemoveAria: "إزالة ملف السيرة",
+      cvExtracting: "جارٍ قراءة الملف واستخراج النص…",
+      cvFileReady: "{words} كلمة • {chars} حرف",
+      cvExtractFail: "تعذر استخراج النص من الملف",
+      cvHint: "الملف يُقرأ داخل المتصفح فقط. الحد الأقصى 15 ميجابايت و30,000 حرف بعد الاستخراج.",
       counter: "{words} كلمة • {chars} حرف",
 
       jdLabel: "الوصف الوظيفي",
@@ -96,17 +104,30 @@
       jdPlaceholder: "الصق الوصف الوظيفي هنا لقياس تطابق الكلمات المفتاحية...",
       jdHint: "أضف الوصف لحساب المحور السادس. بدون وصف تُحسب النسبة على 5 محاور فقط.",
 
-      formErrorEmpty: "الصق نص السيرة الذاتية أولًا، ثم اضغط «فحص السيرة الذاتية الآن».",
-      formErrorShort: "النص قصير جدًا ({words} كلمة). الصق السيرة كاملة — 15 كلمة على الأقل.",
+      formErrorNoFile: "ارفع ملف سيرتك (Word أو PDF) أولًا، ثم اضغط «فحص السيرة الذاتية الآن».",
+      formErrorExtracting: "انتظر لحظة حتى ينتهي استخراج النص من الملف، ثم أعد المحاولة.",
+      formErrorEmpty: "الملف لا يحتوي على نص قابل للقراءة. تأكد أنه ملف سيرة وليس صورة ممسوحة.",
+      formErrorShort: "نص الملف قصير جدًا ({words} كلمة). تأكد أنه ملف سيرة كامل — 15 كلمة على الأقل.",
       formErrorLong:
-        "النص أطول من الحد المسموح (30,000 حرف). اختصر السيرة أو افحص جزءًا منها.",
+        "نص الملف أطول من الحد المسموح (30,000 حرف). استخدم نسخة أقصر من السيرة أو افحص جزءًا منها.",
+
+      fileErrType: "صيغة الملف غير مدعومة. ارفع ملف Word بصيغة .docx أو PDF بصيغة .pdf.",
+      fileErrSize: "حجم الملف أكبر من 15 ميجابايت. استخدم نسخة أصغر.",
+      fileErrEmpty: "الملف لا يحتوي على نص قابل للقراءة. تأكد أنه ملف سيرة وليس صورة ممسوحة.",
+      fileErrLib: "تعذر تحميل مكتبة قراءة الملفات. تحقق من اتصال الإنترنت ثم أعد المحاولة.",
+      fileErrRead: "تعذر قراءة الملف. جرّب ملفًا آخر أو احفظه بصيغة جديدة.",
+      fileErrScanned:
+        "ملف PDF يبدو صورة ممسوحة ضوئيًا بدون نص قابل للتحديد. ارفع نسخة تحتوي على نص أو استخدم Word.",
+      fileErrDocx: "تعذر قراءة ملف Word. تأكد أن الملف سليم وغير محمي بكلمة مرور.",
+      fileErrPdf: "تعذر قراءة ملف PDF. تأكد أن الملف سليم وغير تالف.",
+      fileErrPassword: "ملف PDF محمي بكلمة مرور. أزل الحماية ثم ارفعه مرة أخرى.",
 
       scanBtn: "فحص السيرة الذاتية الآن",
-      privacyNote: "نصك يُحلَّل داخل المتصفح فقط ولا يُرسل لأي سيرفر.",
+      privacyNote: "ملفك يُقرأ ويُحلَّل داخل المتصفح فقط ولا يُرسل لأي سيرفر.",
 
       resultsKicker: "نتيجة الفحص",
       resultsTitle: "تقرير جاهزية السيرة الذاتية",
-      staleNote: "عدّلت النص بعد الفحص — أعد الفحص لتحديث النتيجة.",
+      staleNote: "غيّرت الملف أو الوصف بعد الفحص — أعد الفحص لتحديث النتيجة.",
 
       scoreBadgeStrong: "جاهزة بدرجة جيدة",
       scoreBadgeMid: "قريبة — تحتاج تحسينات",
@@ -137,7 +158,7 @@
 
       requestService: "اطلب إعادة صياغة سيرتك عبر واتساب",
       copyReport: "نسخ التقرير",
-      editResume: "تعديل السيرة",
+      editResume: "تغيير الملف",
       requestNote: "زر الطلب يفتح واتساب برسالة جاهزة تتضمن نتيجتك وأبرز نقاط التحسين.",
 
       toastCopied: "تم نسخ التقرير بنجاح.",
@@ -146,10 +167,10 @@
       howKicker: "كيف تعمل الأداة؟",
       howTitle: "ثلاث خطوات ونتيجة واضحة",
       howLead: "لا حاجة لتسجيل أو رفع الملفات؛ كل شيء يتم داخل متصفحك.",
-      how1Title: "الصق السيرة",
-      how1Text: "انسخ نص سيرتك من Word أو Google Docs والصقه في الحقل.",
+      how1Title: "ارفع ملف السيرة",
+      how1Text: "اختر ملف Word (.docx) أو PDF (.pdf) — يُقرأ النص داخل المتصفح تلقائيًا.",
       how2Title: "أضف الوصف (اختياري)",
-      how2Text: "الصق الوصف الوظيفي لحساب تطابق الكلمات المفتاحية.",
+      how2Text: "أضف الوصف الوظيفي اختياريًا لحساب تطابق الكلمات المفتاحية.",
       how3Title: "اقرأ التقرير",
       how3Text: "راجع كل محور، عدّل سيرتك، واطلب صياغة احترافية إن احتجت.",
 
@@ -299,7 +320,7 @@
       heroPoint2: "Supports Arabic and English resumes",
       heroPoint3: "Copyable report and a ready WhatsApp message",
       heroCardTitle: "The six areas",
-      heroCardNote: "No sign-up, no subscription, and your text never leaves your browser.",
+      heroCardNote: "No sign-up, no subscription, and your file never leaves your browser.",
 
       axisContact: "Contact info",
       axisSections: "Standard sections",
@@ -309,15 +330,19 @@
       axisJd: "Job description match",
 
       toolKicker: "Standalone ATS checker",
-      toolTitle: "Paste your resume and see its readiness in seconds",
+      toolTitle: "Upload your resume and see its readiness in seconds",
       toolSubtitle:
-        "This check is indicative and based on text analysis; it is not a guarantee of hiring. Review the tips, update your resume, then scan again.",
+        "Upload your resume (Word or PDF) and its text is read inside your browser. This check is indicative, not a hiring guarantee; review the tips, update your resume, then scan again.",
 
-      cvLabel: "Resume text",
-      sampleBtn: "Try a sample resume",
-      clearBtn: "Clear text",
-      cvPlaceholder: "Paste your full resume text here (Arabic or English)...",
-      cvHint: "The more complete the text, the more accurate the result. Max 30,000 characters.",
+      cvLabel: "Resume file (Word or PDF)",
+      cvDropTitle: "Drag your resume file here or click to choose",
+      cvDropHint: "One file only — maximum 15 MB",
+      cvFormats: "Word (.docx) or PDF (.pdf)",
+      cvRemoveAria: "Remove resume file",
+      cvExtracting: "Reading the file and extracting text…",
+      cvFileReady: "{words} words • {chars} characters",
+      cvExtractFail: "Could not extract text from this file",
+      cvHint: "The file is read in your browser only. Max 15 MB and 30,000 characters after extraction.",
       counter: "{words} words • {chars} characters",
 
       jdLabel: "Job description",
@@ -327,16 +352,29 @@
       jdPlaceholder: "Paste the job description here to measure keyword match...",
       jdHint: "Add a description to include the sixth area. Without it, the score uses 5 areas only.",
 
-      formErrorEmpty: "Paste your resume text first, then press “Check my resume now”.",
-      formErrorShort: "The text is too short ({words} words). Paste the full resume — at least 15 words.",
-      formErrorLong: "The text exceeds the limit (30,000 characters). Shorten it or check part of it.",
+      formErrorNoFile: "Upload your resume file (Word or PDF) first, then press “Check my resume now”.",
+      formErrorExtracting: "Wait a moment for text extraction to finish, then try again.",
+      formErrorEmpty: "The file contains no readable text. Make sure it is a resume, not a scanned image.",
+      formErrorShort: "The file text is too short ({words} words). Make sure it is the full resume — at least 15 words.",
+      formErrorLong: "The file text exceeds the limit (30,000 characters). Use a shorter resume or check part of it.",
+
+      fileErrType: "Unsupported file type. Upload a Word .docx file or a PDF .pdf file.",
+      fileErrSize: "The file is larger than 15 MB. Use a smaller copy.",
+      fileErrEmpty: "The file contains no readable text. Make sure it is a resume, not a scanned image.",
+      fileErrLib: "Could not load the file-reading library. Check your internet connection and try again.",
+      fileErrRead: "Could not read the file. Try another file or save it in a new format.",
+      fileErrScanned:
+        "This PDF looks like a scanned image with no selectable text. Upload a text-based copy or use Word.",
+      fileErrDocx: "Could not read the Word file. Make sure it is valid and not password-protected.",
+      fileErrPdf: "Could not read the PDF file. Make sure it is valid and not corrupted.",
+      fileErrPassword: "The PDF is password-protected. Remove the protection and upload it again.",
 
       scanBtn: "Check my resume now",
-      privacyNote: "Your text is analyzed in your browser only and is never sent to a server.",
+      privacyNote: "Your file is read and analyzed in your browser only and is never sent to a server.",
 
       resultsKicker: "Check result",
       resultsTitle: "Resume readiness report",
-      staleNote: "You edited the text after scanning — scan again to refresh the result.",
+      staleNote: "You changed the file or description after scanning — scan again to refresh the result.",
 
       scoreBadgeStrong: "Well prepared",
       scoreBadgeMid: "Close — needs improvements",
@@ -365,7 +403,7 @@
 
       requestService: "Request a resume rewrite on WhatsApp",
       copyReport: "Copy report",
-      editResume: "Edit resume",
+      editResume: "Change file",
       requestNote: "The request button opens WhatsApp with a ready message including your score and top improvements.",
 
       toastCopied: "Report copied successfully.",
@@ -374,10 +412,10 @@
       howKicker: "How it works",
       howTitle: "Three steps, one clear result",
       howLead: "No sign-up or file uploads needed; everything runs in your browser.",
-      how1Title: "Paste the resume",
-      how1Text: "Copy your resume text from Word or Google Docs and paste it into the field.",
+      how1Title: "Upload the resume file",
+      how1Text: "Choose a Word (.docx) or PDF (.pdf) file — the text is extracted in your browser automatically.",
       how2Title: "Add the description (optional)",
-      how2Text: "Paste the job description to measure keyword match.",
+      how2Text: "Optionally add the job description to measure keyword match.",
       how3Title: "Read the report",
       how3Text: "Review each area, update your resume, and request a professional rewrite if needed.",
 
@@ -531,19 +569,28 @@
     lang: "ar",
     result: null,
     toastTimer: null,
+    cvFile: null,
+    cvText: "",
+    extracting: false,
+    busy: false,
   };
 
   var els = {};
 
   function cacheElements() {
     els.form = document.getElementById("atsForm");
-    els.cvInput = document.getElementById("cvInput");
+    els.cvDropzone = document.getElementById("cvDropzone");
+    els.cvFileInput = document.getElementById("cvFileInput");
+    els.cvFileCard = document.getElementById("cvFileCard");
+    els.cvFileType = document.getElementById("cvFileType");
+    els.cvFileName = document.getElementById("cvFileName");
+    els.cvFileMeta = document.getElementById("cvFileMeta");
+    els.cvRemove = document.getElementById("cvRemove");
     els.jdInput = document.getElementById("jdInput");
     els.cvCounter = document.getElementById("cvCounter");
     els.formError = document.getElementById("formError");
     els.formErrorText = document.getElementById("formErrorText");
-    els.sampleBtn = document.getElementById("sampleBtn");
-    els.clearCvBtn = document.getElementById("clearCvBtn");
+    els.scanBtn = document.getElementById("scanBtn");
     els.jdSampleBtn = document.getElementById("jdSampleBtn");
     els.clearJdBtn = document.getElementById("clearJdBtn");
     els.results = document.getElementById("results");
@@ -630,6 +677,118 @@
   function countWords(text) {
     var matches = String(text).trim().match(/\S+/g);
     return matches ? matches.length : 0;
+  }
+
+  /* ==========================================================================
+     5.1 قراءة ملفات السيرة (Word / PDF)
+     ========================================================================== */
+  function getExtension(name) {
+    var match = /\.([^.]+)$/.exec(String(name || "").trim());
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function formatFileSize(bytes) {
+    var size = Number(bytes) || 0;
+    if (size < 1024) return fmtNum(size) + " B";
+    var units = ["KB", "MB", "GB"];
+    var value = size / 1024;
+    var index = 0;
+    while (value >= 1024 && index < units.length - 1) {
+      value /= 1024;
+      index += 1;
+    }
+    var rounded = value >= 10 ? Math.round(value) : Math.round(value * 10) / 10;
+    return fmtNum(String(rounded)) + " " + units[index];
+  }
+
+  function normalizeExtracted(text) {
+    return String(text || "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/\u0000/g, "")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  function fileError(code) {
+    return { code: code };
+  }
+
+  function mapFileError(error) {
+    var code = error && error.code;
+    if (code && I18N[state.lang] && I18N[state.lang][code]) return t(code);
+    return t("fileErrRead");
+  }
+
+  async function extractDocxText(file) {
+    if (!window.mammoth) throw fileError("fileErrLib");
+    var buffer;
+    try {
+      buffer = await file.arrayBuffer();
+    } catch (error) {
+      throw fileError("fileErrRead");
+    }
+    var result;
+    try {
+      result = await window.mammoth.extractRawText({ arrayBuffer: buffer });
+    } catch (error) {
+      throw fileError("fileErrDocx");
+    }
+    return normalizeExtracted(result && result.value);
+  }
+
+  async function extractPdfText(file) {
+    if (!window.pdfjsLib) throw fileError("fileErrLib");
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER_URL;
+
+    var buffer;
+    try {
+      buffer = await file.arrayBuffer();
+    } catch (error) {
+      throw fileError("fileErrRead");
+    }
+
+    var pdf;
+    try {
+      pdf = await window.pdfjsLib.getDocument({
+        data: new Uint8Array(buffer),
+        isEvalSupported: false,
+        useSystemFonts: true,
+      }).promise;
+    } catch (error) {
+      var message = String((error && error.message) || "");
+      throw fileError(/password/i.test(message) ? "fileErrPassword" : "fileErrPdf");
+    }
+
+    var pages = Math.min(pdf.numPages, PDF_PAGE_LIMIT);
+    var chunks = [];
+    try {
+      for (var index = 1; index <= pages; index += 1) {
+        var page = await pdf.getPage(index);
+        var content = await page.getTextContent();
+        var pageText = "";
+        content.items.forEach(function (item) {
+          if (!item || typeof item.str !== "string") return;
+          pageText += item.str + (item.hasEOL ? "\n" : " ");
+        });
+        chunks.push(pageText.trim());
+        if (page.cleanup) page.cleanup();
+      }
+    } finally {
+      if (pdf && pdf.destroy) {
+        try {
+          pdf.destroy();
+        } catch (error) {
+          /* تجاهل */
+        }
+      }
+    }
+
+    return normalizeExtracted(chunks.join("\n\n"));
+  }
+
+  function extractCvText(file) {
+    return getExtension(file.name) === "pdf" ? extractPdfText(file) : extractDocxText(file);
   }
 
   function tokenizeRaw(text) {
@@ -1428,13 +1587,120 @@
   }
 
   function updateCounter() {
-    var value = els.cvInput.value;
+    var value = state.cvText || "";
     var words = countWords(value);
     var chars = value.replace(/\s+/g, "").length;
-    els.cvCounter.textContent = t("counter", {
-      words: fmtNum(words),
-      chars: fmtNum(chars),
-    });
+    if (els.cvCounter) {
+      els.cvCounter.textContent = t("counter", {
+        words: fmtNum(words),
+        chars: fmtNum(chars),
+      });
+    }
+    updateFileMeta();
+  }
+
+  function updateFileMeta() {
+    if (!els.cvFileMeta || !state.cvFile) return;
+    if (state.extracting) {
+      els.cvFileMeta.textContent = t("cvExtracting");
+      return;
+    }
+    if (!state.cvText) {
+      els.cvFileMeta.textContent = t("cvExtractFail");
+      return;
+    }
+    els.cvFileMeta.textContent =
+      formatFileSize(state.cvFile.size) +
+      " • " +
+      t("cvFileReady", {
+        words: fmtNum(countWords(state.cvText)),
+        chars: fmtNum(state.cvText.replace(/\s+/g, "").length),
+      });
+  }
+
+  function setBusy(busy) {
+    state.busy = Boolean(busy);
+    if (els.scanBtn) {
+      els.scanBtn.disabled = state.busy;
+      els.scanBtn.setAttribute("aria-busy", String(state.busy));
+    }
+    if (els.cvDropzone) els.cvDropzone.disabled = state.busy;
+    if (els.cvRemove) els.cvRemove.disabled = state.busy;
+  }
+
+  function showFileCard(file, metaText) {
+    if (!els.cvFileCard) return;
+    els.cvFileType.textContent = getExtension(file.name).toUpperCase();
+    els.cvFileName.textContent = file.name;
+    els.cvFileMeta.textContent = metaText;
+    els.cvFileCard.hidden = false;
+    els.cvDropzone.hidden = true;
+  }
+
+  function resetCvFile(focus) {
+    state.cvFile = null;
+    state.cvText = "";
+    state.extracting = false;
+    if (els.cvFileInput) els.cvFileInput.value = "";
+    if (els.cvFileCard) els.cvFileCard.hidden = true;
+    if (els.cvDropzone) els.cvDropzone.hidden = false;
+    updateCounter();
+    hideResults();
+    clearError();
+    setBusy(false);
+    if (focus && els.cvDropzone) els.cvDropzone.focus();
+  }
+
+  function handleCvFile(file) {
+    if (!file) return;
+    clearError();
+    hideResults();
+
+    var ext = getExtension(file.name);
+    if (ext !== "docx" && ext !== "pdf") {
+      resetCvFile(false);
+      showError(t("fileErrType"));
+      return;
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      resetCvFile(false);
+      showError(t("fileErrSize"));
+      return;
+    }
+
+    state.cvFile = file;
+    state.cvText = "";
+    state.extracting = true;
+    showFileCard(file, t("cvExtracting"));
+    updateCounter();
+    setBusy(true);
+
+    var currentFile = file;
+    extractCvText(file)
+      .then(function (text) {
+        if (state.cvFile !== currentFile) return;
+        var clean = text.slice(0, MAX_CV_LENGTH);
+        if (!clean) {
+          state.cvText = "";
+          state.extracting = false;
+          updateCounter();
+          setBusy(false);
+          showError(t(ext === "pdf" ? "fileErrScanned" : "fileErrEmpty"));
+          return;
+        }
+        state.cvText = clean;
+        state.extracting = false;
+        updateCounter();
+        setBusy(false);
+      })
+      .catch(function (error) {
+        if (state.cvFile !== currentFile) return;
+        state.cvText = "";
+        state.extracting = false;
+        updateCounter();
+        setBusy(false);
+        showError(mapFileError(error));
+      });
   }
 
   function hideResults() {
@@ -1451,25 +1717,36 @@
     if (event) event.preventDefault();
     clearError();
 
-    var cvText = els.cvInput.value;
+    if (state.busy) return;
+    if (!state.cvFile) {
+      showError(t("formErrorNoFile"));
+      if (els.cvDropzone) els.cvDropzone.focus();
+      return;
+    }
+    if (state.extracting) {
+      showError(t("formErrorExtracting"));
+      return;
+    }
+
+    var cvText = state.cvText || "";
     var jdText = els.jdInput.value;
     var words = countWords(cvText);
 
     if (!cvText.trim()) {
       showError(t("formErrorEmpty"));
-      els.cvInput.focus();
+      if (els.cvDropzone) els.cvDropzone.focus();
       return;
     }
 
     if (cvText.length > MAX_CV_LENGTH) {
       showError(t("formErrorLong"));
-      els.cvInput.focus();
+      if (els.cvDropzone) els.cvDropzone.focus();
       return;
     }
 
     if (words < MIN_CV_WORDS) {
       showError(t("formErrorShort", { words: fmtNum(words) }));
-      els.cvInput.focus();
+      if (els.cvDropzone) els.cvDropzone.focus();
       return;
     }
 
@@ -1563,6 +1840,10 @@
       element.setAttribute("placeholder", t(element.getAttribute("data-i18n-placeholder")));
     });
 
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (element) {
+      element.setAttribute("aria-label", t(element.getAttribute("data-i18n-aria-label")));
+    });
+
     els.langToggleLabel.textContent = t("switchLabel");
     els.langToggle.setAttribute("aria-label", t("switchAria"));
     if (els.topWa) els.topWa.setAttribute("aria-label", t("footerWa"));
@@ -1601,10 +1882,37 @@
       applyLanguage(state.lang === "ar" ? "en" : "ar", true);
     });
 
-    els.cvInput.addEventListener("input", function () {
-      updateCounter();
-      clearError();
-      markStale();
+    els.cvDropzone.addEventListener("click", function () {
+      els.cvFileInput.click();
+    });
+
+    els.cvFileInput.addEventListener("change", function () {
+      var file = els.cvFileInput.files && els.cvFileInput.files[0];
+      handleCvFile(file);
+    });
+
+    ["dragenter", "dragover"].forEach(function (name) {
+      els.cvDropzone.addEventListener(name, function (event) {
+        event.preventDefault();
+        els.cvDropzone.classList.add("is-dragover");
+      });
+    });
+
+    ["dragleave", "dragend"].forEach(function (name) {
+      els.cvDropzone.addEventListener(name, function () {
+        els.cvDropzone.classList.remove("is-dragover");
+      });
+    });
+
+    els.cvDropzone.addEventListener("drop", function (event) {
+      event.preventDefault();
+      els.cvDropzone.classList.remove("is-dragover");
+      var files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length) handleCvFile(files[0]);
+    });
+
+    els.cvRemove.addEventListener("click", function () {
+      resetCvFile(true);
     });
 
     els.jdInput.addEventListener("input", function () {
@@ -1612,29 +1920,11 @@
       markStale();
     });
 
-    [els.cvInput, els.jdInput].forEach(function (input) {
-      input.addEventListener("keydown", function (event) {
-        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-          event.preventDefault();
-          els.form.requestSubmit();
-        }
-      });
-    });
-
-    els.sampleBtn.addEventListener("click", function () {
-      els.cvInput.value = t("sampleCv");
-      updateCounter();
-      clearError();
-      hideResults();
-      els.cvInput.focus();
-    });
-
-    els.clearCvBtn.addEventListener("click", function () {
-      els.cvInput.value = "";
-      updateCounter();
-      clearError();
-      hideResults();
-      els.cvInput.focus();
+    els.jdInput.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        els.form.requestSubmit();
+      }
     });
 
     els.jdSampleBtn.addEventListener("click", function () {
@@ -1654,8 +1944,8 @@
     els.copyBtn.addEventListener("click", copyReport);
 
     els.editBtn.addEventListener("click", function () {
-      els.cvInput.focus();
-      els.cvInput.scrollIntoView({
+      els.cvDropzone.focus();
+      els.cvDropzone.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
           : "smooth",
@@ -1666,7 +1956,7 @@
 
   function init() {
     cacheElements();
-    if (!els.form || !els.cvInput) return;
+    if (!els.form || !els.cvDropzone) return;
 
     if (els.year) els.year.textContent = String(new Date().getFullYear());
 

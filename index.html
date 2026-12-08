@@ -6,13 +6,13 @@
 
   <!--
     سياسة أمان المحتوى (CSP) عبر الـ meta:
-    تمنع تحميل أي سكربت من خارج الموقع، وتقفل تضمين كائنات/إطارات، وتحدّ من حقن الأكواد (XSS).
+    تحصر السكربتات في الموقع نفسه وفي سكربت Umami للتحليلات فقط، وتقفل تضمين الكائنات، وتحدّ من حقن الأكواد (XSS).
     ملاحظة: GitHub Pages لا يسمح بتعيين هيدرز HTTP مخصصة (HSTS / X-Frame-Options / Permissions-Policy)؛
     هذه الحماية الاحتياطية تغطي أكبر قدر ممكن من المتصفح.
   -->
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self'; upgrade-insecure-requests"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is; connect-src https://gateway.umami.is https://cloud.umami.is; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self'; upgrade-insecure-requests"
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="خدمات التنسيق الأكاديمي للرسائل العلمية والبروتوكولات والكتب، تنظيم المراجع بـ EndNote، تحويل PDF إلى Word، تصميم عروض الباوربوينت والبروشورات والفليب شارت، وكتابة السير الذاتية المتوافقة مع أنظمة ATS." />
@@ -29,6 +29,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
+  <script
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
+  ></script>
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -57,8 +64,8 @@
         <a href="#before-after" class="nav-link">قبل وبعد</a>
         <a href="#testimonials" class="nav-link">الآراء</a>
         <a href="#calculator" class="nav-link">الأسعار</a>
-        <a href="ats-checker.html" class="nav-link">فحص ATS</a>
-        <a href="file-checker.html" class="nav-link">فحص الملفات</a>
+        <a href="ats-checker.html" class="nav-link" data-umami-event="ATS_Checker_Use" data-umami-event-location="navbar">فحص ATS</a>
+        <a href="file-checker.html" class="nav-link" data-umami-event="Doc_Checker_Use" data-umami-event-location="navbar">فحص الملفات</a>
         <!-- زر الطلب داخل قائمة الموبايل -->
         <a
           href="https://wa.me/201158430402"
@@ -66,6 +73,8 @@
           rel="noopener noreferrer"
           class="btn btn-primary nav-cta-mobile"
           data-wa-message="السلام عليكم، أرغب في الاستفسار وطلب إحدى خدماتكم في التنسيق الأكاديمي أو التصميم."
+          data-umami-event="WhatsApp_Click"
+          data-umami-event-location="navbar_mobile"
         >
           اطلب خدمتك الآن
         </a>
@@ -78,6 +87,8 @@
           rel="noopener noreferrer"
           class="btn btn-primary nav-cta"
           data-wa-message="السلام عليكم، أرغب في الاستفسار وطلب إحدى خدماتكم في التنسيق الأكاديمي أو التصميم."
+          data-umami-event="WhatsApp_Click"
+          data-umami-event-location="navbar"
         >
           <span>اطلب خدمتك الآن</span>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -133,7 +144,7 @@
           </p>
 
           <div class="hero-buttons">
-            <a href="#portfolio" class="btn btn-light btn-lg">
+            <a href="#portfolio" class="btn btn-light btn-lg" data-umami-event="Portfolio_View" data-umami-event-location="hero">
               <span>تصفح أعمالي</span>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -149,6 +160,8 @@
               rel="noopener noreferrer"
               class="btn btn-accent btn-lg"
               data-wa-message="السلام عليكم، تصفحت موقعكم وأرغب في التواصل بخصوص خدمات التنسيق الأكاديمي أو تصميم العروض والسير الذاتية."
+              data-umami-event="WhatsApp_Click"
+              data-umami-event-location="hero"
             >
               <svg class="wa-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
@@ -268,6 +281,20 @@
               <li>فهرس محتويات وجداول وأشكال تلقائي</li>
               <li>تسليم Word قابل للتعديل + PDF للطباعة</li>
             </ul>
+            <a
+              href="chapter-breaks.html"
+              class="service-link"
+              data-umami-event="Chapter_Breaks_Use"
+              data-umami-event-location="services"
+            >
+              <span>صمّم فاصل فصلك مجانًا (14 تصميمًا)</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                <path d="M9 7h7" />
+                <path d="M9 11h7" />
+              </svg>
+            </a>
           </article>
 
           <!-- 2. تنسيق البروتوكولات العلمية -->
@@ -372,6 +399,8 @@
             <a
               href="ats-checker.html"
               class="service-link"
+              data-umami-event="ATS_Checker_Use"
+              data-umami-event-location="services"
             >
               <span>افحص جاهزية سيرتك لأنظمة ATS مجانًا</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -385,6 +414,8 @@
               data-cv-modal
               aria-haspopup="dialog"
               aria-controls="cvModal"
+              data-umami-event="CV_Form_Use"
+              data-umami-event-location="services"
             >
               <span>املأ نموذج بيانات السيرة الذاتية</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -439,6 +470,8 @@
           <article
             class="service-card service-card--clickable"
             data-preview-category="ads"
+            data-umami-event="Service_Ads_Preview"
+            data-umami-event-location="services"
             role="button"
             tabindex="0"
             aria-label="تصميم المحتوى الإعلاني — اضغط لمعاينة نموذج التصميم"
@@ -491,6 +524,8 @@
           <article
             class="service-card service-card--clickable"
             data-preview-category="brochures"
+            data-umami-event="Service_Brochures_Preview"
+            data-umami-event-location="services"
             role="button"
             tabindex="0"
             aria-label="تصميم البروشورات الطبية — اضغط لمعاينة نموذج البروشور"
@@ -524,6 +559,8 @@
           <article
             class="service-card service-card--clickable"
             data-preview-category="flipcharts"
+            data-umami-event="Service_Flipcharts_Preview"
+            data-umami-event-location="services"
             role="button"
             tabindex="0"
             aria-label="تصميم الفليب شارت الطبي — اضغط لمعاينة نماذج الفليب شارت"
@@ -590,28 +627,28 @@
 
         <!-- أزرار الفلترة التفاعلية -->
         <div class="portfolio-filters" role="tablist" aria-label="تصفية الأعمال حسب التصنيف">
-          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-umami-event="Portfolio_Filter" data-umami-event-filter="all">
             الكل
           </button>
-          <button type="button" class="filter-btn" data-filter="ppt" role="tab" aria-selected="false">
+          <button type="button" class="filter-btn" data-filter="ppt" role="tab" aria-selected="false" data-umami-event="Portfolio_Filter" data-umami-event-filter="ppt">
             قوالب باوربوينت
           </button>
-          <button type="button" class="filter-btn" data-filter="thesis" role="tab" aria-selected="false">
+          <button type="button" class="filter-btn" data-filter="thesis" role="tab" aria-selected="false" data-umami-event="Portfolio_Filter" data-umami-event-filter="thesis">
             تنسيق رسائل علمية
           </button>
-          <button type="button" class="filter-btn" data-filter="books" role="tab" aria-selected="false">
+          <button type="button" class="filter-btn" data-filter="books" role="tab" aria-selected="false" data-umami-event="Portfolio_Filter" data-umami-event-filter="books">
             الكتب والمذكرات
           </button>
-          <button type="button" class="filter-btn" data-filter="brochures" role="tab" aria-selected="false">
+          <button type="button" class="filter-btn" data-filter="brochures" role="tab" aria-selected="false" data-umami-event="Portfolio_Filter" data-umami-event-filter="brochures">
             بروشورات طبية
           </button>
-          <button type="button" class="filter-btn" data-filter="flipcharts" role="tab" aria-selected="false">
+          <button type="button" class="filter-btn" data-filter="flipcharts" role="tab" aria-selected="false" data-umami-event="Portfolio_Filter" data-umami-event-filter="flipcharts">
             فليب شارت
           </button>
-          <button type="button" class="filter-btn" data-filter="ats" role="tab" aria-selected="false">
+          <button type="button" class="filter-btn" data-filter="ats" role="tab" aria-selected="false" data-umami-event="Portfolio_Filter" data-umami-event-filter="ats">
             سير ذاتية ATS &amp; CV
           </button>
-          <button type="button" class="filter-btn" data-filter="ads" role="tab" aria-selected="false">
+          <button type="button" class="filter-btn" data-filter="ads" role="tab" aria-selected="false" data-umami-event="Portfolio_Filter" data-umami-event-filter="ads">
             محتوى إعلاني
           </button>
         </div>
@@ -653,6 +690,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض تقديمي طبي وتسويقي — Kiara Hyaluronic Acid Serum"
                 >
                   اطلب هذا القالب
@@ -698,6 +737,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض مناقشة رسالة ماجستير — المؤشرات الحيوية اللثوية"
                 >
                   اطلب هذا القالب
@@ -743,6 +784,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض علمي لأمراض اللثة — Galectin-3 و MMP-8"
                 >
                   اطلب هذا القالب
@@ -788,6 +831,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض دراسة سريرية — Quercetin Chitosan Gel"
                 >
                   اطلب هذا القالب
@@ -833,6 +878,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض علمي للتمريض — بروتوكول القسطرة الوريدية"
                 >
                   اطلب هذا القالب
@@ -878,6 +925,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض مناقشة رسالة تاريخية — المرأة الكتابية في الأندلس"
                 >
                   اطلب هذا القالب
@@ -923,6 +972,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض سيمنار خطة ماجستير — طنين الأذن لدى كبار السن"
                 >
                   اطلب هذا القالب
@@ -968,6 +1019,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض زراعة الأسنان — رفع الجيب الفكي (e-PRF)"
                 >
                   اطلب هذا القالب
@@ -1013,6 +1066,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض تقنيات تنقية الألبان ومنتجاتها"
                 >
                   اطلب هذا القالب
@@ -1058,6 +1113,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض رسالة طبية — فيتامين D وتكوين جسم المواليد"
                 >
                   اطلب هذا القالب
@@ -1103,6 +1160,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-template="عرض بحثي معملـي — التأثير الوقائي للـ Chitosan"
                 >
                   اطلب هذا القالب
@@ -1148,6 +1207,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-message="السلام عليكم، شاهدت نموذج تنسيق الكتيّب الطبي (Stop The Stigma - 137 صفحة) في موقعكم، وأرغب في طلب خدمة تنسيق أكاديمي مشابهة."
                 >
                   اطلب تنسيق مشابه
@@ -1193,6 +1254,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-message="السلام عليكم، أرغب في طلب تصميم سيرة ذاتية ATS بنموذج (الصفحتين — القطاع المصرفي والمحاسبة)."
                 >
                   اطلب هذا القالب
@@ -1238,6 +1301,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-message="السلام عليكم، أرغب في طلب تصميم سيرة ذاتية ATS بنموذج (3 صفحات تنفيذية — الهندسة وإدارة المشروعات)."
                 >
                   اطلب هذا القالب
@@ -1283,6 +1348,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-message="السلام عليكم، أرغب في طلب تصميم سيرة ذاتية بنموذج (القوالب العصرية ثنائية الأعمدة)."
                 >
                   اطلب هذا القالب
@@ -1328,6 +1395,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-message="السلام عليكم، شاهدت نموذج المحتوى الإعلاني في موقعكم وأرغب في طلب تصميم إعلاني مشابه."
                 >
                   اطلب تصميماً مشابهاً
@@ -1379,6 +1448,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-message="السلام عليكم، شاهدت نموذج البروشور الطبي في موقعكم وأرغب في طلب تصميم بروشور طبي مشابه."
                 >
                   اطلب بروشوراً مشابهاً
@@ -1438,6 +1509,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-primary"
+                  data-umami-event="WhatsApp_Click"
+                  data-umami-event-location="portfolio"
                   data-wa-message="السلام عليكم، شاهدت نماذج الفليب شارت الطبي في موقعكم وأرغب في طلب تصميم فليب شارت مشابه."
                 >
                   اطلب فليب شارت مشابهاً
@@ -1470,6 +1543,8 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-primary"
+              data-umami-event="WhatsApp_Click"
+              data-umami-event-location="portfolio"
               data-wa-message="السلام عليكم، أرغب في الاطلاع على نماذج تنسيق رسائل علمية حسب تخصصي ودليل جامعتي."
             >
               اطلب نموذج تنسيق
@@ -1600,6 +1675,8 @@
                 rel="noopener noreferrer"
                 class="btn btn-accent"
                 data-wa-message="السلام عليكم، حابب أشارك رأيي في تجربتي مع خدمات Mr/ Karim Osama:&#10;&#10;اسمي: &#10;الخدمة: &#10;رأيي: "
+                data-umami-event="WhatsApp_Click"
+                data-umami-event-location="testimonials"
               >
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                   <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
@@ -1866,6 +1943,8 @@
               rel="noopener noreferrer"
               class="btn btn-accent btn-lg btn-block calc-wa-btn"
               id="calcWhatsAppBtn"
+              data-umami-event="WhatsApp_Click"
+              data-umami-event-location="calculator"
             >
               <svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
@@ -1908,15 +1987,18 @@
           <li><a href="#testimonials">آراء العملاء</a></li>
           <li><a href="#calculator">حاسبة الأسعار</a></li>
           <li>
-            <a href="cv-form.html" data-cv-modal aria-haspopup="dialog" aria-controls="cvModal">
+            <a href="cv-form.html" data-cv-modal aria-haspopup="dialog" aria-controls="cvModal" data-umami-event="CV_Form_Use" data-umami-event-location="footer">
               نموذج بيانات السيرة الذاتية
             </a>
           </li>
           <li>
-            <a href="file-checker.html">أداة فحص ملفات Word وPDF</a>
+            <a href="file-checker.html" data-umami-event="Doc_Checker_Use" data-umami-event-location="footer">أداة فحص ملفات Word وPDF</a>
           </li>
           <li>
-            <a href="ats-checker.html">أداة فحص جاهزية السيرة ATS</a>
+            <a href="ats-checker.html" data-umami-event="ATS_Checker_Use" data-umami-event-location="footer">أداة فحص جاهزية السيرة ATS</a>
+          </li>
+          <li>
+            <a href="chapter-breaks.html" data-umami-event="Chapter_Breaks_Use" data-umami-event-location="footer">استوديو فواصل الفصول العلمية</a>
           </li>
         </ul>
       </div>
@@ -1930,6 +2012,8 @@
           rel="noopener noreferrer"
           class="btn btn-accent"
           data-wa-message="السلام عليكم، أود الاستفسار عن خدمات التنسيق الأكاديمي وتصميم العروض."
+          data-umami-event="WhatsApp_Click"
+          data-umami-event-location="footer"
         >
           تواصل عبر واتساب الآن
         </a>
@@ -1994,6 +2078,8 @@
           rel="noopener noreferrer"
           class="btn btn-accent"
           id="lightboxCta"
+          data-umami-event="WhatsApp_Click"
+          data-umami-event-location="lightbox"
         >
           اطلب هذا العمل
         </a>
@@ -2027,6 +2113,8 @@
             target="_blank"
             rel="noopener noreferrer"
             class="cv-modal-external"
+            data-umami-event="CV_Form_Use"
+            data-umami-event-location="modal"
           >
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -2072,6 +2160,8 @@
     id="floatingWa"
     aria-label="تواصل معنا مباشرة عبر واتساب"
     data-wa-message="السلام عليكم، أرغب في الاستفسار عن خدمات التنسيق الأكاديمي وتصميم الباوربوينت والسير الذاتية."
+    data-umami-event="WhatsApp_Click"
+    data-umami-event-location="floating"
   >
     <span class="floating-wa-tooltip">تواصل عبر واتساب</span>
     <span class="floating-wa-btn" aria-hidden="true">
