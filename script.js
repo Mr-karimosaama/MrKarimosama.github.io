@@ -296,7 +296,7 @@ function initScrollReveal() {
       element.classList.add("reveal");
       element.style.setProperty(
         "--reveal-delay",
-        `${Math.min(index, 5) * 70}ms`
+        `${(index % 3) * 70}ms`
       );
       targets.push(element);
     });

@@ -6,8 +6,8 @@
 
   <!--
     سياسة أمان المحتوى (CSP):
-    - السكربتات المحلية + مكتبتا قراءة الملفات من cdnjs (mammoth.js و pdf.js) + سكربت Umami.
-    - لا يوجد أي رفع للملفات لأي سيرفر؛ قراءة Word/PDF وتحليل النص داخل المتصفح فقط.
+    - السكربتات المحلية + مكتبات قراءة الملفات من cdnjs (mammoth.js و JSZip و pdf.js) + سكربت Umami.
+    - لا يوجد أي رفع للملفات لأي سيرفر؛ قراءة Word/PDF وتحليل النص والبنية داخل المتصفح فقط.
     - worker مسموح من CDN أو blob لتحميل عامل pdf.js.
   -->
   <meta
@@ -19,7 +19,7 @@
 
   <meta
     name="description"
-    content="أداة مجانية تعمل داخل المتصفح لفحص جاهزية السيرة الذاتية لأنظمة ATS: بيانات التواصل، الأقسام، الطول، الأرقام والإنجازات، نظافة التنسيق، وتطابق الوصف الوظيفي — بنسبة فورية ونصائح عملية."
+    content="أداة مجانية تعمل 100% داخل المتصفح لفحص جاهزية السيرة الذاتية (.PDF و.DOCX) لأنظمة ATS عبر 5 محاور موزونة (100%): الخبرات العملية، التعليم، المهارات، الهيكل والتنسيق، وبيانات التواصل — مع فحص القراءة الآلية ومطابقة الوصف الوظيفي."
   />
 
   <meta property="og:type" content="website" />
@@ -28,7 +28,7 @@
   <meta property="og:title" content="أداة فحص جاهزية السيرة الذاتية لأنظمة ATS | Mr/ Karim Osama" />
   <meta
     property="og:description"
-    content="افحص سيرتك الذاتية في 6 محاور واعرف نسبتها المبدئية ونقاط التحسين — مجانًا وداخل متصفحك."
+    content="افحص سيرتك الذاتية (.PDF / .DOCX) عبر 5 محاور موزونة من 100% مع فحص سهولة القراءة الآلية وتوصيات مرتبة حسب الأولوية — مجانًا وداخل متصفحك."
   />
   <meta
     property="og:url"
@@ -63,6 +63,10 @@
   <!-- مكتبات قراءة Word/PDF داخل المتصفح (لا يتم رفع الملف لأي سيرفر) -->
   <script
     src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"
+    defer
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
     defer
   ></script>
   <script
@@ -137,7 +141,7 @@
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
-            <span data-i18n="heroBadge">مجاني • يعمل داخل متصفحك • بدون تسجيل</span>
+            <span data-i18n="heroBadge">يعمل 100% داخل متصفحك • بدون رفع ملفات</span>
           </span>
 
           <h1>
@@ -146,9 +150,9 @@
           </h1>
 
           <p data-i18n="heroLead">
-            قيّم سيرتك قبل إرسالها: بيانات التواصل، الأقسام القياسية، الطول، الأرقام
-            والإنجازات، نظافة التنسيق، وتطابق الوصف الوظيفي — بنسبة فورية ونصائح قابلة
-            للتنفيذ.
+            ارفع ملف سيرتك (.PDF أو .DOCX) لتحليل سهولة قراءتها آلياً وتقييمها عبر نظام
+            موزون من ١٠٠٪ على ٥ محاور أساسية — مع دعم الوصف الوظيفي الاختياري وتوصيات
+            مرتبة حسب الأولوية.
           </p>
 
           <ul class="ats-hero-points">
@@ -156,35 +160,54 @@
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 6L9 17l-5-5" />
               </svg>
-              <span data-i18n="heroPoint1">6 محاور فحص بنسبة إجمالية واضحة</span>
+              <span data-i18n="heroPoint1">تقييم موزون من ١٠٠٪ عبر ٥ محاور قياسية</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 6L9 17l-5-5" />
               </svg>
-              <span data-i18n="heroPoint2">يدعم السير العربية والإنجليزية</span>
+              <span data-i18n="heroPoint2">فحص سهولة القراءة الآلية وكشف ملفات PDF الممسوحة ضوئياً</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 6L9 17l-5-5" />
               </svg>
-              <span data-i18n="heroPoint3">تقرير قابل للنسخ ورسالة واتساب جاهزة</span>
+              <span data-i18n="heroPoint3">دعم كامل للعربية والإنجليزية ومطابقة اختيارية للوصف الوظيفي</span>
             </li>
           </ul>
         </div>
 
         <aside class="ats-hero-card" aria-labelledby="heroCardTitle">
-          <h2 id="heroCardTitle" data-i18n="heroCardTitle">المحاور الستة</h2>
+          <h2 id="heroCardTitle" data-i18n="heroCardTitle">المحاور الخمسة الموزونة (١٠٠٪)</h2>
           <ol class="ats-axis-list">
-            <li><span class="ats-axis-num">1</span><span data-i18n="axisContact">بيانات التواصل</span></li>
-            <li><span class="ats-axis-num">2</span><span data-i18n="axisSections">الأقسام القياسية</span></li>
-            <li><span class="ats-axis-num">3</span><span data-i18n="axisLength">الطول وعدد الكلمات</span></li>
-            <li><span class="ats-axis-num">4</span><span data-i18n="axisMetrics">الأرقام والإنجازات</span></li>
-            <li><span class="ats-axis-num">5</span><span data-i18n="axisClean">نظافة التنسيق</span></li>
-            <li><span class="ats-axis-num">6</span><span data-i18n="axisJd">تطابق الوصف الوظيفي</span></li>
+            <li>
+              <span class="ats-axis-num">1</span>
+              <span class="ats-axis-label" data-i18n="axisWorkHistory">الخبرات العملية</span>
+              <span class="ats-axis-weight" dir="ltr" data-i18n="weightWorkHistory">30%</span>
+            </li>
+            <li>
+              <span class="ats-axis-num">2</span>
+              <span class="ats-axis-label" data-i18n="axisEducation">التعليم</span>
+              <span class="ats-axis-weight" dir="ltr" data-i18n="weightEducation">20%</span>
+            </li>
+            <li>
+              <span class="ats-axis-num">3</span>
+              <span class="ats-axis-label" data-i18n="axisSkills">المهارات والكلمات المفتاحية</span>
+              <span class="ats-axis-weight" dir="ltr" data-i18n="weightSkills">20%</span>
+            </li>
+            <li>
+              <span class="ats-axis-num">4</span>
+              <span class="ats-axis-label" data-i18n="axisStructure">الهيكل والتنسيق</span>
+              <span class="ats-axis-weight" dir="ltr" data-i18n="weightStructure">20%</span>
+            </li>
+            <li>
+              <span class="ats-axis-num">5</span>
+              <span class="ats-axis-label" data-i18n="axisContact">بيانات التواصل</span>
+              <span class="ats-axis-weight" dir="ltr" data-i18n="weightContact">10%</span>
+            </li>
           </ol>
           <p class="ats-hero-card-note" data-i18n="heroCardNote">
-            لا تسجيل، ولا اشتراك، ولا يُرسل نصك لأي سيرفر.
+            لا تسجيل، ولا اشتراك، ولا يُرفع ملفك أو أي بيانات إلى أي سيرفر.
           </p>
         </aside>
       </div>
@@ -197,17 +220,18 @@
       <div class="container ats-shell">
         <article class="ats-card">
           <header class="ats-card-head">
-            <span class="ats-kicker" data-i18n="toolKicker">أداة مستقلة لفحص ATS</span>
-            <h2 data-i18n="toolTitle">ارفع سيرتك واعرف جاهزيتها في ثوانٍ</h2>
+            <span class="ats-kicker" data-i18n="toolKicker">أداة فحص السيرة الذاتية داخل المتصفح</span>
+            <h2 data-i18n="toolTitle">ارفع سيرتك واحصل على تقييم مفصّل حسب الأولوية</h2>
             <p data-i18n="toolSubtitle">
-              الفحص استرشادي مبني على تحليل النص، وليس ضمانًا للقبول الوظيفي. راجع
-              النصائح وعدّل سيرتك ثم أعد الفحص.
+              يُقرأ ملف .PDF أو .DOCX داخل متصفحك مباشرة لتقييم سهولة القراءة الآلية،
+              الخبرات، التعليم، المهارات، التنسيق، وبيانات التواصل. التقييم استرشادي ولا
+              يضمن القبول الوظيفي.
             </p>
           </header>
 
           <noscript>
             <p class="ats-noscript">
-              هذه الأداة تحتاج تفعيل JavaScript في المتصفح لتحليل النص وعرض النتيجة.
+              هذه الأداة تحتاج تفعيل JavaScript في المتصفح لتحليل الملف وعرض النتيجة.
             </p>
           </noscript>
 
@@ -216,7 +240,7 @@
               <!-- السيرة -->
               <div class="ats-field">
                 <div class="ats-field-head">
-                  <span class="ats-label" data-i18n="cvLabel">ملف السيرة الذاتية (Word أو PDF)</span>
+                  <span class="ats-label" data-i18n="cvLabel">ملف السيرة الذاتية (.PDF أو .DOCX)</span>
                 </div>
 
                 <div class="ats-upload">
@@ -237,7 +261,7 @@
                     </span>
                     <span class="ats-dropzone-title" data-i18n="cvDropTitle">اسحب ملف السيرة هنا أو اضغط للاختيار</span>
                     <span class="ats-dropzone-hint" data-i18n="cvDropHint">ملف واحد فقط — الحد الأقصى 15 ميجابايت</span>
-                    <span class="ats-dropzone-formats" data-i18n="cvFormats">Word (.docx) أو PDF (.pdf)</span>
+                    <span class="ats-dropzone-formats" data-i18n="cvFormats">PDF (.pdf) أو Word (.docx)</span>
                   </button>
 
                   <input
@@ -268,19 +292,31 @@
                   </button>
                 </div>
 
+                <div class="ats-parse-banner" id="parseBanner" hidden role="status">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <path d="M12 9v4" />
+                    <path d="M12 17h.01" />
+                  </svg>
+                  <div class="ats-parse-banner-body">
+                    <strong id="parseBannerTitle"></strong>
+                    <p id="parseBannerText"></p>
+                  </div>
+                </div>
+
                 <div class="ats-field-foot">
                   <span class="ats-counter" id="cvCounter" aria-live="polite">0 كلمة • 0 حرف</span>
                   <span class="ats-hint" id="cvHint" data-i18n="cvHint">
-                    الملف يُقرأ داخل المتصفح فقط. الحد الأقصى 15 ميجابايت و30,000 حرف بعد الاستخراج.
+                    يعمل 100% داخل المتصفح دون رفع أي ملفات. الحد الأقصى 15 ميجابايت و30,000 حرف بعد الاستخراج.
                   </span>
                 </div>
               </div>
 
-              <!-- الوصف الوظيفي -->
+              <!-- الوصف الوظيفي أو الكلمات المفتاحية -->
               <div class="ats-field">
                 <div class="ats-field-head">
                   <label class="ats-label" for="jdInput">
-                    <span data-i18n="jdLabel">الوصف الوظيفي</span>
+                    <span data-i18n="jdLabel">الوصف الوظيفي أو الكلمات المفتاحية</span>
                     <span class="ats-optional" data-i18n="optional">اختياري</span>
                   </label>
                   <div class="ats-field-tools">
@@ -296,18 +332,18 @@
                 <textarea
                   id="jdInput"
                   class="ats-textarea ats-textarea--jd"
-                  rows="14"
+                  rows="12"
                   maxlength="12000"
                   dir="auto"
                   spellcheck="false"
                   aria-describedby="jdHint"
-                  placeholder="الصق الوصف الوظيفي هنا لقياس تطابق الكلمات المفتاحية..."
+                  placeholder="الصق الوصف الوظيفي أو الكلمات المفتاحية المستهدفة هنا لحساب نسبة التطابق..."
                   data-i18n-placeholder="jdPlaceholder"
                 ></textarea>
 
                 <div class="ats-field-foot">
                   <span class="ats-hint" id="jdHint" data-i18n="jdHint">
-                    أضف الوصف لحساب المحور السادس. بدون وصف تُحسب النسبة على 5 محاور فقط.
+                    عند إدخاله تُحسب نسبة التطابق وتظهر الكلمات الموجودة والناقصة؛ وعند تركه فارغاً يتم التقييم العام للتوافق مع ATS.
                   </span>
                 </div>
               </div>
@@ -336,7 +372,7 @@
                   <rect x="3" y="11" width="18" height="11" rx="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
-                <span data-i18n="privacyNote">نصك يُحلَّل داخل المتصفح فقط ولا يُرسل لأي سيرفر.</span>
+                <span data-i18n="privacyNote">ملفك يُحلَّل 100% داخل متصفحك ولا يُرفع لأي سيرفر.</span>
               </p>
             </div>
           </form>
@@ -358,25 +394,60 @@
                 <path d="M12 8v5" />
                 <path d="M12 16h.01" />
               </svg>
-              <span data-i18n="staleNote">عدّلت النص بعد الفحص — أعد الفحص لتحديث النتيجة.</span>
+              <span data-i18n="staleNote">عدّلت الملف أو الوصف الوظيفي بعد الفحص — أعد الفحص لتحديث النتيجة.</span>
             </p>
 
+            <!-- بطاقة الدرجة الكلية -->
             <div class="score-card ats-score" id="scoreCard">
-              <div class="score-number">
+              <div class="score-number" dir="ltr">
                 <span id="scoreValue">0</span>
                 <span class="score-max">/ 100</span>
               </div>
               <div class="score-info">
-                <span class="score-badge" id="scoreBadge"></span>
+                <div class="score-badges">
+                  <span class="score-badge" id="scoreBadge"></span>
+                  <span class="parse-pill" id="parsePill"></span>
+                </div>
                 <p id="scoreCaption"></p>
                 <progress id="scoreBar" class="ats-progress score-progress" max="100" value="0" aria-label="النسبة الإجمالية"></progress>
               </div>
             </div>
 
+            <!-- إحصائيات سريعة -->
             <div class="ats-stats" id="statsGrid"></div>
 
+            <!-- ملخص المحاور الخمسة الموزونة -->
+            <div class="ats-subhead">
+              <h3 data-i18n="axesSectionTitle">تفاصيل التقييم عبر المحاور الخمسة (١٠٠٪)</h3>
+              <p data-i18n="axesSectionLead">كل محور يوضّح وزنه في النتيجة النهائية ومؤشراته الفعلية المكتشفة في الملف.</p>
+            </div>
             <div class="ats-axes" id="axesGrid"></div>
 
+            <!-- لوحة تطابق الوصف الوظيفي (تظهر عند إدخاله) -->
+            <section class="ats-jd-panel" id="jdPanel" aria-labelledby="jdPanelTitle" hidden>
+              <div class="ats-jd-panel-head">
+                <div>
+                  <span class="ats-jd-kicker" data-i18n="jdPanelKicker">تحليل التطابق المستهدف</span>
+                  <h3 id="jdPanelTitle" data-i18n="jdPanelTitle">تطابق السيرة مع الوصف الوظيفي</h3>
+                </div>
+                <div class="ats-jd-percent" id="jdPercentBadge" dir="ltr">0%</div>
+              </div>
+              <progress id="jdBar" class="ats-progress" max="100" value="0" aria-hidden="true"></progress>
+              <p class="ats-jd-summary" id="jdSummaryText"></p>
+              <div class="ats-jd-keywords" id="jdKeywordsContainer"></div>
+            </section>
+
+            <!-- تقسيم الملاحظات حسب الأولوية -->
+            <section class="ats-priority-section" id="prioritySection" aria-labelledby="prioritySectionTitle">
+              <div class="ats-subhead">
+                <h3 id="prioritySectionTitle" data-i18n="prioritySectionTitle">خطة التحسين حسب الأولوية</h3>
+                <p data-i18n="prioritySectionLead">رتّبنا الملاحظات إلى 3 مجموعات واضحة لتبدأ بالأكثر تأثيراً على أنظمة الفرز.</p>
+              </div>
+
+              <div class="ats-priority-grid" id="priorityGrid"></div>
+            </section>
+
+            <!-- التنويه الاسترشادي -->
             <div class="ats-disclaimer">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
@@ -384,11 +455,10 @@
                 <path d="M12 8h.01" />
               </svg>
               <div>
-                <strong data-i18n="disclaimerTitle">تنويه مهم</strong>
+                <strong data-i18n="disclaimerTitle">تنبيه استرشادي</strong>
                 <p data-i18n="disclaimerText">
-                  الأداة تحلل النص فقط ولا ترى التنسيق الفعلي (الخطوط، الهوامش، الجداول،
-                  الصور). النسبة استرشادية وليست ضمانًا للقبول، وقد تختلف قراءة أنظمة ATS
-                  من نظام لآخر.
+                  التقييم تقديري مبني على التحليل الآلي للنص وبنية الملف داخل المتصفح، ولا
+                  يضمن القبول أو التوظيف، كما تختلف معايير الفرز من شركة ونظام ATS لآخر.
                 </p>
               </div>
             </div>
@@ -407,7 +477,7 @@
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                   <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
                 </svg>
-                <span data-i18n="requestService">اطلب إعادة صياغة سيرتك عبر واتساب</span>
+                <span data-i18n="requestService">طلب تعديل وصياغة السيرة الذاتية عبر واتساب</span>
               </a>
 
               <button type="button" class="btn btn-outline btn-lg" id="copyBtn">
@@ -419,12 +489,12 @@
               </button>
 
               <button type="button" class="btn btn-ghost btn-lg" id="editBtn">
-                <span data-i18n="editResume">تعديل السيرة</span>
+                <span data-i18n="editResume">تغيير الملف</span>
               </button>
             </div>
 
             <p class="ats-request-note" data-i18n="requestNote">
-              زر الطلب يفتح واتساب برسالة جاهزة تتضمن نتيجتك وأبرز نقاط التحسين.
+              زر الطلب يفتح واتساب برسالة جاهزة تتضمن درجتك وأبرز الملاحظات ذات الأولوية.
             </p>
           </section>
         </article>
@@ -438,9 +508,9 @@
       <div class="container">
         <div class="ats-how-head">
           <span class="ats-kicker" data-i18n="howKicker">كيف تعمل الأداة؟</span>
-          <h2 data-i18n="howTitle">ثلاث خطوات ونتيجة واضحة</h2>
+          <h2 data-i18n="howTitle">ثلاث خطوات وتقرير مرتب بالأولوية</h2>
           <p data-i18n="howLead">
-            لا حاجة لتسجيل أو رفع الملفات؛ كل شيء يتم داخل متصفحك.
+            لا حاجة لتسجيل أو رفع الملفات؛ استخراج النص وفحص التنسيق بالكامل يتم داخل متصفحك.
           </p>
         </div>
 
@@ -448,17 +518,17 @@
           <article class="ats-how-card">
             <span class="ats-how-num">1</span>
             <h3 data-i18n="how1Title">ارفع ملف السيرة</h3>
-            <p data-i18n="how1Text">اختر ملف Word (.docx) أو PDF (.pdf) — يُقرأ النص داخل المتصفح تلقائيًا.</p>
+            <p data-i18n="how1Text">اختر ملف PDF (.pdf) أو Word (.docx) — يُفحص النص والهيكل وسهولة القراءة الآلية تلقائيًا.</p>
           </article>
           <article class="ats-how-card">
             <span class="ats-how-num">2</span>
-            <h3 data-i18n="how2Title">أضف الوصف (اختياري)</h3>
-            <p data-i18n="how2Text">أضف الوصف الوظيفي اختياريًا لحساب تطابق الكلمات المفتاحية.</p>
+            <h3 data-i18n="how2Title">أضف الوصف الوظيفي (اختياري)</h3>
+            <p data-i18n="how2Text">أضف الوصف أو الكلمات المفتاحية لحساب نسبة التطابق ومعرفة الكلمات الموجودة والناقصة.</p>
           </article>
           <article class="ats-how-card">
             <span class="ats-how-num">3</span>
-            <h3 data-i18n="how3Title">اقرأ التقرير</h3>
-            <p data-i18n="how3Text">راجع كل محور، عدّل سيرتك، واطلب صياغة احترافية إن احتجت.</p>
+            <h3 data-i18n="how3Title">نفّذ التحسينات بالترتيب</h3>
+            <p data-i18n="how3Text">ابدأ بملاحظات الأولوية القصوى، أو اطلب تعديل وصياغة السيرة احترافياً عبر واتساب.</p>
           </article>
         </div>
       </div>
@@ -478,10 +548,10 @@
             </svg>
           </span>
           <div>
-            <h2 data-i18n="noteTitle">الفحص لا يغني عن المراجعة البشرية</h2>
+            <h2 data-i18n="noteTitle">التقييم استرشادي ولا يغني عن المراجعة البشرية</h2>
             <p data-i18n="noteText">
-              أنظمة ATS تختلف في طريقة القراءة، والنتيجة لا تضمن المقابلة. راجع سيرتك
-              يدويًا واحرص على صدق كل معلومة، ولا تضف مهارات لا تملكها.
+              أنظمة ATS تختلف في طريقة القراءة، والنتيجة التقديرية لا تضمن القبول أو التوظيف.
+              راجع سيرتك يدويًا واحرص على صدق كل معلومة، ولا تضف مهارات لا تتقنها.
             </p>
           </div>
         </div>
@@ -522,7 +592,7 @@
 
       <div class="ats-footer-contact">
         <h3 data-i18n="footerContactTitle">تواصل مباشر</h3>
-        <p data-i18n="footerContactText">عندك سؤال عن النتيجة أو محتاج إعادة صياغة احترافية؟</p>
+        <p data-i18n="footerContactText">عندك سؤال عن النتيجة أو محتاج تعديل وصياغة احترافية؟</p>
         <a
           href="https://wa.me/201158430402"
           target="_blank"

@@ -3,6 +3,22 @@
    تعتمد على متغيرات style.css الأساسية (كحلي / أزرق / أبيض / رمادي)
    ========================================================================== */
 
+@font-face {
+  font-family: "Rockwell Condensed";
+  src: local("Rockwell Condensed"), local("Rockwell-Condensed");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rockwell Condensed";
+  src: local("Rockwell Condensed Bold"), local("Rockwell-Condensed-Bold"), local("Rockwell Condensed");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -1135,5 +1151,34 @@ html[lang="en"] .cb-kicker {
 
   .cb-tpl:hover {
     transform: none;
+  }
+
+  .cb-reveal,
+  .cb-reveal.is-visible {
+    opacity: 1;
+    animation: none;
+    will-change: auto;
+  }
+}
+
+.cb-reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.cb-reveal.is-visible {
+  opacity: 1;
+  animation: cbFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes cbFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

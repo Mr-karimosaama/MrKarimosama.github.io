@@ -29,14 +29,11 @@
   var TITLE_MAX_W = 884;      /* عرض منطقة النص */
   var TITLE_MAX_H = 304;      /* أقصى ارتفاع لكتلة العنوان حتى يبقى داخل المنطقة الآمنة */
 
-  var DOCX_MIME =
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-
   var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
   /* خط واحد للعناوين: Rockwell Condensed. لا تُضاف بدائل لاتينية أخرى،
      أما الحروف العربية فتستخدم Amiri تلقائيًا لأن Rockwell لا يدعمها. */
-  var ROCKWELL = '"Rockwell Condensed", "Rockwell", serif';
+  var ROCKWELL = '"Rockwell Condensed", serif';
   var ROCKWELL_AR = '"Rockwell Condensed", "Amiri", "Traditional Arabic", serif';
   var FONT = {
     latinSlab: ROCKWELL,
@@ -251,33 +248,6 @@
 
   function cap(value) {
     return value.charAt(0).toUpperCase() + value.slice(1);
-  }
-
-  var AR_ORDINALS = {
-    "الأول": "1", "الاول": "1", "أول": "1",
-    "الثاني": "2", "الثانى": "2", "ثان": "2",
-    "الثالث": "3", "ثالث": "3",
-    "الرابع": "4", "رابع": "4",
-    "الخامس": "5", "خامس": "5",
-    "السادس": "6", "سادس": "6",
-    "السابع": "7", "سابع": "7",
-    "الثامن": "8", "ثامن": "8",
-    "التاسع": "9", "تاسع": "9",
-    "العاشر": "10", "عاشر": "10",
-    "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
-    "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10"
-  };
-
-  function chapterNum(text) {
-    var raw = String(text || "").trim();
-    var digits = raw.match(/[0-9٠-٩]+/);
-    if (digits) return digits[0];
-    var lower = raw.toLowerCase();
-    for (var key in AR_ORDINALS) {
-      if (!Object.prototype.hasOwnProperty.call(AR_ORDINALS, key)) continue;
-      if (lower.indexOf(key.toLowerCase()) !== -1) return AR_ORDINALS[key];
-    }
-    return "";
   }
 
   function hasArabic(text) {
@@ -848,16 +818,8 @@
   }
 
   /* ========================================================================
-     11) التصدير والطباعة
+     11) التصدير بصيغة PDF فقط (ملف واحد يضم كل الفواصل)
      ======================================================================== */
-  function renderExportCanvas(design, title) {
-    var canvas = document.createElement("canvas");
-    canvas.width = EXPORT_W;
-    canvas.height = EXPORT_H;
-    paint(canvas, design, title, true);
-    return canvas;
-  }
-
   function showToast(message) {
     els.toast.textContent = message;
     els.toast.classList.add("is-visible");
@@ -865,17 +827,6 @@
     toastTimer = window.setTimeout(function () {
       els.toast.classList.remove("is-visible");
     }, 2800);
-  }
-
-  function saveBlob(blob, name) {
-    var url = URL.createObjectURL(blob);
-    var link = document.createElement("a");
-    link.href = url;
-    link.download = name;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
   }
 
   function ensureArtAsync(n) {
@@ -958,295 +909,7 @@
   }
 
   /* ========================================================================
-     12) تصدير Word
-     ------------------------------------------------------------------------
-     الأساس: نسخة من ملف التصميم الأصلي مع استبدال {{TITLE}} بالعنوان.
-     احتياطي: صورة A4 كاملة داخل ملف Word لو تعذّر تحميل JSZip/الملف.
-     ======================================================================== */
-  function fileBase() {
-    var num = chapterNum(state.title);
-    return "chapter-break-" + (num ? "ch" + num + "-" : "") + state.tpl;
-  }
-
-  function xmlEscape(text) {
-    return String(text || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&apos;");
-  }
-
-  var CRC_TABLE = null;
-
-  function crc32(bytes) {
-    if (!CRC_TABLE) {
-      CRC_TABLE = [];
-      for (var n = 0; n < 256; n += 1) {
-        var c = n;
-        for (var k = 0; k < 8; k += 1) {
-          c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-        }
-        CRC_TABLE[n] = c >>> 0;
-      }
-    }
-    var crc = 0xffffffff;
-    for (var i = 0; i < bytes.length; i += 1) {
-      crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
-    }
-    return (crc ^ 0xffffffff) >>> 0;
-  }
-
-  function utf8Bytes(text) {
-    return new TextEncoder().encode(text);
-  }
-
-  function base64ToBytes(dataUrl) {
-    var comma = dataUrl.indexOf(",");
-    var binary = window.atob(comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl);
-    var bytes = new Uint8Array(binary.length);
-    for (var i = 0; i < binary.length; i += 1) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-    return bytes;
-  }
-
-  /* ZIP بدون ضغط (Store) — للنسخة الاحتياطية فقط */
-  function zipStore(entries) {
-    var chunks = [];
-    var central = [];
-    var offset = 0;
-
-    entries.forEach(function (entry) {
-      var name = utf8Bytes(entry.name);
-      var data = entry.data;
-      var crc = crc32(data);
-
-      var local = new Uint8Array(30 + name.length);
-      var lv = new DataView(local.buffer);
-      lv.setUint32(0, 0x04034b50, true);
-      lv.setUint16(4, 20, true);
-      lv.setUint16(6, 0x0800, true);
-      lv.setUint16(8, 0, true);
-      lv.setUint16(10, 0, true);
-      lv.setUint16(12, 0x21, true);
-      lv.setUint32(14, crc, true);
-      lv.setUint32(18, data.length, true);
-      lv.setUint32(22, data.length, true);
-      lv.setUint16(26, name.length, true);
-      lv.setUint16(28, 0, true);
-      local.set(name, 30);
-      chunks.push(local, data);
-
-      var cen = new Uint8Array(46 + name.length);
-      var cv = new DataView(cen.buffer);
-      cv.setUint32(0, 0x02014b50, true);
-      cv.setUint16(4, 20, true);
-      cv.setUint16(6, 20, true);
-      cv.setUint16(8, 0x0800, true);
-      cv.setUint16(10, 0, true);
-      cv.setUint16(12, 0, true);
-      cv.setUint16(14, 0x21, true);
-      cv.setUint32(16, crc, true);
-      cv.setUint32(20, data.length, true);
-      cv.setUint32(24, data.length, true);
-      cv.setUint16(28, name.length, true);
-      cv.setUint16(30, 0, true);
-      cv.setUint16(32, 0, true);
-      cv.setUint16(34, 0, true);
-      cv.setUint16(36, 0, true);
-      cv.setUint32(38, 0, true);
-      cv.setUint32(42, offset, true);
-      cen.set(name, 46);
-      central.push(cen);
-
-      offset += local.length + data.length;
-    });
-
-    var centralSize = central.reduce(function (sum, part) {
-      return sum + part.length;
-    }, 0);
-
-    var eocd = new Uint8Array(22);
-    var ev = new DataView(eocd.buffer);
-    ev.setUint32(0, 0x06054b50, true);
-    ev.setUint16(4, 0, true);
-    ev.setUint16(6, 0, true);
-    ev.setUint16(8, entries.length, true);
-    ev.setUint16(10, entries.length, true);
-    ev.setUint32(12, centralSize, true);
-    ev.setUint32(16, offset, true);
-    ev.setUint16(20, 0, true);
-
-    return new Blob(chunks.concat(central, [eocd]), { type: DOCX_MIME });
-  }
-
-  function buildDocxBlob(dataUrl, title) {
-    var documentXml =
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"' +
-      ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"' +
-      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"' +
-      ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"' +
-      ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
-      "<w:body>" +
-      '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>' +
-      '<w:jc w:val="center"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr>' +
-      '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">' +
-      '<wp:extent cx="7560000" cy="10692000"/>' +
-      '<wp:docPr id="1" name="Chapter Break" descr="' + xmlEscape(title) + '"/>' +
-      '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
-      '<pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="chapter-break.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
-      '<pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
-      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="7560000" cy="10692000"/></a:xfrm>' +
-      '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
-      "</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>" +
-      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
-      '<w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/>' +
-      "</w:sectPr></w:body></w:document>";
-
-    var contentTypes =
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
-      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
-      '<Default Extension="xml" ContentType="application/xml"/>' +
-      '<Default Extension="png" ContentType="image/png"/>' +
-      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
-      '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
-      "</Types>";
-
-    var rootRels =
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
-      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
-      "</Relationships>";
-
-    var documentRels =
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>' +
-      "</Relationships>";
-
-    var coreXml =
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"' +
-      ' xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/"' +
-      ' xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
-      "<dc:title>" + xmlEscape(title) + "</dc:title>" +
-      "<dc:creator>Mr/ Karim Osama</dc:creator>" +
-      "<cp:lastModifiedBy>Mr/ Karim Osama</cp:lastModifiedBy>" +
-      "</cp:coreProperties>";
-
-    return zipStore([
-      { name: "[Content_Types].xml", data: utf8Bytes(contentTypes) },
-      { name: "_rels/.rels", data: utf8Bytes(rootRels) },
-      { name: "docProps/core.xml", data: utf8Bytes(coreXml) },
-      { name: "word/document.xml", data: utf8Bytes(documentXml) },
-      { name: "word/_rels/document.xml.rels", data: utf8Bytes(documentRels) },
-      { name: "word/media/image1.png", data: base64ToBytes(dataUrl) }
-    ]);
-  }
-
-  /* يضبط فقرة العنوان فقط: اتجاه RTL للعربية، وحجمًا مناسبًا لطول العنوان */
-  function shapeTitleParagraph(xml, title, design) {
-    var arabic = hasArabic(title);
-    var fit = fitTitle(design, title);
-    var halfPts = Math.max(12, Math.round(fit.size * 0.96)); /* px@150 → half-points */
-
-    return xml.replace(
-      /<w:p\b[^>]*>(?:(?!<\/w:p>)[\s\S])*?\{\{TITLE\}\}(?:(?!<\/w:p>)[\s\S])*?<\/w:p>/,
-      function (par) {
-        var out = par;
-
-        if (arabic) {
-          if (!/<w:bidi\b/.test(out)) {
-            if (/<w:spacing\b/.test(out)) out = out.replace(/<w:spacing\b/, "<w:bidi/><w:spacing");
-            else if (/<w:jc\b/.test(out)) out = out.replace(/<w:jc\b/, "<w:bidi/><w:jc");
-            else if (/<w:rPr\b/.test(out)) out = out.replace(/<w:rPr\b/, "<w:bidi/><w:rPr");
-            else out = out.replace(/<\/w:pPr>/, "<w:bidi/></w:pPr>");
-          }
-          out = out.replace(/<w:rPr>([\s\S]*?)<\/w:rPr>/g, function (all, inner) {
-            if (/<w:rtl\b/.test(inner)) return all;
-            var at = inner.search(/<w14:|<w:cs\b|<w:lang\b/);
-            if (at < 0) return "<w:rPr>" + inner + "<w:rtl/></w:rPr>";
-            return "<w:rPr>" + inner.slice(0, at) + "<w:rtl/>" + inner.slice(at) + "</w:rPr>";
-          });
-        } else {
-          out = out.replace(/<w:bidi\/>/g, "").replace(/<w:rtl\/>/g, "");
-        }
-
-        /* حجم الخط المحسوب ليبقى العنوان داخل تصميم الفاصل */
-        out = out
-          .replace(/<w:sz\b[^>]*\/>/g, '<w:sz w:val="' + halfPts + '"/>')
-          .replace(/<w:szCs\b[^>]*\/>/g, '<w:szCs w:val="' + halfPts + '"/>');
-
-        return out;
-      }
-    );
-  }
-
-  function buildWordFromTemplate(design, title) {
-    return fetch("break-templates/break-" + design.n + ".docx", { cache: "force-cache" })
-      .then(function (response) {
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        return response.arrayBuffer();
-      })
-      .then(function (buffer) {
-        return window.JSZip.loadAsync(buffer);
-      })
-      .then(function (zip) {
-        var file = zip.file("word/document.xml");
-        if (!file) throw new Error("document.xml missing");
-        return file.async("string").then(function (xml) {
-          xml = shapeTitleParagraph(xml, title, design);
-          xml = xml.replace(/\{\{TITLE\}\}/g, xmlEscape(title));
-          zip.file("word/document.xml", xml);
-          return zip.generateAsync({
-            type: "blob",
-            mimeType: DOCX_MIME,
-            compression: "DEFLATE",
-            compressionOptions: { level: 6 }
-          });
-        });
-      });
-  }
-
-  function fallbackImageWord() {
-    ensureArt(getDesign(state.tpl).n, function () {
-      try {
-        var dataUrl = renderExportCanvas().toDataURL("image/png");
-        saveBlob(buildDocxBlob(dataUrl, state.title || t("defaultTitle")), fileBase() + ".docx");
-        showToast(t("toastWord"));
-      } catch (error) {
-        showToast(t("toastWordFail"));
-      }
-    });
-  }
-
-  function downloadWord() {
-    var design = getDesign(state.tpl);
-    var title = state.title || t("defaultTitle");
-
-    if (!window.JSZip) {
-      fallbackImageWord();
-      return;
-    }
-
-    showToast(t("toastWordPrep"));
-    buildWordFromTemplate(design, title)
-      .then(function (blob) {
-        saveBlob(blob, fileBase() + ".docx");
-        showToast(t("toastWord"));
-      })
-      .catch(function (error) {
-        if (window.console && console.warn) console.warn("Word export fallback:", error);
-        fallbackImageWord();
-      });
-  }
-
-  /* ========================================================================
-     13) رسالة واتساب
+     12) رسالة واتساب
      ======================================================================== */
   function updateWa() {
     var design = getDesign(state.tpl);
@@ -1419,6 +1082,48 @@
     buildGallery();
     drawPreview();
     updateWa();
+    initScrollReveal();
+  }
+
+  function initScrollReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var selectors = [
+      ".cb-card",
+      ".cb-gallery",
+      ".cb-preview-card",
+      ".cb-how-head",
+      ".cb-how-card",
+      ".cb-note-card"
+    ];
+    var targets = [];
+
+    selectors.forEach(function (sel) {
+      Array.prototype.forEach.call(document.querySelectorAll(sel), function (el, idx) {
+        if (el.classList.contains("cb-reveal")) return;
+        el.classList.add("cb-reveal");
+        el.style.setProperty("--reveal-delay", ((idx % 3) * 70) + "ms");
+        targets.push(el);
+      });
+    });
+
+    if (!targets.length) return;
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    targets.forEach(function (el) {
+      observer.observe(el);
+    });
   }
 
   /* إعادة الرسم بعد تحميل الخطوط لضمان دقة التصدير */
