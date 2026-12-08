@@ -6,8 +6,8 @@
 
   <!--
     سياسة أمان المحتوى (CSP):
-    - سكربتات محلية + Umami للتحليلات + JSZip من cdnjs لتعديل ملفات Word داخليًا.
-    - لا يُرسل تصميمك أو عنوانك لأي سيرفر؛ كل الرسم والتصدير داخل المتصفح.
+    - سكربتات محلية + Umami للتحليلات + jsPDF من cdnjs لتجميع صفحات PDF داخليًا.
+    - لا يُرسل تصميمك أو عناوينك لأي سيرفر؛ كل الرسم والتصدير داخل المتصفح.
   -->
   <meta
     http-equiv="Content-Security-Policy"
@@ -18,7 +18,7 @@
 
   <meta
     name="description"
-    content="استوديو مجاني لتصميم فواصل فصول الرسائل العلمية: 14 تصميمًا أصليًا، عنوان واحد فقط، معاينة A4 حية، وتصدير PNG أو PDF أو Word بنفس التصميم — داخل المتصفح فقط."
+    content="استوديو مجاني لتصميم فواصل فصول الرسائل العلمية: اكتب عناوين الفصول كلها مرة واحدة، اختر تصميمًا من 14 تصميمًا أصليًا، عاين A4 حيًا، ونزّل ملف PDF واحدًا بمقاس الطباعة — داخل المتصفح فقط."
   />
 
   <meta property="og:type" content="website" />
@@ -27,7 +27,7 @@
   <meta property="og:title" content="استوديو فواصل الفصول والرسائل العلمية | Mr/ Karim Osama" />
   <meta
     property="og:description"
-    content="اختر واحدًا من 14 تصميمًا، اكتب عنوان الفصل، عاين A4 فورًا — ثم نزّل PNG أو PDF أو Word."
+    content="اكتب كل عناوين الفصول مرة واحدة، اختر تصميمًا من 14 تصميمًا، وعاين A4 فورًا — ثم نزّل ملف PDF واحدًا يشمل كل الفواصل."
   />
   <meta
     property="og:url"
@@ -41,11 +41,11 @@
 
   <title>استوديو فواصل الفصول والرسائل العلمية | Mr/ Karim Osama</title>
 
-  <!-- Google Fonts: Cairo + Amiri + Roboto Slab + Great Vibes (بدائل مجانية لخطوط العناوين) -->
+  <!-- Google Fonts: Cairo لواجهة الموقع + Amiri لعناوين الفواصل العربية -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700;800&family=Great+Vibes&family=Roboto+Slab:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -59,9 +59,9 @@
     data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
   ></script>
 
-  <!-- JSZip: لقراءة ملف Word الأصلي واستبدال العنوان داخليًا (cdnjs) -->
+  <!-- jsPDF: لتجميع كل صفحات الفواصل في ملف PDF واحد داخل المتصفح (cdnjs) -->
   <script
-    src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+    src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
   <script src="chapter-breaks.js" defer></script>
@@ -126,18 +126,17 @@
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
-            <span data-i18n="heroBadge">14 تصميمًا حصريًا • PNG وPDF وWord</span>
+            <span data-i18n="heroBadge">14 تصميمًا حصريًا • ملف PDF واحد لكل الفواصل</span>
           </span>
 
           <h1>
-            <span data-i18n="heroTitle1">استوديو فواصل الفصول</span>
+            <span data-i18n="heroTitle1">استوديو فواصل الرسالة</span>
             <span class="cb-accent" data-i18n="heroTitle2">والرسائل العلمية</span>
           </h1>
 
           <p data-i18n="heroLead">
-            اكتب عنوان الفصل، اختر واحدًا من 14 تصميمًا أصليًا، وشاهد معاينة A4 حية،
-            ثم نزّل PNG عالي الجودة أو PDF جاهزًا للطباعة أو ملف Word يحتفظ بنفس التصميم —
-            كل شيء داخل متصفحك.
+            اكتب عناوين فصولك كلها مرة واحدة، اختر واحدًا من 14 تصميمًا أصليًا، وشاهد
+            معاينة A4 حية، ثم نزّل ملف PDF واحدًا بمقاس الطباعة — كل شيء داخل متصفحك.
           </p>
 
           <ul class="cb-hero-points">
@@ -147,11 +146,11 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-              <span data-i18n="heroPoint2">معاينة A4 فورية وضبط تلقائي لاتجاه العنوان</span>
+              <span data-i18n="heroPoint2">اكتب كل العناوين دفعة واحدة مع معاينة A4 فورية</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-              <span data-i18n="heroPoint3">PNG بدقة الطباعة + PDF جاهز + Word قابل للتعديل</span>
+              <span data-i18n="heroPoint3">ملف PDF واحد: صفحة لكل فاصل بنفس التصميم</span>
             </li>
           </ul>
         </div>
@@ -164,8 +163,8 @@
               <span data-i18n="statTemplates">تصميم فاصل</span>
             </div>
             <div class="cb-stat">
-              <strong id="statFormats">3</strong>
-              <span data-i18n="statFormats">صيغ تصدير</span>
+              <strong id="statFormats">1</strong>
+              <span data-i18n="statFormats">صيغة تصدير</span>
             </div>
             <div class="cb-stat">
               <strong id="statDpi">300</strong>
@@ -187,9 +186,9 @@
         <article class="cb-card">
           <header class="cb-card-head">
             <span class="cb-kicker" data-i18n="toolKicker">استوديو مستقل</span>
-            <h2 data-i18n="toolTitle">صمّم فاصل فصلك في دقيقة</h2>
+            <h2 data-i18n="toolTitle">اكتب كل فواصلك مرة واحدة</h2>
             <p data-i18n="toolSubtitle">
-              اكتب عنوان الفصل واختر التصميم — المعاينة تتحدث فورًا.
+              اكتب عناوين الفصول، افصل بينها بسطر فارغ، واختر التصميم — ثم نزّل ملف PDF واحدًا.
             </p>
           </header>
 
@@ -203,27 +202,30 @@
           <form class="cb-customizer" id="customizer" novalidate>
             <div class="cb-fields">
               <div class="cb-field">
-                <label class="cb-label" for="chapterTitle" data-i18n="titleLabel">عنوان الفصل</label>
-                <input
-                  type="text"
-                  id="chapterTitle"
-                  class="cb-input"
-                  maxlength="110"
+                <label class="cb-label" for="chapterTitles">
+                  <span data-i18n="titleLabel">عناوين الفواصل</span>
+                  <span class="cb-optional" id="titlesCount">فاصل واحد</span>
+                </label>
+                <textarea
+                  id="chapterTitles"
+                  class="cb-input cb-textarea"
+                  rows="5"
+                  maxlength="6000"
                   autocomplete="off"
+                  spellcheck="false"
                   placeholder="المقدمة"
                   data-i18n-placeholder="titlePlaceholder"
-                  value="المقدمة"
-                />
+                >المقدمة</textarea>
               </div>
             </div>
 
             <p class="cb-auto-hint" data-i18n="autoHint">
-              ألوان التصميم واتجاهه جزء ثابت من كل قالب. اتجاه العنوان يُضبط تلقائيًا
-              حسب لغته (عربي RTL أو إنجليزي LTR).
+              اكتب كل فاصل في فقرة، وافصل بين الفواصل بسطر فارغ. زر Enter ينزل سطرًا جديدًا
+              داخل نفس العنوان، والعنوان الطويل يلتف تلقائيًا داخل مساحة التصميم.
             </p>
 
             <div class="cb-customizer-foot">
-              <button type="button" class="cb-text-btn" id="resetBtn" data-i18n="resetBtn">استعادة النموذج</button>
+              <button type="button" class="cb-text-btn" id="resetBtn" data-i18n="resetBtn">إعادة الضبط</button>
               <span class="cb-live-note">
                 <span class="cb-live-dot" aria-hidden="true"></span>
                 <span data-i18n="liveNote">المعاينة تتحدث تلقائيًا</span>
@@ -233,31 +235,13 @@
 
           <!-- أزرار التصدير -->
           <div class="cb-actions">
-            <button type="button" class="btn btn-primary btn-lg cb-btn" id="pngBtn" data-umami-event="Chapter_Breaks_Download">
+            <button type="button" class="btn btn-primary btn-lg cb-btn" id="pdfBtn" data-umami-event="Chapter_Breaks_Download" data-umami-event-format="pdf">
               <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <path d="M7 10l5 5 5-5" />
                 <path d="M12 15V3" />
               </svg>
-              <span data-i18n="downloadPng">تحميل PNG عالي الجودة</span>
-            </button>
-
-            <button type="button" class="btn btn-outline btn-lg cb-btn" id="printBtn" data-umami-event="Chapter_Breaks_Print">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 9V2h12v7" />
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                <rect x="6" y="14" width="12" height="8" />
-              </svg>
-              <span data-i18n="downloadPdf">تحميل PDF</span>
-            </button>
-
-            <button type="button" class="btn btn-outline btn-lg cb-btn" id="wordBtn" data-umami-event="Chapter_Breaks_Word" data-umami-event-format="docx">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <path d="M14 2v6h6" />
-                <path d="M8 13l2 6 2-4 2 4 2-6" />
-              </svg>
-              <span data-i18n="downloadWord">تحميل Word</span>
+              <span data-i18n="downloadPdf">تحميل PDF لكل الفواصل</span>
             </button>
 
             <a
@@ -277,8 +261,8 @@
           </div>
 
           <p class="cb-export-note" data-i18n="exportNote">
-            PNG بدقة 300DPI (2480×3508 بكسل)، وPDF بمقاس A4 بدون هوامش، وWord بنفس تصميم
-            القالب مع عنوان قابل للتعديل — كل شيء داخل المتصفح.
+            ملف PDF واحد بمقاس A4 (210×297 مم) ودقة 300DPI — صفحة لكل فاصل، بنفس التصميم،
+            يُنزَّل مباشرة دون نافذة طباعة.
           </p>
         </article>
 
@@ -329,7 +313,15 @@
                   <strong id="previewTemplate">—</strong>
                   <span id="previewMeta">—</span>
                 </div>
-                <button type="button" class="cb-text-btn" id="previewTopBtn" data-i18n="editBtn">تعديل البيانات</button>
+                <div class="cb-page-nav" id="previewNav" hidden>
+                  <button type="button" class="cb-page-btn" id="prevPage" aria-label="الصفحة السابقة">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                  </button>
+                  <span class="cb-page-counter" id="pageCounter">١ / ١</span>
+                  <button type="button" class="cb-page-btn" id="nextPage" aria-label="الصفحة التالية">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                  </button>
+                </div>
               </footer>
             </div>
 
@@ -353,25 +345,25 @@
       <div class="container">
         <div class="cb-how-head">
           <span class="cb-kicker" data-i18n="howKicker">كيف تعمل؟</span>
-          <h2 data-i18n="howTitle">ثلاث خطوات وتحمّل الفاصل</h2>
+          <h2 data-i18n="howTitle">ثلاث خطوات وملف PDF واحد</h2>
           <p data-i18n="howLead">لا تسجيل ولا رفع ملفات؛ التصميم والتصدير يتمان داخل متصفحك.</p>
         </div>
 
         <div class="cb-how-grid">
           <article class="cb-how-card">
             <span class="cb-how-num">1</span>
-            <h3 data-i18n="how1Title">اكتب عنوان الفصل</h3>
-            <p data-i18n="how1Text">عنوان واحد فقط — بدون عنوان رئيسي أو فرعي منفصل.</p>
+            <h3 data-i18n="how1Title">اكتب كل العناوين مرة واحدة</h3>
+            <p data-i18n="how1Text">فاصل لكل فقرة، وسطر فارغ بين الفواصل. Enter ينزل سطرًا داخل نفس العنوان.</p>
           </article>
           <article class="cb-how-card">
             <span class="cb-how-num">2</span>
             <h3 data-i18n="how2Title">اختر تصميم الفاصل</h3>
-            <p data-i18n="how2Text">تصفّح 14 تصميمًا؛ كل تصميم يحتفظ بلونه واتجاهه الأصلي.</p>
+            <p data-i18n="how2Text">تصفّح 14 تصميمًا؛ كل تصميم يحتفظ بلونه واتجاهه الأصلي ويُطبَّق على كل الصفحات.</p>
           </article>
           <article class="cb-how-card">
             <span class="cb-how-num">3</span>
-            <h3 data-i18n="how3Title">نزّل PNG أو PDF أو Word</h3>
-            <p data-i18n="how3Text">Word يفتح بنفس التصميم ويظل العنوان قابلًا للتعديل.</p>
+            <h3 data-i18n="how3Title">نزّل ملف PDF واحدًا</h3>
+            <p data-i18n="how3Text">صفحة A4 لكل عنوان، بنفس التصميم، تُنزَّل مباشرة دون نافذة طباعة.</p>
           </article>
         </div>
       </div>
@@ -391,11 +383,11 @@
             </svg>
           </span>
           <div>
-            <h2 data-i18n="noteTitle">قبل الطباعة أو التسليم</h2>
+            <h2 data-i18n="noteTitle">قبل التسليم</h2>
             <p data-i18n="noteText">
-              زر PDF يفتح نافذة الطباعة بهوامش صفر — اختر «Save as PDF» وفعّل «Background graphics»
-              واضبط الهوامش على «None». ملف Word يُنزَّل بنفس تصميم القالب ويظل العنوان نصًا قابلًا
-              للتعديل، وصورة PNG جاهزة بدقة الطباعة. تأكد فقط من مقاس A4 داخل الرسالة النهائية.
+              ملف PDF يُنشأ داخل متصفحك بمقاس A4 ودقة 300DPI، صفحة لكل فاصل. راجع عدد
+              الصفحات في المعاينة وتأكد من ترتيب العناوين قبل التنزيل؛ الملف النهائي جاهز
+              للطباعة أو الإدراج في الرسالة.
             </p>
           </div>
         </div>
@@ -459,10 +451,5 @@
   </footer>
 
   <div class="cb-toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- منطقة الطباعة: تظهر فقط عند الطباعة -->
-  <div class="cb-print-area" id="printArea" aria-hidden="true">
-    <img id="printImage" alt="" />
-  </div>
 </body>
 </html>

@@ -387,6 +387,16 @@ body.cb-page {
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
 }
 
+.cb-textarea {
+  min-height: 138px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.cb-textarea::placeholder {
+  white-space: pre-line;
+}
+
 .cb-filter:focus-visible,
 .cb-tpl:focus-visible,
 .cb-text-btn:focus-visible {
@@ -452,6 +462,11 @@ body.cb-page {
 .cb-btn {
   white-space: normal;
   text-align: center;
+}
+
+.cb-btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
 }
 
 .cb-request {
@@ -708,6 +723,53 @@ body.cb-page {
   line-height: 1.5;
 }
 
+.cb-page-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cb-page-nav[hidden] {
+  display: none;
+}
+
+.cb-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  background-color: var(--slate-50);
+  color: var(--navy-900);
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition),
+    color var(--transition);
+}
+
+.cb-page-btn:hover:not(:disabled) {
+  border-color: var(--blue-500);
+  background-color: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.cb-page-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cb-page-counter {
+  min-width: 56px;
+  text-align: center;
+  color: var(--slate-600);
+  font-size: 0.74rem;
+  font-weight: 800;
+  direction: ltr;
+}
+
 .cb-preview-note {
   display: flex;
   align-items: flex-start;
@@ -919,52 +981,6 @@ body.cb-page {
 }
 
 /* ==========================================================================
-   منطقة الطباعة (A4 بدون هوامش)
-   ========================================================================== */
-.cb-print-area {
-  display: none;
-}
-
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 0;
-  }
-
-  html,
-  body {
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-  }
-
-  body.cb-page > *:not(.cb-print-area) {
-    display: none !important;
-  }
-
-  .cb-print-area {
-    display: block !important;
-    width: 210mm;
-    height: 297mm;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .cb-print-area img {
-    display: block;
-    width: 210mm;
-    height: 297mm;
-    object-fit: fill;
-  }
-
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-}
-
-/* ==========================================================================
    الوضع الإنجليزي (LTR)
    ========================================================================== */
 html[lang="en"] .cb-hero h1,
@@ -1044,6 +1060,10 @@ html[lang="en"] .cb-kicker {
 
   .cb-actions .cb-btn {
     width: 100%;
+  }
+
+  .cb-preview-foot {
+    flex-wrap: wrap;
   }
 
   .cb-filter {

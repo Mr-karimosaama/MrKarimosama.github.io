@@ -2,7 +2,9 @@
    استوديو فواصل الفصول والرسائل العلمية
    --------------------------------------------------------------------------
    - 14 تصميمًا مأخوذة من ملفات Word الأصلية (خلفية مطبوعة + عنوان يُرسم حيًا).
-   - معاينة A4 حية + تصدير PNG بدقة 300DPI + طباعة A4 + Word قابل للتعديل.
+   - إدخال دفعة واحدة: كل فقرة = فاصل، والسطر الفارغ يفصل بين الفواصل.
+   - معاينة A4 حية + ملف PDF واحد (صفحة لكل فاصل) بدقة 300DPI.
+   - خط العناوين: Rockwell Condensed (مع بديل عربي Amiri عند غياب الحروف اللاتينية).
    - إضافة/تعديل تصميم = عنصر واحد داخل مصفوفة DESIGNS.
    - كل شيء يعمل داخل المتصفح؛ لا سيرفر ولا رفع لأي بيانات.
    ========================================================================== */
@@ -32,16 +34,15 @@
 
   var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
-  /* الخطوط: خطوط النظام أولًا مع بدائل جوجل المجانية */
+  /* خط واحد للعناوين: Rockwell Condensed. لا تُضاف بدائل لاتينية أخرى،
+     أما الحروف العربية فتستخدم Amiri تلقائيًا لأن Rockwell لا يدعمها. */
+  var ROCKWELL = '"Rockwell Condensed", "Rockwell", serif';
+  var ROCKWELL_AR = '"Rockwell Condensed", "Amiri", "Traditional Arabic", serif';
   var FONT = {
-    latinSlab:
-      '"Rockwell Condensed", "Rockwell", "Roboto Slab", Georgia, "Times New Roman", serif',
-    latinScript:
-      '"Monotype Corsiva", "Segoe Script", "Brush Script MT", "Great Vibes", cursive',
-    arabic:
-      '"Microsoft Uighur", "Amiri", "Traditional Arabic", "Segoe UI", serif',
-    arabicAlt:
-      '"AGA Aladdin Regular", "Microsoft Uighur", "Amiri", "Traditional Arabic", serif'
+    latinSlab: ROCKWELL,
+    latinScript: ROCKWELL,
+    arabic: ROCKWELL_AR,
+    arabicAlt: ROCKWELL_AR
   };
 
   /* ========================================================================
@@ -79,35 +80,37 @@
      ======================================================================== */
   var I18N = {
     ar: {
-      pageTitle: "استوديو فواصل الفصول والرسائل العلمية | Mr/ Karim Osama",
+      pageTitle: "استوديو فواصل الرسالة والرسائل العلمية | Mr/ Karim Osama",
       backHome: "العودة للموقع",
       waShort: "واتساب",
-      heroBadge: "14 تصميمًا حصريًا • PNG وPDF وWord",
-      heroTitle1: "استوديو فواصل الفصول",
+      heroBadge: "14 تصميمًا حصريًا • ملف PDF واحد لكل الفواصل",
+      heroTitle1: "استوديو فواصل الرسالة",
       heroTitle2: "والرسائل العلمية",
-      heroLead: "اكتب عنوان الفصل، اختر واحدًا من 14 تصميمًا أصليًا، وشاهد معاينة A4 حية، ثم نزّل PNG عالي الجودة أو PDF جاهزًا للطباعة أو ملف Word يحتفظ بنفس التصميم — كل شيء داخل متصفحك.",
+      heroLead: "اكتب عناوين فصولك كلها مرة واحدة، اختر واحدًا من 14 تصميمًا أصليًا، وشاهد معاينة A4 حية، ثم نزّل ملف PDF واحدًا بمقاس الطباعة — كل شيء داخل متصفحك.",
       heroPoint1: "14 تصميم فاصل مأخوذة من تصميمات Word الأصلية",
-      heroPoint2: "معاينة A4 فورية وضبط تلقائي لاتجاه العنوان",
-      heroPoint3: "PNG بدقة الطباعة + PDF جاهز + Word قابل للتعديل",
+      heroPoint2: "اكتب كل العناوين دفعة واحدة مع معاينة A4 فورية",
+      heroPoint3: "ملف PDF واحد: صفحة لكل فاصل بنفس التصميم",
       heroStatsTitle: "الأداة في أرقام",
       statTemplates: "تصميم فاصل",
-      statFormats: "صيغ تصدير",
+      statFormats: "صيغة تصدير",
       statDpi: "DPI للتصدير",
       heroCardNote: "لا تسجيل، ولا رفع، ولا يُرسل تصميمك لأي سيرفر.",
       toolKicker: "استوديو مستقل",
-      toolTitle: "صمّم فاصل فصلك في دقيقة",
-      toolSubtitle: "اكتب عنوان الفصل واختر التصميم — المعاينة تتحدث فورًا.",
-      titleLabel: "عنوان الفصل",
-      titlePlaceholder: "المقدمة",
+      toolTitle: "اكتب كل فواصلك مرة واحدة",
+      toolSubtitle: "اكتب عناوين الفصول، افصل بينها بسطر فارغ، واختر التصميم — ثم نزّل ملف PDF واحدًا.",
+      titleLabel: "عناوين الفواصل",
+      titlePlaceholder: "المقدمة\n\nالفصل الأول: الإطار النظري\n\nالفصل الثاني:\nمنهجية البحث",
       sampleTitle: "الفصل الأول",
-      autoHint: "ألوان التصميم واتجاهه جزء ثابت من كل قالب. اتجاه العنوان يُضبط تلقائيًا حسب لغته (عربي RTL أو إنجليزي LTR).",
+      autoHint: "اكتب كل فاصل في فقرة، وافصل بين الفواصل بسطر فارغ. زر Enter ينزل سطرًا جديدًا داخل نفس العنوان، والعنوان الطويل يلتف تلقائيًا داخل مساحة التصميم.",
+      titlesCountOne: "فاصل واحد",
+      titlesCountMany: "{n} فواصل",
+      pageOf: "صفحة {i} من {n}",
+      noTitles: "لا توجد عناوين بعد",
       resetBtn: "إعادة الضبط",
       liveNote: "المعاينة تتحدث تلقائيًا",
-      downloadPng: "تحميل PNG عالي الجودة",
-      downloadPdf: "تحميل PDF",
-      downloadWord: "تحميل Word",
+      downloadPdf: "تحميل PDF لكل الفواصل",
       waRequest: "اطلب هذا التصميم عبر واتساب",
-      exportNote: "PNG بدقة 300DPI (2480×3508 بكسل)، وPDF بمقاس A4 بدون هوامش، وWord بنفس تصميم القالب مع عنوان قابل للتعديل — كل شيء داخل المتصفح.",
+      exportNote: "ملف PDF واحد بمقاس A4 (210×297 مم) ودقة 300DPI — صفحة لكل فاصل، بنفس التصميم، يُنزَّل مباشرة دون نافذة طباعة.",
       galleryKicker: "مكتبة القوالب",
       galleryTitle: "اختر تصميم الفاصل",
       countTemplates: "{n} تصميمًا",
@@ -117,20 +120,19 @@
       catMinimal: "بسيط جدًا",
       catSpecial: "مميز",
       previewKicker: "معاينة حية",
-      previewTitle: "معاينة A4",
-      editBtn: "تعديل العنوان",
-      previewNote: "المعاينة مصغّرة للعرض فقط؛ الملف المصدَّر بدقة الطباعة.",
+      previewTitle: "معاينة الصفحة",
+      previewNote: "المعاينة تعرض صفحة واحدة في كل مرة؛ ملف PDF يشمل كل الصفحات بدقة الطباعة.",
       howKicker: "كيف تعمل؟",
-      howTitle: "ثلاث خطوات وتحمّل الفاصل",
+      howTitle: "ثلاث خطوات وملف PDF واحد",
       howLead: "لا تسجيل ولا رفع ملفات؛ التصميم والتصدير يتمان داخل متصفحك.",
-      how1Title: "اكتب عنوان الفصل",
-      how1Text: "عنوان واحد فقط — بدون عنوان رئيسي أو فرعي منفصل.",
+      how1Title: "اكتب كل العناوين مرة واحدة",
+      how1Text: "فاصل لكل فقرة، وسطر فارغ بين الفواصل. Enter ينزل سطرًا داخل نفس العنوان.",
       how2Title: "اختر تصميم الفاصل",
-      how2Text: "تصفّح 14 تصميمًا؛ كل تصميم يحتفظ بلونه واتجاهه الأصلي.",
-      how3Title: "نزّل PNG أو PDF أو Word",
-      how3Text: "Word يفتح بنفس التصميم ويظل العنوان قابلًا للتعديل.",
-      noteTitle: "قبل الطباعة أو التسليم",
-      noteText: "زر PDF يفتح نافذة الطباعة بهوامش صفر — اختر «Save as PDF» وفعّل «Background graphics» واضبط الهوامش على «None». ملف Word يُنزَّل بنفس تصميم القالب ويظل العنوان نصًا قابلًا للتعديل، وصورة PNG جاهزة بدقة الطباعة. تأكد فقط من مقاس A4 داخل الرسالة النهائية.",
+      how2Text: "تصفّح 14 تصميمًا؛ كل تصميم يحتفظ بلونه واتجاهه الأصلي ويُطبَّق على كل الصفحات.",
+      how3Title: "نزّل ملف PDF واحدًا",
+      how3Text: "صفحة A4 لكل عنوان، بنفس التصميم، تُنزَّل مباشرة دون نافذة طباعة.",
+      noteTitle: "قبل التسليم",
+      noteText: "ملف PDF يُنشأ داخل متصفحك بمقاس A4 ودقة 300DPI، صفحة لكل فاصل. راجع عدد الصفحات في المعاينة وتأكد من ترتيب العناوين قبل التنزيل؛ الملف النهائي جاهز للطباعة أو الإدراج في الرسالة.",
       footerAbout: "أدوات مجانية تعمل داخل المتصفح لمساعدة الباحثين على تقديم رسائل علمية أنيقة ومنظمة.",
       footerLinksTitle: "روابط سريعة",
       footerLinkHome: "الموقع الرئيسي",
@@ -141,50 +143,52 @@
       footerContactText: "محتاج تعديلًا خاصًا على الفاصل أو تنسيق الرسالة كاملة؟",
       footerWa: "تواصل عبر واتساب",
       footerRights: "جميع الحقوق محفوظة.",
-      toastPng: "تم تحميل الصورة بدقة الطباعة",
-      toastPdf: "جارٍ تجهيز نسخة الطباعة...",
-      toastWordPrep: "جارٍ تجهيز ملف Word...",
-      toastWord: "تم تحميل ملف Word بنفس التصميم",
-      toastWordFail: "تعذّر إنشاء ملف Word — جرّب متصفحًا آخر.",
-      toastFail: "تعذّر إنشاء الصورة — جرّب متصفحًا آخر.",
+      toastPdfPrep: "جارٍ تجهيز {n} صفحة PDF...",
+      toastPdfDone: "تم تحميل ملف PDF ({n} صفحة)",
+      toastEmpty: "اكتب عنوان فاصل واحد على الأقل",
+      toastPdfFail: "تعذّر إنشاء ملف PDF — جرّب متصفحًا آخر.",
+      toastLibFail: "تعذّر تحميل مولّد PDF — تحقق من اتصال الإنترنت.",
       waHeader: "مرحبًا أستاذ كريم، أرغب في طلب تصميم فاصل فصل لرسالتي العلمية:",
       waTemplate: "التصميم",
-      waTitle: "العنوان",
+      waCount: "عدد الفواصل",
+      waTitle: "أول عنوان",
       waLanguage: "لغة العنوان",
-      waFooter: "أرفقت لكم لقطة من المعاينة، وأحتاج التصدير النهائي المناسب للطباعة.",
+      waFooter: "أرفقت لكم لقطة من المعاينة، وأحتاج مراجعة الفواصل قبل الطباعة.",
       defaultTitle: "المقدمة"
     },
 
     en: {
-      pageTitle: "Chapter Breaks Studio for Academic Theses | Mr/ Karim Osama",
+      pageTitle: "Chapter Break Studio for Academic Theses | Mr/ Karim Osama",
       backHome: "Back to site",
       waShort: "WhatsApp",
-      heroBadge: "14 original designs • PNG, PDF & Word",
-      heroTitle1: "Chapter Breaks",
+      heroBadge: "14 original designs • one PDF for all breaks",
+      heroTitle1: "Chapter Break Studio",
       heroTitle2: "for Academic Theses",
-      heroLead: "Type the chapter title, choose one of 14 original designs, watch a live A4 preview, then download a high-quality PNG, a print-ready PDF, or a Word file that keeps the same design — all inside your browser.",
+      heroLead: "Type all your chapter titles at once, choose one of 14 original designs, watch a live A4 preview, then download a single print-ready PDF — all inside your browser.",
       heroPoint1: "14 break designs taken from the original Word files",
-      heroPoint2: "Instant A4 preview with automatic title direction",
-      heroPoint3: "Print-grade PNG + ready PDF + editable Word file",
+      heroPoint2: "Type every title in one batch with an instant A4 preview",
+      heroPoint3: "One PDF: a page per break in the same design",
       heroStatsTitle: "Tool at a glance",
       statTemplates: "Break designs",
-      statFormats: "Export formats",
+      statFormats: "Export format",
       statDpi: "DPI export",
       heroCardNote: "No sign-up, no uploads, nothing is sent to any server.",
       toolKicker: "Standalone studio",
-      toolTitle: "Design your chapter break in a minute",
-      toolSubtitle: "Type the chapter title, then pick a design — the preview updates instantly.",
-      titleLabel: "Chapter title",
-      titlePlaceholder: "Introduction",
+      toolTitle: "Type all your breaks at once",
+      toolSubtitle: "Write the chapter titles, separate them with a blank line, pick a design — then download one PDF.",
+      titleLabel: "Break titles",
+      titlePlaceholder: "Introduction\n\nChapter One: Theoretical Framework\n\nChapter Two:\nResearch Methodology",
       sampleTitle: "Chapter One",
-      autoHint: "Each design has fixed colours and direction. The title direction is detected automatically from its language (Arabic RTL or English LTR).",
+      autoHint: "Write each break as a paragraph and separate breaks with a blank line. Enter adds a new line inside the same title, and long titles wrap automatically inside the design area.",
+      titlesCountOne: "1 break",
+      titlesCountMany: "{n} breaks",
+      pageOf: "Page {i} of {n}",
+      noTitles: "No titles yet",
       resetBtn: "Restore defaults",
       liveNote: "Preview updates automatically",
-      downloadPng: "Download high-quality PNG",
-      downloadPdf: "Download PDF",
-      downloadWord: "Download Word",
+      downloadPdf: "Download PDF for all breaks",
       waRequest: "Request this design on WhatsApp",
-      exportNote: "PNG exports at 300DPI (2480×3508 px), PDF is borderless A4, and Word keeps the exact template design with an editable title — all inside your browser.",
+      exportNote: "One A4 PDF (210×297 mm) at 300DPI — a page per break, in the same design, downloaded directly with no print dialog.",
       galleryKicker: "Template library",
       galleryTitle: "Choose the break design",
       countTemplates: "{n} designs",
@@ -194,20 +198,19 @@
       catMinimal: "Minimalist",
       catSpecial: "Signature",
       previewKicker: "Live preview",
-      previewTitle: "A4 preview",
-      editBtn: "Edit title",
-      previewNote: "The on-screen preview is scaled down; the exported file is print resolution.",
+      previewTitle: "Page preview",
+      previewNote: "The preview shows one page at a time; the PDF includes every page at print resolution.",
       howKicker: "How it works",
-      howTitle: "Three steps to your chapter break",
+      howTitle: "Three steps and one PDF",
       howLead: "No sign-up and no file uploads; design and export happen in your browser.",
-      how1Title: "Type the chapter title",
-      how1Text: "One title only — no separate main title or subtitle.",
+      how1Title: "Type all the titles at once",
+      how1Text: "One break per paragraph, with a blank line between breaks. Enter adds a line inside the same title.",
       how2Title: "Pick the break design",
-      how2Text: "Browse 14 designs; each keeps its original colour and direction.",
-      how3Title: "Download PNG, PDF or Word",
-      how3Text: "Word opens with the same design and keeps the title editable.",
-      noteTitle: "Before printing or submission",
-      noteText: "The PDF button opens a zero-margin print dialog — choose “Save as PDF”, enable “Background graphics”, and set margins to “None”. The Word file downloads with the exact template design and an editable title, and the PNG is print resolution. Just confirm A4 paper size inside the final thesis file.",
+      how2Text: "Browse 14 designs; each keeps its original colour and direction and applies to every page.",
+      how3Title: "Download one PDF",
+      how3Text: "An A4 page per title, in the same design, downloaded directly with no print dialog.",
+      noteTitle: "Before submission",
+      noteText: "The PDF is generated in your browser at A4 and 300DPI, one page per break. Check the page count in the preview and confirm the title order before downloading; the final file is ready to print or insert into the thesis.",
       footerAbout: "Free browser-based tools that help researchers submit polished, well-organised theses.",
       footerLinksTitle: "Quick links",
       footerLinkHome: "Main site",
@@ -218,17 +221,17 @@
       footerContactText: "Need a custom tweak to the break or the full thesis formatting?",
       footerWa: "Chat on WhatsApp",
       footerRights: "All rights reserved.",
-      toastPng: "Image downloaded at print resolution",
-      toastPdf: "Preparing the print sheet...",
-      toastWordPrep: "Preparing the Word file...",
-      toastWord: "Word file downloaded with the same design",
-      toastWordFail: "Could not create the Word file — try another browser.",
-      toastFail: "Could not create the image — try another browser.",
+      toastPdfPrep: "Preparing {n} PDF pages...",
+      toastPdfDone: "PDF downloaded ({n} pages)",
+      toastEmpty: "Type at least one break title",
+      toastPdfFail: "Could not create the PDF — try another browser.",
+      toastLibFail: "Could not load the PDF generator — check your connection.",
       waHeader: "Hello Mr. Karim, I would like to request a chapter-break design for my thesis:",
       waTemplate: "Design",
-      waTitle: "Title",
+      waCount: "Number of breaks",
+      waTitle: "First title",
       waLanguage: "Title language",
-      waFooter: "I have attached a preview screenshot; I need the final export ready for printing.",
+      waFooter: "I have attached a preview screenshot; I need the breaks reviewed before printing.",
       defaultTitle: "Introduction"
     }
   };
@@ -340,15 +343,22 @@
   }
 
   function wrapText(ctx, text, maxW) {
-    var words = splitWords(text);
-    if (words.length < 2) return [words.join(" ")];
+    var blocks = String(text || "").split(/\n+/);
+    var result = [];
 
-    var lines = greedyWrap(ctx, words, maxW);
-    if (lines.length > 1 && lines.length <= 3) {
-      var balanced = balancedWrap(ctx, words, lines.length, maxW);
-      if (balanced) return balanced;
+    for (var b = 0; b < blocks.length; b += 1) {
+      var words = splitWords(blocks[b]);
+      if (!words.length) continue;
+
+      var lines = words.length < 2 ? [words[0]] : greedyWrap(ctx, words, maxW);
+      if (lines.length > 1 && lines.length <= 3) {
+        var balanced = balancedWrap(ctx, words, lines.length, maxW);
+        if (balanced) lines = balanced;
+      }
+      result = result.concat(lines);
     }
-    return lines;
+
+    return result.length ? result : [""];
   }
 
   function parseHex(hex) {
@@ -513,6 +523,8 @@
       : (st.family === "script" ? FONT.latinScript : FONT.latinSlab);
     var maxW = design.w || TITLE_MAX_W;
     var lineFactor = arabic ? 1.34 : st.family === "script" ? 1.14 : 1.2;
+    var manualLines = String(text || "").split(/\n+/).length;
+    var maxLines = manualLines > 1 ? 4 : 3;
 
     var base = (st.sizePt * 150) / 72;
     var size = base;
@@ -529,7 +541,7 @@
       }
       var blockHeight = lines.length * size * lineFactor;
       if (
-        (lines.length <= 3 && widest <= maxW && blockHeight <= TITLE_MAX_H) ||
+        (lines.length <= maxLines && widest <= maxW && blockHeight <= TITLE_MAX_H) ||
         size <= base * 0.46
       ) {
         break;
@@ -616,50 +628,90 @@
   /* ========================================================================
      9) حالة الواجهة والعناصر
      ======================================================================== */
+  var MAX_TITLES = 40;
+
   var state = {
     lang: "ar",
     tpl: DESIGNS[0].id,
     filter: "all",
-    title: ""
+    titles: [],
+    page: 0
   };
 
   var els = {};
   var toastTimer = 0;
   var rafId = 0;
+  var pdfBusy = false;
 
   function t(key) {
     var dict = I18N[state.lang] || I18N.ar;
     return dict[key] != null ? dict[key] : (I18N.ar[key] || key);
   }
 
+  /* كل فقرة = فاصل. السطر الفارغ يفصل بين الفواصل،
+     وأي أسطر متتالية داخل الفقرة تُحفظ كأسطر يدوية داخل نفس العنوان. */
+  function parseTitles(raw) {
+    var text = String(raw || "").replace(/\r\n?/g, "\n");
+    var blocks = text.split(/\n[ \t]*\n+/);
+    var out = [];
+
+    for (var i = 0; i < blocks.length; i += 1) {
+      var lines = blocks[i]
+        .split("\n")
+        .map(function (line) { return line.trim(); })
+        .filter(Boolean);
+      if (lines.length) out.push(lines.join("\n"));
+    }
+
+    return out.slice(0, MAX_TITLES);
+  }
+
+  function currentTitle() {
+    return state.titles[state.page] || "";
+  }
+
   function cacheEls() {
     els.langToggle = document.getElementById("langToggle");
     els.langLabel = document.getElementById("langToggleLabel");
-    els.title = document.getElementById("chapterTitle");
+    els.titles = document.getElementById("chapterTitles");
     els.resetBtn = document.getElementById("resetBtn");
-    els.pngBtn = document.getElementById("pngBtn");
-    els.printBtn = document.getElementById("printBtn");
-    els.wordBtn = document.getElementById("wordBtn");
+    els.pdfBtn = document.getElementById("pdfBtn");
     els.wa = document.getElementById("waCta");
     els.filters = document.getElementById("filterGroup");
     els.grid = document.getElementById("templateGrid");
     els.count = document.getElementById("galleryCount");
+    els.titlesCount = document.getElementById("titlesCount");
     els.preview = document.getElementById("previewCanvas");
     els.previewTemplate = document.getElementById("previewTemplate");
     els.previewMeta = document.getElementById("previewMeta");
-    els.editBtn = document.getElementById("previewTopBtn");
+    els.nav = document.getElementById("previewNav");
+    els.prevBtn = document.getElementById("prevPage");
+    els.nextBtn = document.getElementById("nextPage");
+    els.pageCounter = document.getElementById("pageCounter");
     els.form = document.getElementById("customizer");
     els.toast = document.getElementById("toast");
-    els.printArea = document.getElementById("printArea");
-    els.printImage = document.getElementById("printImage");
     els.year = document.getElementById("cbYear");
     els.statTemplates = document.getElementById("statTemplates");
     els.statFormats = document.getElementById("statFormats");
     els.statDpi = document.getElementById("statDpi");
   }
 
+  function updateTitlesCount() {
+    var n = state.titles.length;
+    els.titlesCount.textContent =
+      n === 0
+        ? t("noTitles")
+        : n === 1
+          ? t("titlesCountOne")
+          : t("titlesCountMany").replace("{n}", fmtNum(n));
+  }
+
   function captureInputs() {
-    state.title = els.title.value.trim();
+    state.titles = parseTitles(els.titles.value);
+    if (state.page >= state.titles.length) {
+      state.page = Math.max(0, state.titles.length - 1);
+    }
+    updateTitlesCount();
   }
 
   function visibleDesigns() {
@@ -679,10 +731,24 @@
   function drawPreview() {
     var design = getDesign(state.tpl);
     ensureArt(design.n);
-    paint(els.preview, design, state.title, false);
+    paint(els.preview, design, currentTitle(), false);
 
+    var total = state.titles.length;
     els.previewTemplate.textContent = design.name[state.lang] || design.name.ar;
-    els.previewMeta.textContent = t("cat" + cap(design.cat));
+    els.previewMeta.textContent =
+      t("cat" + cap(design.cat)) +
+      " • " +
+      (total
+        ? t("pageOf")
+            .replace("{i}", fmtNum(state.page + 1))
+            .replace("{n}", fmtNum(total))
+        : t("noTitles"));
+
+    els.nav.hidden = total <= 1;
+    els.pageCounter.textContent =
+      fmtNum(total ? state.page + 1 : 0) + " / " + fmtNum(total);
+    els.prevBtn.disabled = state.page <= 0;
+    els.nextBtn.disabled = total === 0 || state.page >= total - 1;
   }
 
   function schedulePreview() {
@@ -784,11 +850,11 @@
   /* ========================================================================
      11) التصدير والطباعة
      ======================================================================== */
-  function renderExportCanvas() {
+  function renderExportCanvas(design, title) {
     var canvas = document.createElement("canvas");
     canvas.width = EXPORT_W;
     canvas.height = EXPORT_H;
-    paint(canvas, getDesign(state.tpl), state.title, true);
+    paint(canvas, design, title, true);
     return canvas;
   }
 
@@ -812,64 +878,83 @@
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
   }
 
-  function canvasBlob(canvas, type) {
-    return new Promise(function (resolve, reject) {
-      if (!canvas.toBlob) {
-        reject(new Error("toBlob unavailable"));
-        return;
-      }
-      canvas.toBlob(function (blob) {
-        if (blob) resolve(blob);
-        else reject(new Error("empty blob"));
-      }, type);
+  function ensureArtAsync(n) {
+    return new Promise(function (resolve) {
+      ensureArt(n, resolve);
     });
   }
 
-  function downloadPng() {
+  function nextTick() {
+    return new Promise(function (resolve) {
+      window.setTimeout(resolve, 0);
+    });
+  }
+
+  function pdfFileName() {
+    return "chapter-breaks-" + state.tpl + "-" + state.titles.length + "-pages.pdf";
+  }
+
+  function downloadPdf() {
+    if (pdfBusy) return;
+
+    var titles = state.titles.slice();
+    if (!titles.length) {
+      showToast(t("toastEmpty"));
+      els.titles.focus();
+      return;
+    }
+
+    var JsPDF = window.jspdf && window.jspdf.jsPDF;
+    if (!JsPDF) {
+      showToast(t("toastLibFail"));
+      return;
+    }
+
     var design = getDesign(state.tpl);
-    ensureArt(design.n, function () {
-      canvasBlob(renderExportCanvas(), "image/png")
-        .then(function (blob) {
-          saveBlob(blob, fileBase() + ".png");
-          showToast(t("toastPng"));
-        })
-        .catch(function () {
-          showToast(t("toastFail"));
+    pdfBusy = true;
+    els.pdfBtn.disabled = true;
+    els.pdfBtn.setAttribute("aria-busy", "true");
+    showToast(t("toastPdfPrep").replace("{n}", fmtNum(titles.length)));
+
+    ensureArtAsync(design.n)
+      .then(function () {
+        if (artState[design.n] === 2) throw new Error("art missing");
+
+        var doc = new JsPDF({
+          orientation: "portrait",
+          unit: "mm",
+          format: "a4",
+          compress: true
         });
-    });
-  }
+        var canvas = document.createElement("canvas");
+        canvas.width = EXPORT_W;
+        canvas.height = EXPORT_H;
 
-  function printSheet() {
-    var design = getDesign(state.tpl);
-    ensureArt(design.n, function () {
-      var dataUrl;
-      try {
-        dataUrl = renderExportCanvas().toDataURL("image/png");
-      } catch (error) {
-        showToast(t("toastFail"));
-        return;
-      }
+        var chain = Promise.resolve();
+        titles.forEach(function (title, index) {
+          chain = chain.then(function () {
+            paint(canvas, design, title, true);
+            var dataUrl = canvas.toDataURL("image/jpeg", 0.94);
 
-      els.printArea.setAttribute("aria-hidden", "false");
-      showToast(t("toastPdf"));
+            if (index > 0) doc.addPage("a4", "portrait");
+            doc.addImage(dataUrl, "JPEG", 0, 0, 210, 297, undefined, "FAST");
+            return nextTick();
+          });
+        });
 
-      var triggerPrint = function () {
-        window.setTimeout(function () {
-          window.print();
-          window.setTimeout(function () {
-            els.printArea.setAttribute("aria-hidden", "true");
-          }, 400);
-        }, 80);
-      };
-
-      if (els.printImage.getAttribute("src") === dataUrl && els.printImage.complete) {
-        triggerPrint();
-        return;
-      }
-
-      els.printImage.onload = triggerPrint;
-      els.printImage.src = dataUrl;
-    });
+        return chain.then(function () {
+          doc.save(pdfFileName());
+          showToast(t("toastPdfDone").replace("{n}", fmtNum(titles.length)));
+        });
+      })
+      .catch(function () {
+        showToast(t("toastPdfFail"));
+      })
+      .then(function () {
+        pdfBusy = false;
+        els.pdfBtn.disabled = false;
+        els.pdfBtn.removeAttribute("aria-busy");
+      });
   }
 
   /* ========================================================================
@@ -1165,13 +1250,17 @@
      ======================================================================== */
   function updateWa() {
     var design = getDesign(state.tpl);
+    var first = state.titles[0] || "";
     var lines = [
       t("waHeader"),
       "",
-      "• " + t("waTemplate") + ": " + (design.name[state.lang] || design.name.ar)
+      "• " + t("waTemplate") + ": " + (design.name[state.lang] || design.name.ar),
+      "• " + t("waCount") + ": " + fmtNum(state.titles.length)
     ];
-    if (state.title) lines.push("• " + t("waTitle") + ": " + state.title);
-    lines.push("• " + t("waLanguage") + ": " + (hasArabic(state.title || t("defaultTitle")) ? "العربية RTL" : "English LTR"));
+    if (first) {
+      lines.push("• " + t("waTitle") + ": " + first.split("\n").join(" — "));
+    }
+    lines.push("• " + t("waLanguage") + ": " + (hasArabic(first || t("defaultTitle")) ? "العربية RTL" : "English LTR"));
     lines.push("");
     lines.push(t("waFooter"));
 
@@ -1208,8 +1297,8 @@
     if (lang !== "ar" && lang !== "en") return;
 
     var prevDefaults = I18N[state.lang] || I18N.ar;
-    if (els.title.value.trim() === prevDefaults.defaultTitle) {
-      els.title.value = I18N[lang].defaultTitle;
+    if (els.titles.value.trim() === prevDefaults.defaultTitle) {
+      els.titles.value = I18N[lang].defaultTitle;
     }
 
     state.lang = lang;
@@ -1220,7 +1309,7 @@
     captureInputs();
     els.year.textContent = fmtNum(new Date().getFullYear());
     els.statTemplates.textContent = fmtNum(DESIGNS.length);
-    els.statFormats.textContent = fmtNum(3);
+    els.statFormats.textContent = fmtNum(1);
     els.statDpi.textContent = fmtNum(300);
     buildGallery();
     drawPreview();
@@ -1233,7 +1322,7 @@
      15) الأحداث
      ======================================================================== */
   function bindEvents() {
-    els.title.addEventListener("input", function () {
+    els.titles.addEventListener("input", function () {
       captureInputs();
       updateWa();
       schedulePreview();
@@ -1267,7 +1356,8 @@
     });
 
     els.resetBtn.addEventListener("click", function () {
-      els.title.value = t("defaultTitle");
+      els.titles.value = t("defaultTitle");
+      state.page = 0;
       state.tpl = DESIGNS[0].id;
       state.filter = "all";
       Array.prototype.forEach.call(els.filters.querySelectorAll(".cb-filter"), function (item) {
@@ -1279,18 +1369,21 @@
       buildGallery();
       drawPreview();
       updateWa();
-      els.title.focus();
+      els.titles.focus();
     });
 
-    els.pngBtn.addEventListener("click", downloadPng);
-    els.printBtn.addEventListener("click", printSheet);
-    els.wordBtn.addEventListener("click", downloadWord);
+    els.pdfBtn.addEventListener("click", downloadPdf);
 
-    els.editBtn.addEventListener("click", function () {
-      if (els.form && els.form.scrollIntoView) {
-        els.form.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      window.setTimeout(function () { els.title.focus(); }, 320);
+    els.prevBtn.addEventListener("click", function () {
+      if (state.page <= 0) return;
+      state.page -= 1;
+      drawPreview();
+    });
+
+    els.nextBtn.addEventListener("click", function () {
+      if (state.page >= state.titles.length - 1) return;
+      state.page += 1;
+      drawPreview();
     });
   }
 
@@ -1301,11 +1394,9 @@
     cacheEls();
     if (!els.grid || !els.preview) return;
 
-    state.title = els.title.value.trim();
-
     els.year.textContent = fmtNum(new Date().getFullYear());
     els.statTemplates.textContent = fmtNum(DESIGNS.length);
-    els.statFormats.textContent = fmtNum(3);
+    els.statFormats.textContent = fmtNum(1);
     els.statDpi.textContent = fmtNum(300);
 
     bindEvents();
@@ -1320,10 +1411,10 @@
     document.documentElement.dir = saved === "ar" ? "rtl" : "ltr";
 
     if (saved === "en") {
-      els.title.value = I18N.en.defaultTitle;
-      state.title = els.title.value.trim();
+      els.titles.value = I18N.en.defaultTitle;
     }
 
+    captureInputs();
     applyTexts(saved);
     buildGallery();
     drawPreview();

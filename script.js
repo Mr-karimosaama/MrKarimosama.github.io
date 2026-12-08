@@ -202,6 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initWhatsAppLinks();
   initNavbar();
   initSmoothScroll();
+  initScrollReveal();
   initPortfolioAndLightbox();
   initBeforeAfterSlider();
   initPriceCalculator();
@@ -268,6 +269,56 @@ function initSmoothScroll() {
       }
     });
   });
+}
+
+/* ============================================================================
+   1.6 ظهور تدريجي للعناوين والكروت أثناء التمرير (IntersectionObserver)
+   ============================================================================ */
+function initScrollReveal() {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const groups = [
+    ".section-header",
+    ".service-card",
+    ".portfolio-card",
+    ".testimonial-card",
+    ".before-after-block",
+    ".calculator-shell",
+  ];
+
+  const targets = [];
+
+  groups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      if (element.classList.contains("reveal")) return;
+
+      element.classList.add("reveal");
+      element.style.setProperty(
+        "--reveal-delay",
+        `${Math.min(index, 5) * 70}ms`
+      );
+      targets.push(element);
+    });
+  });
+
+  if (!targets.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -48px 0px",
+    }
+  );
+
+  targets.forEach((element) => observer.observe(element));
 }
 
 /* ============================================================================
