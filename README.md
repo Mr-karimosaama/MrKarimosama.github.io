@@ -76,26 +76,39 @@
 ## استوديو فواصل الفصول والرسائل العلمية (`chapter-breaks.html`)
 - **الرابط**:
   `https://mr-karimosaama.github.io/MrKarimosama.github.io/chapter-breaks.html`
-- **الفكرة**: أداة مستقلة 100% داخل المتصفح لتصميم **فاصل فصل** للرسالة العلمية: تختار تصميمًا من **14 تصميمًا** مأخوذة من ملفات Word أصلية، تكتب **عنوان الفصل فقط**، وتشاهد معاينة A4 حية، ثم تنزّل PNG بدقة الطباعة أو PDF نظيفًا أو ملف Word بنفس التصميم. لا سيرفر ولا رفع ولا تسجيل.
-- **الملفات**: `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + مجلد `break-art/` (خلفيات التصميمات 2480×3508 وصور مصغّرة) + مجلد `break-templates/` (ملفات Word الأصلية بصيغة قوالب `{{TITLE}}`) + JSZip من cdnjs لقراءة/تعديل ملف Word داخل المتصفح.
+- **الفكرة**: أداة مستقلة 100% داخل المتصفح لتصميم **فواصل فصول الرسالة العلمية**: تختار تصميمًا من **14 تصميمًا** مأخوذة من ملفات Word أصلية، تكتب **كل عناوين الفصول مرة واحدة** (كل فاصل في فقرة، والفقرات مفصولة بسطر فارغ)، تشاهد معاينة A4 حية، ثم تنزّل **ملف PDF واحدًا** يحتوي صفحة A4 لكل فاصل. لا سيرفر ولا رفع ولا تسجيل.
+- **الملفات**: `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + مجلد `break-art/` (خلفيات التصميمات 2480×3508 وصور مصغّرة) + jsPDF 2.5.1 من cdnjs لتوليد PDF داخل المتصفح.
 - **الوصول إليها**: زر «صمّم فاصل فصلك مجانًا (14 تصميمًا)» داخل كارت خدمة «تنسيق الرسائل العلمية»، ورابط «استوديو فواصل الفصول العلمية» في الفوتر.
-- **المدخلات**: عنوان واحد فقط (حتى 110 أحرف) — بدون رقم فصل أو عنوان فرعي منفصل، وبدون اختيار ألوان أو اتجاه: كل تصميم يحتفظ بلونه واتجاهه الأصلي، واتجاه العنوان (عربي RTL / English LTR) يُكتشف تلقائيًا من نصه.
+- **المدخلات**: حتى **40 فاصلًا** في الدفعة الواحدة؛ كل فاصل عنوان واحد (حتى 110 أحرف للسطر)، ويُفصل بين الفواصل بسطر فارغ، و`Enter` داخل الفاصل يضيف سطرًا يدويًا (حتى 4 أسطر) داخل نفس العنوان. بدون رقم فصل أو عنوان فرعي منفصل، وبدون اختيار ألوان أو اتجاه: كل تصميم يحتفظ بلونه واتجاهه الأصلي، واتجاه العنوان (عربي RTL / English LTR) يُكتشف تلقائيًا من نصه.
 - **المعاينة**: ورقة بمقاس **A4 (210×297 مم)** بنسبة عرض صحيحة، تُركَّب عند 1240×1754 بكسل (150DPI) من خلفية التصميم + العنوان المرسوم، وتتحدث فورًا مع الكتابة أو تغيير التصميم. العنوان يُقصَّر ويُلَف **بتوازن بين الأسطر** حتى يبقى داخل المنطقة الآمنة لكل تصميم، وصور المعرض المصغّرة تعرض عنوانًا تجريبيًا («الفصل الأول» / «Chapter One») لبيان موضع العنوان.
 - **المكتبة (14 تصميمًا في 4 تصنيفات)**:
   - **رسمي وكلاسيك (7)**: زخرفة ذهبية، زخرفة كلاسيكية، ميدالية زخرفية، زخرفة برونزية، إطار ذهبي، شريط كلاسيكي، إطار زهري.
   - **مودرن وهندسي (2)**: عمود برتقالي، زخرفة زرقاء.
   - **بسيط جدًا (3)**: خطان رفيعان، خط جانبي، خط أزرق جانبي.
   - **مميز (2)**: شريط ذهبي، إكليل أخضر.
-- **الخطوط**: خطوط النظام الأصلية للتصميمات (`Rockwell Condensed` و`Monotype Corsiva` و`Microsoft Uighur`) مع بدائل مجانية من Google Fonts (`Roboto Slab` و`Great Vibes` و`Amiri`) + `Cairo` للواجهة.
-- **التصدير**:
-  - **PNG**: نسخة **2480×3508 بكسل (300DPI)** من الخلفية + العنوان، تُحمَّل باسم التصميم (ورقم الفصل إن وُجد داخل العنوان).
-  - **PDF**: يفتح طباعة A4 بهوامش **صفر** ويُخفي كل عناصر الصفحة أثناء الطباعة (اختر «Save as PDF» وفعّل «Background graphics»).
-  - **Word**: يقرأ `break-templates/break-N.docx` الأصلي عبر JSZip ويستبدل `{{TITLE}}` بالعنوان، مع ضبط اتجاه الفقرة RTL للعربية وحجم الخط ليبقى داخل التصميم — فيفتح بنفس التصميم ويظل العنوان نصًا قابلًا للتعديل. عند تعذّر تحميل JSZip يُستخدم ملف Word بديل يحتوي صورة A4 كاملة.
+- **الخطوط**: `Rockwell Condensed` لعناوين الفواصل اللاتينية (وتُستخدم `Amiri` تلقائيًا للحروف العربية)، و`Cairo` للواجهة.
+- **التصدير**: زر واحد **«تحميل PDF لكل الفواصل»** يولّد ملف PDF واحدًا بمقاس A4 (595.28×841.89pt) عبر jsPDF: صفحة A4 لكل فاصل، بخلفية التصميم والعنوان، ويُحمَّل باسم `chapter-breaks-<id>-<count>-pages.pdf`. (لا توجد أزرار PNG أو Word أو طباعة منفصلة.)
 - **واتساب**: زر «اطلب هذا التصميم عبر واتساب» يفتح `wa.me/201158430402` برسالة جاهزة تتضمن اسم التصميم والعنوان ولغته.
 - **ثنائي اللغة**: عربي RTL / English LTR مع تبديل تلقائي للنصوص والأرقام (عربية/إنجليزية) وحفظ اختيار اللغة محليًا.
-- **إضافة تصميم جديد**: أضف نسخة القالب إلى `break-templates/` وخلفيتها (2480×3508) وصورتها المصغّرة (300×424) إلى `break-art/`، ثم أضف عنصرًا واحدًا إلى مصفوفة `DESIGNS` في `chapter-breaks.js` بالشكل `{ id, n, cat, style, name: { ar, en }, w?, cx? }`؛ سيظهر تلقائيًا في المكتبة والعدّاد والتصدير. (`w` أقصى عرض آمن للعنوان، و`cx` مركزه الأفقي إذا كان تصميم الإطار غير متمركز في الصفحة.)
-- **الحدود**: المعاينة مصغّرة للعرض فقط والملف المصدَّر هو المرجع؛ دقة التصدير تعتمد على دعم المتصفح لـ Canvas؛ يُفضّل Chrome/Edge الحديث. قد تختلف خطوط العنوان قليلًا لو لم تكن خطوط التصميم الأصلية مثبتة على الجهاز.
-- **CSP الخاصة بالصفحة**: `default-src 'self'` مع `img-src 'self' data: blob:` (التصدير والطباعة وتوليد Word)، و`script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + JSZip)، و`connect-src` لـ Umami، وخطوط Google Fonts، و`object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`.
+- **إضافة تصميم جديد**: أضف خلفية التصميم (2480×3508) وصورتها المصغّرة (300×424) إلى `break-art/`، ثم أضف عنصرًا واحدًا إلى مصفوفة `DESIGNS` في `chapter-breaks.js` بالشكل `{ id, n, cat, style, name: { ar, en }, w?, cx? }`؛ سيظهر تلقائيًا في المكتبة والعدّاد والتصدير. (`w` أقصى عرض آمن للعنوان، و`cx` مركزه الأفقي إذا كان تصميم الإطار غير متمركز في الصفحة.)
+- **الحدود**: المعاينة مصغّرة للعرض فقط والملف المصدَّر هو المرجع؛ دقة التصدير تعتمد على دعم المتصفح لـ Canvas؛ يُفضّل Chrome/Edge الحديث. قد تختلف خطوط العنوان قليلًا لو لم تكن خطوط التصميم الأصلية مثبتة على الجهاز. ملف PDF الناتج صور صفحات كاملة ولا يحتوي طبقة نص قابلة للبحث.
+- **CSP الخاصة بالصفحة**: `default-src 'self'` مع `img-src 'self' data: blob:` (التصدير داخل المتصفح)، و`script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + jsPDF)، و`connect-src` لـ Umami، وخطوط Google Fonts، و`object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`.
+
+## تحويل الصور وPDF إلى Word منسّق (`image-pdf-to-word.html`)
+- **الرابط**:
+  `https://mr-karimosaama.github.io/MrKarimosama.github.io/image-pdf-to-word.html`
+- **الفكرة**: أداة مستقلة 100% داخل المتصفح تحوّل صور **JPG/PNG/WEBP** وملفات **PDF** (نصية أو ممسوحة) إلى مستند **Word (.docx)** قابل للتعديل بمقاس A4 منسّق، بدون رفع أي ملف إلى أي سيرفر.
+- **الملفات**: `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + pdf.js 3.11.174 من cdnjs + Tesseract.js 5.1.1 من jsdelivr وبينات اللغة من tessdata.projectnaptha.com.
+- **الوصول إليها**: رابط «حوّل الصور وملفات PDF إلى Word مجانًا» داخل كارت خدمة «معالجة PDF وتحويلها إلى Word»، ورابط «تحويل الصور وPDF إلى Word» في الفوتر.
+- **القراءة**: PDF النصي يُستخرج مباشرة عبر pdf.js مع تجميع الأسطر والفقرات وترتيب الأسطر العربية من اليمين لليسار؛ الصور وصفحات PDF الممسوحة تُقرأ عبر OCR. ثلاثة أوضاع: **تلقائي** (نص PDF المباشر مع OCR عند غياب النص) و**OCR دائمًا** و**نص PDF فقط**، مع اختيار لغة OCR: العربية أو الإنجليزية أو العربية + الإنجليزية.
+- **المعاينة والمراجعة**: بطاقة لكل صفحة مع مربع نص قابل للتعديل واتجاه تلقائي RTL/LTR، وعدّاد للصفحات والأحرف والجداول. أسطر الجداول تظهر مفصولة بـ`Tab`، وأي سطر يبدأ بـ`#` يُحوَّل إلى عنوان عريض في Word.
+- **الجداول**: اكتشاف تقديري للصفوف متعددة الأعمدة وتحويلها إلى جداول Word بحدود ورأس ملوّن، مع تنبيه واضح بأن استخراج الجداول من الصور والملفات الممسوحة قد يحتاج تصحيحًا يدويًا.
+- **ملف Word الناتج**: A4 (11906×16838 twip)، هوامش **2.5 سم** من كل جهة (1417 twip)، **Times New Roman** للنص اللاتيني و**Arial** للعربي، النص الأساسي **14pt**، تباعد **1.5**، مسافة 6pt قبل/بعد الفقرة، ضبط الفقرات من الجانبين، عناوين عريضة 16pt، اتجاه تلقائي لكل فقرة (عربي RTL / إنجليزي LTR)، فاصل صفحة بين الصفحات، وجداول قابلة للتعديل. يُبنى OOXML وZIP يدويًا داخل الصفحة دون أي مكتبة توليد Word.
+- **التقدم والتحذيرات**: شريط تقدم ونسبة مئوية أثناء استخراج PDF أو OCR، وتحذيرات قبل التنزيل عن دقة OCR والجداول وأي صفحات بلا نص، وتنويه أن الجودة تعتمد على وضوح المصدر ولا تغني عن المراجعة النهائية في Word.
+- **واتساب**: زر «تحتاج تنسيقًا احترافيًا؟ تواصل عبر واتساب» يفتح `wa.me/201158430402` برسالة جاهزة حسب لغة الواجهة.
+- **أحداث Umami**: `I2W_Tool_Use` (الدخول) و`I2W_Select_Files` و`I2W_Convert` و`I2W_Download` و`I2W_WhatsApp`.
+- **الحدود**: حتى 10 ملفات وحتى 25 ميجابايت للملف و80 ميجابايت إجمالًا؛ OCR للصفحات الكثيرة قد يستغرق دقائق؛ الاستخراج والجداول تقديريان، والأداة لا تغني عن مراجعة الملف داخل Microsoft Word.
+- **CSP الخاصة بالصفحة**: `default-src 'self'` مع `img-src 'self' data: blob:`، و`script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'wasm-unsafe-eval'` (Umami + pdf.js + Tesseract WASM)، و`connect-src 'self' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com` وباقي نطاقات Umami، و`worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net`، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`.
 
 ## آراء العملاء (`#testimonials`)
 - القسم جاهز في `index.html` ويظهر حالياً بدعوة **«شارك رأيك على واتساب»**.
@@ -152,7 +165,7 @@
 ### أول مرة فقط (لو الموقع مش مرفوع قبل كده)
 1. افتح [github.com](https://github.com) وسجّل الدخول.
 2. **New repository** → اكتب الاسم (مثلاً `academic-portfolio`) → اختَر **Public** → **Create repository**.
-3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` و`file-checker.html` و`file-checker.css` و`file-checker.js` و`ats-checker.html` و`ats-checker.css` و`ats-checker.js` و`chapter-breaks.html` و`chapter-breaks.css` و`chapter-breaks.js` ومجلدي `break-art` و`break-templates` ومجلد `images` كامل) → **Commit changes**.
+3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` و`file-checker.html` و`file-checker.css` و`file-checker.js` و`ats-checker.html` و`ats-checker.css` و`ats-checker.js` و`chapter-breaks.html` و`chapter-breaks.css` و`chapter-breaks.js` و`image-pdf-to-word.html` و`image-pdf-to-word.css` و`image-pdf-to-word.js` ومجلد `break-art` ومجلد `images` كامل) → **Commit changes**.
 4. من **Settings → Pages**: اختَر **Source: Deploy from a branch**، والفرع **main**، والمجلد **/ (root)** → **Save**.
 5. انتظر دقيقة، وسيظهر الرابط: `https://USERNAME.github.io/academic-portfolio/`.
 
@@ -167,15 +180,16 @@
    - `file-checker.html` + `file-checker.css` + `file-checker.js` (أداة فحص Word وPDF)
    - `ats-checker.html` + `ats-checker.css` + `ats-checker.js` (أداة فحص جاهزية السيرة ATS)
    - `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` (استوديو فواصل الفصول العلمية)
-   - `break-art/` (14 خلفية تصميم + 14 صورة مصغّرة) و`break-templates/` (14 قالب Word) — مطلوبة لتصدير الصور وWord
+   - `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` (محوّل الصور وPDF إلى Word)
+   - `break-art/` (14 خلفية تصميم + 14 صورة مصغّرة) — مطلوبة لتصدير PDF
    - وأي صور جديدة داخل `images` (مثل `images/ad-content-design.jpg`).
 3. تأكد أن أسماء الملفات مطابقة تمامًا، ثم **Commit changes**.
 4. GitHub Pages يحدّث الموقع تلقائيًا خلال دقيقة تقريبًا (اعمل Refresh مع `Ctrl + F5`).
 
-> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `break-art/` + `break-templates/` + `images/` (+ `README.md` للتوثيق).
+> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + `break-art/` + `images/` (+ `README.md` للتوثيق).
 
 ## التحليلات والأحداث (Umami)
-- **السكربت**: `https://cloud.umami.is/script.js` بمعرّف الموقع `13ddcbb4-361e-4507-b253-f2e53678ce14`، مضاف إلى **كل صفحات الموقع** (`index.html` و`cv-form.html` و`file-checker.html` و`ats-checker.html` و`chapter-breaks.html`).
+- **السكربت**: `https://cloud.umami.is/script.js` بمعرّف الموقع `13ddcbb4-361e-4507-b253-f2e53678ce14`، مضاف إلى **كل صفحات الموقع** (`index.html` و`cv-form.html` و`file-checker.html` و`ats-checker.html` و`chapter-breaks.html` و`image-pdf-to-word.html`).
 - **الخصوصية**: Umami Cloud بلا كوكيز ولا تتبع شخصي، ويُستخدم لقياس الزيارات والأحداث فقط. لا تُرسل بيانات النماذج أو نصوص السير أو الملفات إطلاقًا.
 - **CSP**: يُسمح للسكربت من `https://cloud.umami.is` وللاتصال بـ`https://gateway.umami.is` و`https://cloud.umami.is` فقط.
 - **أسماء الأحداث الرئيسية** (`data-umami-event`):
@@ -184,10 +198,13 @@
   - `Doc_Checker_Use` — الدخول إلى أداة فحص Word/PDF أو اختيار ملف/بدء الفحص.
   - `CV_Form_Use` — الدخول إلى نموذج السيرة أو إرساله.
   - `Chapter_Breaks_Use` — الدخول إلى استوديو فواصل الفصول.
-  - `Chapter_Breaks_Download` — تحميل PNG من الاستوديو.
-  - `Chapter_Breaks_Print` — فتح الطباعة/حفظ PDF من الاستوديو.
-  - `Chapter_Breaks_Word` — تحميل ملف Word من الاستوديو (`data-umami-event-format="docx"`).
+  - `Chapter_Breaks_Download` — تحميل ملف PDF لكل الفواصل (`data-umami-event-format="pdf"`).
   - `Chapter_Breaks_Template_Select` — اختيار قالب من مكتبة الفواصل.
+  - `I2W_Tool_Use` — الدخول إلى محوّل الصور وPDF إلى Word.
+  - `I2W_Select_Files` — اختيار أو إضافة ملفات في المحوّل.
+  - `I2W_Convert` — بدء استخراج النص/OCR.
+  - `I2W_Download` — تنزيل ملف Word الناتج.
+  - `I2W_WhatsApp` — فتح واتساب من صفحة المحوّل.
   - `Service_Ads_Preview` و`Service_Brochures_Preview` و`Service_Flipcharts_Preview` — فتح معاينات كروت الخدمات.
   - `Portfolio_View` — زر «تصفح أعمالي» في الهيرو.
   - `Portfolio_Filter` — أزرار تصفية معرض الأعمال (`data-umami-event-filter`: all / ppt / thesis / books / brochures / flipcharts / ats / ads).
@@ -197,11 +214,12 @@
 - **سياسة أمان المحتوى (CSP)** داخل `index.html` و`cv-form.html`: تمنع تحميل أي سكربت من خارج الموقع باستثناء سكربت Umami (`cloud.umami.is`) واتصاله (`gateway.umami.is`)، وتقفل `object`، وتسمح فقط بإطار داخلي من نفس الموقع (`frame-src 'self'`) لعرض نموذج السيرة، وتفرض HTTPS عبر `upgrade-insecure-requests`.
 - **CSP صفحة فحص الملفات** (`file-checker.html`): تسمح بالسكربتات من `cdnjs.cloudflare.com` فقط (mammoth.js وpdf.js) وبسكربت Umami، وبـ`worker-src 'self' blob: https://cdnjs.cloudflare.com` لعامل PDF، مع منع `object` و`frame` و`form-action`، ولا توجد أي اتصالات أو رفع للملفات لسيرفر.
 - **CSP أداة فحص السيرة ATS** (`ats-checker.html`): `script-src 'self'` مع سكربت Umami ومكتبتي `mammoth.js` و`pdf.js` من `https://cdnjs.cloudflare.com`، و`connect-src` لـ`https://cdnjs.cloudflare.com` و`https://gateway.umami.is` و`https://cloud.umami.is`، و`worker-src 'self' blob: https://cdnjs.cloudflare.com` لعامل pdf.js، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'`، ولا يتم إرسال ملف السيرة أو نصه إلى أي سيرفر — القراءة والتحليل داخل المتصفح فقط.
-- **CSP استوديو فواصل الفصول** (`chapter-breaks.html`): `script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + JSZip)، مع السماح بـ`data:` و`blob:` للصور فقط لأن التصدير والطباعة يتمان داخل المتصفح، و`object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`. لا يُرسل العنوان أو التصميم لأي سيرفر.
+- **CSP استوديو فواصل الفصول** (`chapter-breaks.html`): `script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + jsPDF)، مع السماح بـ`data:` و`blob:` للصور فقط لأن التصدير يتم داخل المتصفح، و`object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`. لا يُرسل العنوان أو التصميم لأي سيرفر.
+- **CSP محوّل الصور وPDF إلى Word** (`image-pdf-to-word.html`): `script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'wasm-unsafe-eval'` (Umami + pdf.js + Tesseract WASM)، و`connect-src 'self' data: blob:` مع نطاقات المكتبات وبيانات اللغة وUmami، و`worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net`، و`img-src 'self' data: blob:`، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`. لا يُرسل أي ملف أو نص مستخرج إلى أي سيرفر.
 - **Referrer Policy**: `strict-origin-when-cross-origin` لتقليل تسريب روابط الصفحة للمواقع الخارجية.
 - **حماية من Clickjacking**: كود احتياطي في `script.js` يمنع تضمين الموقع داخل إطار من نطاق خارجي (لأن GitHub Pages لا يدعم هيدر `X-Frame-Options`).
 - **الروابط الخارجية**: كل روابط واتساب والـ PDF تفتح بـ `rel="noopener noreferrer"` لمنع وصول الصفحة المفتوحة إلى `window.opener`.
-- **لا توجد سكربتات مضمّنة**: نموذج السيرة الذاتية يبني رسالة واتساب داخل المتصفح فقط؛ السكربتات الخارجية محدودة بـUmami للتحليلات وJSZip لتعديل ملف Word داخل صفحة فواصل الفصول، لذلك `form-action 'none'` فعّال في كل الصفحات.
+- **لا توجد سكربتات مضمّنة**: نموذج السيرة الذاتية يبني رسالة واتساب داخل المتصفح فقط؛ السكربتات الخارجية محدودة بـUmami للتحليلات وjsPDF لتوليد PDF داخل صفحة فواصل الفصول وpdf.js وTesseract.js داخل صفحة تحويل الصور وPDF، لذلك `form-action 'none'` فعّال في كل الصفحات.
 - **على GitHub**: فعّل **Settings → Pages → Enforce HTTPS**، وفعّل المصادقة الثنائية (2FA) على الحساب.
 - عند إضافة خدمة خارجية جديدة (تحليلات / خطوط / فيديو) يجب إضافتها إلى CSP وإلا سيمنعها المتصفح.
 - ملاحظة: GitHub Pages لا يسمح بتعيين هيدرز HTTP مثل HSTS و`X-Frame-Options` و`Permissions-Policy`؛ لو احتجتها لاحقًا استخدم Cloudflare أمام الدومين.

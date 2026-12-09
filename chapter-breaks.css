@@ -1163,22 +1163,15 @@ html[lang="en"] .cb-kicker {
 
 .cb-reveal {
   opacity: 0;
-  will-change: opacity, transform;
+  transform: translateY(18px);
 }
 
 .cb-reveal.is-visible {
   opacity: 1;
-  animation: cbFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: var(--reveal-delay, 0ms);
-}
-
-@keyframes cbFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  transform: translateY(0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: auto;
 }

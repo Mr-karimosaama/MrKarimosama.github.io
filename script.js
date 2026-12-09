@@ -319,6 +319,36 @@ function initScrollReveal() {
   );
 
   targets.forEach((element) => observer.observe(element));
+
+  // إظهار ما هو ظاهر بالفعل (فوق الطية) دون انتظار أول تقاطع،
+  // حتى لا يبقى المحتوى مخفيًا لو تأخر IntersectionObserver.
+  const revealIfInView = () => {
+    targets.forEach((element) => {
+      if (element.classList.contains("is-visible")) return;
+      const rect = element.getBoundingClientRect();
+      const viewportHeight =
+        window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top < viewportHeight - 48 && rect.bottom > 0) {
+        element.classList.add("is-visible");
+        observer.unobserve(element);
+      }
+    });
+  };
+
+  revealIfInView();
+  window.addEventListener("load", revealIfInView, { once: true });
+
+  // شبكة أمان أخيرة: لا نترك أي عنصر مخفيًا بعد فترة معقولة.
+  window.setTimeout(() => {
+    targets.forEach((element) => {
+      if (element.classList.contains("is-visible")) return;
+      const rect = element.getBoundingClientRect();
+      if (rect.top < (window.innerHeight || 0)) {
+        element.classList.add("is-visible");
+        observer.unobserve(element);
+      }
+    });
+  }, 2500);
 }
 
 /* ============================================================================

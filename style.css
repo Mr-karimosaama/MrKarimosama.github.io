@@ -2888,31 +2888,25 @@ body.cv-modal-open {
    ========================================================================== */
 .reveal {
   opacity: 0;
-  will-change: opacity, transform;
+  transform: translateY(18px);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  animation: koFadeUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: var(--reveal-delay, 0ms);
-}
-
-@keyframes koFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  transform: translateY(0);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .reveal.is-visible {
     opacity: 1;
-    animation: none;
+    transform: none;
+    transition: none;
     will-change: auto;
   }
 }

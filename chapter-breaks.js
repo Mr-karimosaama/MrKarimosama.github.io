@@ -1124,6 +1124,30 @@
     targets.forEach(function (el) {
       observer.observe(el);
     });
+
+    function revealIfInView() {
+      targets.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        var rect = el.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < vh - 40 && rect.bottom > 0) {
+          el.classList.add("is-visible");
+          observer.unobserve(el);
+        }
+      });
+    }
+
+    revealIfInView();
+    window.addEventListener("load", revealIfInView, { once: true });
+    window.setTimeout(function () {
+      targets.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        if (el.getBoundingClientRect().top < (window.innerHeight || 0)) {
+          el.classList.add("is-visible");
+          observer.unobserve(el);
+        }
+      });
+    }, 2500);
   }
 
   /* إعادة الرسم بعد تحميل الخطوط لضمان دقة التصدير */
