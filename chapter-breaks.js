@@ -1746,9 +1746,25 @@
   /* ========================================================================
      16) التشغيل
      ======================================================================== */
+  /* إذا وُصل السكربت الجديد بصفحة قديمة محفوظة في الكاش (بلا #titleList)،
+     نعيد تحميل الصفحة مرة واحدة بمعامل يكسر الكاش بدل ترك المعرض فارغًا. */
+  function recoverFromStalePage() {
+    try {
+      var url = new URL(window.location.href);
+      if (url.searchParams.has("fix")) return;
+      url.searchParams.set("fix", "1");
+      window.location.replace(url.toString());
+    } catch (e) { /* تجاهل */ }
+  }
+
   function init() {
     cacheEls();
-    if (!els.grid || !els.preview || !els.titleList) return;
+    if (!els.grid || !els.preview) return;
+
+    if (!els.titleList || !els.fontSelect || !els.wordBtn) {
+      recoverFromStalePage();
+      return;
+    }
 
     updateStats();
     bindEvents();
