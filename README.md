@@ -77,22 +77,22 @@
 - **الرابط**:
   `https://mr-karimosaama.github.io/MrKarimosama.github.io/chapter-breaks.html`
 - **الفكرة**: أداة مستقلة 100% داخل المتصفح لتصميم **فواصل فصول الرسالة العلمية**: تختار تصميمًا من **13 تصميمًا** مأخوذة من ملفات Word أصلية، تكتب كل فاصل في **خانة مستقلة تظهر التالية تلقائيًا**، تختار خط العنوان، تشاهد معاينة A4 حية تتبع الخانة التي تكتب فيها، ثم تنزّل كل الفواصل **بصيغة PDF أو Word** — صفحة A4 لكل فاصل. لا سيرفر ولا رفع ولا تسجيل.
-- **الملفات**: `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + مجلد `break-art/` (خلفيات التصميمات 2480×3508 وصور مصغّرة) + jsPDF 2.5.1 من cdnjs لتوليد PDF داخل المتصفح. تصدير Word يُبنى OOXML داخل الصفحة ويُضغط كـZIP يدويًا دون أي مكتبة إضافية.
+- **الملفات**: `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + مجلد `break-art/` (خلفيات التصميمات 2480×3508 وصور مصغّرة) + مجلد `break-templates/` (قالب Word أصلي لكل تصميم يحمل علامة `{{TITLE}}` مكان العنوان) + jsPDF 2.5.1 من cdnjs لتوليد PDF داخل المتصفح. تصدير Word يقرأ قالب التصميم الأصلي ويفك ضغطه داخل المتصفح ثم يعيد بناء الملف بمكتبة ZIP صغيرة مكتوبة داخل الصفحة، دون أي مكتبة إضافية.
 - **الوصول إليها**: رابط «فواصل الرسالة» في شريط التنقل العلوي، وزر «صمّم فاصل فصلك مجانًا (13 تصميمًا)» داخل كارت خدمة «تنسيق الرسائل العلمية»، ورابط «استوديو فواصل الفصول العلمية» في الفوتر.
-- **المدخلات**: حتى **40 فاصلًا**، كل فاصل في خانة صغيرة مستقلة. تبدأ بخانة واحدة (بعنوان «المقدمة» كافتراضي)، وبمجرد الكتابة تظهر خانة فارغة جديدة في النهاية، وهكذا حتى 40. `Enter` ينتقل إلى الخانة التالية، و`Shift+Enter` ينزل سطرًا داخل نفس العنوان (حتى 4 أسطر)، و`Backspace` في خانة فارغة يحذفها، ولكل خانة زر حذف. اتجاه العنوان (عربي RTL / English LTR) يُكتشف تلقائيًا من نصه.
+- **المدخلات**: حتى **40 فاصلًا**، كل فاصل في خانة صغيرة مستقلة. تبدأ بخانة واحدة (بعنوان «المقدمة» كافتراضي)، وبمجرد الكتابة تظهر خانة فارغة جديدة في النهاية، وهكذا حتى 40، مع زر **«إضافة فاصل جديد»**. `Enter` ينزل سطرًا جديدًا داخل نفس الفاصل، و`Shift+Enter` ينتقل إلى الفاصل التالي، و`Backspace` في خانة فارغة يحذفها، ولكل خانة زر حذف. اتجاه العنوان (عربي RTL / English LTR) يُكتشف تلقائيًا من نصه.
 - **المعاينة**: ورقة بمقاس **A4 (210×297 مم)** بنسبة عرض صحيحة، تُركَّب عند 1240×1754 بكسل (150DPI) من خلفية التصميم + العنوان المرسوم، وتتحدث فورًا مع الكتابة أو تغيير التصميم أو الخط. **المعاينة تتبع الخانة النشطة**: اكتب في الفاصل الأول فتظهر معاينته، وانتقل للثاني فتظهر معاينته تلقائيًا. العنوان يُقصَّر ويُلَف **بتوازن بين الأسطر** حتى يبقى داخل المنطقة الآمنة لكل تصميم، وصور المعرض المصغّرة تعرض عنوانًا تجريبيًا لبيان موضع العنوان.
 - **المكتبة (13 تصميمًا في 4 تصنيفات)**:
   - **رسمي وكلاسيك (7)**: زخرفة ذهبية، زخرفة كلاسيكية، ميدالية زخرفية، زخرفة برونزية، إطار ذهبي، شريط كلاسيكي، إطار زهري.
   - **مودرن وهندسي (1)**: عمود برتقالي.
   - **بسيط جدًا (3)**: خطان رفيعان، خط جانبي، خط أزرق جانبي.
   - **مميز (2)**: شريط ذهبي، إكليل أخضر.
-- **الخطوط**: قائمة **خط العناوين** تتيح اختيار `Rockwell Condensed` (الافتراضي) أو `Cairo` أو `Times New Roman` أو `Amiri`، ويُطبَّق الاختيار على المعاينة والمعرض وملفي PDF وWord. خط الواجهة يظل `Cairo`.
-- **التصدير**: زر **«تحميل PDF لكل الفواصل»** يولّد PDF واحدًا بمقاس A4 (595.28×841.89pt) عبر jsPDF، وزر **«تحميل Word لكل الفواصل»** يولّد `.docx` بمقاس A4 بصفحة كاملة عالية الدقة لكل فاصل (بخلفية التصميم والعنوان كما في المعاينة) لإدراجه في الرسالة. الأسماء: `chapter-breaks-<id>-<count>-pages.pdf` و`chapter-breaks-<id>-<count>-pages.docx`.
-- **واتساب**: زر «اطلب هذا التصميم عبر واتساب» يفتح `wa.me/201158430402` برسالة جاهزة تتضمن اسم التصميم والخط وعدد الفواصل والعنوان ولغته.
+- **الخطوط**: قائمة **خط العناوين** تتيح اختيار `Rockwell Condensed` (الافتراضي) أو `Cairo` أو `Times New Roman` أو `Amiri`، مع مفتاح **«خط عريض»** لتشغيل/إيقاف سماكة العنوان، ويُطبَّق الاختياران على المعاينة والمعرض وملفي PDF وWord. خط الواجهة يظل `Cairo`.
+- **التصدير**: زر **«تحميل PDF لكل الفواصل»** يولّد PDF واحدًا بمقاس A4 (595.28×841.89pt) عبر jsPDF (صفحة صورة عالية الدقة لكل فاصل)، وزر **«تحميل Word لكل الفواصل»** يولّد `.docx` **قابلًا للتعديل داخل Word**: يقرأ قالب التصميم الأصلي من `break-templates/`، ويضع عنوان كل فاصل مكان علامة `{{TITLE}}` بالخط والسماكة المختارين (مع دعم أكثر من سطر داخل نفس الفاصل)، ثم يكرر صفحة القالب بعدد الفواصل مع الحفاظ على الزخارف والصور والهوامش والترويسات الأصلية — فيمكنك تعديل النص أو الزخرفة أو الألوان في Word مباشرة. الأسماء: `chapter-breaks-<id>-<count>-pages.pdf` و`chapter-breaks-<id>-<count>-pages.docx`.
+- **واتساب**: زر «اطلب هذا التصميم عبر واتساب» يفتح `wa.me/201158430402` برسالة جاهزة تتضمن اسم التصميم والخط وسماكته وعدد الفواصل والعنوان ولغته.
 - **ثنائي اللغة**: عربي RTL / English LTR مع تبديل تلقائي للنصوص والأرقام (عربية/إنجليزية) وحفظ اختيار اللغة محليًا.
-- **إضافة تصميم جديد**: أضف خلفية التصميم (2480×3508) وصورتها المصغّرة (300×424) إلى `break-art/`، ثم أضف عنصرًا واحدًا إلى مصفوفة `DESIGNS` في `chapter-breaks.js` بالشكل `{ id, n, cat, style, name: { ar, en }, w?, cx? }`؛ سيظهر تلقائيًا في المكتبة والعدّاد والتصدير. (`w` أقصى عرض آمن للعنوان، و`cx` مركزه الأفقي إذا كان تصميم الإطار غير متمركز في الصفحة.)
-- **الحدود**: المعاينة مصغّرة للعرض فقط والملف المصدَّر هو المرجع؛ دقة التصدير تعتمد على دعم المتصفح لـ Canvas؛ يُفضّل Chrome/Edge الحديث. قد تختلف خطوط العنوان قليلًا لو لم تكن خطوط التصميم الأصلية مثبتة على الجهاز (Cairo وAmiri يُحمَّلان من Google Fonts). ملف PDF الناتج صور صفحات كاملة ولا يحتوي طبقة نص قابلة للبحث، وملف Word يعرض كل فاصل كصفحة صورة عالية الدقة للحفاظ على التصميم كما هو.
-- **CSP الخاصة بالصفحة**: `default-src 'self'` مع `img-src 'self' data: blob:` (التصدير داخل المتصفح)، و`script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + jsPDF)، و`connect-src` لـ Umami، وخطوط Google Fonts، و`object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`.
+- **إضافة تصميم جديد**: أضف خلفية التصميم (2480×3508) وصورتها المصغّرة (300×424) إلى `break-art/`، وأضف قالب Word الأصلي للتصميم `break-templates/break-N.docx` يحمل علامة `{{TITLE}}` مكان العنوان، ثم أضف عنصرًا واحدًا إلى مصفوفة `DESIGNS` في `chapter-breaks.js` بالشكل `{ id, n, cat, style, name: { ar, en }, w?, cx? }`؛ سيظهر تلقائيًا في المكتبة والعدّاد والتصدير. (`w` أقصى عرض آمن للعنوان، و`cx` مركزه الأفقي إذا كان تصميم الإطار غير متمركز في الصفحة.)
+- **الحدود**: المعاينة مصغّرة للعرض فقط والملف المصدَّر هو المرجع؛ دقة تصدير PDF تعتمد على دعم المتصفح لـ Canvas؛ يُفضّل Chrome/Edge الحديث. قد تختلف خطوط العنوان قليلًا لو لم تكن خطوط التصميم الأصلية مثبتة على الجهاز (Cairo وAmiri يُحمَّلان من Google Fonts). ملف PDF الناتج صور صفحات كاملة ولا يحتوي طبقة نص قابلة للبحث، أما ملف Word فصفحاته **نص وزخارف أصلية قابلة للتعديل** داخل Word (يحتاج `DecompressionStream` المتوفر في Chrome/Edge/Firefox/Safari الحديثة، ولو تعذّر تحميل القالب يرجع التنزيل تلقائيًا لصيغة الصور مع تنبيه).
+- **CSP الخاصة بالصفحة**: `default-src 'self'` مع `img-src 'self' data: blob:` (التصدير داخل المتصفح)، و`script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + jsPDF)، و`connect-src 'self'` لتحميل قوالب Word من `break-templates/` مع نطاقات Umami، وخطوط Google Fonts، و`object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`.
 
 ## تحويل الصور وPDF إلى Word منسّق (`image-pdf-to-word.html`)
 - **الرابط**:
@@ -148,7 +148,7 @@
 - **العملات المتاحة**: الجنيه المصري (ج.م) والريال السعودي (ر.س) فقط — تم **إلغاء الدولار**.
 
 ## الأعمال المعروضة حالياً (`images/`)
-- **قوالب الباوربوينت (11 عملاً)**: `kiara-presentation.jpg` + 10 عروض أكاديمية وطبية وإنسانية (`ppt-periostin-egf.jpg`، `ppt-periodontitis-mmp8.jpg`، `ppt-quercetin-gel.jpg`، `ppt-pediatric-cvc.jpg`، `ppt-andalusia-history.jpg`، `ppt-tinnitus-protocol.jpg`، `ppt-sinus-elevation.jpg`، `ppt-milk-decontamination.jpg`، `ppt-neonatology-vitd.jpg`، `ppt-chitosan-curcumin.jpg`).
+- **قوالب الباوربوينت (13 عملاً)**: `kiara-presentation.jpg` + 12 عرضًا أكاديميًا وطبيًا وإنسانيًا (`ppt-periostin-egf.jpg`، `ppt-periodontitis-mmp8.jpg`، `ppt-quercetin-gel.jpg`، `ppt-pediatric-cvc.jpg`، `ppt-andalusia-history.jpg`، `ppt-tinnitus-protocol.jpg`، `ppt-sinus-elevation.jpg`، `ppt-milk-decontamination.jpg`، `ppt-neonatology-vitd.jpg`، `ppt-chitosan-curcumin.jpg`، `ppt-pulmonary-hypertension.jpg`، `ppt-emotional-leadership.jpg`).
 - **الكتب والمذكرات (1 عمل)**: `medical-booklet.jpg` (`Stop The Stigma` — 137 صفحة) — تم نقله إلى تصنيف **«الكتب والمذكرات»**.
 - **قوالب السير الذاتية ATS & CV (3 أعمال)**: `cv-ats-finance.jpg` (صفحتان)، `cv-ats-engineering.jpg` (3 صفحات)، `cv-modern-templates.jpg` (قوالب عصرية ثنائية الأعمدة).
 - **المحتوى الإعلاني (1 عمل)**: `ad-content-design.jpg` (تصميم إعلاني — أبعاد 1237×1546). ويُعرض نموذجه عند الضغط على بطاقة خدمة «تصميم المحتوى الإعلاني» (البطاقة نفسها لا تعرض الصورة).
@@ -165,7 +165,7 @@
 ### أول مرة فقط (لو الموقع مش مرفوع قبل كده)
 1. افتح [github.com](https://github.com) وسجّل الدخول.
 2. **New repository** → اكتب الاسم (مثلاً `academic-portfolio`) → اختَر **Public** → **Create repository**.
-3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` و`file-checker.html` و`file-checker.css` و`file-checker.js` و`ats-checker.html` و`ats-checker.css` و`ats-checker.js` و`chapter-breaks.html` و`chapter-breaks.css` و`chapter-breaks.js` و`image-pdf-to-word.html` و`image-pdf-to-word.css` و`image-pdf-to-word.js` ومجلد `break-art` ومجلد `images` كامل) → **Commit changes**.
+3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` و`file-checker.html` و`file-checker.css` و`file-checker.js` و`ats-checker.html` و`ats-checker.css` و`ats-checker.js` و`chapter-breaks.html` و`chapter-breaks.css` و`chapter-breaks.js` و`image-pdf-to-word.html` و`image-pdf-to-word.css` و`image-pdf-to-word.js` ومجلد `break-art` ومجلد `break-templates` ومجلد `images` كامل) → **Commit changes**.
 4. من **Settings → Pages**: اختَر **Source: Deploy from a branch**، والفرع **main**، والمجلد **/ (root)** → **Save**.
 5. انتظر دقيقة، وسيظهر الرابط: `https://USERNAME.github.io/academic-portfolio/`.
 
@@ -182,11 +182,12 @@
    - `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` (استوديو فواصل الفصول العلمية)
    - `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` (محوّل الصور وPDF إلى Word)
    - `break-art/` (14 خلفية تصميم + 14 صورة مصغّرة) — مطلوبة لتصدير PDF
+   - `break-templates/` (قالب Word أصلي لكل تصميم) — مطلوبة لتصدير Word القابل للتعديل
    - وأي صور جديدة داخل `images` (مثل `images/ad-content-design.jpg`).
 3. تأكد أن أسماء الملفات مطابقة تمامًا، ثم **Commit changes**.
 4. GitHub Pages يحدّث الموقع تلقائيًا خلال دقيقة تقريبًا (اعمل Refresh مع `Ctrl + F5`).
 
-> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + `break-art/` + `images/` (+ `README.md` للتوثيق).
+> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + `break-art/` + `break-templates/` + `images/` (+ `README.md` للتوثيق).
 
 ## التحليلات والأحداث (Umami)
 - **السكربت**: `https://cloud.umami.is/script.js` بمعرّف الموقع `13ddcbb4-361e-4507-b253-f2e53678ce14`، مضاف إلى **كل صفحات الموقع** (`index.html` و`cv-form.html` و`file-checker.html` و`ats-checker.html` و`chapter-breaks.html` و`image-pdf-to-word.html`).

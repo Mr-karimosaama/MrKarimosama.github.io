@@ -50,7 +50,7 @@
   />
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261210" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261211" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -64,7 +64,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261210" defer></script>
+  <script src="chapter-breaks.js?v=20261211" defer></script>
 </head>
 
 <body class="cb-page">
@@ -213,6 +213,12 @@
                   role="group"
                   aria-labelledby="titlesLabel"
                 ></div>
+                <button type="button" class="cb-add-row" id="addRowBtn">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  <span data-i18n="addRowBtn">إضافة فاصل جديد</span>
+                </button>
               </div>
 
               <div class="cb-field cb-field--font">
@@ -223,12 +229,19 @@
                   <option value="times" data-i18n="fontTimes">Times New Roman</option>
                   <option value="amiri" data-i18n="fontAmiri">Amiri</option>
                 </select>
+                <label class="cb-bold-toggle" for="boldToggle">
+                  <input type="checkbox" id="boldToggle" class="cb-bold-input" checked />
+                  <span class="cb-bold-track" aria-hidden="true">
+                    <span class="cb-bold-dot"></span>
+                  </span>
+                  <span class="cb-bold-text" data-i18n="boldLabel">خط عريض</span>
+                </label>
               </div>
             </div>
 
             <p class="cb-auto-hint" data-i18n="autoHint">
               ابدأ بكتابة عنوان الفاصل الأول وستظهر خانة جديدة تلقائيًا لكل فاصل.
-              Enter ينتقل إلى الخانة التالية، وShift+Enter ينزل سطرًا داخل نفس العنوان.
+              Enter ينزل سطرًا جديدًا داخل نفس الفاصل، وShift+Enter ينتقل إلى الفاصل التالي.
             </p>
 
             <div class="cb-customizer-foot">

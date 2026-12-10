@@ -73,6 +73,15 @@
     return arabic ? opt.ar : opt.en;
   }
 
+  /* أسماء الخطوط كما تُكتب داخل ملف Word. عمود cs هو خط النصوص العربية
+     (Complex Script) لأن Word يستخدمه بدل ascii/hAnsi مع الحروف العربية. */
+  var WORD_FONTS = {
+    rockwell: { ascii: "Rockwell Condensed", cs: "Amiri" },
+    cairo: { ascii: "Cairo", cs: "Cairo" },
+    times: { ascii: "Times New Roman", cs: "Times New Roman" },
+    amiri: { ascii: "Amiri", cs: "Amiri" }
+  };
+
   /* ========================================================================
      2) أنماط العنوان لكل تصميم (مطابقة لخصائص Word الأصلية)
      ======================================================================== */
@@ -128,13 +137,15 @@
       titlePlaceholder: "المقدمة",
       nextTitlePlaceholder: "الفاصل التالي…",
       removeTitle: "حذف هذا الفاصل",
+      addRowBtn: "إضافة فاصل جديد",
       fontLabel: "خط العناوين",
       fontRockwell: "Rockwell Condensed",
       fontCairo: "Cairo",
       fontTimes: "Times New Roman",
       fontAmiri: "Amiri",
+      boldLabel: "خط عريض",
       sampleTitle: "الفصل الأول",
-      autoHint: "ابدأ بكتابة عنوان الفاصل الأول وستظهر خانة جديدة تلقائيًا لكل فاصل. Enter ينتقل إلى الخانة التالية، وShift+Enter ينزل سطرًا داخل نفس العنوان.",
+      autoHint: "ابدأ بكتابة عنوان الفاصل الأول وستظهر خانة جديدة تلقائيًا لكل فاصل. Enter ينزل سطرًا جديدًا داخل نفس الفاصل، وShift+Enter ينتقل إلى الفاصل التالي.",
       titlesCountOne: "فاصل واحد",
       titlesCountMany: "{n} فواصل",
       pageOf: "صفحة {i} من {n}",
@@ -160,9 +171,9 @@
       howTitle: "ثلاث خطوات وملف PDF أو Word",
       howLead: "لا تسجيل ولا رفع ملفات؛ التصميم والتصدير يتمان داخل متصفحك.",
       how1Title: "اكتب الفواصل خانة بخانة",
-      how1Text: "خانة لكل فاصل، وتظهر التالية تلقائيًا بمجرد الكتابة. Enter ينتقل للخانة التالية وShift+Enter لسطر جديد داخل نفس العنوان.",
+      how1Text: "خانة لكل فاصل، وتظهر التالية تلقائيًا بمجرد الكتابة. Enter لسطر جديد داخل نفس العنوان وShift+Enter للانتقال إلى الفاصل التالي.",
       how2Title: "اختر التصميم والخط",
-      how2Text: "تصفّح 13 تصميمًا، واختر خط العنوان من Rockwell أو Cairo أو Times New Roman أو Amiri. المعاينة تتبع الخانة التي تكتب فيها.",
+      how2Text: "تصفّح 13 تصميمًا، واختر خط العنوان من Rockwell أو Cairo أو Times New Roman أو Amiri، وفعّل الخط العريض أو أوقفه. المعاينة تتبع الخانة التي تكتب فيها.",
       how3Title: "نزّل PDF أو Word",
       how3Text: "صفحة A4 لكل عنوان بنفس التصميم، تُنزَّل مباشرة دون نافذة طباعة — PDF للطباعة أو Word للإدراج في الرسالة.",
       noteTitle: "قبل التسليم",
@@ -184,10 +195,14 @@
       toastEmpty: "اكتب عنوان فاصل واحد على الأقل",
       toastPdfFail: "تعذّر إنشاء ملف PDF — جرّب متصفحًا آخر.",
       toastWordFail: "تعذّر إنشاء ملف Word — جرّب متصفحًا آخر.",
+      toastWordImages: "نزل الملف كصور (تعذّر استخدام قالب التعديل) — حدّث الصفحة أو جرّب Chrome/Edge.",
       toastLibFail: "تعذّر تحميل مولّد PDF — تحقق من اتصال الإنترنت.",
       waHeader: "مرحبًا أستاذ كريم، أرغب في طلب تصميم فاصل فصل لرسالتي العلمية:",
       waTemplate: "التصميم",
       waFont: "الخط",
+      waWeight: "سماكة الخط",
+      waBold: "عريض",
+      waRegular: "عادي",
       waCount: "عدد الفواصل",
       waTitle: "أول عنوان",
       waLanguage: "لغة العنوان",
@@ -218,13 +233,15 @@
       titlePlaceholder: "Introduction",
       nextTitlePlaceholder: "Next break…",
       removeTitle: "Remove this break",
+      addRowBtn: "Add another break",
       fontLabel: "Title font",
       fontRockwell: "Rockwell Condensed",
       fontCairo: "Cairo",
       fontTimes: "Times New Roman",
       fontAmiri: "Amiri",
+      boldLabel: "Bold title",
       sampleTitle: "Chapter One",
-      autoHint: "Start typing the first break and a new field appears automatically for the next one. Enter moves to the next field, and Shift+Enter adds a new line inside the same title.",
+      autoHint: "Start typing the first break and a new field appears automatically for the next one. Enter adds a new line inside the same break, and Shift+Enter moves to the next break.",
       titlesCountOne: "1 break",
       titlesCountMany: "{n} breaks",
       pageOf: "Page {i} of {n}",
@@ -250,9 +267,9 @@
       howTitle: "Three steps and PDF or Word",
       howLead: "No sign-up and no file uploads; design and export happen in your browser.",
       how1Title: "Type the breaks field by field",
-      how1Text: "One field per break, and the next appears automatically as you type. Enter moves to the next field and Shift+Enter adds a line inside the same title.",
+      how1Text: "One field per break, and the next appears automatically as you type. Enter adds a new line inside the same title and Shift+Enter moves to the next break.",
       how2Title: "Pick the design and font",
-      how2Text: "Browse 13 designs and choose the title font: Rockwell, Cairo, Times New Roman or Amiri. The preview follows the field you are typing in.",
+      how2Text: "Browse 13 designs, choose the title font: Rockwell, Cairo, Times New Roman or Amiri, and switch the bold title on or off. The preview follows the field you are typing in.",
       how3Title: "Download PDF or Word",
       how3Text: "An A4 page per title in the same design, downloaded directly with no print dialog — PDF for printing or Word for inserting into the thesis.",
       noteTitle: "Before submission",
@@ -274,10 +291,14 @@
       toastEmpty: "Type at least one break title",
       toastPdfFail: "Could not create the PDF — try another browser.",
       toastWordFail: "Could not create the Word file — try another browser.",
+      toastWordImages: "Saved as images (the editable template was unavailable) — refresh or try Chrome/Edge.",
       toastLibFail: "Could not load the PDF generator — check your connection.",
       waHeader: "Hello Mr. Karim, I would like to request a chapter-break design for my thesis:",
       waTemplate: "Design",
       waFont: "Font",
+      waWeight: "Font weight",
+      waBold: "Bold",
+      waRegular: "Regular",
       waCount: "Number of breaks",
       waTitle: "First title",
       waLanguage: "Title language",
@@ -553,9 +574,10 @@
     var lines = text ? [text] : [""];
     var widest = 0;
     var ctx = measureContext();
+    var weight = state.bold ? 700 : 400;
 
     for (var guard = 0; guard < 90; guard += 1) {
-      ctx.font = "700 " + size + "px " + family;
+      ctx.font = weight + " " + size + "px " + family;
       lines = wrapText(ctx, text, maxW);
       widest = 0;
       for (var i = 0; i < lines.length; i += 1) {
@@ -576,7 +598,7 @@
       style: st,
       arabic: arabic,
       family: family,
-      font: "700 " + size + "px " + family,
+      font: weight + " " + size + "px " + family,
       size: size,
       lineH: size * lineFactor,
       lines: lines
@@ -657,6 +679,7 @@
     tpl: DESIGNS[0].id,
     filter: "all",
     font: "rockwell",
+    bold: true,
     titles: [],
     titleRows: [],
     page: 0,
@@ -666,6 +689,7 @@
   var els = {};
   var toastTimer = 0;
   var rafId = 0;
+  var previewTimer = 0;
   var exportBusy = false;
 
   function t(key) {
@@ -698,6 +722,8 @@
     els.langLabel = document.getElementById("langToggleLabel");
     els.titleList = document.getElementById("titleList");
     els.fontSelect = document.getElementById("fontSelect");
+    els.boldToggle = document.getElementById("boldToggle");
+    els.addRowBtn = document.getElementById("addRowBtn");
     els.resetBtn = document.getElementById("resetBtn");
     els.pdfBtn = document.getElementById("pdfBtn");
     els.wordBtn = document.getElementById("wordBtn");
@@ -778,6 +804,7 @@
         );
       }
     });
+    if (els.addRowBtn) els.addRowBtn.disabled = rows.length >= MAX_TITLES;
   }
 
   function autoGrow(input) {
@@ -866,6 +893,7 @@
     if (rows.length <= 1) return;
     var wrap = rows[index].closest(".cb-title-row");
     if (wrap) wrap.remove();
+    updateRowNumbers();
     state.activeRow = Math.max(0, Math.min(index, rowInputs().length - 1));
     ensureTail();
     syncFromRows();
@@ -896,6 +924,30 @@
     input.focus();
     var end = input.value.length;
     try { input.setSelectionRange(end, end); } catch (e) { /* تجاهل */ }
+  }
+
+  /* يضيف فاصلًا جديدًا: يستخدم الخانة الفارغة الجاهزة في النهاية أو ينشئ واحدة */
+  function addBreak() {
+    var rows = rowInputs();
+    if (!rows.length) {
+      appendRow("", true);
+      state.activeRow = 0;
+      syncFromRows();
+      schedulePreview();
+      return;
+    }
+    if (rows.length >= MAX_TITLES) return;
+
+    var last = rows[rows.length - 1];
+    if (!cleanTitle(last.value)) {
+      focusTitle(rows.length - 1);
+      return;
+    }
+
+    if (!appendRow("", true)) return;
+    state.activeRow = rowInputs().length - 1;
+    syncFromRows();
+    schedulePreview();
   }
 
   function visibleDesigns() {
@@ -936,12 +988,27 @@
   }
 
   function schedulePreview() {
-    if (rafId) return;
+    if (rafId || previewTimer) return;
     rafId = window.requestAnimationFrame(function () {
       rafId = 0;
+      if (previewTimer) {
+        window.clearTimeout(previewTimer);
+        previewTimer = 0;
+      }
       drawPreview();
       updateWa();
     });
+    /* احتياط: بعض المتصفحات تؤجل requestAnimationFrame في التبويبات غير النشطة،
+       فنرسم بعد مهلة قصيرة حتى لا تتجمد المعاينة أثناء الكتابة. */
+    previewTimer = window.setTimeout(function () {
+      previewTimer = 0;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      drawPreview();
+      updateWa();
+    }, 140);
   }
 
   /* ========================================================================
@@ -1253,6 +1320,201 @@
       .replace(/'/g, "&apos;");
   }
 
+  /* ========================================================================
+     Word قابل للتعديل: نقرأ قالب التصميم الأصلي (.docx) ونستبدل {{TITLE}}
+     بنص العنوان، ثم نكرر صفحة القالب بعدد الفواصل. لا صور مسطّحة ولا مكتبات.
+     ======================================================================== */
+  var wordTemplateCache = {};
+
+  function inflateRaw(data) {
+    if (typeof window.DecompressionStream === "undefined") {
+      return Promise.reject(new Error("inflate unsupported"));
+    }
+    var stream = new Blob([data])
+      .stream()
+      .pipeThrough(new window.DecompressionStream("deflate-raw"));
+    return new Response(stream).arrayBuffer().then(function (buffer) {
+      return new Uint8Array(buffer);
+    });
+  }
+
+  function unzipEntries(bytes) {
+    var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var eocd = -1;
+    var min = Math.max(0, bytes.length - 65557);
+    for (var i = bytes.length - 22; i >= min; i -= 1) {
+      if (view.getUint32(i, true) === 0x06054b50) {
+        eocd = i;
+        break;
+      }
+    }
+    if (eocd < 0) return Promise.reject(new Error("zip end missing"));
+
+    var total = view.getUint16(eocd + 10, true);
+    var pointer = view.getUint32(eocd + 16, true);
+    var decoder = new TextDecoder("utf-8");
+    var tasks = [];
+
+    for (var k = 0; k < total; k += 1) {
+      if (view.getUint32(pointer, true) !== 0x02014b50) {
+        return Promise.reject(new Error("zip directory broken"));
+      }
+      var flags = view.getUint16(pointer + 8, true);
+      var method = view.getUint16(pointer + 10, true);
+      var compSize = view.getUint32(pointer + 20, true);
+      var nameLen = view.getUint16(pointer + 28, true);
+      var extraLen = view.getUint16(pointer + 30, true);
+      var commentLen = view.getUint16(pointer + 32, true);
+      var localOffset = view.getUint32(pointer + 42, true);
+      var name = decoder.decode(bytes.subarray(pointer + 46, pointer + 46 + nameLen));
+
+      if (flags & 0x0001) return Promise.reject(new Error("zip encrypted"));
+
+      var localNameLen = view.getUint16(localOffset + 26, true);
+      var localExtraLen = view.getUint16(localOffset + 28, true);
+      var dataStart = localOffset + 30 + localNameLen + localExtraLen;
+      var raw = bytes.subarray(dataStart, dataStart + compSize);
+
+      if (method === 0) {
+        tasks.push({ name: name, data: raw });
+      } else if (method === 8) {
+        tasks.push(
+          (function (entryName, rawData) {
+            return inflateRaw(rawData).then(function (data) {
+              return { name: entryName, data: data };
+            });
+          })(name, raw)
+        );
+      } else {
+        return Promise.reject(new Error("zip method " + method));
+      }
+
+      pointer += 46 + nameLen + extraLen + commentLen;
+    }
+
+    return Promise.all(tasks);
+  }
+
+  function fetchWordTemplate(n) {
+    if (!wordTemplateCache[n]) {
+      wordTemplateCache[n] = window
+        .fetch("break-templates/break-" + n + ".docx?v=20261211")
+        .then(function (response) {
+          if (!response.ok) throw new Error("template " + response.status);
+          return response.arrayBuffer();
+        })
+        .then(function (buffer) {
+          return new Uint8Array(buffer);
+        })
+        .catch(function (error) {
+          /* لا نحتفظ بالفشل في الذاكرة حتى ينجح إعادة المحاولة بعد رفع الملفات */
+          delete wordTemplateCache[n];
+          throw error;
+        });
+    }
+    return wordTemplateCache[n];
+  }
+
+  function addWordPageBreak(paragraph) {
+    if (paragraph.indexOf("<w:pageBreakBefore/>") >= 0) return paragraph;
+    if (paragraph.indexOf("<w:pPr>") < 0) {
+      return paragraph.replace(/^<w:p(\s[^>]*)?>/, function (open) {
+        return open + "<w:pPr><w:pageBreakBefore/></w:pPr>";
+      });
+    }
+    if (/<w:pStyle\b/.test(paragraph)) {
+      return paragraph.replace(
+        /(<w:pStyle\b[^>]*\/>)/,
+        "$1<w:pageBreakBefore/>"
+      );
+    }
+    return paragraph.replace("<w:pPr>", "<w:pPr><w:pageBreakBefore/>");
+  }
+
+  function wordTitleParagraph(template, title, design, fKey, isFirst) {
+    var text = cleanTitle(title);
+    var lines = text ? text.split("\n") : [""];
+    var runText = lines
+      .map(xmlEscape)
+      .join('</w:t><w:br/><w:t xml:space="preserve">');
+    var paragraph = template.replace("{{TITLE}}", runText);
+    var fit = fitTitle(design, text, fKey);
+    var halfPoints = Math.max(16, Math.round((fit.size * 72 * 2) / 150));
+    var fonts = WORD_FONTS[fontKey(fKey)];
+    var arabic = hasArabic(text);
+    var csFont = arabic ? fonts.cs : fonts.ascii;
+
+    paragraph = paragraph
+      .replace(
+        /<w:rFonts\b[^>]*\/>/g,
+        '<w:rFonts w:ascii="' + fonts.ascii + '" w:eastAsia="' + fonts.ascii +
+          '" w:hAnsi="' + fonts.ascii + '" w:cs="' + csFont + '"/>'
+      )
+      .replace(/<w:sz w:val="\d+"\/>/g, '<w:sz w:val="' + halfPoints + '"/>')
+      .replace(/<w:szCs w:val="\d+"\/>/g, '<w:szCs w:val="' + halfPoints + '"/>');
+
+    /* اتجاه الفقرة RTL للعناوين العربية حتى تظهر الأقواس والترقيم في مكانها */
+    if (arabic && paragraph.indexOf("<w:bidi/>") < 0) {
+      if (/<w:widowControl\b[^>]*\/>/.test(paragraph)) {
+        paragraph = paragraph.replace(
+          /(<w:widowControl\b[^>]*\/>)/,
+          "$1<w:bidi/>"
+        );
+      } else if (paragraph.indexOf("<w:spacing") >= 0) {
+        paragraph = paragraph.replace("<w:spacing", "<w:bidi/><w:spacing");
+      } else if (paragraph.indexOf("<w:pPr>") >= 0) {
+        paragraph = paragraph.replace("<w:pPr>", "<w:pPr><w:bidi/>");
+      }
+    }
+
+    if (state.bold) {
+      var missingBold = !/<w:b\b/.test(paragraph);
+      var missingBoldCs = !/<w:bCs\b/.test(paragraph);
+      if (missingBold || missingBoldCs) {
+        paragraph = paragraph.replace(
+          /(<w:rFonts\b[^>]*\/>)/,
+          "$1" + (missingBold ? "<w:b/>" : "") + (missingBoldCs ? "<w:bCs/>" : "")
+        );
+      }
+    } else {
+      paragraph = paragraph
+        .replace(/<w:b\b[^>]*\/>/g, "")
+        .replace(/<w:bCs\b[^>]*\/>/g, "");
+    }
+
+    if (!isFirst) paragraph = addWordPageBreak(paragraph);
+    return paragraph;
+  }
+
+  function buildEditableDocumentXml(xml, titles, design, fKey) {
+    var bodyOpen = xml.indexOf("<w:body>");
+    if (bodyOpen < 0) throw new Error("body missing");
+    var bodyStart = bodyOpen + "<w:body>".length;
+    var sectStart = xml.lastIndexOf("<w:sectPr");
+    if (sectStart < bodyStart) throw new Error("sectPr missing");
+
+    var template = xml.slice(bodyStart, sectStart).trim();
+    if (template.indexOf("{{TITLE}}") < 0) throw new Error("title missing");
+
+    var body = titles
+      .map(function (title, index) {
+        return wordTitleParagraph(template, title, design, fKey, index === 0);
+      })
+      .join("");
+
+    return xml.slice(0, bodyStart) + body + xml.slice(sectStart);
+  }
+
+  function buildEditableDocx(entries, documentXml) {
+    var data = new TextEncoder().encode(documentXml);
+    var output = entries.map(function (entry) {
+      return entry.name === "word/document.xml"
+        ? { name: entry.name, data: data }
+        : entry;
+    });
+    return zipStore(output);
+  }
+
   function canvasJpegBytes(canvas, quality) {
     return new Promise(function (resolve, reject) {
       if (canvas.toBlob) {
@@ -1450,6 +1712,32 @@
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
   }
 
+  function buildImageWord(titles, design, fKey) {
+    return ensureArtAsync(design.n).then(function () {
+      if (artState[design.n] === 2) throw new Error("art missing");
+
+      var canvas = document.createElement("canvas");
+      canvas.width = EXPORT_W;
+      canvas.height = EXPORT_H;
+      var media = [];
+
+      var chain = Promise.resolve();
+      titles.forEach(function (title) {
+        chain = chain.then(function () {
+          paint(canvas, design, title, true, fKey);
+          return canvasJpegBytes(canvas, 0.9).then(function (bytes) {
+            media.push({ data: bytes, title: title });
+            return nextTick();
+          });
+        });
+      });
+
+      return chain.then(function () {
+        return buildChapterDocx(media);
+      });
+    });
+  }
+
   function downloadWord() {
     if (isBusy()) return;
 
@@ -1461,30 +1749,42 @@
     setBusy(true, els.wordBtn);
     showToast(t("toastWordPrep").replace("{n}", fmtNum(titles.length)));
 
-    ensureArtAsync(design.n)
-      .then(function () {
-        if (artState[design.n] === 2) throw new Error("art missing");
+    function done() {
+      showToast(t("toastWordDone").replace("{n}", fmtNum(titles.length)));
+    }
 
-        var canvas = document.createElement("canvas");
-        canvas.width = EXPORT_W;
-        canvas.height = EXPORT_H;
-        var media = [];
+    function doneImages() {
+      showToast(t("toastWordImages"));
+    }
 
-        var chain = Promise.resolve();
-        titles.forEach(function (title, index) {
-          chain = chain.then(function () {
-            paint(canvas, design, title, true, fKey);
-            return canvasJpegBytes(canvas, 0.9).then(function (bytes) {
-              media.push({ data: bytes, title: title });
-              return nextTick();
-            });
-          });
-        });
+    /* المسار الأساسي: قالب Word الأصلي بنص قابل للتعديل.
+       لو تعذّر تحميل القالب أو فك ضغطه نرجع لملف الصور كخطة بديلة. */
+    fetchWordTemplate(design.n)
+      .then(function (bytes) {
+        return unzipEntries(bytes);
+      })
+      .then(function (entries) {
+        var documentEntry = null;
+        for (var i = 0; i < entries.length; i += 1) {
+          if (entries[i].name === "word/document.xml") {
+            documentEntry = entries[i];
+            break;
+          }
+        }
+        if (!documentEntry) throw new Error("document missing");
 
-        return chain.then(function () {
-          var blob = buildChapterDocx(media);
+        var xml = new TextDecoder("utf-8").decode(documentEntry.data);
+        var editableXml = buildEditableDocumentXml(xml, titles, design, fKey);
+        saveBlob(buildEditableDocx(entries, editableXml), wordFileName());
+        done();
+      })
+      .catch(function (error) {
+        if (window.console && console.warn) {
+          console.warn("Word editable path failed:", error);
+        }
+        return buildImageWord(titles, design, fKey).then(function (blob) {
           saveBlob(blob, wordFileName());
-          showToast(t("toastWordDone").replace("{n}", fmtNum(titles.length)));
+          doneImages();
         });
       })
       .catch(function () {
@@ -1506,6 +1806,7 @@
       "",
       "• " + t("waTemplate") + ": " + (design.name[state.lang] || design.name.ar),
       "• " + t("waFont") + ": " + FONT_OPTIONS[fontKey(state.font)].label,
+      "• " + t("waWeight") + ": " + (state.bold ? t("waBold") : t("waRegular")),
       "• " + t("waCount") + ": " + fmtNum(state.titles.length)
     ];
     if (first) {
@@ -1612,7 +1913,7 @@
     if (index < 0) return;
     if (event.isComposing) return;
 
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (event.key === "Enter" && event.shiftKey) {
       event.preventDefault();
       var rows = rowInputs();
       if (index < rows.length - 1) {
@@ -1620,12 +1921,7 @@
         return;
       }
       if (!cleanTitle(event.target.value)) return;
-      if (rows.length < MAX_TITLES) {
-        appendRow("", true);
-        state.activeRow = rowInputs().length - 1;
-        syncFromRows();
-        schedulePreview();
-      }
+      addBreak();
       return;
     }
 
@@ -1682,6 +1978,19 @@
       schedulePreview();
     });
 
+    if (els.boldToggle) {
+      els.boldToggle.addEventListener("change", function () {
+        state.bold = !!els.boldToggle.checked;
+        redrawThumbs();
+        schedulePreview();
+        updateWa();
+      });
+    }
+
+    if (els.addRowBtn) {
+      els.addRowBtn.addEventListener("click", addBreak);
+    }
+
     els.grid.addEventListener("click", function (event) {
       var btn = event.target.closest ? event.target.closest(".cb-tpl") : null;
       if (!btn) return;
@@ -1715,7 +2024,9 @@
       state.tpl = DESIGNS[0].id;
       state.filter = "all";
       state.font = "rockwell";
+      state.bold = true;
       els.fontSelect.value = "rockwell";
+      if (els.boldToggle) els.boldToggle.checked = true;
       Array.prototype.forEach.call(els.filters.querySelectorAll(".cb-filter"), function (item) {
         var active = item.getAttribute("data-cat") === "all";
         item.classList.toggle("is-active", active);
@@ -1761,7 +2072,7 @@
     cacheEls();
     if (!els.grid || !els.preview) return;
 
-    if (!els.titleList || !els.fontSelect || !els.wordBtn) {
+    if (!els.titleList || !els.fontSelect || !els.boldToggle || !els.wordBtn) {
       recoverFromStalePage();
       return;
     }
@@ -1779,6 +2090,7 @@
     document.documentElement.dir = saved === "ar" ? "rtl" : "ltr";
 
     applyTexts(saved);
+    els.boldToggle.checked = state.bold;
     renderRows([t("defaultTitle")], 0, false);
     buildGallery();
     drawPreview();
