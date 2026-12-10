@@ -1,10 +1,10 @@
 /* ==========================================================================
    استوديو فواصل الفصول والرسائل العلمية
    --------------------------------------------------------------------------
-   - 14 تصميمًا مأخوذة من ملفات Word الأصلية (خلفية مطبوعة + عنوان يُرسم حيًا).
-   - إدخال دفعة واحدة: كل فقرة = فاصل، والسطر الفارغ يفصل بين الفواصل.
-   - معاينة A4 حية + ملف PDF واحد (صفحة لكل فاصل) بدقة 300DPI.
-   - خط العناوين: Rockwell Condensed (مع بديل عربي Amiri عند غياب الحروف اللاتينية).
+   - 13 تصميمًا مأخوذة من ملفات Word الأصلية (خلفية مطبوعة + عنوان يُرسم حيًا).
+   - إدخال خانة بخانة: كل فاصل في حقل مستقل، وتظهر خانة جديدة تلقائيًا.
+   - معاينة A4 حية تتبع الخانة التي تكتب فيها + تصدير PDF أو Word (صفحة لكل فاصل).
+   - خط العناوين قابل للاختيار: Rockwell Condensed أو Cairo أو Times New Roman أو Amiri.
    - إضافة/تعديل تصميم = عنصر واحد داخل مصفوفة DESIGNS.
    - كل شيء يعمل داخل المتصفح؛ لا سيرفر ولا رفع لأي بيانات.
    ========================================================================== */
@@ -31,29 +31,59 @@
 
   var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
-  /* خط واحد للعناوين: Rockwell Condensed. لا تُضاف بدائل لاتينية أخرى،
-     أما الحروف العربية فتستخدم Amiri تلقائيًا لأن Rockwell لا يدعمها. */
-  var ROCKWELL = '"Rockwell Condensed", serif';
-  var ROCKWELL_AR = '"Rockwell Condensed", "Amiri", "Traditional Arabic", serif';
-  var FONT = {
-    latinSlab: ROCKWELL,
-    latinScript: ROCKWELL,
-    arabic: ROCKWELL_AR,
-    arabicAlt: ROCKWELL_AR
+  /* خيارات خط العنوان. كل خيار يحدد عائلة الخط للنص اللاتيني والعربي
+     ومعامل ارتفاع السطر المناسب له. */
+  var FONT_OPTIONS = {
+    rockwell: {
+      ar: '"Rockwell Condensed", "Amiri", "Times New Roman", serif',
+      en: '"Rockwell Condensed", "Times New Roman", serif',
+      lineAr: 1.34,
+      lineEn: 1.2,
+      label: "Rockwell Condensed"
+    },
+    cairo: {
+      ar: '"Cairo", "Segoe UI", sans-serif',
+      en: '"Cairo", "Segoe UI", sans-serif',
+      lineAr: 1.5,
+      lineEn: 1.36,
+      label: "Cairo"
+    },
+    times: {
+      ar: '"Times New Roman", "Amiri", serif',
+      en: '"Times New Roman", "Georgia", serif',
+      lineAr: 1.42,
+      lineEn: 1.26,
+      label: "Times New Roman"
+    },
+    amiri: {
+      ar: '"Amiri", "Times New Roman", serif',
+      en: '"Amiri", "Times New Roman", serif',
+      lineAr: 1.55,
+      lineEn: 1.34,
+      label: "Amiri"
+    }
   };
+
+  function fontKey(value) {
+    return FONT_OPTIONS[value] ? value : "rockwell";
+  }
+
+  function fontFamily(key, arabic) {
+    var opt = FONT_OPTIONS[fontKey(key)];
+    return arabic ? opt.ar : opt.en;
+  }
 
   /* ========================================================================
      2) أنماط العنوان لكل تصميم (مطابقة لخصائص Word الأصلية)
      ======================================================================== */
   var TITLE_STYLES = {
-    metal:       { kind: "metal", family: "slab",   sizePt: 50, color: "#141414" },
-    metalScript: { kind: "metal", family: "script", sizePt: 50, color: "#141414" },
-    metalBlue:   { kind: "metal", family: "slab",   sizePt: 50, color: "#0070C0" },
-    plainRed:    { kind: "plain", family: "script", sizePt: 44, color: "#C00000" }
+    metal:       { kind: "metal", sizePt: 50, color: "#141414" },
+    metalScript: { kind: "metal", sizePt: 50, color: "#141414" },
+    plainRed:    { kind: "plain", sizePt: 44, color: "#C00000" }
   };
 
   /* ========================================================================
-     3) التصميمات الـ14
+     3) التصميمات الـ13
      ======================================================================== */
   var DESIGNS = [
     { id: "double-rule",      n: 1,  cat: "minimal", style: "metal",       name: { ar: "خطان رفيعان",        en: "Fine Double Rule" } },
@@ -68,7 +98,6 @@
     { id: "classic-band",     n: 10, cat: "classic", style: "metal",       name: { ar: "شريط كلاسيكي",       en: "Classic Band" }, w: 760, cx: 606 },
     { id: "blue-side",        n: 11, cat: "minimal", style: "metal",       name: { ar: "خط أزرق جانبي",      en: "Blue Side Line" } },
     { id: "orange-margin",    n: 12, cat: "modern",  style: "metal",       name: { ar: "عمود برتقالي",       en: "Orange Margin" } },
-    { id: "blue-flourish",    n: 13, cat: "modern",  style: "metalBlue",   name: { ar: "زخرفة زرقاء",        en: "Blue Flourish" } },
     { id: "rose-frame",       n: 14, cat: "classic", style: "plainRed",    name: { ar: "إطار زهري",          en: "Rose Frame" }, w: 680, cx: 613 }
   ];
 
@@ -80,25 +109,32 @@
       pageTitle: "استوديو فواصل الرسالة والرسائل العلمية | Mr/ Karim Osama",
       backHome: "العودة للموقع",
       waShort: "واتساب",
-      heroBadge: "14 تصميمًا حصريًا • ملف PDF واحد لكل الفواصل",
+      heroBadge: "13 تصميمًا حصريًا • تصدير PDF وWord",
       heroTitle1: "استوديو فواصل الرسالة",
       heroTitle2: "والرسائل العلمية",
-      heroLead: "اكتب عناوين فصولك كلها مرة واحدة، اختر واحدًا من 14 تصميمًا أصليًا، وشاهد معاينة A4 حية، ثم نزّل ملف PDF واحدًا بمقاس الطباعة — كل شيء داخل متصفحك.",
-      heroPoint1: "14 تصميم فاصل مأخوذة من تصميمات Word الأصلية",
-      heroPoint2: "اكتب كل العناوين دفعة واحدة مع معاينة A4 فورية",
-      heroPoint3: "ملف PDF واحد: صفحة لكل فاصل بنفس التصميم",
+      heroLead: "اكتب كل فاصل في خانته، اختر واحدًا من 13 تصميمًا أصليًا وخطًا للعنوان، وشاهد معاينة A4 حية تتبع الخانة التي تكتب فيها، ثم نزّل كل الفواصل بصيغة PDF أو Word — كل شيء داخل متصفحك.",
+      heroPoint1: "13 تصميم فاصل مأخوذة من تصميمات Word الأصلية",
+      heroPoint2: "خانة لكل فاصل: تظهر التالية تلقائيًا والمعاينة تتبع ما تكتبه",
+      heroPoint3: "تصدير PDF أو Word: صفحة A4 لكل فاصل بنفس التصميم",
       heroStatsTitle: "الأداة في أرقام",
       statTemplates: "تصميم فاصل",
-      statFormats: "صيغة تصدير",
+      statFormats: "صيغتا تصدير",
       statDpi: "DPI للتصدير",
       heroCardNote: "لا تسجيل، ولا رفع، ولا يُرسل تصميمك لأي سيرفر.",
       toolKicker: "استوديو مستقل",
-      toolTitle: "اكتب كل فواصلك مرة واحدة",
-      toolSubtitle: "اكتب عناوين الفصول، افصل بينها بسطر فارغ، واختر التصميم — ثم نزّل ملف PDF واحدًا.",
+      toolTitle: "اكتب كل فواصلك خانة بخانة",
+      toolSubtitle: "اكتب كل فاصل في خانته، وستظهر خانة جديدة تلقائيًا، واختر التصميم والخط — ثم نزّل الملف بصيغة PDF أو Word.",
       titleLabel: "عناوين الفواصل",
-      titlePlaceholder: "المقدمة\n\nالفصل الأول: الإطار النظري\n\nالفصل الثاني:\nمنهجية البحث",
+      titlePlaceholder: "المقدمة",
+      nextTitlePlaceholder: "الفاصل التالي…",
+      removeTitle: "حذف هذا الفاصل",
+      fontLabel: "خط العناوين",
+      fontRockwell: "Rockwell Condensed",
+      fontCairo: "Cairo",
+      fontTimes: "Times New Roman",
+      fontAmiri: "Amiri",
       sampleTitle: "الفصل الأول",
-      autoHint: "اكتب كل فاصل في فقرة، وافصل بين الفواصل بسطر فارغ. زر Enter ينزل سطرًا جديدًا داخل نفس العنوان، والعنوان الطويل يلتف تلقائيًا داخل مساحة التصميم.",
+      autoHint: "ابدأ بكتابة عنوان الفاصل الأول وستظهر خانة جديدة تلقائيًا لكل فاصل. Enter ينتقل إلى الخانة التالية، وShift+Enter ينزل سطرًا داخل نفس العنوان.",
       titlesCountOne: "فاصل واحد",
       titlesCountMany: "{n} فواصل",
       pageOf: "صفحة {i} من {n}",
@@ -106,8 +142,9 @@
       resetBtn: "إعادة الضبط",
       liveNote: "المعاينة تتحدث تلقائيًا",
       downloadPdf: "تحميل PDF لكل الفواصل",
+      downloadWord: "تحميل Word لكل الفواصل",
       waRequest: "اطلب هذا التصميم عبر واتساب",
-      exportNote: "ملف PDF واحد بمقاس A4 (210×297 مم) ودقة 300DPI — صفحة لكل فاصل، بنفس التصميم، يُنزَّل مباشرة دون نافذة طباعة.",
+      exportNote: "ملف واحد بمقاس A4 (210×297 مم) — صفحة لكل فاصل بنفس التصميم. اختر PDF للطباعة المباشرة، أو Word لإدراج الصفحات في رسالتك. يُنزَّل الملف فورًا دون نافذة طباعة.",
       galleryKicker: "مكتبة القوالب",
       galleryTitle: "اختر تصميم الفاصل",
       countTemplates: "{n} تصميمًا",
@@ -118,18 +155,18 @@
       catSpecial: "مميز",
       previewKicker: "معاينة حية",
       previewTitle: "معاينة الصفحة",
-      previewNote: "المعاينة تعرض صفحة واحدة في كل مرة؛ ملف PDF يشمل كل الصفحات بدقة الطباعة.",
+      previewNote: "المعاينة تعرض الفاصل الذي تكتب فيه؛ ملف PDF أو Word يشمل كل الصفحات بدقة الطباعة.",
       howKicker: "كيف تعمل؟",
-      howTitle: "ثلاث خطوات وملف PDF واحد",
+      howTitle: "ثلاث خطوات وملف PDF أو Word",
       howLead: "لا تسجيل ولا رفع ملفات؛ التصميم والتصدير يتمان داخل متصفحك.",
-      how1Title: "اكتب كل العناوين مرة واحدة",
-      how1Text: "فاصل لكل فقرة، وسطر فارغ بين الفواصل. Enter ينزل سطرًا داخل نفس العنوان.",
-      how2Title: "اختر تصميم الفاصل",
-      how2Text: "تصفّح 14 تصميمًا؛ كل تصميم يحتفظ بلونه واتجاهه الأصلي ويُطبَّق على كل الصفحات.",
-      how3Title: "نزّل ملف PDF واحدًا",
-      how3Text: "صفحة A4 لكل عنوان، بنفس التصميم، تُنزَّل مباشرة دون نافذة طباعة.",
+      how1Title: "اكتب الفواصل خانة بخانة",
+      how1Text: "خانة لكل فاصل، وتظهر التالية تلقائيًا بمجرد الكتابة. Enter ينتقل للخانة التالية وShift+Enter لسطر جديد داخل نفس العنوان.",
+      how2Title: "اختر التصميم والخط",
+      how2Text: "تصفّح 13 تصميمًا، واختر خط العنوان من Rockwell أو Cairo أو Times New Roman أو Amiri. المعاينة تتبع الخانة التي تكتب فيها.",
+      how3Title: "نزّل PDF أو Word",
+      how3Text: "صفحة A4 لكل عنوان بنفس التصميم، تُنزَّل مباشرة دون نافذة طباعة — PDF للطباعة أو Word للإدراج في الرسالة.",
       noteTitle: "قبل التسليم",
-      noteText: "ملف PDF يُنشأ داخل متصفحك بمقاس A4 ودقة 300DPI، صفحة لكل فاصل. راجع عدد الصفحات في المعاينة وتأكد من ترتيب العناوين قبل التنزيل؛ الملف النهائي جاهز للطباعة أو الإدراج في الرسالة.",
+      noteText: "الملف يُنشأ داخل متصفحك بمقاس A4، صفحة لكل فاصل. راجع عدد الصفحات في المعاينة وتأكد من ترتيب العناوين قبل التنزيل؛ PDF جاهز للطباعة وWord جاهز للإدراج في الرسالة.",
       footerAbout: "أدوات مجانية تعمل داخل المتصفح لمساعدة الباحثين على تقديم رسائل علمية أنيقة ومنظمة.",
       footerLinksTitle: "روابط سريعة",
       footerLinkHome: "الموقع الرئيسي",
@@ -142,11 +179,15 @@
       footerRights: "جميع الحقوق محفوظة.",
       toastPdfPrep: "جارٍ تجهيز {n} صفحة PDF...",
       toastPdfDone: "تم تحميل ملف PDF ({n} صفحة)",
+      toastWordPrep: "جارٍ تجهيز {n} صفحة Word...",
+      toastWordDone: "تم تحميل ملف Word ({n} صفحة)",
       toastEmpty: "اكتب عنوان فاصل واحد على الأقل",
       toastPdfFail: "تعذّر إنشاء ملف PDF — جرّب متصفحًا آخر.",
+      toastWordFail: "تعذّر إنشاء ملف Word — جرّب متصفحًا آخر.",
       toastLibFail: "تعذّر تحميل مولّد PDF — تحقق من اتصال الإنترنت.",
       waHeader: "مرحبًا أستاذ كريم، أرغب في طلب تصميم فاصل فصل لرسالتي العلمية:",
       waTemplate: "التصميم",
+      waFont: "الخط",
       waCount: "عدد الفواصل",
       waTitle: "أول عنوان",
       waLanguage: "لغة العنوان",
@@ -158,25 +199,32 @@
       pageTitle: "Chapter Break Studio for Academic Theses | Mr/ Karim Osama",
       backHome: "Back to site",
       waShort: "WhatsApp",
-      heroBadge: "14 original designs • one PDF for all breaks",
+      heroBadge: "13 original designs • PDF and Word export",
       heroTitle1: "Chapter Break Studio",
       heroTitle2: "for Academic Theses",
-      heroLead: "Type all your chapter titles at once, choose one of 14 original designs, watch a live A4 preview, then download a single print-ready PDF — all inside your browser.",
-      heroPoint1: "14 break designs taken from the original Word files",
-      heroPoint2: "Type every title in one batch with an instant A4 preview",
-      heroPoint3: "One PDF: a page per break in the same design",
+      heroLead: "Type each break in its own field, choose one of 13 original designs and a title font, watch a live A4 preview that follows what you type, then download all breaks as PDF or Word — all inside your browser.",
+      heroPoint1: "13 break designs taken from the original Word files",
+      heroPoint2: "One field per break: the next appears automatically and the preview follows it",
+      heroPoint3: "PDF or Word export: an A4 page per break in the same design",
       heroStatsTitle: "Tool at a glance",
       statTemplates: "Break designs",
-      statFormats: "Export format",
+      statFormats: "Export formats",
       statDpi: "DPI export",
       heroCardNote: "No sign-up, no uploads, nothing is sent to any server.",
       toolKicker: "Standalone studio",
-      toolTitle: "Type all your breaks at once",
-      toolSubtitle: "Write the chapter titles, separate them with a blank line, pick a design — then download one PDF.",
+      toolTitle: "Type your breaks field by field",
+      toolSubtitle: "Write each break in its own field, a new one appears automatically, pick a design and a font — then download PDF or Word.",
       titleLabel: "Break titles",
-      titlePlaceholder: "Introduction\n\nChapter One: Theoretical Framework\n\nChapter Two:\nResearch Methodology",
+      titlePlaceholder: "Introduction",
+      nextTitlePlaceholder: "Next break…",
+      removeTitle: "Remove this break",
+      fontLabel: "Title font",
+      fontRockwell: "Rockwell Condensed",
+      fontCairo: "Cairo",
+      fontTimes: "Times New Roman",
+      fontAmiri: "Amiri",
       sampleTitle: "Chapter One",
-      autoHint: "Write each break as a paragraph and separate breaks with a blank line. Enter adds a new line inside the same title, and long titles wrap automatically inside the design area.",
+      autoHint: "Start typing the first break and a new field appears automatically for the next one. Enter moves to the next field, and Shift+Enter adds a new line inside the same title.",
       titlesCountOne: "1 break",
       titlesCountMany: "{n} breaks",
       pageOf: "Page {i} of {n}",
@@ -184,8 +232,9 @@
       resetBtn: "Restore defaults",
       liveNote: "Preview updates automatically",
       downloadPdf: "Download PDF for all breaks",
+      downloadWord: "Download Word for all breaks",
       waRequest: "Request this design on WhatsApp",
-      exportNote: "One A4 PDF (210×297 mm) at 300DPI — a page per break, in the same design, downloaded directly with no print dialog.",
+      exportNote: "One A4 file (210×297 mm) — a page per break in the same design. Choose PDF for direct printing or Word to insert the pages into your thesis. The file downloads immediately with no print dialog.",
       galleryKicker: "Template library",
       galleryTitle: "Choose the break design",
       countTemplates: "{n} designs",
@@ -196,18 +245,18 @@
       catSpecial: "Signature",
       previewKicker: "Live preview",
       previewTitle: "Page preview",
-      previewNote: "The preview shows one page at a time; the PDF includes every page at print resolution.",
+      previewNote: "The preview shows the break you are typing; the PDF or Word file includes every page at print resolution.",
       howKicker: "How it works",
-      howTitle: "Three steps and one PDF",
+      howTitle: "Three steps and PDF or Word",
       howLead: "No sign-up and no file uploads; design and export happen in your browser.",
-      how1Title: "Type all the titles at once",
-      how1Text: "One break per paragraph, with a blank line between breaks. Enter adds a line inside the same title.",
-      how2Title: "Pick the break design",
-      how2Text: "Browse 14 designs; each keeps its original colour and direction and applies to every page.",
-      how3Title: "Download one PDF",
-      how3Text: "An A4 page per title, in the same design, downloaded directly with no print dialog.",
+      how1Title: "Type the breaks field by field",
+      how1Text: "One field per break, and the next appears automatically as you type. Enter moves to the next field and Shift+Enter adds a line inside the same title.",
+      how2Title: "Pick the design and font",
+      how2Text: "Browse 13 designs and choose the title font: Rockwell, Cairo, Times New Roman or Amiri. The preview follows the field you are typing in.",
+      how3Title: "Download PDF or Word",
+      how3Text: "An A4 page per title in the same design, downloaded directly with no print dialog — PDF for printing or Word for inserting into the thesis.",
       noteTitle: "Before submission",
-      noteText: "The PDF is generated in your browser at A4 and 300DPI, one page per break. Check the page count in the preview and confirm the title order before downloading; the final file is ready to print or insert into the thesis.",
+      noteText: "The file is generated in your browser at A4, one page per break. Check the page count in the preview and confirm the title order before downloading; the PDF is print-ready and the Word file is ready to insert into the thesis.",
       footerAbout: "Free browser-based tools that help researchers submit polished, well-organised theses.",
       footerLinksTitle: "Quick links",
       footerLinkHome: "Main site",
@@ -220,11 +269,15 @@
       footerRights: "All rights reserved.",
       toastPdfPrep: "Preparing {n} PDF pages...",
       toastPdfDone: "PDF downloaded ({n} pages)",
+      toastWordPrep: "Preparing {n} Word pages...",
+      toastWordDone: "Word file downloaded ({n} pages)",
       toastEmpty: "Type at least one break title",
       toastPdfFail: "Could not create the PDF — try another browser.",
+      toastWordFail: "Could not create the Word file — try another browser.",
       toastLibFail: "Could not load the PDF generator — check your connection.",
       waHeader: "Hello Mr. Karim, I would like to request a chapter-break design for my thesis:",
       waTemplate: "Design",
+      waFont: "Font",
       waCount: "Number of breaks",
       waTitle: "First title",
       waLanguage: "Title language",
@@ -483,16 +536,15 @@
   }
 
   /* يحسب حجم الخط وتقسيم الأسطر الأنسب ليبقى العنوان داخل المنطقة الآمنة */
-  function fitTitle(design, text) {
+  function fitTitle(design, text, fKey) {
     text = String(text || "").trim();
 
     var st = TITLE_STYLES[design.style] || TITLE_STYLES.metal;
     var arabic = hasArabic(text);
-    var family = arabic
-      ? (design.n === 14 ? FONT.arabicAlt : FONT.arabic)
-      : (st.family === "script" ? FONT.latinScript : FONT.latinSlab);
+    var key = fontKey(fKey);
+    var family = fontFamily(key, arabic);
     var maxW = design.w || TITLE_MAX_W;
-    var lineFactor = arabic ? 1.34 : st.family === "script" ? 1.14 : 1.2;
+    var lineFactor = arabic ? FONT_OPTIONS[key].lineAr : FONT_OPTIONS[key].lineEn;
     var manualLines = String(text || "").split(/\n+/).length;
     var maxLines = manualLines > 1 ? 4 : 3;
 
@@ -531,8 +583,8 @@
     };
   }
 
-  function paintTitle(ctx, design, text) {
-    var fit = fitTitle(design, text);
+  function paintTitle(ctx, design, text, fKey) {
+    var fit = fitTitle(design, text, fKey);
     if (!fit.text) return;
 
     var st = fit.style;
@@ -571,7 +623,7 @@
     return DESIGNS[0];
   }
 
-  function paint(canvas, design, title, hires) {
+  function paint(canvas, design, title, hires, fKey) {
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -591,7 +643,7 @@
       } catch (e) { /* صورة غير جاهزة */ }
     }
 
-    paintTitle(ctx, design, title);
+    paintTitle(ctx, design, title, fKey || state.font);
     ctx.restore();
   }
 
@@ -604,36 +656,37 @@
     lang: "ar",
     tpl: DESIGNS[0].id,
     filter: "all",
+    font: "rockwell",
     titles: [],
-    page: 0
+    titleRows: [],
+    page: 0,
+    activeRow: 0
   };
 
   var els = {};
   var toastTimer = 0;
   var rafId = 0;
-  var pdfBusy = false;
+  var exportBusy = false;
 
   function t(key) {
     var dict = I18N[state.lang] || I18N.ar;
     return dict[key] != null ? dict[key] : (I18N.ar[key] || key);
   }
 
-  /* كل فقرة = فاصل. السطر الفارغ يفصل بين الفواصل،
-     وأي أسطر متتالية داخل الفقرة تُحفظ كأسطر يدوية داخل نفس العنوان. */
-  function parseTitles(raw) {
-    var text = String(raw || "").replace(/\r\n?/g, "\n");
-    var blocks = text.split(/\n[ \t]*\n+/);
-    var out = [];
+  /* ينظّف عنوانًا واحدًا مع الحفاظ على الأسطر اليدوية داخله */
+  function cleanTitle(raw) {
+    return String(raw || "")
+      .replace(/\r\n?/g, "\n")
+      .split("\n")
+      .map(function (line) { return line.trim(); })
+      .filter(Boolean)
+      .join("\n");
+  }
 
-    for (var i = 0; i < blocks.length; i += 1) {
-      var lines = blocks[i]
-        .split("\n")
-        .map(function (line) { return line.trim(); })
-        .filter(Boolean);
-      if (lines.length) out.push(lines.join("\n"));
-    }
-
-    return out.slice(0, MAX_TITLES);
+  function rowInputs() {
+    return Array.prototype.slice.call(
+      els.titleList.querySelectorAll(".cb-title-input")
+    );
   }
 
   function currentTitle() {
@@ -643,9 +696,11 @@
   function cacheEls() {
     els.langToggle = document.getElementById("langToggle");
     els.langLabel = document.getElementById("langToggleLabel");
-    els.titles = document.getElementById("chapterTitles");
+    els.titleList = document.getElementById("titleList");
+    els.fontSelect = document.getElementById("fontSelect");
     els.resetBtn = document.getElementById("resetBtn");
     els.pdfBtn = document.getElementById("pdfBtn");
+    els.wordBtn = document.getElementById("wordBtn");
     els.wa = document.getElementById("waCta");
     els.filters = document.getElementById("filterGroup");
     els.grid = document.getElementById("templateGrid");
@@ -676,12 +731,171 @@
           : t("titlesCountMany").replace("{n}", fmtNum(n));
   }
 
-  function captureInputs() {
-    state.titles = parseTitles(els.titles.value);
+  /* يعيد بناء state.titles من الخانات، ويجعل المعاينة تتبع الخانة النشطة */
+  function syncFromRows() {
+    var values = rowInputs().map(function (input) { return input.value; });
+    var cleaned = values.map(cleanTitle);
+
+    state.titleRows = [];
+    state.titles = [];
+    cleaned.forEach(function (value, index) {
+      if (!value) return;
+      state.titleRows.push(index);
+      state.titles.push(value);
+    });
+
+    if (state.activeRow >= values.length) {
+      state.activeRow = Math.max(0, values.length - 1);
+    }
+
+    var active = Math.min(state.activeRow, Math.max(0, cleaned.length - 1));
+    var before = 0;
+    for (var i = 0; i < active; i += 1) {
+      if (cleaned[i]) before += 1;
+    }
+    state.page = cleaned[active] ? before : Math.max(0, before - 1);
     if (state.page >= state.titles.length) {
       state.page = Math.max(0, state.titles.length - 1);
     }
+
     updateTitlesCount();
+    updateRowNumbers();
+  }
+
+  function updateRowNumbers() {
+    var rows = Array.prototype.slice.call(
+      els.titleList.querySelectorAll(".cb-title-row")
+    );
+    rows.forEach(function (row, index) {
+      var num = row.querySelector(".cb-title-num");
+      var rm = row.querySelector(".cb-title-remove");
+      if (num) num.textContent = fmtNum(index + 1);
+      if (rm) {
+        rm.hidden = rows.length === 1;
+        rm.setAttribute(
+          "aria-label",
+          t("removeTitle") + " " + fmtNum(index + 1)
+        );
+      }
+    });
+  }
+
+  function autoGrow(input) {
+    input.style.height = "auto";
+    var max = 138;
+    var next = Math.min(input.scrollHeight + 2, max);
+    input.style.height = next + "px";
+    input.style.overflowY = input.scrollHeight > max ? "auto" : "hidden";
+  }
+
+  function appendRow(value, focus) {
+    var rows = rowInputs();
+    if (rows.length >= MAX_TITLES) return null;
+
+    var index = rows.length;
+    var row = document.createElement("div");
+    row.className = "cb-title-row";
+
+    var num = document.createElement("span");
+    num.className = "cb-title-num";
+    num.setAttribute("aria-hidden", "true");
+
+    var input = document.createElement("textarea");
+    input.className = "cb-input cb-title-input";
+    input.rows = 1;
+    input.maxLength = 600;
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.value = value || "";
+    input.placeholder = index === 0 ? t("titlePlaceholder") : t("nextTitlePlaceholder");
+    input.setAttribute(
+      "aria-label",
+      t("titleLabel") + " " + fmtNum(index + 1)
+    );
+
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "cb-title-remove";
+    remove.tabIndex = -1;
+    remove.innerHTML =
+      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
+    row.appendChild(num);
+    row.appendChild(input);
+    row.appendChild(remove);
+    els.titleList.appendChild(row);
+
+    autoGrow(input);
+    updateRowNumbers();
+    if (focus) {
+      input.focus();
+      var end = input.value.length;
+      try { input.setSelectionRange(end, end); } catch (e) { /* تجاهل */ }
+    }
+    return input;
+  }
+
+  /* يضمن وجود خانة فارغة واحدة في النهاية، ويحذف الفراغات الزائدة */
+  function ensureTail() {
+    var rows = rowInputs();
+
+    while (rows.length > 1) {
+      var last = rows[rows.length - 1];
+      var prev = rows[rows.length - 2];
+      if (cleanTitle(last.value) || cleanTitle(prev.value)) break;
+      if (rows.length - 1 === state.activeRow) break;
+      var wrap = last.closest(".cb-title-row");
+      if (wrap) wrap.remove();
+      rows.pop();
+      if (rows.length - 1 < state.activeRow) state.activeRow = Math.max(0, rows.length - 1);
+    }
+
+    rows = rowInputs();
+    if (!rows.length) {
+      appendRow("", true);
+      return;
+    }
+    var lastVal = cleanTitle(rows[rows.length - 1].value);
+    if (rows.length < MAX_TITLES && lastVal) {
+      appendRow("", false);
+    }
+  }
+
+  function removeRowAt(index) {
+    var rows = rowInputs();
+    if (rows.length <= 1) return;
+    var wrap = rows[index].closest(".cb-title-row");
+    if (wrap) wrap.remove();
+    state.activeRow = Math.max(0, Math.min(index, rowInputs().length - 1));
+    ensureTail();
+    syncFromRows();
+    var next = rowInputs()[state.activeRow];
+    if (next) next.focus();
+    schedulePreview();
+  }
+
+  function renderRows(values, focusIndex, shouldFocus) {
+    els.titleList.innerHTML = "";
+    values.forEach(function (value) {
+      appendRow(value, false);
+    });
+    if (!rowInputs().length) appendRow("", false);
+    ensureTail();
+    state.activeRow = Math.max(0, Math.min(focusIndex || 0, rowInputs().length - 1));
+    syncFromRows();
+    if (shouldFocus !== false) {
+      var target = rowInputs()[state.activeRow];
+      if (target) target.focus();
+    }
+  }
+
+  function focusTitle(index) {
+    var input = rowInputs()[index];
+    if (!input) return;
+    state.activeRow = index;
+    input.focus();
+    var end = input.value.length;
+    try { input.setSelectionRange(end, end); } catch (e) { /* تجاهل */ }
   }
 
   function visibleDesigns() {
@@ -737,7 +951,7 @@
   var THUMB_H = 424;
 
   /* يرسم عنوانًا تجريبيًا فوق الصورة المصغّرة ليوضّح موضع العنوان */
-  function drawThumbTitle(canvas, design) {
+  function drawThumbTitle(canvas, design, fKey) {
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -746,7 +960,7 @@
     ctx.scale(k, k);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    paintTitle(ctx, design, t("sampleTitle"));
+    paintTitle(ctx, design, t("sampleTitle"), fKey || state.font);
     ctx.restore();
   }
 
@@ -783,11 +997,11 @@
       thumb.appendChild(overlay);
 
       img.addEventListener("load", function () {
-        drawThumbTitle(overlay, design);
+        drawThumbTitle(overlay, design, state.font);
       });
       img.src = thumbSrc(design.n);
       if (img.complete && img.naturalWidth) {
-        drawThumbTitle(overlay, design);
+        drawThumbTitle(overlay, design, state.font);
       }
 
       var meta = document.createElement("span");
@@ -818,7 +1032,7 @@
   }
 
   /* ========================================================================
-     11) التصدير بصيغة PDF فقط (ملف واحد يضم كل الفواصل)
+     11) التصدير: PDF (jsPDF) أو Word (OOXML + ZIP بدون مكتبات)
      ======================================================================== */
   function showToast(message) {
     els.toast.textContent = message;
@@ -841,19 +1055,44 @@
     });
   }
 
+  function isBusy() {
+    return exportBusy;
+  }
+
+  function setBusy(busy, activeBtn) {
+    exportBusy = busy;
+    [els.pdfBtn, els.wordBtn].forEach(function (btn) {
+      if (!btn) return;
+      btn.disabled = busy;
+      if (!busy) btn.removeAttribute("aria-busy");
+    });
+    if (busy && activeBtn) activeBtn.setAttribute("aria-busy", "true");
+  }
+
   function pdfFileName() {
     return "chapter-breaks-" + state.tpl + "-" + state.titles.length + "-pages.pdf";
   }
 
-  function downloadPdf() {
-    if (pdfBusy) return;
+  function wordFileName() {
+    return "chapter-breaks-" + state.tpl + "-" + state.titles.length + "-pages.docx";
+  }
 
+  function requireTitles() {
     var titles = state.titles.slice();
     if (!titles.length) {
       showToast(t("toastEmpty"));
-      els.titles.focus();
-      return;
+      var first = rowInputs()[0];
+      if (first) first.focus();
+      return null;
     }
+    return titles;
+  }
+
+  function downloadPdf() {
+    if (isBusy()) return;
+
+    var titles = requireTitles();
+    if (!titles) return;
 
     var JsPDF = window.jspdf && window.jspdf.jsPDF;
     if (!JsPDF) {
@@ -862,9 +1101,8 @@
     }
 
     var design = getDesign(state.tpl);
-    pdfBusy = true;
-    els.pdfBtn.disabled = true;
-    els.pdfBtn.setAttribute("aria-busy", "true");
+    var fKey = state.font;
+    setBusy(true, els.pdfBtn);
     showToast(t("toastPdfPrep").replace("{n}", fmtNum(titles.length)));
 
     ensureArtAsync(design.n)
@@ -884,7 +1122,7 @@
         var chain = Promise.resolve();
         titles.forEach(function (title, index) {
           chain = chain.then(function () {
-            paint(canvas, design, title, true);
+            paint(canvas, design, title, true, fKey);
             var dataUrl = canvas.toDataURL("image/jpeg", 0.94);
 
             if (index > 0) doc.addPage("a4", "portrait");
@@ -902,9 +1140,358 @@
         showToast(t("toastPdfFail"));
       })
       .then(function () {
-        pdfBusy = false;
-        els.pdfBtn.disabled = false;
-        els.pdfBtn.removeAttribute("aria-busy");
+        setBusy(false);
+      });
+  }
+
+  /* ---------------- أدوات ZIP و DOCX ---------------- */
+  var crcTable = (function () {
+    var table = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) {
+        c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      }
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    var crc = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) {
+      crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function zipStore(entries) {
+    var encoder = new TextEncoder();
+    var chunks = [];
+    var central = [];
+    var offset = 0;
+    var now = new Date();
+    var dosTime =
+      (now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2);
+    var dosDate =
+      ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+
+    entries.forEach(function (entry) {
+      var name = encoder.encode(entry.name);
+      var data = typeof entry.data === "string" ? encoder.encode(entry.data) : entry.data;
+      var crc = crc32(data);
+
+      var local = new Uint8Array(30 + name.length);
+      var lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, name.length, true);
+      lv.setUint16(28, 0, true);
+      local.set(name, 30);
+
+      chunks.push(local);
+      chunks.push(data);
+
+      var cd = new Uint8Array(46 + name.length);
+      var cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cd.set(name, 46);
+      central.push(cd);
+
+      offset += local.length + data.length;
+    });
+
+    var centralSize = central.reduce(function (sum, part) {
+      return sum + part.length;
+    }, 0);
+
+    var end = new Uint8Array(22);
+    var ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob(chunks.concat(central).concat([end]), {
+      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    });
+  }
+
+  function xmlEscape(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function canvasJpegBytes(canvas, quality) {
+    return new Promise(function (resolve, reject) {
+      if (canvas.toBlob) {
+        canvas.toBlob(
+          function (blob) {
+            if (!blob) {
+              reject(new Error("jpeg encode failed"));
+              return;
+            }
+            if (blob.arrayBuffer) {
+              blob
+                .arrayBuffer()
+                .then(function (buffer) { resolve(new Uint8Array(buffer)); })
+                .catch(reject);
+            } else {
+              var reader = new FileReader();
+              reader.onload = function () {
+                resolve(new Uint8Array(reader.result));
+              };
+              reader.onerror = reject;
+              reader.readAsArrayBuffer(blob);
+            }
+          },
+          "image/jpeg",
+          quality
+        );
+        return;
+      }
+
+      try {
+        var base64 = canvas.toDataURL("image/jpeg", quality).split(",")[1] || "";
+        var binary = atob(base64);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i += 1) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        resolve(bytes);
+      } catch (error) {
+        reject(error);
+      }
+    });
+  }
+
+  function docxAnchorXml(relId, index, title) {
+    var cx = 7560000;   /* 21 cm */
+    var cy = 10692000;  /* 29.7 cm */
+    return (
+      "<w:drawing>" +
+      '<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" ' +
+      'relativeHeight="251658240" behindDoc="1" locked="1" layoutInCell="1" allowOverlap="1">' +
+      '<wp:simplePos x="0" y="0"/>' +
+      '<wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH>' +
+      '<wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV>' +
+      '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+      '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+      "<wp:wrapNone/>" +
+      '<wp:docPr id="' + index + '" name="Break ' + index + '" descr="' + xmlEscape(title) + '"/>' +
+      '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      "<pic:pic>" +
+      '<pic:nvPicPr><pic:cNvPr id="' + index + '" name="page' + index + '.jpg"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="' + relId + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+      '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+      "</pic:pic>" +
+      "</a:graphicData></a:graphic>" +
+      "</wp:anchor>" +
+      "</w:drawing>"
+    );
+  }
+
+  function docxDocumentXml(media) {
+    var body = media
+      .map(function (item, index) {
+        var pPr =
+          "<w:pPr>" +
+          (index > 0 ? "<w:pageBreakBefore/>" : "") +
+          '<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>' +
+          "</w:pPr>";
+        return "<w:p>" + pPr + "<w:r>" + docxAnchorXml(item.relId, index + 1, item.title) + "</w:r></w:p>";
+      })
+      .join("");
+
+    var sectPr =
+      "<w:sectPr>" +
+      '<w:pgSz w:w="11906" w:h="16838"/>' +
+      '<w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/>' +
+      '<w:cols w:space="0"/>' +
+      '<w:docGrid w:linePitch="360"/>' +
+      "</w:sectPr>";
+
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
+      'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+      'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      "<w:body>" +
+      body +
+      sectPr +
+      "</w:body></w:document>"
+    );
+  }
+
+  function docxStylesXml() {
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      "<w:docDefaults><w:rPrDefault><w:rPr>" +
+      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Arial"/>' +
+      '<w:sz w:val="24"/><w:szCs w:val="24"/>' +
+      "</w:rPr></w:rPrDefault>" +
+      "<w:pPrDefault><w:pPr>" +
+      '<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>' +
+      "</w:pPr></w:pPrDefault></w:docDefaults>" +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal">' +
+      '<w:name w:val="Normal"/><w:qFormat/>' +
+      "</w:style></w:styles>"
+    );
+  }
+
+  function docxSettingsXml() {
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:defaultTabStop w:val="708"/>' +
+      '<w:characterSpacingControl w:val="doNotCompress"/>' +
+      '<w:compat><w:compatSetting w:name="compatibilityMode" ' +
+      'w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat>' +
+      "</w:settings>"
+    );
+  }
+
+  function buildChapterDocx(media) {
+    var contentTypes =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Default Extension="jpg" ContentType="image/jpeg"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
+      "</Types>";
+
+    var rootRels =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      "</Relationships>";
+
+    var rels =
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>';
+
+    media.forEach(function (item, index) {
+      item.relId = "rId" + (index + 3);
+      rels +=
+        '<Relationship Id="' + item.relId + '" ' +
+        'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" ' +
+        'Target="media/page' + (index + 1) + '.jpg"/>';
+    });
+
+    var documentRels =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      rels +
+      "</Relationships>";
+
+    var entries = [
+      { name: "[Content_Types].xml", data: contentTypes },
+      { name: "_rels/.rels", data: rootRels },
+      { name: "word/document.xml", data: docxDocumentXml(media) },
+      { name: "word/styles.xml", data: docxStylesXml() },
+      { name: "word/settings.xml", data: docxSettingsXml() },
+      { name: "word/_rels/document.xml.rels", data: documentRels }
+    ];
+
+    media.forEach(function (item, index) {
+      entries.push({ name: "word/media/page" + (index + 1) + ".jpg", data: item.data });
+    });
+
+    return zipStore(entries);
+  }
+
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  function downloadWord() {
+    if (isBusy()) return;
+
+    var titles = requireTitles();
+    if (!titles) return;
+
+    var design = getDesign(state.tpl);
+    var fKey = state.font;
+    setBusy(true, els.wordBtn);
+    showToast(t("toastWordPrep").replace("{n}", fmtNum(titles.length)));
+
+    ensureArtAsync(design.n)
+      .then(function () {
+        if (artState[design.n] === 2) throw new Error("art missing");
+
+        var canvas = document.createElement("canvas");
+        canvas.width = EXPORT_W;
+        canvas.height = EXPORT_H;
+        var media = [];
+
+        var chain = Promise.resolve();
+        titles.forEach(function (title, index) {
+          chain = chain.then(function () {
+            paint(canvas, design, title, true, fKey);
+            return canvasJpegBytes(canvas, 0.9).then(function (bytes) {
+              media.push({ data: bytes, title: title });
+              return nextTick();
+            });
+          });
+        });
+
+        return chain.then(function () {
+          var blob = buildChapterDocx(media);
+          saveBlob(blob, wordFileName());
+          showToast(t("toastWordDone").replace("{n}", fmtNum(titles.length)));
+        });
+      })
+      .catch(function () {
+        showToast(t("toastWordFail"));
+      })
+      .then(function () {
+        setBusy(false);
       });
   }
 
@@ -918,6 +1505,7 @@
       t("waHeader"),
       "",
       "• " + t("waTemplate") + ": " + (design.name[state.lang] || design.name.ar),
+      "• " + t("waFont") + ": " + FONT_OPTIONS[fontKey(state.font)].label,
       "• " + t("waCount") + ": " + fmtNum(state.titles.length)
     ];
     if (first) {
@@ -956,12 +1544,26 @@
     );
   }
 
+  function updateStats() {
+    els.year.textContent = fmtNum(new Date().getFullYear());
+    els.statTemplates.textContent = fmtNum(DESIGNS.length);
+    els.statFormats.textContent = fmtNum(2);
+    els.statDpi.textContent = fmtNum(300);
+  }
+
   function setLang(lang) {
     if (lang !== "ar" && lang !== "en") return;
 
     var prevDefaults = I18N[state.lang] || I18N.ar;
-    if (els.titles.value.trim() === prevDefaults.defaultTitle) {
-      els.titles.value = I18N[lang].defaultTitle;
+    var values = rowInputs().map(function (input) { return input.value; });
+    var focusIndex = state.activeRow;
+
+    if (
+      values.length &&
+      state.titles.length === 1 &&
+      cleanTitle(values[0]) === prevDefaults.defaultTitle
+    ) {
+      values[0] = I18N[lang].defaultTitle;
     }
 
     state.lang = lang;
@@ -969,11 +1571,8 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
     applyTexts(lang);
-    captureInputs();
-    els.year.textContent = fmtNum(new Date().getFullYear());
-    els.statTemplates.textContent = fmtNum(DESIGNS.length);
-    els.statFormats.textContent = fmtNum(1);
-    els.statDpi.textContent = fmtNum(300);
+    renderRows(values, focusIndex, false);
+    updateStats();
     buildGallery();
     drawPreview();
     updateWa();
@@ -984,10 +1583,102 @@
   /* ========================================================================
      15) الأحداث
      ======================================================================== */
+  function rowIndexFromEvent(event) {
+    var input = event.target.closest ? event.target.closest(".cb-title-input") : null;
+    if (!input) return -1;
+    return rowInputs().indexOf(input);
+  }
+
+  function onRowFocus(event) {
+    var index = rowIndexFromEvent(event);
+    if (index < 0) return;
+    state.activeRow = index;
+    syncFromRows();
+    schedulePreview();
+  }
+
+  function onRowInput(event) {
+    var index = rowIndexFromEvent(event);
+    if (index < 0) return;
+    state.activeRow = index;
+    autoGrow(event.target);
+    ensureTail();
+    syncFromRows();
+    schedulePreview();
+  }
+
+  function onRowKeydown(event) {
+    var index = rowIndexFromEvent(event);
+    if (index < 0) return;
+    if (event.isComposing) return;
+
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      var rows = rowInputs();
+      if (index < rows.length - 1) {
+        focusTitle(index + 1);
+        return;
+      }
+      if (!cleanTitle(event.target.value)) return;
+      if (rows.length < MAX_TITLES) {
+        appendRow("", true);
+        state.activeRow = rowInputs().length - 1;
+        syncFromRows();
+        schedulePreview();
+      }
+      return;
+    }
+
+    if (
+      event.key === "Backspace" &&
+      !event.target.value &&
+      rowInputs().length > 1
+    ) {
+      event.preventDefault();
+      removeRowAt(index);
+    }
+  }
+
+  function onRowClick(event) {
+    var remove = event.target.closest ? event.target.closest(".cb-title-remove") : null;
+    if (!remove) return;
+    var rows = Array.prototype.slice.call(
+      els.titleList.querySelectorAll(".cb-title-row")
+    );
+    var index = rows.indexOf(remove.closest(".cb-title-row"));
+    if (index >= 0) removeRowAt(index);
+  }
+
+  function redrawThumbs() {
+    Array.prototype.forEach.call(
+      document.querySelectorAll("#templateGrid .cb-tpl"),
+      function (btn) {
+        var design = getDesign(btn.getAttribute("data-id"));
+        var canvas = btn.querySelector("canvas");
+        if (design && canvas) drawThumbTitle(canvas, design, state.font);
+      }
+    );
+  }
+
+  function goToPage(nextPage) {
+    if (!state.titles.length) return;
+    var page = Math.max(0, Math.min(nextPage, state.titles.length - 1));
+    state.page = page;
+    var row = state.titleRows[page];
+    if (row != null) focusTitle(row);
+    /* نرسم مباشرة أيضًا حتى لا تعلق المعاينة لو لم يُطلق المتصفح حدث focusin */
+    drawPreview();
+  }
+
   function bindEvents() {
-    els.titles.addEventListener("input", function () {
-      captureInputs();
-      updateWa();
+    els.titleList.addEventListener("focusin", onRowFocus);
+    els.titleList.addEventListener("input", onRowInput);
+    els.titleList.addEventListener("keydown", onRowKeydown);
+    els.titleList.addEventListener("click", onRowClick);
+
+    els.fontSelect.addEventListener("change", function () {
+      state.font = fontKey(els.fontSelect.value);
+      redrawThumbs();
       schedulePreview();
     });
 
@@ -1019,34 +1710,36 @@
     });
 
     els.resetBtn.addEventListener("click", function () {
-      els.titles.value = t("defaultTitle");
       state.page = 0;
+      state.activeRow = 0;
       state.tpl = DESIGNS[0].id;
       state.filter = "all";
+      state.font = "rockwell";
+      els.fontSelect.value = "rockwell";
       Array.prototype.forEach.call(els.filters.querySelectorAll(".cb-filter"), function (item) {
         var active = item.getAttribute("data-cat") === "all";
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       });
-      captureInputs();
+      renderRows([t("defaultTitle")], 0);
       buildGallery();
       drawPreview();
       updateWa();
-      els.titles.focus();
     });
 
     els.pdfBtn.addEventListener("click", downloadPdf);
+    els.wordBtn.addEventListener("click", downloadWord);
 
     els.prevBtn.addEventListener("click", function () {
-      if (state.page <= 0) return;
-      state.page -= 1;
-      drawPreview();
+      goToPage(state.page - 1);
     });
 
     els.nextBtn.addEventListener("click", function () {
-      if (state.page >= state.titles.length - 1) return;
-      state.page += 1;
-      drawPreview();
+      goToPage(state.page + 1);
+    });
+
+    window.addEventListener("resize", function () {
+      rowInputs().forEach(autoGrow);
     });
   }
 
@@ -1055,13 +1748,9 @@
      ======================================================================== */
   function init() {
     cacheEls();
-    if (!els.grid || !els.preview) return;
+    if (!els.grid || !els.preview || !els.titleList) return;
 
-    els.year.textContent = fmtNum(new Date().getFullYear());
-    els.statTemplates.textContent = fmtNum(DESIGNS.length);
-    els.statFormats.textContent = fmtNum(1);
-    els.statDpi.textContent = fmtNum(300);
-
+    updateStats();
     bindEvents();
 
     var saved = "ar";
@@ -1073,12 +1762,8 @@
     document.documentElement.lang = saved;
     document.documentElement.dir = saved === "ar" ? "rtl" : "ltr";
 
-    if (saved === "en") {
-      els.titles.value = I18N.en.defaultTitle;
-    }
-
-    captureInputs();
     applyTexts(saved);
+    renderRows([t("defaultTitle")], 0, false);
     buildGallery();
     drawPreview();
     updateWa();
@@ -1159,7 +1844,7 @@
         function (btn) {
           var design = getDesign(btn.getAttribute("data-id"));
           var canvas = btn.querySelector("canvas");
-          if (design && canvas) drawThumbTitle(canvas, design);
+          if (design && canvas) drawThumbTitle(canvas, design, state.font);
         }
       );
     };
