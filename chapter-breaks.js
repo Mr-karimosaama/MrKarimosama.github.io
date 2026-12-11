@@ -144,6 +144,19 @@
       fontTimes: "Times New Roman",
       fontAmiri: "Amiri",
       boldLabel: "خط عريض",
+      sizeLabel: "حجم النص",
+      sizeDown: "تصغير النص",
+      sizeUp: "تكبير النص",
+      sizeReset: "إعادة حجم النص إلى 100%",
+      zoomPreview: "تكبير",
+      collapsePreview: "إخفاء",
+      expandPreview: "إظهار المعاينة",
+      tapToZoom: "اضغط للتكبير",
+      zoomModalTitle: "معاينة مكبّرة للفاصل (A4)",
+      closeZoom: "إغلاق المعاينة",
+      previewActiveAria: "اضغط لتكبير معاينة الفاصل",
+      collapseAria: "إخفاء المعاينة مؤقتًا",
+      expandAria: "إظهار المعاينة الحية",
       sampleTitle: "الفصل الأول",
       autoHint: "ابدأ بكتابة عنوان الفاصل الأول وستظهر خانة جديدة تلقائيًا لكل فاصل. Enter ينزل سطرًا جديدًا داخل نفس الفاصل، وShift+Enter ينتقل إلى الفاصل التالي.",
       titlesCountOne: "فاصل واحد",
@@ -240,6 +253,19 @@
       fontTimes: "Times New Roman",
       fontAmiri: "Amiri",
       boldLabel: "Bold title",
+      sizeLabel: "Text size",
+      sizeDown: "Decrease text size",
+      sizeUp: "Increase text size",
+      sizeReset: "Reset text size to 100%",
+      zoomPreview: "Zoom",
+      collapsePreview: "Hide",
+      expandPreview: "Show preview",
+      tapToZoom: "Tap to zoom",
+      zoomModalTitle: "Full-size break preview (A4)",
+      closeZoom: "Close preview",
+      previewActiveAria: "Click to enlarge break preview",
+      collapseAria: "Temporarily hide preview",
+      expandAria: "Show live preview",
       sampleTitle: "Chapter One",
       autoHint: "Start typing the first break and a new field appears automatically for the next one. Enter adds a new line inside the same break, and Shift+Enter moves to the next break.",
       titlesCountOne: "1 break",
@@ -556,8 +582,9 @@
     return measureCanvas.getContext("2d");
   }
 
-  /* يحسب حجم الخط وتقسيم الأسطر الأنسب ليبقى العنوان داخل المنطقة الآمنة */
-  function fitTitle(design, text, fKey) {
+  /* يحسب حجم الخط وتقسيم الأسطر الأنسب ليبقى العنوان داخل المنطقة الآمنة.
+     scale معامل تكبير/تصغير يدوي يطبّقه المستخدم على حجم النص (1 = الحجم التلقائي). */
+  function fitTitle(design, text, fKey, scale) {
     text = String(text || "").trim();
 
     var st = TITLE_STYLES[design.style] || TITLE_STYLES.metal;
@@ -593,6 +620,36 @@
       size -= 1.5;
     }
 
+    /* التكبير/التصغير اليدوي: يُطبَّق بعد حساب الحجم التلقائي،
+       ثم نعيد لفّ الأسطر على نفس العرض الآمن حتى لا يخرج النص أفقيًا.
+       عند التكبير نمنع تجاوز المنطقة الآمنة (العرض/عدد الأسطر/الارتفاع)
+       حتى لا يتداخل العنوان مع زخارف التصميم. */
+    var factor = typeof scale === "number" && isFinite(scale) && scale > 0 ? scale : 1;
+    if (factor !== 1) {
+      size = Math.max(6, size * factor);
+      var limitH = TITLE_MAX_H * 1.3;
+      var floorSize = Math.max(6, size * 0.5);
+
+      for (var guard2 = 0; guard2 < 140; guard2 += 1) {
+        ctx.font = weight + " " + size + "px " + family;
+        lines = text ? wrapText(ctx, text, maxW) : [""];
+        widest = 0;
+        for (var i2 = 0; i2 < lines.length; i2 += 1) {
+          widest = Math.max(widest, ctx.measureText(lines[i2]).width);
+        }
+        var blockH = lines.length * size * lineFactor;
+        if (
+          lines.length <= maxLines &&
+          widest <= maxW &&
+          blockH <= limitH
+        ) {
+          break;
+        }
+        if (size <= floorSize) break;
+        size -= 2;
+      }
+    }
+
     return {
       text: text,
       style: st,
@@ -605,8 +662,8 @@
     };
   }
 
-  function paintTitle(ctx, design, text, fKey) {
-    var fit = fitTitle(design, text, fKey);
+  function paintTitle(ctx, design, text, fKey, scale) {
+    var fit = fitTitle(design, text, fKey, scale);
     if (!fit.text) return;
 
     var st = fit.style;
@@ -645,7 +702,7 @@
     return DESIGNS[0];
   }
 
-  function paint(canvas, design, title, hires, fKey) {
+  function paint(canvas, design, title, hires, fKey, scale) {
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -665,7 +722,7 @@
       } catch (e) { /* صورة غير جاهزة */ }
     }
 
-    paintTitle(ctx, design, title, fKey || state.font);
+    paintTitle(ctx, design, title, fKey || state.font, scale);
     ctx.restore();
   }
 
@@ -673,6 +730,10 @@
      9) حالة الواجهة والعناصر
      ======================================================================== */
   var MAX_TITLES = 40;
+  /* حدود تكبير/تصغير نص العنوان (نسبة من الحجم التلقائي) */
+  var SCALE_MIN = 0.6;
+  var SCALE_MAX = 1.6;
+  var SCALE_STEP = 0.05;
 
   var state = {
     lang: "ar",
@@ -680,6 +741,7 @@
     filter: "all",
     font: "rockwell",
     bold: true,
+    scale: 1,
     titles: [],
     titleRows: [],
     page: 0,
@@ -723,6 +785,26 @@
     els.titleList = document.getElementById("titleList");
     els.fontSelect = document.getElementById("fontSelect");
     els.boldToggle = document.getElementById("boldToggle");
+    els.sizeDown = document.getElementById("sizeDown");
+    els.sizeUp = document.getElementById("sizeUp");
+    els.sizeValue = document.getElementById("sizeValue");
+    els.previewCol = document.getElementById("previewCol");
+    els.previewCard = document.getElementById("previewCard");
+    els.previewPaper = document.getElementById("previewPaper");
+    els.previewActiveChip = document.getElementById("previewActiveChip");
+    els.previewZoomBtn = document.getElementById("previewZoomBtn");
+    els.previewCollapseBtn = document.getElementById("previewCollapseBtn");
+    els.previewCollapseLabel = document.getElementById("previewCollapseLabel");
+    els.zoomModal = document.getElementById("previewZoomModal");
+    els.zoomBackdrop = document.getElementById("zoomBackdrop");
+    els.zoomCloseBtn = document.getElementById("zoomCloseBtn");
+    els.zoomDoneBtn = document.getElementById("zoomDoneBtn");
+    els.zoomCanvas = document.getElementById("zoomCanvas");
+    els.zoomMeta = document.getElementById("zoomMeta");
+    els.zoomNav = document.getElementById("zoomNav");
+    els.zoomPrevBtn = document.getElementById("zoomPrevBtn");
+    els.zoomNextBtn = document.getElementById("zoomNextBtn");
+    els.zoomPageCounter = document.getElementById("zoomPageCounter");
     els.addRowBtn = document.getElementById("addRowBtn");
     els.resetBtn = document.getElementById("resetBtn");
     els.pdfBtn = document.getElementById("pdfBtn");
@@ -793,6 +875,7 @@
       els.titleList.querySelectorAll(".cb-title-row")
     );
     rows.forEach(function (row, index) {
+      row.classList.toggle("is-active", index === state.activeRow);
       var num = row.querySelector(".cb-title-num");
       var rm = row.querySelector(".cb-title-remove");
       if (num) num.textContent = fmtNum(index + 1);
@@ -967,7 +1050,7 @@
   function drawPreview() {
     var design = getDesign(state.tpl);
     ensureArt(design.n);
-    paint(els.preview, design, currentTitle(), false);
+    paint(els.preview, design, currentTitle(), false, state.font, state.scale);
 
     var total = state.titles.length;
     els.previewTemplate.textContent = design.name[state.lang] || design.name.ar;
@@ -980,11 +1063,193 @@
             .replace("{n}", fmtNum(total))
         : t("noTitles"));
 
+    var counterText = fmtNum(total ? state.page + 1 : 0) + " / " + fmtNum(total);
     els.nav.hidden = total <= 1;
-    els.pageCounter.textContent =
-      fmtNum(total ? state.page + 1 : 0) + " / " + fmtNum(total);
+    els.pageCounter.textContent = counterText;
     els.prevBtn.disabled = state.page <= 0;
     els.nextBtn.disabled = total === 0 || state.page >= total - 1;
+
+    if (els.previewActiveChip) {
+      els.previewActiveChip.textContent = counterText;
+    }
+
+    drawZoomPreview();
+  }
+
+  /* ========================================================================
+     11) تكبير وتصغير نص العنوان + المعاينة الحية المثبتة والتكبير الكامل
+     ======================================================================== */
+  function updateScaleUI() {
+    var percent = Math.round(state.scale * 100);
+
+    if (els.sizeValue) {
+      els.sizeValue.textContent = percent + "%";
+      els.sizeValue.setAttribute(
+        "aria-label",
+        t("sizeReset") + " (" + percent + "%)"
+      );
+    }
+    if (els.sizeDown) {
+      els.sizeDown.disabled = state.scale <= SCALE_MIN + 0.0001;
+      els.sizeDown.setAttribute("aria-label", t("sizeDown"));
+    }
+    if (els.sizeUp) {
+      els.sizeUp.disabled = state.scale >= SCALE_MAX - 0.0001;
+      els.sizeUp.setAttribute("aria-label", t("sizeUp"));
+    }
+  }
+
+  function setScale(next) {
+    var clamped = Math.min(
+      SCALE_MAX,
+      Math.max(SCALE_MIN, Math.round(next * 100) / 100)
+    );
+    if (clamped === state.scale) return;
+    state.scale = clamped;
+    updateScaleUI();
+    schedulePreview();
+  }
+
+  var previewCollapsed = false;
+
+  function drawZoomPreview() {
+    if (!els.zoomModal || els.zoomModal.hidden || !els.zoomCanvas) return;
+
+    var design = getDesign(state.tpl);
+    ensureArt(design.n);
+    paint(els.zoomCanvas, design, currentTitle(), false, state.font, state.scale);
+
+    var total = state.titles.length;
+    var counterText = fmtNum(total ? state.page + 1 : 0) + " / " + fmtNum(total);
+    if (els.zoomMeta) {
+      els.zoomMeta.textContent =
+        (design.name[state.lang] || design.name.ar) +
+        " • " +
+        (total
+          ? t("pageOf")
+              .replace("{i}", fmtNum(state.page + 1))
+              .replace("{n}", fmtNum(total))
+          : t("noTitles"));
+    }
+    if (els.zoomNav) els.zoomNav.hidden = total <= 1;
+    if (els.zoomPageCounter) els.zoomPageCounter.textContent = counterText;
+    if (els.zoomPrevBtn) els.zoomPrevBtn.disabled = state.page <= 0;
+    if (els.zoomNextBtn) els.zoomNextBtn.disabled = total === 0 || state.page >= total - 1;
+  }
+
+  function openZoomModal() {
+    if (!els.zoomModal) return;
+    els.zoomModal.hidden = false;
+    document.body.classList.add("cb-zoom-open");
+    drawZoomPreview();
+    if (els.zoomCloseBtn) els.zoomCloseBtn.focus();
+  }
+
+  function closeZoomModal() {
+    if (!els.zoomModal || els.zoomModal.hidden) return;
+    els.zoomModal.hidden = true;
+    document.body.classList.remove("cb-zoom-open");
+    if (els.previewZoomBtn) els.previewZoomBtn.focus();
+  }
+
+  function syncCollapseUI() {
+    if (!els.previewCard || !els.previewCollapseBtn) return;
+    els.previewCard.classList.toggle("is-collapsed", previewCollapsed);
+    els.previewCollapseBtn.setAttribute("aria-expanded", String(!previewCollapsed));
+    els.previewCollapseBtn.setAttribute(
+      "aria-label",
+      previewCollapsed ? t("expandAria") : t("collapseAria")
+    );
+    if (els.previewCollapseLabel) {
+      els.previewCollapseLabel.textContent = previewCollapsed
+        ? t("expandPreview")
+        : t("collapsePreview");
+    }
+    if (els.previewPaper) {
+      els.previewPaper.setAttribute("aria-label", t("previewActiveAria"));
+    }
+    syncMobileViewport();
+  }
+
+  /* يضبط ارتفاع المعاينة المثبتة على الموبايل بذكاء مع ظهور لوحة المفاتيح */
+  function syncMobileViewport() {
+    if (!els.previewCol) return;
+    var root = document.documentElement;
+    if (window.innerWidth > 980) {
+      root.style.removeProperty("--cb-mobile-paper-h");
+      root.style.removeProperty("--cb-scroll-offset");
+      return;
+    }
+
+    var vvH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var isCompactViewport = vvH < 560;
+    var targetPaperH = isCompactViewport
+      ? Math.max(155, Math.min(220, Math.round(vvH * 0.37)))
+      : Math.max(220, Math.min(320, Math.round(vvH * 0.34)));
+
+    root.style.setProperty("--cb-mobile-paper-h", targetPaperH + "px");
+    var scrollOffset = previewCollapsed ? 124 : targetPaperH + 150;
+    root.style.setProperty("--cb-scroll-offset", scrollOffset + "px");
+  }
+
+  function watchLivePreview() {
+    if (els.form && els.previewCard) {
+      els.form.addEventListener("focusin", function () {
+        els.previewCard.classList.add("is-typing");
+        syncMobileViewport();
+      });
+      els.form.addEventListener("focusout", function (event) {
+        if (els.form.contains(event.relatedTarget)) return;
+        els.previewCard.classList.remove("is-typing");
+      });
+    }
+
+    if (els.previewCollapseBtn) {
+      els.previewCollapseBtn.addEventListener("click", function () {
+        previewCollapsed = !previewCollapsed;
+        syncCollapseUI();
+      });
+    }
+
+    if (els.previewZoomBtn) {
+      els.previewZoomBtn.addEventListener("click", openZoomModal);
+    }
+
+    if (els.previewPaper) {
+      els.previewPaper.addEventListener("click", openZoomModal);
+      els.previewPaper.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openZoomModal();
+        }
+      });
+    }
+
+    if (els.zoomCloseBtn) els.zoomCloseBtn.addEventListener("click", closeZoomModal);
+    if (els.zoomDoneBtn) els.zoomDoneBtn.addEventListener("click", closeZoomModal);
+    if (els.zoomBackdrop) els.zoomBackdrop.addEventListener("click", closeZoomModal);
+    if (els.zoomPrevBtn) {
+      els.zoomPrevBtn.addEventListener("click", function () {
+        goToPage(state.page - 1, true);
+      });
+    }
+    if (els.zoomNextBtn) {
+      els.zoomNextBtn.addEventListener("click", function () {
+        goToPage(state.page + 1, true);
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && els.zoomModal && !els.zoomModal.hidden) {
+        closeZoomModal();
+      }
+    });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncMobileViewport);
+    }
+    window.addEventListener("resize", syncMobileViewport);
+    syncCollapseUI();
   }
 
   function schedulePreview() {
@@ -1027,7 +1292,7 @@
     ctx.scale(k, k);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    paintTitle(ctx, design, t("sampleTitle"), fKey || state.font);
+    paintTitle(ctx, design, t("sampleTitle"), fKey || state.font, 1);
     ctx.restore();
   }
 
@@ -1189,7 +1454,7 @@
         var chain = Promise.resolve();
         titles.forEach(function (title, index) {
           chain = chain.then(function () {
-            paint(canvas, design, title, true, fKey);
+            paint(canvas, design, title, true, fKey, state.scale);
             var dataUrl = canvas.toDataURL("image/jpeg", 0.94);
 
             if (index > 0) doc.addPage("a4", "portrait");
@@ -1438,7 +1703,7 @@
       .map(xmlEscape)
       .join('</w:t><w:br/><w:t xml:space="preserve">');
     var paragraph = template.replace("{{TITLE}}", runText);
-    var fit = fitTitle(design, text, fKey);
+    var fit = fitTitle(design, text, fKey, state.scale);
     var halfPoints = Math.max(16, Math.round((fit.size * 72 * 2) / 150));
     var fonts = WORD_FONTS[fontKey(fKey)];
     var arabic = hasArabic(text);
@@ -1724,7 +1989,7 @@
       var chain = Promise.resolve();
       titles.forEach(function (title) {
         chain = chain.then(function () {
-          paint(canvas, design, title, true, fKey);
+          paint(canvas, design, title, true, fKey, state.scale);
           return canvasJpegBytes(canvas, 0.9).then(function (bytes) {
             media.push({ data: bytes, title: title });
             return nextTick();
@@ -1843,6 +2108,9 @@
       "aria-label",
       lang === "ar" ? "Switch to English" : "التبديل إلى العربية"
     );
+
+    updateScaleUI();
+    syncCollapseUI();
   }
 
   function updateStats() {
@@ -1956,12 +2224,19 @@
     );
   }
 
-  function goToPage(nextPage) {
+  function goToPage(nextPage, skipFocus) {
     if (!state.titles.length) return;
     var page = Math.max(0, Math.min(nextPage, state.titles.length - 1));
     state.page = page;
     var row = state.titleRows[page];
-    if (row != null) focusTitle(row);
+    if (row != null) {
+      state.activeRow = row;
+      if (!skipFocus) {
+        focusTitle(row);
+      } else {
+        updateRowNumbers();
+      }
+    }
     /* نرسم مباشرة أيضًا حتى لا تعلق المعاينة لو لم يُطلق المتصفح حدث focusin */
     drawPreview();
   }
@@ -1984,6 +2259,24 @@
         redrawThumbs();
         schedulePreview();
         updateWa();
+      });
+    }
+
+    if (els.sizeDown) {
+      els.sizeDown.addEventListener("click", function () {
+        setScale(state.scale - SCALE_STEP);
+      });
+    }
+
+    if (els.sizeUp) {
+      els.sizeUp.addEventListener("click", function () {
+        setScale(state.scale + SCALE_STEP);
+      });
+    }
+
+    if (els.sizeValue) {
+      els.sizeValue.addEventListener("click", function () {
+        setScale(1);
       });
     }
 
@@ -2025,8 +2318,10 @@
       state.filter = "all";
       state.font = "rockwell";
       state.bold = true;
+      state.scale = 1;
       els.fontSelect.value = "rockwell";
       if (els.boldToggle) els.boldToggle.checked = true;
+      updateScaleUI();
       Array.prototype.forEach.call(els.filters.querySelectorAll(".cb-filter"), function (item) {
         var active = item.getAttribute("data-cat") === "all";
         item.classList.toggle("is-active", active);
@@ -2095,6 +2390,7 @@
     buildGallery();
     drawPreview();
     updateWa();
+    watchLivePreview();
     initScrollReveal();
   }
 
@@ -2105,7 +2401,6 @@
     var selectors = [
       ".cb-card",
       ".cb-gallery",
-      ".cb-preview-card",
       ".cb-how-head",
       ".cb-how-card",
       ".cb-note-card"

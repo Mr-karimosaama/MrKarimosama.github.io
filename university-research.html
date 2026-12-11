@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is; connect-src 'self' https://gateway.umami.is https://cloud.umami.is; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0f2942" />
+
+  <meta
+    name="description"
+    content="خدمة عمل وإعداد الأبحاث الجامعية للطلاب الجامعيين — نموذج منظم لجمع كافة بيانات البحث الجامعي (الجامعة، الكلية، القسم، الفرقة، إشراف الدكتور، والمواصفات) وإرسال الطلب مباشرة عبر واتساب."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="Mr/ Karim Osama" />
+  <meta property="og:title" content="عمل وإعداد الأبحاث الجامعية للطلاب | Mr/ Karim Osama" />
+  <meta
+    property="og:description"
+    content="املأ بيانات بحثك الجامعي بدقة (الكلية، القسم، إشراف الدكتور، والمواصفات) وأرسل الطلب منسقاً مباشرة عبر واتساب."
+  />
+  <meta
+    property="og:url"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/university-research.html"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>عمل وإعداد الأبحاث الجامعية | Mr/ Karim Osama</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="university-research.css" />
+
+  <!-- Umami Analytics -->
+  <script
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
+  ></script>
+
+  <script src="university-research.js" defer></script>
+</head>
+
+<body class="ur-page">
+  <!-- الشريط العلوي -->
+  <header class="ur-topbar">
+    <div class="container ur-topbar-inner">
+      <a href="index.html" class="brand" aria-label="Mr/ Karim Osama">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+      </a>
+
+      <div class="ur-topbar-actions">
+        <a href="index.html" class="ur-back-link" data-ur-i18n="backHome">العودة للموقع</a>
+
+        <button type="button" class="lang-toggle" id="urLangToggle" aria-label="Switch to English" data-umami-event="Uni_Research_Lang_Toggle">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="urLangToggleLabel" dir="ltr">English</span>
+        </button>
+
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary ur-top-wa"
+          id="urTopWa"
+          data-umami-event="Uni_Research_WhatsApp_Topbar"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span data-ur-i18n="waShort">واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- المقدمة والتعريف بالخدمة -->
+    <section class="ur-hero">
+      <div class="container ur-hero-inner">
+        <div>
+          <span class="ur-eyebrow">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span data-ur-i18n="heroBadge">مخصّصة للطلاب الجامعيين والأبحاث الجامعية فقط</span>
+          </span>
+
+          <h1>
+            <span data-ur-i18n="heroTitle1">عمل وإعداد</span>
+            <span class="ur-accent" data-ur-i18n="heroTitle2">الأبحاث الجامعية</span>
+          </h1>
+
+          <p class="ur-hero-lead" data-ur-i18n="heroLead">
+            نساعد الطلاب الجامعيين في إعداد وهيكلة وتنظيم الأبحاث الجامعية بدقة عالية والتزام كامل بتعليمات الدكتور ودليل الكلية — بدايةً من الغلاف والمقدمة والمحاور وحتى الخاتمة والمراجع والتنسيق النهائي الجاهز للتسليم والطباعة.
+          </p>
+
+          <ul class="ur-hero-points">
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              <span data-ur-i18n="heroPoint1">التزام دقيق بعناصر البحث وتعليمات الدكتور والكلية والقسم</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              <span data-ur-i18n="heroPoint2">هيكلة منظمة وتنسيق احترافي جاهز للتسليم باللغة العربية أو الإنجليزية</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              <span data-ur-i18n="heroPoint3">وضوح كامل للمتطلبات وموعد التسليم قبل البدء لضمان أفضل جودة</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="ur-hero-card">
+          <h2 data-ur-i18n="howCardTitle">كيف تطلب بحثك الجامعي؟</h2>
+          <ol class="ur-steps-mini">
+            <li>
+              <span class="ur-step-num">1</span>
+              <span data-ur-i18n="howStep1">املأ بياناتك الجامعية وتفاصيل البحث وإشراف الدكتور والمواصفات بدقة.</span>
+            </li>
+            <li>
+              <span class="ur-step-num">2</span>
+              <span data-ur-i18n="howStep2">راجع معاينة الطلب المنسّق وتأكد من موعد التسليم والعناصر المطلوبة.</span>
+            </li>
+            <li>
+              <span class="ur-step-num">3</span>
+              <span data-ur-i18n="howStep3">اضغط إرسال لفتح واتساب برسالتك الجاهزة، وأرفق ملف التعليمات إن وُجد.</span>
+            </li>
+          </ol>
+          <p class="ur-hero-note" data-ur-i18n="howCardNote">
+            لا يتم حفظ بياناتك على أي خادم؛ النموذج يجهّز رسالة مرتبة تُرسل مباشرة إلى واتساب.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- نموذج طلب البحث الجامعي + المعاينة الحية -->
+    <section class="ur-main-section" id="request-form">
+      <div class="container">
+        <div class="ur-layout">
+          <form class="ur-form-card" id="urForm" novalidate>
+            <div class="ur-form-head">
+              <span class="ur-kicker" data-ur-i18n="formKicker">نموذج طلب بحث جامعي</span>
+              <h2 data-ur-i18n="formTitle">أدخل البيانات المتاحة لديك</h2>
+              <p data-ur-i18n="formSubtitle">
+                جميع الحقول اختيارية — اكتب البيانات المتوفرة معك فقط وسنرتّبها لك تلقائياً في رسالة جاهزة للإرسال على واتساب.
+              </p>
+            </div>
+
+            <div class="ur-alert" id="urAlert" hidden role="alert"></div>
+
+            <!-- 1) البيانات الأساسية للطالب -->
+            <fieldset class="ur-section">
+              <legend class="ur-section-title">
+                <span class="ur-sec-badge">1</span>
+                <span data-ur-i18n="sec1Title">البيانات الأساسية للطالب</span>
+              </legend>
+
+              <div class="ur-grid">
+                <div class="ur-field">
+                  <label class="ur-label" for="urName" data-ur-i18n="lblName">الاسم الكامل</label>
+                  <input type="text" id="urName" class="ur-input" autocomplete="name" placeholder="مثال: أحمد محمد علي" data-ur-placeholder="phName" />
+                  <span class="ur-error" id="errName"></span>
+                </div>
+
+                <div class="ur-field">
+                  <label class="ur-label" for="urPhone" data-ur-i18n="lblPhone">رقم التواصل / واتساب</label>
+                  <input type="tel" id="urPhone" class="ur-input" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" data-ur-placeholder="phPhone" />
+                  <span class="ur-error" id="errPhone"></span>
+                </div>
+
+                <div class="ur-field">
+                  <label class="ur-label" for="urUni" data-ur-i18n="lblUni">الجامعة</label>
+                  <input type="text" id="urUni" class="ur-input" placeholder="مثال: جامعة القاهرة / جامعة عين شمس" data-ur-placeholder="phUni" />
+                  <span class="ur-error" id="errUni"></span>
+                </div>
+
+                <div class="ur-field">
+                  <label class="ur-label" for="urFaculty" data-ur-i18n="lblFaculty">الكلية</label>
+                  <input type="text" id="urFaculty" class="ur-input" placeholder="مثال: كلية التجارة / كلية الآداب / كلية الحقوق" data-ur-placeholder="phFaculty" />
+                  <span class="ur-error" id="errFaculty"></span>
+                </div>
+
+                <div class="ur-field">
+                  <label class="ur-label" for="urDept" data-ur-i18n="lblDept">القسم (والشعبة / البرنامج إن وُجد)</label>
+                  <input type="text" id="urDept" class="ur-input" placeholder="مثال: قسم المحاسبة — شعبة إنجليزي" data-ur-placeholder="phDept" />
+                  <span class="ur-error" id="errDept"></span>
+                </div>
+
+                <div class="ur-field">
+                  <label class="ur-label" for="urYear" data-ur-i18n="lblYear">الفرقة / السنة الدراسية</label>
+                  <select id="urYear" class="ur-select">
+                    <option value="" data-ur-i18n="optYearChoose">اختر الفرقة الدراسية…</option>
+                    <option value="year1" data-ur-i18n="optYear1">الفرقة الأولى</option>
+                    <option value="year2" data-ur-i18n="optYear2">الفرقة الثانية</option>
+                    <option value="year3" data-ur-i18n="optYear3">الفرقة الثالثة</option>
+                    <option value="year4" data-ur-i18n="optYear4">الفرقة الرابعة</option>
+                    <option value="year5" data-ur-i18n="optYear5">الفرقة الخامسة</option>
+                    <option value="year6" data-ur-i18n="optYear6">الفرقة السادسة</option>
+                  </select>
+                  <span class="ur-error" id="errYear"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2) بيانات البحث والإشراف -->
+            <fieldset class="ur-section">
+              <legend class="ur-section-title">
+                <span class="ur-sec-badge">2</span>
+                <span data-ur-i18n="sec2Title">بيانات البحث والإشراف</span>
+              </legend>
+
+              <div class="ur-grid">
+                <div class="ur-field">
+                  <span class="ur-label" data-ur-i18n="lblLang">لغة البحث المطلوبة (عربي أم إنجليزي)</span>
+                  <div class="ur-radio-row" role="group" aria-label="لغة البحث">
+                    <label class="ur-radio">
+                      <input type="radio" name="urLang" value="ar" checked />
+                      <span data-ur-i18n="langAr">بحث باللغة العربية</span>
+                    </label>
+                    <label class="ur-radio">
+                      <input type="radio" name="urLang" value="en" />
+                      <span data-ur-i18n="langEn">بحث باللغة الإنجليزية</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="ur-field">
+                  <span class="ur-label" data-ur-i18n="lblMode">نظام البحث</span>
+                  <div class="ur-radio-row" role="group" aria-label="نظام البحث">
+                    <label class="ur-radio">
+                      <input type="radio" name="urMode" value="individual" checked />
+                      <span data-ur-i18n="modeIndividual">فردي</span>
+                    </label>
+                    <label class="ur-radio">
+                      <input type="radio" name="urMode" value="group" />
+                      <span data-ur-i18n="modeGroup">جماعي (مجموعة طلاب)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="ur-field ur-field--full" id="urGroupWrap" hidden>
+                  <label class="ur-label" for="urGroupCount" data-ur-i18n="lblGroupCount">عدد الطلاب في المجموعة أو أسماؤهم</label>
+                  <input type="text" id="urGroupCount" class="ur-input" placeholder="مثال: 4 طلاب (أو اكتب الأسماء لتوضع على الغلاف)" data-ur-placeholder="phGroupCount" />
+                </div>
+
+                <div class="ur-field ur-field--full">
+                  <label class="ur-label" for="urTitle" data-ur-i18n="lblTitle">عنوان البحث أو الفكرة / الموضوع المقترح</label>
+                  <input type="text" id="urTitle" class="ur-input" placeholder="اكتب عنوان البحث المطلوب أو الموضوع المحدد من الدكتور" data-ur-placeholder="phTitle" />
+                  <span class="ur-error" id="errTitle"></span>
+                </div>
+
+                <div class="ur-field">
+                  <label class="ur-label" for="urCourse" data-ur-i18n="lblCourse">اسم المادة أو المقرر الدراسي</label>
+                  <input type="text" id="urCourse" class="ur-input" placeholder="مثال: مبادئ الاقتصاد / القانون المدني" data-ur-placeholder="phCourse" />
+                  <span class="ur-error" id="errCourse"></span>
+                </div>
+
+                <div class="ur-field">
+                  <label class="ur-label" for="urDoctor" data-ur-i18n="lblDoctor">إشراف الدكتور (اسم الدكتور المشرف)</label>
+                  <input type="text" id="urDoctor" class="ur-input" placeholder="مثال: أ.د/ أو د/ …" data-ur-placeholder="phDoctor" />
+                  <span class="ur-error" id="errDoctor"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3) المواصفات والشروط -->
+            <fieldset class="ur-section">
+              <legend class="ur-section-title">
+                <span class="ur-sec-badge">3</span>
+                <span data-ur-i18n="sec3Title">المواصفات والشروط</span>
+              </legend>
+
+              <div class="ur-grid">
+                <div class="ur-field">
+                  <label class="ur-label" for="urDeadline" data-ur-i18n="lblDeadline">الموعد النهائي للتسليم (Deadline)</label>
+                  <input type="date" id="urDeadline" class="ur-input" dir="ltr" />
+                  <span class="ur-error" id="errDeadline"></span>
+                </div>
+
+                <div class="ur-field">
+                  <label class="ur-label" for="urLength" data-ur-i18n="lblLength">عدد الصفحات أو الكلمات المطلوب</label>
+                  <input type="text" id="urLength" class="ur-input" placeholder="مثال: 15 صفحة أو 2500 كلمة" data-ur-placeholder="phLength" />
+                </div>
+
+                <div class="ur-field ur-field--full">
+                  <label class="ur-label" for="urCitation" data-ur-i18n="lblCitation">نظام التوثيق أو المراجع المطلوب</label>
+                  <select id="urCitation" class="ur-select">
+                    <option value="none" data-ur-i18n="citNone">غير محدد — حسب التنسيق الجامعي القياسي</option>
+                    <option value="APA">APA</option>
+                    <option value="MLA">MLA</option>
+                    <option value="Chicago">Chicago</option>
+                    <option value="Harvard">Harvard</option>
+                    <option value="Vancouver">Vancouver</option>
+                    <option value="faculty" data-ur-i18n="citFaculty">وفق دليل الكلية أو تعليمات الدكتور</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 4) متطلبات إضافية -->
+            <fieldset class="ur-section">
+              <legend class="ur-section-title">
+                <span class="ur-sec-badge">4</span>
+                <span data-ur-i18n="sec4Title">متطلبات إضافية وتعليمات الدكتور</span>
+              </legend>
+
+              <div class="ur-grid">
+                <div class="ur-field ur-field--full">
+                  <span class="ur-label" data-ur-i18n="lblElements">عناصر البحث المطلوبة</span>
+                  <div class="ur-checks-grid">
+                    <label class="ur-check">
+                      <input type="checkbox" name="urElem" value="cover" checked />
+                      <span data-ur-i18n="elCover">غلاف جامعي منسّق</span>
+                    </label>
+                    <label class="ur-check">
+                      <input type="checkbox" name="urElem" value="intro" checked />
+                      <span data-ur-i18n="elIntro">مقدمة</span>
+                    </label>
+                    <label class="ur-check">
+                      <input type="checkbox" name="urElem" value="topics" checked />
+                      <span data-ur-i18n="elTopics">عناصر / محاور البحث</span>
+                    </label>
+                    <label class="ur-check">
+                      <input type="checkbox" name="urElem" value="conclusion" checked />
+                      <span data-ur-i18n="elConclusion">خاتمة</span>
+                    </label>
+                    <label class="ur-check">
+                      <input type="checkbox" name="urElem" value="refs" checked />
+                      <span data-ur-i18n="elRefs">قائمة مراجع</span>
+                    </label>
+                    <label class="ur-check">
+                      <input type="checkbox" name="urElem" value="tables" />
+                      <span data-ur-i18n="elTables">جداول أو صور توضيحية</span>
+                    </label>
+                    <label class="ur-check">
+                      <input type="checkbox" name="urElem" value="ppt" />
+                      <span data-ur-i18n="elPpt">عرض تقديمي PowerPoint للبحث</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="ur-field ur-field--full">
+                  <label class="ur-label" for="urNotes" data-ur-i18n="lblNotes">ملاحظات أو تعليمات الدكتور / الكلية</label>
+                  <textarea id="urNotes" class="ur-textarea" placeholder="اكتب أي شروط خاصة من الدكتور أو الكلية (حجم الخط، الهوامش، محاور مطلوبة بعينها، إلخ)…" data-ur-placeholder="phNotes"></textarea>
+                </div>
+
+                <div class="ur-field ur-field--full">
+                  <label class="ur-label" for="urFile" data-ur-i18n="lblFile">اسم ملف التعليمات أو المراجع (إن كنت ستجهزه وترسله)</label>
+                  <input type="text" id="urFile" class="ur-input" placeholder="مثال: تعليمات البحث.pdf أو ملف المقرر.docx" data-ur-placeholder="phFile" />
+                  <span class="ur-hint" data-ur-i18n="hintFile">بعد فتح محادثة واتساب يمكنك إرفاق هذا الملف مباشرة مع الرسالة.</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="ur-actions">
+              <button
+                type="submit"
+                class="btn btn-primary ur-submit-btn"
+                id="urSubmit"
+                data-umami-event="Uni_Research_WhatsApp_Send"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                <span data-ur-i18n="btnSubmit">إرسال طلب البحث عبر واتساب</span>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-outline ur-copy-btn"
+                id="urCopy"
+                data-umami-event="Uni_Research_Copy"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-ur-i18n="btnCopy">نسخ نص الطلب</span>
+              </button>
+
+              <button type="button" class="btn btn-outline" id="urReset" data-ur-i18n="btnReset">إعادة الضبط</button>
+            </div>
+          </form>
+
+          <!-- معاينة حية للرسالة المنسقة -->
+          <aside class="ur-preview-card" aria-labelledby="urPreviewTitle">
+            <div class="ur-preview-head">
+              <h3 id="urPreviewTitle" data-ur-i18n="previewTitle">معاينة رسالة واتساب</h3>
+              <span class="ur-live-pill" data-ur-i18n="previewLive">تحديث تلقائي</span>
+            </div>
+            <pre class="ur-preview-box" id="urPreview"></pre>
+            <p class="ur-preview-tip" data-ur-i18n="previewTip">
+              كلما كانت بيانات القسم وإشراف الدكتور والمواصفات أوضح، كان تنفيذ البحث الجامعي أدق وأسرع في التسليم.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="ur-footer">
+    <div class="container ur-footer-inner">
+      <div class="ur-footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+        </a>
+        <p data-ur-i18n="footerAbout">
+          خدمة منظّمة لمساعدة الطلاب الجامعيين في عمل وإعداد الأبحاث الجامعية وتنسيقها بدقة وفق تعليمات الكلية والدكتور.
+        </p>
+      </div>
+
+      <div class="ur-footer-links">
+        <h3 data-ur-i18n="footerLinksTitle">روابط سريعة</h3>
+        <ul>
+          <li><a href="index.html" data-ur-i18n="footerLinkHome">الموقع الرئيسي</a></li>
+          <li><a href="pdf-tools.html" data-ur-i18n="footerLinkPdf" data-umami-event="PDFT_Tool_Use" data-umami-event-location="footer_uni_research">أدوات PDF الجاهزة للطباعة</a></li>
+          <li><a href="cv-templates.html" data-ur-i18n="footerLinkCv" data-umami-event="CV_Gallery_Open" data-umami-event-location="footer_uni_research">معرض قوالب السيرة الذاتية</a></li>
+          <li><a href="file-checker.html" data-ur-i18n="footerLinkChecker" data-umami-event="Doc_Checker_Use" data-umami-event-location="footer_uni_research">فحص ملفات Word وPDF</a></li>
+        </ul>
+      </div>
+
+      <div class="ur-footer-contact">
+        <h3 data-ur-i18n="footerContactTitle">تواصل مباشر</h3>
+        <p data-ur-i18n="footerContactText">لديك استفسار سريع عن إعداد بحثك الجامعي؟ تواصل معنا عبر واتساب.</p>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+          id="urFooterWa"
+          data-umami-event="Uni_Research_WhatsApp_Footer"
+        >
+          <span data-ur-i18n="footerWa">تواصل عبر واتساب</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="ur-footer-bottom">
+      <div class="container">
+        <p>© <span id="urFootYear">2026</span> Mr/ Karim Osama — <span data-ur-i18n="footerRights">جميع الحقوق محفوظة.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="ur-toast" id="urToast" role="status" aria-live="polite"></div>
+</body>
+</html>

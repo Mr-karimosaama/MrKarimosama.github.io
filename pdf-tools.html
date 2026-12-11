@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    سياسة أمان المحتوى (CSP):
+    - pdf.js من cdnjs لقراءة صفحات PDF وتحويلها إلى صور داخل المتصفح.
+    - pdf-lib من cdnjs لبناء ملفات PDF الناتجة (ضغط / دمج / تقسيم / تخطيط).
+    - لا يُرفع أي ملف إلى أي سيرفر؛ كل المعالجة والتنزيل تتم محليًا.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cdnjs.cloudflare.com https://cloud.umami.is; connect-src 'self' blob: https://cdnjs.cloudflare.com https://gateway.umami.is https://cloud.umami.is; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0f2942" />
+
+  <meta
+    name="description"
+    content="حزمة أدوات PDF مجانية تعمل 100% داخل المتصفح: ضغط الملفات بثلاثة مستويات، دمج وترتيب عدة ملفات، استخراج صفحات بالنطاقات أو فصل كل صفحة، وطباعة صفحتين أو أربع صفحات في ورقة واحدة مع دعم RTL/LTR — بدون رفع أي ملف."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="Mr/ Karim Osama" />
+  <meta property="og:title" content="أدوات PDF الجاهزة للطباعة | ضغط ودمج وتقسيم وتخطيط الصفحات" />
+  <meta
+    property="og:description"
+    content="اضغط ملفات PDF، ادمجها أو رتّبها، استخرج صفحات محددة، واطبع 2 أو 4 صفحات في ورقة واحدة — كل ذلك داخل المتصفح دون رفع أي ملف."
+  />
+  <meta
+    property="og:url"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/pdf-tools.html"
+  />
+  <meta
+    property="og:image"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/images/medical-booklet.jpg"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>أدوات PDF الجاهزة للطباعة | Mr/ Karim Osama</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="pdf-tools.css" />
+
+  <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
+  <script
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
+  ></script>
+
+  <!-- pdf.js: قراءة صفحات PDF وتصييرها إلى صور داخل المتصفح -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+    defer
+  ></script>
+
+  <!-- pdf-lib: بناء ملفات PDF الناتجة (ضغط / دمج / تقسيم / تخطيط) -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+    defer
+  ></script>
+
+  <script src="pdf-tools.js" defer></script>
+</head>
+
+<body class="pt-page">
+  <!-- ======================================================================
+       الشريط العلوي
+       ====================================================================== -->
+  <header class="pt-topbar">
+    <div class="container pt-topbar-inner">
+      <a href="index.html" class="brand" aria-label="Mr/ Karim Osama — العودة إلى الموقع الرئيسي">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+      </a>
+
+      <div class="pt-topbar-actions">
+        <a href="index.html" class="pt-back-link" data-i18n="backHome">العودة للموقع</a>
+
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="التبديل إلى الإنجليزية">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="langToggleLabel" dir="ltr">English</span>
+        </button>
+
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary pt-top-wa"
+          aria-label="تواصل عبر واتساب"
+          data-umami-event="WhatsApp_Click"
+          data-umami-event-location="topbar_pdf_tools"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span data-i18n="waShort">واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         المقدمة
+         ==================================================================== -->
+    <section class="pt-hero">
+      <div class="container pt-hero-inner">
+        <div class="pt-hero-content">
+          <span class="pt-eyebrow">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span data-i18n="heroBadge">يعمل 100% داخل متصفحك • بدون رفع ملفات</span>
+          </span>
+
+          <h1>
+            <span data-i18n="heroTitle1">أدوات PDF</span>
+            <span class="pt-accent" data-i18n="heroTitle2">الجاهزة للطباعة</span>
+          </h1>
+
+          <p data-i18n="heroLead">
+            اضغط ملفاتك بثلاثة مستويات، ادمج عدة ملفات أو رتّبها، استخرج صفحات محددة
+            بالنطاقات، واطبع صفحتين أو أربع صفحات في ورقة واحدة — بدعم كامل للعربية
+            والإنجليزية وداخل متصفحك فقط.
+          </p>
+
+          <ul class="pt-hero-points">
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint1">ضغط خفيف للطباعة، متوسط متوازن، وقوي لأقصى تصغير</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint2">دمج ومعاينة الصفحات، إعادة ترتيبها، إضافة صفحة بيضاء، القص، والرسم والكتابة</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint3">تخطيط طباعة 2، 3، 4، 6، 8، 9، 16، 25 صفحة/صورة في الورقة أو شبكة مخصصة</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="pt-hero-card" aria-labelledby="ptPrivacyTitle">
+          <h2 id="ptPrivacyTitle" data-i18n="privacyTitle">خصوصيتك أولًا</h2>
+          <ul class="pt-privacy-list">
+            <li>
+              <span class="pt-privacy-icon" aria-hidden="true">🔒</span>
+              <span data-i18n="privacyItem1">ملفاتك لا تترك جهازك ولا تُرفع لأي خادم.</span>
+            </li>
+            <li>
+              <span class="pt-privacy-icon" aria-hidden="true">⚡</span>
+              <span data-i18n="privacyItem2">لا تثبيت ولا تسجيل — كل شيء يعمل داخل المتصفح.</span>
+            </li>
+            <li>
+              <span class="pt-privacy-icon" aria-hidden="true">🖨️</span>
+              <span data-i18n="privacyItem3">ملفات ناتجة بمقاس A4 جاهزة للطباعة والرفع.</span>
+            </li>
+          </ul>
+          <p class="pt-hero-note" data-i18n="privacyNote">
+            أنت المسؤول الوحيد عن ملفاتك؛ لا نحتفظ بأي نسخة ولا نستطيع الوصول إليها.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         الأدوات
+         ==================================================================== -->
+    <section class="pt-tools-section" id="tool">
+      <div class="container">
+        <div class="pt-tabs" role="tablist" aria-label="أدوات PDF" data-i18n-aria="heroTitle1">
+          <button
+            type="button"
+            class="pt-tab is-active"
+            id="tab-compress"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-compress"
+            data-tab="compress"
+            data-umami-event="PDFT_Tab_Compress"
+          >
+            <span class="pt-tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 14h6v6" />
+                <path d="M20 10h-6V4" />
+                <path d="M14 10l7-7" />
+                <path d="M3 21l7-7" />
+              </svg>
+            </span>
+            <span class="pt-tab-text">
+              <strong data-i18n="tabCompress">ضغط PDF</strong>
+              <small data-i18n="tabCompressHint">تقليل الحجم مع الحفاظ على الجودة</small>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="pt-tab"
+            id="tab-merge"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-merge"
+            data-tab="merge"
+            data-umami-event="PDFT_Tab_Merge"
+          >
+            <span class="pt-tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <path d="M10 6h6a4 4 0 0 1 4 4v4" />
+                <path d="M14 18H8a4 4 0 0 1-4-4v-4" />
+              </svg>
+            </span>
+            <span class="pt-tab-text">
+              <strong data-i18n="tabMerge">دمج وتنظيم وتعديل</strong>
+              <small data-i18n="tabMergeHint">معاينة، ترتيب، صفحة بيضاء، قص، ورسم/كتابة</small>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="pt-tab"
+            id="tab-nup"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-nup"
+            data-tab="nup"
+            data-umami-event="PDFT_Tab_Nup"
+          >
+            <span class="pt-tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 12h18" />
+                <path d="M12 3v18" />
+              </svg>
+            </span>
+            <span class="pt-tab-text">
+              <strong data-i18n="tabNup">تخطيط الطباعة المتعدد</strong>
+              <small data-i18n="tabNupHint">2 إلى 25+ صفحة أو صورة في ورقة واحدة</small>
+            </span>
+          </button>
+        </div>
+
+        <!-- ================================================================
+             1) ضغط PDF
+             ================================================================ -->
+        <section
+          class="pt-panel"
+          id="panel-compress"
+          role="tabpanel"
+          aria-labelledby="tab-compress"
+          data-panel="compress"
+        >
+          <article class="pt-card">
+            <header class="pt-card-head">
+              <span class="pt-kicker" data-i18n="compressKicker">ضغط ملفات PDF</span>
+              <h2 data-i18n="compressTitle">قلّل حجم الملف مع الحفاظ على وضوح الطباعة</h2>
+              <p data-i18n="compressSubtitle">
+                اختر مستوى الضغط المناسب: خفيف لجودة الطباعة، متوسط للتوازن، أو قوي
+                لأقصى تصغير قبل الرفع والإرسال. تتم إعادة بناء الصفحات داخل متصفحك.
+              </p>
+            </header>
+
+            <div class="pt-upload">
+              <button type="button" class="pt-dropzone" id="cDrop" data-umami-event="PDFT_Compress_Select">
+                <span class="pt-dropzone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </span>
+                <span class="pt-dropzone-title" data-i18n="singleDropTitle">اسحب ملف PDF هنا أو اضغط للاختيار</span>
+                <span class="pt-dropzone-hint" data-i18n="singleDropHint">PDF فقط — حتى 100 ميجابايت</span>
+              </button>
+              <input type="file" id="cInput" class="pt-file-input" accept="application/pdf,.pdf" />
+            </div>
+
+            <p class="pt-inline-note">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span data-i18n="localNote">جميع الملفات تُعالج محلياً على جهازك ولا تُرفع لأي خادم.</span>
+            </p>
+
+            <div class="pt-file-card" id="cFileCard" hidden>
+              <span class="pt-file-badge" aria-hidden="true">PDF</span>
+              <div class="pt-file-info">
+                <strong class="pt-file-name" id="cFileName"></strong>
+                <span class="pt-file-meta" id="cFileMeta"></span>
+              </div>
+              <button type="button" class="pt-file-remove" id="cFileRemove" aria-label="إزالة الملف" data-i18n-aria="removeFile">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+              </button>
+            </div>
+
+            <fieldset class="pt-fieldset">
+              <legend class="pt-legend" data-i18n="compressLevel">مستوى الضغط</legend>
+              <div class="pt-choice-grid pt-choice-grid--3">
+                <label class="pt-choice">
+                  <input type="radio" name="cLevel" value="light" />
+                  <span class="pt-choice-body">
+                    <strong data-i18n="levelLight">خفيف — للطباعة</strong>
+                    <small data-i18n="levelLightHint">جودة عالية للصور والنصوص، تصغير معتدل.</small>
+                  </span>
+                </label>
+                <label class="pt-choice">
+                  <input type="radio" name="cLevel" value="balanced" checked />
+                  <span class="pt-choice-body">
+                    <strong data-i18n="levelBalanced">متوسط — متوازن</strong>
+                    <small data-i18n="levelBalancedHint">أفضل توازن بين الحجم والوضوح اليومي.</small>
+                  </span>
+                </label>
+                <label class="pt-choice">
+                  <input type="radio" name="cLevel" value="strong" />
+                  <span class="pt-choice-body">
+                    <strong data-i18n="levelStrong">قوي — أصغر حجم</strong>
+                    <small data-i18n="levelStrongHint">لأقصى تصغير قبل الإرسال أو الرفع.</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="pt-actions">
+              <button type="button" class="btn btn-primary pt-run" id="cRun" disabled data-umami-event="PDFT_Compress_Run">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 14h6v6" />
+                  <path d="M20 10h-6V4" />
+                  <path d="M14 10l7-7" />
+                  <path d="M3 21l7-7" />
+                </svg>
+                <span data-i18n="compressRun">ضغط الملف الآن</span>
+              </button>
+              <button type="button" class="btn btn-outline pt-reset" id="cReset" data-i18n="resetBtn">إعادة الضبط</button>
+            </div>
+
+            <div class="pt-progress" id="cProgress" hidden role="status" aria-live="polite">
+              <div class="pt-progress-head">
+                <span class="pt-progress-status" id="cStatus">…</span>
+                <span class="pt-progress-percent" id="cPercent" dir="ltr">0%</span>
+              </div>
+              <div class="pt-progress-track">
+                <div class="pt-progress-bar" id="cBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+              </div>
+            </div>
+
+            <div class="pt-result" id="cResult" hidden>
+              <div class="pt-result-head">
+                <span class="pt-result-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="resultTitle">تمت المعالجة بنجاح</h3>
+                  <p data-i18n="compressResultText">ملفك المضغوط جاهز للتحميل.</p>
+                </div>
+              </div>
+              <dl class="pt-stats">
+                <div class="pt-stat">
+                  <dt data-i18n="statOriginal">الحجم الأصلي</dt>
+                  <dd id="cOrig">—</dd>
+                </div>
+                <div class="pt-stat">
+                  <dt data-i18n="statNew">الحجم الجديد</dt>
+                  <dd id="cNew">—</dd>
+                </div>
+                <div class="pt-stat pt-stat--accent">
+                  <dt data-i18n="statSaved">نسبة التوفير</dt>
+                  <dd id="cSaved" dir="ltr">—</dd>
+                </div>
+              </dl>
+              <p class="pt-result-note" id="cResultNote"></p>
+              <div class="pt-result-actions">
+                <button type="button" class="btn btn-primary pt-download" id="cDownload" data-umami-event="PDFT_Compress_Download">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span data-i18n="downloadPdf">تحميل ملف PDF</span>
+                </button>
+                <a class="btn btn-accent pt-wa" id="cWa" href="https://wa.me/201158430402" target="_blank" rel="noopener noreferrer" data-umami-event="PDFT_Compress_WhatsApp">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                    <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                  </svg>
+                  <span data-i18n="resultWa">جاهز للطباعة أو تحتاج تنسيقاً احترافياً؟ تواصل معنا عبر واتساب</span>
+                </a>
+              </div>
+            </div>
+
+            <p class="pt-disclaimer" data-i18n="compressDisclaimer">
+              الضغط يعيد بناء الصفحات كصور عالية الجودة داخل المتصفح، لذلك قد لا يبقى
+              النص قابلاً للتحديد بعد الضغط. احتفظ بالنسخة الأصلية دائمًا.
+            </p>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             2) الدمج والتقسيم
+             ================================================================ -->
+        <section
+          class="pt-panel"
+          id="panel-merge"
+          role="tabpanel"
+          aria-labelledby="tab-merge"
+          data-panel="merge"
+          hidden
+        >
+          <article class="pt-card">
+            <header class="pt-card-head">
+              <span class="pt-kicker" data-i18n="mergeKicker">دمج وتقسيم PDF</span>
+              <h2 data-i18n="mergeTitle">اجمع ملفاتك في ملف واحد أو استخرج صفحات محددة</h2>
+              <p data-i18n="mergeSubtitle">
+                أضف ملفات متعددة ورتّبها كما تشاء ثم ادمجها، أو ارفع ملفاً واحداً وحدّد
+                الصفحات المطلوبة بنطاقات مثل 1-5, 8, 12-15 أو افصل كل صفحة في ملف مستقل.
+              </p>
+            </header>
+
+            <div class="pt-mode-switch" role="group" aria-label="وضع العمل">
+              <button type="button" class="pt-mode is-active" data-merge-mode="merge" data-umami-event="PDFT_Merge_Mode">
+                <span data-i18n="modeMerge">دمج ملفات</span>
+              </button>
+              <button type="button" class="pt-mode" data-merge-mode="split" data-umami-event="PDFT_Split_Mode">
+                <span data-i18n="modeSplit">تقسيم / استخراج</span>
+              </button>
+            </div>
+
+            <!-- الدمج -->
+            <div class="pt-subpanel" id="mergeSub" data-sub="merge">
+              <div class="pt-upload">
+                <button type="button" class="pt-dropzone pt-dropzone--compact" id="mDrop" data-umami-event="PDFT_Merge_Select">
+                  <span class="pt-dropzone-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </span>
+                  <span class="pt-dropzone-title" data-i18n="multiDropTitle">أضف ملفات PDF للدمج</span>
+                  <span class="pt-dropzone-hint" data-i18n="multiDropHint">حتى 20 ملفاً — يمكنك التعديل والترتيب بعد الإضافة</span>
+                </button>
+                <input type="file" id="mInput" class="pt-file-input" accept="application/pdf,.pdf" multiple />
+              </div>
+
+              <p class="pt-inline-note">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span data-i18n="localNote">جميع الملفات تُعالج محلياً على جهازك ولا تُرفع لأي خادم.</span>
+              </p>
+
+              <div class="pt-merge-panel" id="mPanel" hidden>
+                <div class="pt-merge-head">
+                  <div>
+                    <h3 data-i18n="mergeListTitle">مساحة المعاينة وتنظيم الصفحات</h3>
+                    <p class="pt-merge-hint" data-i18n="mergeReorderHint">اسحب أي صفحة لنقلها بين الملفات، أو اضغط عليها للمعاينة والقص والرسم والكتابة.</p>
+                  </div>
+                  <div class="pt-org-controls">
+                    <span class="pt-merge-total" id="mTotal"></span>
+                    <button type="button" class="btn btn-outline pt-btn-sm" id="mAddBlank" data-umami-event="PDFT_Merge_AddBlank">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                      <span data-i18n="addBlankBtn">إضافة صفحة بيضاء</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pt-source-bar" id="mSourceBar" hidden></div>
+
+                <ol class="pt-page-grid" id="mGrid"></ol>
+              </div>
+
+              <div class="pt-actions">
+                <button type="button" class="btn btn-primary pt-run" id="mRun" disabled data-umami-event="PDFT_Merge_Run">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    <path d="M10 6h6a4 4 0 0 1 4 4v4" />
+                    <path d="M14 18H8a4 4 0 0 1-4-4v-4" />
+                  </svg>
+                  <span data-i18n="mergeRun">دمج الملفات</span>
+                </button>
+                <button type="button" class="btn btn-outline pt-reset" id="mReset" data-i18n="resetBtn">إعادة الضبط</button>
+              </div>
+
+              <div class="pt-progress" id="mProgress" hidden role="status" aria-live="polite">
+                <div class="pt-progress-head">
+                  <span class="pt-progress-status" id="mStatus">…</span>
+                  <span class="pt-progress-percent" id="mPercent" dir="ltr">0%</span>
+                </div>
+                <div class="pt-progress-track">
+                  <div class="pt-progress-bar" id="mBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                </div>
+              </div>
+
+              <div class="pt-result" id="mResult" hidden>
+                <div class="pt-result-head">
+                  <span class="pt-result-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                  </span>
+                  <div>
+                    <h3 data-i18n="resultTitle">تمت المعالجة بنجاح</h3>
+                    <p id="mResultText"></p>
+                  </div>
+                </div>
+                <dl class="pt-stats">
+                  <div class="pt-stat">
+                    <dt data-i18n="statFiles">عدد الملفات</dt>
+                    <dd id="mStatFiles">—</dd>
+                  </div>
+                  <div class="pt-stat">
+                    <dt data-i18n="statPages">عدد الصفحات</dt>
+                    <dd id="mStatPages">—</dd>
+                  </div>
+                  <div class="pt-stat pt-stat--accent">
+                    <dt data-i18n="statSize">حجم الملف</dt>
+                    <dd id="mStatSize">—</dd>
+                  </div>
+                </dl>
+                <div class="pt-result-actions">
+                  <button type="button" class="btn btn-primary pt-download" id="mDownload" data-umami-event="PDFT_Merge_Download">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span data-i18n="downloadPdf">تحميل ملف PDF</span>
+                  </button>
+                  <a class="btn btn-accent pt-wa" id="mWa" href="https://wa.me/201158430402" target="_blank" rel="noopener noreferrer" data-umami-event="PDFT_Merge_WhatsApp">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                    </svg>
+                    <span data-i18n="resultWa">جاهز للطباعة أو تحتاج تنسيقاً احترافياً؟ تواصل معنا عبر واتساب</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- التقسيم -->
+            <div class="pt-subpanel" id="splitSub" data-sub="split" hidden>
+              <div class="pt-upload">
+                <button type="button" class="pt-dropzone pt-dropzone--compact" id="sDrop" data-umami-event="PDFT_Split_Select">
+                  <span class="pt-dropzone-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </span>
+                  <span class="pt-dropzone-title" data-i18n="singleDropTitle">اسحب ملف PDF هنا أو اضغط للاختيار</span>
+                  <span class="pt-dropzone-hint" data-i18n="singleDropHint">PDF فقط — حتى 100 ميجابايت</span>
+                </button>
+                <input type="file" id="sInput" class="pt-file-input" accept="application/pdf,.pdf" />
+              </div>
+
+              <p class="pt-inline-note">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span data-i18n="localNote">جميع الملفات تُعالج محلياً على جهازك ولا تُرفع لأي خادم.</span>
+              </p>
+
+              <div class="pt-file-card" id="sFileCard" hidden>
+                <span class="pt-file-badge" aria-hidden="true">PDF</span>
+                <div class="pt-file-info">
+                  <strong class="pt-file-name" id="sFileName"></strong>
+                  <span class="pt-file-meta" id="sFileMeta"></span>
+                </div>
+                <button type="button" class="pt-file-remove" id="sFileRemove" aria-label="إزالة الملف" data-i18n-aria="removeFile">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                </button>
+              </div>
+
+              <fieldset class="pt-fieldset">
+                <legend class="pt-legend" data-i18n="splitMode">طريقة التقسيم</legend>
+                <div class="pt-choice-grid">
+                  <label class="pt-choice">
+                    <input type="radio" name="sMode" value="extract" checked />
+                    <span class="pt-choice-body">
+                      <strong data-i18n="splitExtract">استخراج صفحات محددة</strong>
+                      <small data-i18n="splitExtractHint">ملف PDF واحد يحتوي الصفحات المطلوبة بالترتيب.</small>
+                    </span>
+                  </label>
+                  <label class="pt-choice">
+                    <input type="radio" name="sMode" value="every" />
+                    <span class="pt-choice-body">
+                      <strong data-i18n="splitEvery">فصل كل صفحة</strong>
+                      <small data-i18n="splitEveryHint">ملف PDF مستقل لكل صفحة داخل ملف ZIP واحد.</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <label class="pt-field" for="sRanges" id="sRangesWrap">
+                <span class="pt-label" data-i18n="rangesLabel">الصفحات المطلوبة</span>
+                <input
+                  type="text"
+                  id="sRanges"
+                  class="pt-input"
+                  dir="ltr"
+                  placeholder="1-5, 8, 12-15"
+                  inputmode="text"
+                  autocomplete="off"
+                />
+                <span class="pt-field-hint" id="sRangeHint" data-i18n="rangesHint">اكتب أرقام الصفحات أو نطاقات مفصولة بفاصلة. مثال: 1-5, 8, 12-15</span>
+              </label>
+
+              <div class="pt-actions">
+                <button type="button" class="btn btn-primary pt-run" id="sRun" disabled data-umami-event="PDFT_Split_Run">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="9" y1="15" x2="15" y2="15" />
+                  </svg>
+                  <span data-i18n="splitRun">تقسيم الملف</span>
+                </button>
+                <button type="button" class="btn btn-outline pt-reset" id="sReset" data-i18n="resetBtn">إعادة الضبط</button>
+              </div>
+
+              <div class="pt-progress" id="sProgress" hidden role="status" aria-live="polite">
+                <div class="pt-progress-head">
+                  <span class="pt-progress-status" id="sStatus">…</span>
+                  <span class="pt-progress-percent" id="sPercent" dir="ltr">0%</span>
+                </div>
+                <div class="pt-progress-track">
+                  <div class="pt-progress-bar" id="sBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                </div>
+              </div>
+
+              <div class="pt-result" id="sResult" hidden>
+                <div class="pt-result-head">
+                  <span class="pt-result-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                  </span>
+                  <div>
+                    <h3 data-i18n="resultTitle">تمت المعالجة بنجاح</h3>
+                    <p id="sResultText"></p>
+                  </div>
+                </div>
+                <dl class="pt-stats">
+                  <div class="pt-stat">
+                    <dt data-i18n="statOutput">الناتج</dt>
+                    <dd id="sStatKind">—</dd>
+                  </div>
+                  <div class="pt-stat">
+                    <dt data-i18n="statPages">عدد الصفحات</dt>
+                    <dd id="sStatPages">—</dd>
+                  </div>
+                  <div class="pt-stat pt-stat--accent">
+                    <dt data-i18n="statSize">حجم الملف</dt>
+                    <dd id="sStatSize">—</dd>
+                  </div>
+                </dl>
+                <div class="pt-result-actions">
+                  <button type="button" class="btn btn-primary pt-download" id="sDownload" data-umami-event="PDFT_Split_Download">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span data-i18n="downloadPdf">تحميل ملف PDF</span>
+                  </button>
+                  <a class="btn btn-accent pt-wa" id="sWa" href="https://wa.me/201158430402" target="_blank" rel="noopener noreferrer" data-umami-event="PDFT_Split_WhatsApp">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                    </svg>
+                    <span data-i18n="resultWa">جاهز للطباعة أو تحتاج تنسيقاً احترافياً؟ تواصل معنا عبر واتساب</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             3) تخطيط الصفحات N-up
+             ================================================================ -->
+        <section
+          class="pt-panel"
+          id="panel-nup"
+          role="tabpanel"
+          aria-labelledby="tab-nup"
+          data-panel="nup"
+          hidden
+        >
+          <article class="pt-card">
+            <header class="pt-card-head">
+              <span class="pt-kicker" data-i18n="nupKicker">تخطيط الصفحات والصور للطباعة</span>
+              <h2 data-i18n="nupTitle">رتّب 2، 3، 4، 6، 8، 9، 16، 25 أو أي شبكة مخصصة في ورقة واحدة</h2>
+              <p data-i18n="nupSubtitle">
+                ارفع ملف PDF أو عدة ملفات PDF أو صور (JPG / PNG / WEBP)، واختر عدد الصفحات أو الصور في الورقة (بما فيها 3، 8، 9، 25 صورة أو شبكة أعمدة × صفوف مخصصة)، مع إمكانية التكرار واتجاه الورقة وترتيب RTL/LTR وإطار فاصل اختياري.
+              </p>
+            </header>
+
+            <div class="pt-upload">
+              <button type="button" class="pt-dropzone" id="nDrop" data-umami-event="PDFT_Nup_Select">
+                <span class="pt-dropzone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </span>
+                <span class="pt-dropzone-title" data-i18n="nupDropTitle">اسحب ملفات PDF أو صور هنا أو اضغط للاختيار</span>
+                <span class="pt-dropzone-hint" data-i18n="nupDropHint">يدعم عدة ملفات PDF وصور JPG / PNG / WEBP معاً</span>
+              </button>
+              <input type="file" id="nInput" class="pt-file-input" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple />
+            </div>
+
+            <p class="pt-inline-note">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span data-i18n="localNote">جميع الملفات تُعالج محلياً على جهازك ولا تُرفع لأي خادم.</span>
+            </p>
+
+            <div class="pt-merge-panel" id="nListPanel" hidden>
+              <div class="pt-merge-head">
+                <h3 data-i18n="nupItemsTitle">الملفات والصور المضافة</h3>
+                <span class="pt-merge-total" id="nItemsTotal"></span>
+              </div>
+              <ol class="pt-merge-list pt-nup-list" id="nList"></ol>
+            </div>
+
+            <div class="pt-nup-grid">
+              <div class="pt-nup-options">
+                <div class="pt-field pt-nup-select-field">
+                  <label class="pt-legend" for="nLayoutSelect" data-i18n="nupLayout">عدد الصفحات أو الصور في الورقة</label>
+                  <div class="pt-select-wrap">
+                    <select id="nLayoutSelect" class="pt-select" data-umami-event="PDFT_Nup_LayoutChange">
+                      <option value="2" data-i18n="nupOpt2">2 في الورقة (صفحتان)</option>
+                      <option value="3" data-i18n="nupOpt3">3 في الورقة</option>
+                      <option value="4" data-i18n="nupOpt4">4 في الورقة (2×2)</option>
+                      <option value="6" data-i18n="nupOpt6">6 في الورقة (2×3)</option>
+                      <option value="8" data-i18n="nupOpt8">8 في الورقة (2×4)</option>
+                      <option value="9" data-i18n="nupOpt9">9 في الورقة (3×3)</option>
+                      <option value="16" data-i18n="nupOpt16">16 في الورقة (4×4)</option>
+                      <option value="25" data-i18n="nupOpt25">25 في الورقة (5×5)</option>
+                      <option value="custom" data-i18n="nupOptCustom">مخصص (أعمدة × صفوف)</option>
+                    </select>
+                  </div>
+
+                  <div class="pt-custom-grid" id="nCustomWrap" hidden>
+                    <label class="pt-mini-field" for="nCols">
+                      <span data-i18n="nupCols">الأعمدة</span>
+                      <input type="number" id="nCols" class="pt-input pt-input--sm" min="1" max="10" value="5" dir="ltr" />
+                    </label>
+                    <span class="pt-custom-times" aria-hidden="true">×</span>
+                    <label class="pt-mini-field" for="nRows">
+                      <span data-i18n="nupRows">الصفوف</span>
+                      <input type="number" id="nRows" class="pt-input pt-input--sm" min="1" max="10" value="5" dir="ltr" />
+                    </label>
+                    <span class="pt-custom-badge" id="nCustomBadge"></span>
+                  </div>
+                </div>
+
+                <div class="pt-nup-row2">
+                  <fieldset class="pt-fieldset">
+                    <legend class="pt-legend" data-i18n="nupOrient">اتجاه الورقة</legend>
+                    <div class="pt-seg" role="group" aria-label="اتجاه الورقة">
+                      <label class="pt-seg-item">
+                        <input type="radio" name="nOrient" value="portrait" checked />
+                        <span><strong data-i18n="orientPortrait">رأسي</strong><small>Portrait</small></span>
+                      </label>
+                      <label class="pt-seg-item">
+                        <input type="radio" name="nOrient" value="landscape" />
+                        <span><strong data-i18n="orientLandscape">أفقي</strong><small>Landscape</small></span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="pt-fieldset">
+                    <legend class="pt-legend" data-i18n="nupOrder">ترتيب الصفحات</legend>
+                    <div class="pt-seg" role="group" aria-label="ترتيب الصفحات">
+                      <label class="pt-seg-item">
+                        <input type="radio" name="nOrder" value="rtl" checked />
+                        <span><strong data-i18n="orderRtl">من اليمين لليسار</strong><small>RTL</small></span>
+                      </label>
+                      <label class="pt-seg-item">
+                        <input type="radio" name="nOrder" value="ltr" />
+                        <span><strong data-i18n="orderLtr">من اليسار لليمين</strong><small>LTR</small></span>
+                      </label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="pt-nup-extras">
+                  <label class="pt-mini-inline" for="nCopies">
+                    <span data-i18n="nupCopiesLabel">تكرار كل صفحة/صورة:</span>
+                    <input type="number" id="nCopies" class="pt-input pt-input--xs" min="1" max="100" value="1" dir="ltr" />
+                  </label>
+                  <label class="pt-check">
+                    <input type="checkbox" id="nFillSheet" />
+                    <span data-i18n="nupFillSheet">تكرار تلقائي لملء الورقة كاملة</span>
+                  </label>
+                  <label class="pt-check">
+                    <input type="checkbox" id="nBorder" checked />
+                    <span data-i18n="nupBorder">إضافة إطار فاصل خفيف حول كل خانة</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="pt-nup-preview">
+                <div class="pt-nup-preview-head">
+                  <span class="pt-nup-preview-label" data-i18n="nupPreviewLabel">معاينة الورقة الفعلية</span>
+                  <span class="pt-nup-sheet-badge" id="nSheetCountBadge" hidden></span>
+                </div>
+                <div class="pt-sheet" id="nSheet" data-orient="portrait" data-layout="2" data-border="on">
+                  <div class="pt-sheet-cells" id="nSheetCells"></div>
+                </div>
+                <div class="pt-sheet-pager" id="nSheetPager" hidden>
+                  <button type="button" class="pt-icon-btn" id="nPrevSheet" aria-label="الورقة السابقة" data-i18n-aria="nupPrevSheet">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                  </button>
+                  <span class="pt-sheet-pager-label" id="nSheetPagerLabel"></span>
+                  <button type="button" class="pt-icon-btn" id="nNextSheet" aria-label="الورقة التالية" data-i18n-aria="nupNextSheet">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                  </button>
+                </div>
+                <p class="pt-nup-preview-note" id="nSheetNote"></p>
+              </div>
+            </div>
+
+            <div class="pt-actions">
+              <button type="button" class="btn btn-primary pt-run" id="nRun" disabled data-umami-event="PDFT_Nup_Run">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9V2h12v7" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                <span data-i18n="nupRun">إنشاء ملف الطباعة</span>
+              </button>
+              <button type="button" class="btn btn-outline pt-reset" id="nReset" data-i18n="resetBtn">إعادة الضبط</button>
+            </div>
+
+            <div class="pt-progress" id="nProgress" hidden role="status" aria-live="polite">
+              <div class="pt-progress-head">
+                <span class="pt-progress-status" id="nStatus">…</span>
+                <span class="pt-progress-percent" id="nPercent" dir="ltr">0%</span>
+              </div>
+              <div class="pt-progress-track">
+                <div class="pt-progress-bar" id="nBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+              </div>
+            </div>
+
+            <div class="pt-result" id="nResult" hidden>
+              <div class="pt-result-head">
+                <span class="pt-result-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="resultTitle">تمت المعالجة بنجاح</h3>
+                  <p id="nResultText"></p>
+                </div>
+              </div>
+              <dl class="pt-stats">
+                <div class="pt-stat">
+                  <dt data-i18n="statSheets">عدد الأوراق</dt>
+                  <dd id="nStatSheets">—</dd>
+                </div>
+                <div class="pt-stat">
+                  <dt data-i18n="statPages">عدد الصفحات</dt>
+                  <dd id="nStatPages">—</dd>
+                </div>
+                <div class="pt-stat pt-stat--accent">
+                  <dt data-i18n="statSize">حجم الملف</dt>
+                  <dd id="nStatSize">—</dd>
+                </div>
+              </dl>
+              <div class="pt-result-actions">
+                <button type="button" class="btn btn-primary pt-download" id="nDownload" data-umami-event="PDFT_Nup_Download">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span data-i18n="downloadPdf">تحميل ملف PDF</span>
+                </button>
+                <a class="btn btn-accent pt-wa" id="nWa" href="https://wa.me/201158430402" target="_blank" rel="noopener noreferrer" data-umami-event="PDFT_Nup_WhatsApp">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                    <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                  </svg>
+                  <span data-i18n="resultWa">جاهز للطباعة أو تحتاج تنسيقاً احترافياً؟ تواصل معنا عبر واتساب</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         كيف تعمل
+         ==================================================================== -->
+    <section class="pt-how-section">
+      <div class="container">
+        <header class="pt-section-head">
+          <span class="pt-kicker" data-i18n="howKicker">كيف تعمل؟</span>
+          <h2 data-i18n="howTitle">ثلاث خطوات — وملفك جاهز للطباعة</h2>
+          <p data-i18n="howLead">لا رفع ولا انتظار رفع؛ المعالجة تحدث على جهازك أنت.</p>
+        </header>
+
+        <div class="pt-how-grid">
+          <article class="pt-how-card">
+            <span class="pt-how-num">1</span>
+            <h3 data-i18n="how1Title">اختر الأداة والملفات</h3>
+            <p data-i18n="how1Text">اضغط أو اسحب ملفات PDF إلى الأداة المطلوبة: ضغط، دمج، تقسيم، أو تخطيط طباعة.</p>
+          </article>
+          <article class="pt-how-card">
+            <span class="pt-how-num">2</span>
+            <h3 data-i18n="how2Title">اضبط الخيارات</h3>
+            <p data-i18n="how2Text">حدّد مستوى الضغط أو نطاق الصفحات أو تخطيط الورقة واتجاهها وترتيب الصفحات.</p>
+          </article>
+          <article class="pt-how-card">
+            <span class="pt-how-num">3</span>
+            <h3 data-i18n="how3Title">حمّل الملف الناتج</h3>
+            <p data-i18n="how3Text">تابع شريط التقدم، ثم نزّل الملف مباشرة واطبعه أو أرفقه كما هو.</p>
+          </article>
+        </div>
+
+        <div class="pt-note-card">
+          <h3 data-i18n="noteTitle">تنبيه قبل الاعتماد على الناتج</h3>
+          <p data-i18n="noteText">
+            الضغط يعيد بناء الصفحات كصور عالية الجودة، لذا قد لا يبقى النص قابلاً للتحديد
+            بعد الضغط. أدوات الدمج والتقسيم والتخطيط تحافظ على محتوى الصفحات كما هو.
+            راجع الملف الناتج قبل الطباعة أو الإرسال، واحتفظ دائمًا بنسخة أصلية.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       الفوتر
+       ====================================================================== -->
+  <footer class="pt-footer">
+    <div class="container pt-footer-inner">
+      <div class="pt-footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+        </a>
+        <p data-i18n="footerAbout">
+          أدوات مجانية تعمل داخل المتصفح لمساعدة الباحثين على تقديم رسائل علمية أنيقة
+          ومنظمة.
+        </p>
+      </div>
+
+      <div class="pt-footer-links">
+        <h3 data-i18n="footerLinksTitle">روابط سريعة</h3>
+        <ul>
+          <li><a href="index.html" data-i18n="footerLinkHome">الموقع الرئيسي</a></li>
+          <li><a href="ats-checker.html" data-i18n="footerLinkAts" data-umami-event="ATS_Checker_Use" data-umami-event-location="footer_pdf_tools">فحص جاهزية السيرة ATS</a></li>
+          <li><a href="file-checker.html" data-i18n="footerLinkChecker" data-umami-event="Doc_Checker_Use" data-umami-event-location="footer_pdf_tools">فحص ملفات Word وPDF</a></li>
+          <li><a href="chapter-breaks.html" data-i18n="footerLinkBreaks" data-umami-event="Chapter_Breaks_Use" data-umami-event-location="footer_pdf_tools">استوديو فواصل الرسالة</a></li>
+          <li><a href="image-pdf-to-word.html" data-i18n="footerLinkWord" data-umami-event="I2W_Tool_Use" data-umami-event-location="footer_pdf_tools">تحويل الصور وPDF إلى Word</a></li>
+        </ul>
+      </div>
+
+      <div class="pt-footer-contact">
+        <h3 data-i18n="footerContactTitle">تواصل مباشر</h3>
+        <p data-i18n="footerContactText">محتاج تنسيق الرسالة كاملة أو مراجعة الملف بعد المعالجة؟</p>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+          data-umami-event="WhatsApp_Click"
+          data-umami-event-location="footer_pdf_tools"
+        >
+          <span data-i18n="footerWa">تواصل عبر واتساب</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="pt-footer-bottom">
+      <div class="container">
+        <p>© <span id="ptYear">2026</span> Mr/ Karim Osama — <span data-i18n="footerRights">جميع الحقوق محفوظة.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       محرر الصفحة: معاينة / قص / شخبطة ورسم / كتابة نص
+       ====================================================================== -->
+  <div class="pt-modal" id="ptEditorModal" hidden role="dialog" aria-modal="true" aria-labelledby="edTitle">
+    <div class="pt-modal-backdrop" id="edBackdrop"></div>
+    <div class="pt-modal-dialog">
+      <header class="pt-modal-head">
+        <div>
+          <h3 id="edTitle">تحرير الصفحة</h3>
+          <p class="pt-modal-sub" id="edSub"></p>
+        </div>
+        <button type="button" class="pt-modal-close" id="edClose" aria-label="إغلاق" data-i18n-aria="edClose">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </header>
+
+      <div class="pt-ed-toolbar" role="toolbar" aria-label="أدوات تحرير الصفحة">
+        <div class="pt-ed-modes">
+          <button type="button" class="pt-ed-tool is-active" data-ed-mode="view">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span data-i18n="edModeView">معاينة</span>
+          </button>
+          <button type="button" class="pt-ed-tool" data-ed-mode="crop">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+            <span data-i18n="edModeCrop">قص الصفحة</span>
+          </button>
+          <button type="button" class="pt-ed-tool" data-ed-mode="pen">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span data-i18n="edModePen">رسم / قلم</span>
+          </button>
+          <button type="button" class="pt-ed-tool" data-ed-mode="highlight">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+            <span data-i18n="edModeHighlight">تحديد</span>
+          </button>
+          <button type="button" class="pt-ed-tool" data-ed-mode="text">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            <span data-i18n="edModeText">كتابة نص</span>
+          </button>
+          <button type="button" class="pt-ed-tool" data-ed-mode="eraser">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8l9.2-9.2c.8-.8 2-.8 2.8 0l6 6c.8.8.8 2 0 2.8L13.8 20"/></svg>
+            <span data-i18n="edModeEraser">ممحاة</span>
+          </button>
+        </div>
+
+        <div class="pt-ed-history">
+          <button type="button" class="pt-ed-mini-btn" id="edUndo" disabled data-i18n="edUndo">تراجع</button>
+          <button type="button" class="pt-ed-mini-btn" id="edClearAnno" data-i18n="edClearAnno">مسح الرسوم</button>
+        </div>
+      </div>
+
+      <div class="pt-ed-subbar" id="edSubbar">
+        <div class="pt-ed-draw-opts" id="edDrawOpts" hidden>
+          <div class="pt-ed-colors" id="edColors" role="group" aria-label="الألوان">
+            <button type="button" class="pt-swatch is-active" data-color="#0f2942" aria-label="#0f2942"></button>
+            <button type="button" class="pt-swatch" data-color="#2563eb" aria-label="#2563eb"></button>
+            <button type="button" class="pt-swatch" data-color="#dc2626" aria-label="#dc2626"></button>
+            <button type="button" class="pt-swatch" data-color="#16a34a" aria-label="#16a34a"></button>
+            <button type="button" class="pt-swatch" data-color="#eab308" aria-label="#eab308"></button>
+            <button type="button" class="pt-swatch" data-color="#000000" aria-label="#000000"></button>
+            <button type="button" class="pt-swatch pt-swatch--white" data-color="#ffffff" aria-label="#ffffff"></button>
+          </div>
+          <label class="pt-ed-size" for="edSize">
+            <span data-i18n="edSizeLabel">الحجم</span>
+            <input type="range" id="edSize" min="2" max="36" value="5" />
+            <span id="edSizeVal" dir="ltr">5px</span>
+          </label>
+        </div>
+
+        <div class="pt-ed-text-opts" id="edTextOpts" hidden>
+          <input type="text" id="edTextInput" class="pt-input pt-input--sm" placeholder="اكتب النص هنا ثم اضغط إضافة…" data-i18n-placeholder="edTextPlaceholder" />
+          <button type="button" class="btn btn-primary pt-btn-sm" id="edAddText" data-i18n="edAddTextBtn">إضافة نص</button>
+          <span class="pt-ed-hint" data-i18n="edTextHint">اسحب النص لتغيير مكانه على الصفحة</span>
+        </div>
+
+        <div class="pt-ed-crop-opts" id="edCropOpts" hidden>
+          <span class="pt-ed-hint" id="edCropInfo"></span>
+          <button type="button" class="pt-ed-mini-btn" id="edCropReset" data-i18n="edCropReset">إلغاء القص</button>
+        </div>
+      </div>
+
+      <div class="pt-ed-stage" id="edStage">
+        <div class="pt-ed-canvas-wrap" id="edCanvasWrap">
+          <canvas id="edBaseCanvas"></canvas>
+          <canvas id="edDrawCanvas"></canvas>
+          <div class="pt-ed-text-layer" id="edTextLayer"></div>
+          <div class="pt-ed-crop-layer" id="edCropLayer" hidden>
+            <div class="pt-ed-crop-box" id="edCropBox">
+              <span class="pt-crop-handle" data-handle="nw"></span>
+              <span class="pt-crop-handle" data-handle="n"></span>
+              <span class="pt-crop-handle" data-handle="ne"></span>
+              <span class="pt-crop-handle" data-handle="e"></span>
+              <span class="pt-crop-handle" data-handle="se"></span>
+              <span class="pt-crop-handle" data-handle="s"></span>
+              <span class="pt-crop-handle" data-handle="sw"></span>
+              <span class="pt-crop-handle" data-handle="w"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="pt-modal-foot">
+        <button type="button" class="btn btn-outline" id="edCancel" data-i18n="edCancel">إلغاء</button>
+        <button type="button" class="btn btn-primary" id="edSave" data-umami-event="PDFT_Merge_EditSave">
+          <span data-i18n="edSave">حفظ التعديلات على الصفحة</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="pt-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

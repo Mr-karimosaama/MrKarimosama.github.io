@@ -38,6 +38,7 @@
   ></script>
 
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cv-templates.css" />
 </head>
 <body>
   <!-- ======================================================================
@@ -58,16 +59,69 @@
 
       <!-- روابط التنقل السريعة -->
       <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية">
-        <a href="#hero" class="nav-link active">الرئيسية</a>
-        <a href="#services" class="nav-link">الخدمات</a>
-        <a href="#portfolio" class="nav-link">الأعمال</a>
-        <a href="#before-after" class="nav-link">قبل وبعد</a>
-        <a href="#testimonials" class="nav-link">الآراء</a>
-        <a href="#calculator" class="nav-link">الأسعار</a>
-        <a href="ats-checker.html" class="nav-link" data-umami-event="ATS_Checker_Use" data-umami-event-location="navbar">فحص ATS</a>
-        <a href="file-checker.html" class="nav-link" data-umami-event="Doc_Checker_Use" data-umami-event-location="navbar">فحص الملفات</a>
-        <a href="chapter-breaks.html" class="nav-link" data-umami-event="Chapter_Breaks_Use" data-umami-event-location="navbar">فواصل الرسالة</a>
-        <a href="image-pdf-to-word.html" class="nav-link" data-umami-event="I2W_Tool_Use" data-umami-event-location="navbar">تحويل إلى Word</a>
+        <!-- الصف الأول (الأقسام الأساسية في الموقع) -->
+        <div class="nav-main-group">
+          <a href="#hero" class="nav-link active">الرئيسية</a>
+          <a href="#services" class="nav-link">الخدمات</a>
+          <a href="#portfolio" class="nav-link">الأعمال</a>
+          <a href="#before-after" class="nav-link">قبل وبعد</a>
+          <a href="#testimonials" class="nav-link">الآراء</a>
+          <a href="#calculator" class="nav-link">الأسعار</a>
+        </div>
+
+        <!-- الصف الثاني (الخدمات والأدوات التفاعلية بأيقونات وتكبير عند تمرير الماوس) -->
+        <div class="nav-services-group" aria-label="الخدمات والأدوات السريعة">
+          <span class="nav-services-heading" aria-hidden="true">الخدمات والأدوات السريعة</span>
+          <a href="ats-checker.html" class="nav-service-pill" data-umami-event="ATS_Checker_Use" data-umami-event-location="navbar">
+            <span class="nav-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+            </span>
+            <span>فحص ATS</span>
+          </a>
+          <a href="file-checker.html" class="nav-service-pill" data-umami-event="Doc_Checker_Use" data-umami-event-location="navbar">
+            <span class="nav-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.5 16.5L16 19" /></svg>
+            </span>
+            <span>فحص الملفات</span>
+          </a>
+          <a href="chapter-breaks.html" class="nav-service-pill" data-umami-event="Chapter_Breaks_Use" data-umami-event-location="navbar">
+            <span class="nav-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+            </span>
+            <span>فواصل الرسالة</span>
+          </a>
+          <a href="image-pdf-to-word.html" class="nav-service-pill" data-umami-event="I2W_Tool_Use" data-umami-event-location="navbar">
+            <span class="nav-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 8l2 8 3-6 3 6 2-8" /></svg>
+            </span>
+            <span>تحويل إلى Word</span>
+          </a>
+          <a href="pdf-tools.html" class="nav-service-pill" data-umami-event="PDFT_Tool_Use" data-umami-event-location="navbar">
+            <span class="nav-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="9" y1="13" x2="15" y2="13" /><line x1="9" y1="17" x2="15" y2="17" /></svg>
+            </span>
+            <span>أدوات PDF</span>
+          </a>
+          <a href="cv-templates.html" class="nav-service-pill" data-umami-event="CV_Gallery_Open" data-umami-event-location="navbar">
+            <span class="nav-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M15 9h3" /><path d="M15 13h3" /><path d="M7 16c.6-1.2 1.7-2 3-2s2.4.8 3 2" /></svg>
+            </span>
+            <span>قوالب CV</span>
+          </a>
+          <a href="university-research.html" class="nav-service-pill" data-umami-event="Uni_Research_Form_Open" data-umami-event-location="navbar">
+            <span class="nav-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+            </span>
+            <span>الأبحاث الجامعية</span>
+          </a>
+          <a href="certificate-design.html" class="nav-service-pill" data-umami-event="Cert_Design_Form_Open" data-umami-event-location="navbar">
+            <span class="nav-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>
+            </span>
+            <span>تصميم الشهادات</span>
+          </a>
+        </div>
+
         <!-- زر الطلب داخل قائمة الموبايل -->
         <a
           href="https://wa.me/201158430402"
@@ -411,6 +465,19 @@
               </svg>
             </a>
             <a
+              href="cv-templates.html"
+              class="service-link service-link--ghost"
+              data-umami-event="CV_Gallery_Open"
+              data-umami-event-location="services"
+            >
+              <span>تصفح وحمّل 35 قالب سيرة ذاتية (Word وPowerPoint)</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </a>
+            <a
               href="cv-form.html"
               class="service-link service-link--ghost"
               data-cv-modal
@@ -453,6 +520,18 @@
               data-umami-event-location="services"
             >
               <span>حوّل الصور وملفات PDF إلى Word مجانًا</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="M12 19l-7-7 7-7" />
+              </svg>
+            </a>
+            <a
+              href="pdf-tools.html"
+              class="service-link service-link--ghost"
+              data-umami-event="PDFT_Tool_Use"
+              data-umami-event-location="services_pdf_card"
+            >
+              <span>ضغط ودمج وتقسيم PDF وطباعة 2 / 4 صفحات</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 12H5" />
                 <path d="M12 19l-7-7 7-7" />
@@ -621,6 +700,70 @@
               <li>تنسيق بصري متوازن</li>
               <li>جاهز للمشاركة الرقمية</li>
             </ul>
+          </article>
+
+          <!-- 14. عمل وإعداد الأبحاث الجامعية (للطلاب الجامعيين فقط) -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  <line x1="9" y1="7" x2="16" y2="7" />
+                  <line x1="9" y1="11" x2="16" y2="11" />
+                </svg>
+              </div>
+              <span class="service-price">للطلاب الجامعيين</span>
+            </div>
+            <h3>عمل وإعداد الأبحاث الجامعية</h3>
+            <p>إعداد وهيكلة وتنظيم الأبحاث للطلاب الجامعيين بدقة والتزام كامل بتعليمات الدكتور والكلية والقسم.</p>
+            <ul class="service-list">
+              <li>التزام تام بعناصر البحث الجامعي والمراجع</li>
+              <li>نموذج طلب منظم باللغة العربية أو الإنجليزية</li>
+            </ul>
+            <a
+              href="university-research.html"
+              class="service-link"
+              data-umami-event="Uni_Research_Form_Open"
+              data-umami-event-location="services"
+            >
+              <span>املأ نموذج طلب البحث الجامعي</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="M12 19l-7-7 7-7" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- 15. تصميم الشهادات (تقدير / خبرة / دورات / إنجاز) -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </div>
+              <span class="service-price">للطباعة والرقمي</span>
+            </div>
+            <h3>تصميم الشهادات</h3>
+            <p>تصميم وإخراج شهادات التقدير، الخبرة، الدورات التدريبية، والإنجاز بجودة عالية مناسبة للطباعة والمشاركة الرقمية بدقة تامة في الحروف والهوية.</p>
+            <ul class="service-list">
+              <li>عربي أو إنجليزي أو مزدوج (أفقي / رأسي)</li>
+              <li>تسليم PDF للطباعة أو PNG/JPG أو ملف قابل للتعديل</li>
+            </ul>
+            <a
+              href="certificate-design.html"
+              class="service-link"
+              data-umami-event="Cert_Design_Form_Open"
+              data-umami-event-location="services"
+            >
+              <span>املأ نموذج طلب تصميم الشهادة</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="M12 19l-7-7 7-7" />
+              </svg>
+            </a>
           </article>
         </div>
       </div>
@@ -1329,147 +1472,6 @@
           </article>
 
           <!-- ==============================================================
-               15. قالب سيرة ذاتية ATS (صفحتان) — المالية والعمليات البنكية
-               ============================================================== -->
-          <article class="portfolio-card" data-category="ats">
-            <div class="card-media card-media--wide" data-lightbox-trigger tabindex="0" role="button" aria-label="معاينة سيرة ذاتية ATS صفحتان لمجال البنوك والمالية بالحجم الكامل">
-              <img
-                src="images/cv-ats-finance.jpg"
-                alt="نموذج سيرة ذاتية ATS من صفحتين — مجال البنوك والمحاسبة"
-              />
-              <span class="card-badge">سير ذاتية ATS &amp; CV</span>
-              <span class="card-zoom-hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                  <line x1="11" y1="8" x2="11" y2="14" />
-                  <line x1="8" y1="11" x2="14" y2="11" />
-                </svg>
-                <span>معاينة كاملة</span>
-              </span>
-            </div>
-
-            <div class="card-body">
-              <span class="featured-tag">قالب ATS احترافي • صفحتان</span>
-              <h3 class="card-title">سيرة ذاتية ATS (صفحتان) — القطاع المصرفي والمحاسبة</h3>
-              <p class="card-desc">
-                تصميم عمود واحد متوافق 100% مع أنظمة الفرز الآلي للشركات والبنوك، مع هيكلة نظيفة للملخص المهني والخبرات والشهادات المعتمدة.
-              </p>
-
-              <div class="card-actions featured-actions">
-                <a
-                  href="https://wa.me/201158430402"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary"
-                  data-umami-event="WhatsApp_Click"
-                  data-umami-event-location="portfolio"
-                  data-wa-message="السلام عليكم، أرغب في طلب تصميم سيرة ذاتية ATS بنموذج (الصفحتين — القطاع المصرفي والمحاسبة)."
-                >
-                  اطلب هذا القالب
-                </a>
-                <button type="button" class="btn btn-outline" data-lightbox-open-card>
-                  معاينة النموذج
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               16. قالب سيرة ذاتية ATS تنفيذية (3 صفحات) — الهندسة وإدارة المشروعات
-               ============================================================== -->
-          <article class="portfolio-card" data-category="ats">
-            <div class="card-media card-media--wide" data-lightbox-trigger tabindex="0" role="button" aria-label="معاينة سيرة ذاتية ATS تنفيذية 3 صفحات لإدارة المشروعات بالحجم الكامل">
-              <img
-                src="images/cv-ats-engineering.jpg"
-                alt="نموذج سيرة ذاتية ATS تنفيذية من 3 صفحات — الهندسة وإدارة المشروعات"
-              />
-              <span class="card-badge">سير ذاتية ATS &amp; CV</span>
-              <span class="card-zoom-hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                  <line x1="11" y1="8" x2="11" y2="14" />
-                  <line x1="8" y1="11" x2="14" y2="11" />
-                </svg>
-                <span>معاينة كاملة</span>
-              </span>
-            </div>
-
-            <div class="card-body">
-              <span class="featured-tag">قالب ATS تنفيذي • 3 صفحات</span>
-              <h3 class="card-title">سيرة ذاتية ATS تنفيذية (3 صفحات) — إدارة المشروعات</h3>
-              <p class="card-desc">
-                مخصصة لأصحاب الخبرات الطويلة والمديرين التنفيذيين، تعرض الإنجازات الرقمية، قيم المشاريع، والخبرات الممتدة بتنسيق مقروء بدقة.
-              </p>
-
-              <div class="card-actions featured-actions">
-                <a
-                  href="https://wa.me/201158430402"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary"
-                  data-umami-event="WhatsApp_Click"
-                  data-umami-event-location="portfolio"
-                  data-wa-message="السلام عليكم، أرغب في طلب تصميم سيرة ذاتية ATS بنموذج (3 صفحات تنفيذية — الهندسة وإدارة المشروعات)."
-                >
-                  اطلب هذا القالب
-                </a>
-                <button type="button" class="btn btn-outline" data-lightbox-open-card>
-                  معاينة النموذج
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               17. قوالب سيرة ذاتية عصرية ثنائية الأعمدة (Modern Visual CV)
-               ============================================================== -->
-          <article class="portfolio-card" data-category="ats">
-            <div class="card-media card-media--wide" data-lightbox-trigger tabindex="0" role="button" aria-label="معاينة قوالب سيرة ذاتية عصرية ثنائية الأعمدة بالحجم الكامل">
-              <img
-                src="images/cv-modern-templates.jpg"
-                alt="قوالب سيرة ذاتية عصرية ثنائية الأعمدة بهوية بصرية حديثة"
-              />
-              <span class="card-badge">سير ذاتية ATS &amp; CV</span>
-              <span class="card-zoom-hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                  <line x1="11" y1="8" x2="11" y2="14" />
-                  <line x1="8" y1="11" x2="14" y2="11" />
-                </svg>
-                <span>معاينة كاملة</span>
-              </span>
-            </div>
-
-            <div class="card-body">
-              <span class="featured-tag">تصميم بصري حديث • صفحة واحدة</span>
-              <h3 class="card-title">قوالب سيرة ذاتية عصرية — تصميم ثنائي الأعمدة</h3>
-              <p class="card-desc">
-                قوالب سيرة ذاتية أنيقة ومبتكرة للتقديم المباشر والشركات الإبداعية والتدريبية، مع مؤشرات المهارات واللغات وتقسيم بصري متوازن.
-              </p>
-
-              <div class="card-actions featured-actions">
-                <a
-                  href="https://wa.me/201158430402"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary"
-                  data-umami-event="WhatsApp_Click"
-                  data-umami-event-location="portfolio"
-                  data-wa-message="السلام عليكم، أرغب في طلب تصميم سيرة ذاتية بنموذج (القوالب العصرية ثنائية الأعمدة)."
-                >
-                  اطلب هذا القالب
-                </a>
-                <button type="button" class="btn btn-outline" data-lightbox-open-card>
-                  معاينة النموذج
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
                18. تصميم محتوى إعلاني — نموذج إعلان
                ============================================================== -->
           <article class="portfolio-card" data-category="ads">
@@ -1629,6 +1631,109 @@
               </div>
             </div>
           </article>
+        </div>
+
+        <!-- بطاقة تعريفية أنيقة لمعرض قوالب السيرة الذاتية تظهر أسفل تبويب "الكل" -->
+        <div class="cvt-teaser" id="cvPortfolioTeaser">
+          <div>
+            <span class="cvt-teaser-eyebrow">35 قالباً جديداً • Word (.docx) &amp; PowerPoint (.pptx)</span>
+            <h3>معرض قوالب السيرة الذاتية الجاهزة للتحميل المباشر</h3>
+            <p>
+              تم تحديث مكتبة قوالب الـ CV بالكامل بـ 35 قالباً احترافياً جاهزاً للتعديل والتحميل الفوري (31 قالب Word + 4 قوالب PowerPoint) تشمل قوالب عربية وتصاميم حديثة وكلاسيكية وأكاديمية.
+            </p>
+            <div class="cvt-teaser-actions">
+              <button type="button" class="btn btn-light" id="cvtOpenAtsTab" data-umami-event="CV_Gallery_Open" data-umami-event-location="portfolio_teaser_tab">
+                تصفح القوالب هنا (35 قالب)
+              </button>
+              <a href="cv-templates.html" class="btn btn-accent" data-umami-event="CV_Gallery_Open" data-umami-event-location="portfolio_teaser_page">
+                فتح المعرض في صفحة مستقلة
+              </a>
+            </div>
+          </div>
+          <div class="cvt-teaser-thumbs" aria-hidden="true">
+            <a href="cv-templates.html" class="cvt-teaser-thumb">
+              <img src="cv-templates/previews/127-cvexemple.com-cvprofessionnel-arabe.jpg" alt="قالب سيرة ذاتية عربي PowerPoint" loading="lazy" />
+            </a>
+            <a href="cv-templates.html" class="cvt-teaser-thumb">
+              <img src="cv-templates/previews/84-cvexemple.com-cv-powerpoint-en-arabe.jpg" alt="قالب سيرة ذاتية عربي Word" loading="lazy" />
+            </a>
+            <a href="cv-templates.html" class="cvt-teaser-thumb">
+              <img src="cv-templates/previews/151-cvexemple.com-modele-cv-2026.jpg" alt="قالب سيرة ذاتية حديث 2026" loading="lazy" />
+            </a>
+          </div>
+        </div>
+
+        <!-- معرض قوالب السيرة الذاتية الكامل داخل خانة "سير ذاتية ATS & CV" -->
+        <div class="cvt-shell cvt-embed-shell" id="cvGalleryEmbed" hidden>
+          <div class="cvt-embed-head">
+            <div>
+              <h3>معرض قوالب السيرة الذاتية الجاهزة للتحميل (35 قالباً)</h3>
+              <p>اضغط على أي قالب للمعاينة المكبّرة، أو اضغط «تحميل مباشر» للحصول على الملف الأصلي بصيغة Word أو PowerPoint فوراً.</p>
+            </div>
+            <a href="cv-templates.html" class="btn btn-outline" data-umami-event="CV_Gallery_Open" data-umami-event-location="portfolio_cv_tab">
+              فتح الصفحة المستقلة (AR / EN)
+            </a>
+          </div>
+
+          <div class="cvt-toolbar">
+            <div class="cvt-format-tabs" role="group" aria-label="تصفية حسب صيغة القالب">
+              <button type="button" class="cvt-filter-btn is-active" data-cvt-format="all" aria-pressed="true" data-umami-event="CV_Filter_All" data-umami-event-filter="all">
+                <span>الكل</span>
+                <span class="cvt-filter-count" id="cvtCountAll">35</span>
+              </button>
+              <button type="button" class="cvt-filter-btn" data-cvt-format="word" aria-pressed="false" data-umami-event="CV_Filter_Word" data-umami-event-filter="word">
+                <span>Word (.docx)</span>
+                <span class="cvt-filter-count" id="cvtCountWord">31</span>
+              </button>
+              <button type="button" class="cvt-filter-btn" data-cvt-format="ppt" aria-pressed="false" data-umami-event="CV_Filter_PowerPoint" data-umami-event-filter="ppt">
+                <span>PowerPoint (.pptx)</span>
+                <span class="cvt-filter-count" id="cvtCountPpt">4</span>
+              </button>
+            </div>
+
+            <div class="cvt-search-wrap">
+              <svg class="cvt-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="cvtSearch" class="cvt-search" placeholder="ابحث باسم القالب أو التخصص (عربي، هندسة، حديث)…" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="cvt-subfilters">
+            <div class="cvt-chip-group" role="group" aria-label="تصفية حسب النمط">
+              <button type="button" class="cvt-chip is-active" data-cvt-style="all" aria-pressed="true" data-umami-event="CV_Style_Filter" data-umami-event-style="all">كل الأنماط</button>
+              <button type="button" class="cvt-chip" data-cvt-style="ar" aria-pressed="false" data-umami-event="CV_Style_Filter" data-umami-event-style="ar">عربي جاهز</button>
+              <button type="button" class="cvt-chip" data-cvt-style="modern" aria-pressed="false" data-umami-event="CV_Style_Filter" data-umami-event-style="modern">حديث</button>
+              <button type="button" class="cvt-chip" data-cvt-style="classic" aria-pressed="false" data-umami-event="CV_Style_Filter" data-umami-event-style="classic">كلاسيكي</button>
+              <button type="button" class="cvt-chip" data-cvt-style="academic" aria-pressed="false" data-umami-event="CV_Style_Filter" data-umami-event-style="academic">أكاديمي / تخصصي</button>
+              <button type="button" class="cvt-chip" data-cvt-style="creative" aria-pressed="false" data-umami-event="CV_Style_Filter" data-umami-event-style="creative">إبداعي</button>
+              <button type="button" class="cvt-chip" data-cvt-style="minimal" aria-pressed="false" data-umami-event="CV_Style_Filter" data-umami-event-style="minimal">بسيط</button>
+              <button type="button" class="cvt-chip" data-cvt-style="student" aria-pressed="false" data-umami-event="CV_Style_Filter" data-umami-event-style="student">طلابي / تدريب</button>
+            </div>
+            <span class="cvt-result-count" id="cvtResultCount"></span>
+          </div>
+
+          <div class="cvt-grid" id="cvtGrid"></div>
+          <p class="cvt-empty" id="cvtEmpty" hidden>لا توجد قوالب مطابقة لخيارات البحث أو التصفية الحالية.</p>
+
+          <div class="cvt-wa-banner">
+            <div class="cvt-wa-banner-text">
+              <strong>محتاج نملأ بياناتك ونصيغ السيرة الذاتية باحترافية وتوافق مع ATS ونظبط تنسيقها لك؟</strong>
+              <p>اختر أي قالب يناسبك أو تواصل معنا مباشرة لنجهز لك سيرة ذاتية متكاملة (Word + PDF) جاهزة للتقديم الفوري.</p>
+            </div>
+            <a
+              href="https://wa.me/201158430402"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-accent"
+              data-cvt-wa-general
+              data-umami-event="CV_WhatsApp_Click"
+              data-umami-event-location="portfolio_cv_banner"
+            >
+              اطلب الخدمة عبر واتساب
+            </a>
+          </div>
         </div>
 
         <!-- حالة تصنيف "تنسيق رسائل علمية" قبل إضافة نماذج منشورة -->
@@ -2095,6 +2200,15 @@
           <li><a href="#testimonials">آراء العملاء</a></li>
           <li><a href="#calculator">حاسبة الأسعار</a></li>
           <li>
+            <a href="university-research.html" data-umami-event="Uni_Research_Form_Open" data-umami-event-location="footer">عمل وإعداد الأبحاث الجامعية</a>
+          </li>
+          <li>
+            <a href="certificate-design.html" data-umami-event="Cert_Design_Form_Open" data-umami-event-location="footer">خدمة تصميم الشهادات</a>
+          </li>
+          <li>
+            <a href="cv-templates.html" data-umami-event="CV_Gallery_Open" data-umami-event-location="footer">معرض قوالب السيرة الذاتية (35 قالب)</a>
+          </li>
+          <li>
             <a href="cv-form.html" data-cv-modal aria-haspopup="dialog" aria-controls="cvModal" data-umami-event="CV_Form_Use" data-umami-event-location="footer">
               نموذج بيانات السيرة الذاتية
             </a>
@@ -2107,6 +2221,9 @@
           </li>
           <li>
             <a href="image-pdf-to-word.html" data-umami-event="I2W_Tool_Use" data-umami-event-location="footer">تحويل الصور وPDF إلى Word</a>
+          </li>
+          <li>
+            <a href="pdf-tools.html" data-umami-event="PDFT_Tool_Use" data-umami-event-location="footer">أدوات ضغط ودمج وتقسيم PDF</a>
           </li>
           <li>
             <a href="chapter-breaks.html" data-umami-event="Chapter_Breaks_Use" data-umami-event-location="footer">استوديو فواصل الفصول العلمية</a>
@@ -2282,7 +2399,51 @@
     </span>
   </a>
 
+  <!-- نافذة المعاينة المكبّرة لقوالب السيرة الذاتية -->
+  <div class="cvt-modal" id="cvtModal" hidden role="dialog" aria-modal="true" aria-labelledby="cvtModalTitle">
+    <div class="cvt-modal-backdrop" id="cvtModalBackdrop"></div>
+    <div class="cvt-modal-dialog">
+      <div class="cvt-modal-stage">
+        <button type="button" class="cvt-modal-nav cvt-modal-nav--prev" id="cvtModalPrev" aria-label="القالب السابق">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+        <img id="cvtModalImg" src="" alt="" />
+        <button type="button" class="cvt-modal-nav cvt-modal-nav--next" id="cvtModalNext" aria-label="القالب التالي">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+      </div>
+      <div class="cvt-modal-side">
+        <div class="cvt-modal-top">
+          <div class="cvt-modal-badges">
+            <span class="cvt-modal-pill" id="cvtModalFmt"></span>
+            <span class="cvt-modal-pill" id="cvtModalLang"></span>
+            <span class="cvt-modal-pill" id="cvtModalStyle"></span>
+          </div>
+          <button type="button" class="cvt-modal-close" id="cvtModalClose" aria-label="إغلاق المعاينة">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <h3 id="cvtModalTitle"></h3>
+        <p id="cvtModalDesc"></p>
+        <div class="cvt-modal-file" id="cvtModalFile" dir="ltr"></div>
+        <a id="cvtModalDl" href="#" download class="btn btn-primary cvt-modal-dl">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+          <span id="cvtModalDlText">تحميل القالب الآن</span>
+        </a>
+        <div class="cvt-modal-wa-box">
+          <p>محتاج نملأ بياناتك ونصيغ السيرة الذاتية باحترافية وتوافق مع ATS ونظبط تنسيقها لك؟ اطلب الخدمة عبر واتساب</p>
+          <a id="cvtModalWa" href="https://wa.me/201158430402" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+            اطلب تنفيذ هذا القالب عبر واتساب
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cvt-toast" id="cvtToast" role="status" aria-live="polite"></div>
+
   <script src="script.js"></script>
+  <script src="cv-templates-data.js" defer></script>
+  <script src="cv-templates.js" defer></script>
 </body>
 </html>
 

@@ -426,6 +426,128 @@ function initNavbar() {
 
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // تأثير التكبير المغناطيسي عند اقتراب الماوس من روابط وخدمات الشريط العلوي (كمبيوتر)
+  initNavbarDock(navbar);
+}
+
+function initNavbarDock(navbar) {
+  if (!navbar) return;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!finePointer.matches || reducedMotion.matches) return;
+
+  const pills = Array.from(navbar.querySelectorAll(".nav-service-pill"));
+  const mainLinks = Array.from(navbar.querySelectorAll(".nav-link"));
+  if (!pills.length && !mainLinks.length) return;
+
+  let rafId = 0;
+  let lastX = 0;
+  let lastY = 0;
+
+  function resetAll() {
+    pills.forEach((el) => {
+      el.style.removeProperty("--dock-scale");
+      el.style.removeProperty("--dock-lift");
+      el.style.removeProperty("--dock-z");
+      el.classList.remove("is-dock-near");
+    });
+    mainLinks.forEach((el) => {
+      el.style.removeProperty("--dock-scale");
+      el.style.removeProperty("--dock-lift");
+      el.style.removeProperty("--dock-z");
+    });
+  }
+
+  function applyDock() {
+    rafId = 0;
+    if (window.innerWidth <= 1180) {
+      resetAll();
+      return;
+    }
+
+    const pillRadius = 210;
+    pills.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = lastX - cx;
+      const dy = (lastY - cy) * 1.45;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist < pillRadius) {
+        const wave = Math.cos((dist / pillRadius) * (Math.PI / 2));
+        const ease = wave * wave;
+        const scale = 1 + 0.36 * ease;
+        const lift = -(6 * ease);
+        const z = Math.round(2 + 18 * ease);
+        el.style.setProperty("--dock-scale", scale.toFixed(3));
+        el.style.setProperty("--dock-lift", lift.toFixed(1) + "px");
+        el.style.setProperty("--dock-z", String(z));
+        el.classList.toggle("is-dock-near", ease > 0.22);
+      } else {
+        el.style.removeProperty("--dock-scale");
+        el.style.removeProperty("--dock-lift");
+        el.style.removeProperty("--dock-z");
+        el.classList.remove("is-dock-near");
+      }
+    });
+
+    const linkRadius = 165;
+    mainLinks.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = lastX - cx;
+      const dy = (lastY - cy) * 1.6;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist < linkRadius) {
+        const wave = Math.cos((dist / linkRadius) * (Math.PI / 2));
+        const ease = wave * wave;
+        const scale = 1 + 0.24 * ease;
+        const lift = -(3.5 * ease);
+        const z = Math.round(2 + 10 * ease);
+        el.style.setProperty("--dock-scale", scale.toFixed(3));
+        el.style.setProperty("--dock-lift", lift.toFixed(1) + "px");
+        el.style.setProperty("--dock-z", String(z));
+      } else {
+        el.style.removeProperty("--dock-scale");
+        el.style.removeProperty("--dock-lift");
+        el.style.removeProperty("--dock-z");
+      }
+    });
+  }
+
+  // استجابة حتى عندما يقترب الماوس من أسفل الشريط العلوي مباشرة
+  window.addEventListener(
+    "mousemove",
+    (event) => {
+      if (window.innerWidth <= 1180) return;
+      const navRect = navbar.getBoundingClientRect();
+      if (event.clientY > navRect.bottom + 90) {
+        if (navbar.dataset.dockActive === "1") {
+          navbar.dataset.dockActive = "0";
+          resetAll();
+        }
+        return;
+      }
+      navbar.dataset.dockActive = "1";
+      lastX = event.clientX;
+      lastY = event.clientY;
+      if (!rafId) rafId = window.requestAnimationFrame(applyDock);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("mouseleave", () => {
+    navbar.dataset.dockActive = "0";
+    resetAll();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth <= 1180) resetAll();
+  });
 }
 
 /* ============================================================================
@@ -479,16 +601,26 @@ function initPortfolioAndLightbox() {
 
       activeCards = cards.filter((card) => !card.classList.contains("is-hidden"));
 
-      // توسيط البطاقة بشكل أنيق عند وجود نتيجة واحدة فقط بعد الفلترة
       const grid = document.getElementById("portfolioGrid");
+      const cvEmbed = document.getElementById("cvGalleryEmbed");
+      const cvTeaser = document.getElementById("cvPortfolioTeaser");
+      const isCvTab = filter === "ats";
+
       if (grid) {
-        grid.classList.toggle("is-single-result", activeCards.length === 1);
+        grid.classList.toggle("is-hidden", isCvTab);
+        grid.classList.toggle("is-single-result", !isCvTab && activeCards.length === 1);
+      }
+      if (cvEmbed) {
+        cvEmbed.hidden = !isCvTab;
+      }
+      if (cvTeaser) {
+        cvTeaser.hidden = filter !== "all";
       }
 
       // إظهار بطاقة طلب العينات عند عدم وجود نماذج منشورة في التصنيف المختار
       emptyStates.forEach((panel) => {
         const targetFilter = panel.getAttribute("data-empty-for");
-        const showEmpty = activeCards.length === 0 && targetFilter === filter;
+        const showEmpty = !isCvTab && activeCards.length === 0 && targetFilter === filter;
         panel.classList.toggle("is-hidden", !showEmpty);
       });
     });

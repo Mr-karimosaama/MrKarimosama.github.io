@@ -80,13 +80,13 @@
 - **الملفات**: `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + مجلد `break-art/` (خلفيات التصميمات 2480×3508 وصور مصغّرة) + مجلد `break-templates/` (قالب Word أصلي لكل تصميم يحمل علامة `{{TITLE}}` مكان العنوان) + jsPDF 2.5.1 من cdnjs لتوليد PDF داخل المتصفح. تصدير Word يقرأ قالب التصميم الأصلي ويفك ضغطه داخل المتصفح ثم يعيد بناء الملف بمكتبة ZIP صغيرة مكتوبة داخل الصفحة، دون أي مكتبة إضافية.
 - **الوصول إليها**: رابط «فواصل الرسالة» في شريط التنقل العلوي، وزر «صمّم فاصل فصلك مجانًا (13 تصميمًا)» داخل كارت خدمة «تنسيق الرسائل العلمية»، ورابط «استوديو فواصل الفصول العلمية» في الفوتر.
 - **المدخلات**: حتى **40 فاصلًا**، كل فاصل في خانة صغيرة مستقلة. تبدأ بخانة واحدة (بعنوان «المقدمة» كافتراضي)، وبمجرد الكتابة تظهر خانة فارغة جديدة في النهاية، وهكذا حتى 40، مع زر **«إضافة فاصل جديد»**. `Enter` ينزل سطرًا جديدًا داخل نفس الفاصل، و`Shift+Enter` ينتقل إلى الفاصل التالي، و`Backspace` في خانة فارغة يحذفها، ولكل خانة زر حذف. اتجاه العنوان (عربي RTL / English LTR) يُكتشف تلقائيًا من نصه.
-- **المعاينة**: ورقة بمقاس **A4 (210×297 مم)** بنسبة عرض صحيحة، تُركَّب عند 1240×1754 بكسل (150DPI) من خلفية التصميم + العنوان المرسوم، وتتحدث فورًا مع الكتابة أو تغيير التصميم أو الخط. **المعاينة تتبع الخانة النشطة**: اكتب في الفاصل الأول فتظهر معاينته، وانتقل للثاني فتظهر معاينته تلقائيًا. العنوان يُقصَّر ويُلَف **بتوازن بين الأسطر** حتى يبقى داخل المنطقة الآمنة لكل تصميم، وصور المعرض المصغّرة تعرض عنوانًا تجريبيًا لبيان موضع العنوان.
+- **المعاينة**: ورقة بمقاس **A4 (210×297 مم)** بنسبة عرض صحيحة، تُركَّب عند 1240×1754 بكسل (150DPI) من خلفية التصميم + العنوان المرسوم، وتتحدث فورًا مع الكتابة أو تغيير التصميم أو الخط. **المعاينة تتبع الخانة النشطة**: اكتب في الفاصل الأول فتظهر معاينته، وانتقل للثاني فتظهر معاينته تلقائيًا. العنوان يُقصَّر ويُلَف **بتوازن بين الأسطر** حتى يبقى داخل المنطقة الآمنة لكل تصميم، وصور المعرض المصغّرة تعرض عنوانًا تجريبيًا لبيان موضع العنوان. وأثناء الكتابة، إذا كانت المعاينة الكبيرة خارج الشاشة تظهر **بطاقة معاينة صغيرة عائمة** أسفل الشاشة تُحدَّث حرفًا بحرف وتختفي تلقائيًا عند وصولك إلى المعاينة الكبيرة، فلا تحتاج للتمرير لرؤية شكل الفاصل وعنوانه.
 - **المكتبة (13 تصميمًا في 4 تصنيفات)**:
   - **رسمي وكلاسيك (7)**: زخرفة ذهبية، زخرفة كلاسيكية، ميدالية زخرفية، زخرفة برونزية، إطار ذهبي، شريط كلاسيكي، إطار زهري.
   - **مودرن وهندسي (1)**: عمود برتقالي.
   - **بسيط جدًا (3)**: خطان رفيعان، خط جانبي، خط أزرق جانبي.
   - **مميز (2)**: شريط ذهبي، إكليل أخضر.
-- **الخطوط**: قائمة **خط العناوين** تتيح اختيار `Rockwell Condensed` (الافتراضي) أو `Cairo` أو `Times New Roman` أو `Amiri`، مع مفتاح **«خط عريض»** لتشغيل/إيقاف سماكة العنوان، ويُطبَّق الاختياران على المعاينة والمعرض وملفي PDF وWord. خط الواجهة يظل `Cairo`.
+- **الخطوط**: قائمة **خط العناوين** تتيح اختيار `Rockwell Condensed` (الافتراضي) أو `Cairo` أو `Times New Roman` أو `Amiri`، مع مفتاح **«خط عريض»** لتشغيل/إيقاف سماكة العنوان، وأداة **«حجم النص»** بزرّي − و＋ بين **60% و160%** من الحجم التلقائي (والضغط على النسبة يعيدها إلى 100%) مع إعادة لفّ الأسطر عند الحجم الجديد، ويُطبَّق ذلك كله على المعاينة والمعرض وملفي PDF وWord. خط الواجهة يظل `Cairo`.
 - **التصدير**: زر **«تحميل PDF لكل الفواصل»** يولّد PDF واحدًا بمقاس A4 (595.28×841.89pt) عبر jsPDF (صفحة صورة عالية الدقة لكل فاصل)، وزر **«تحميل Word لكل الفواصل»** يولّد `.docx` **قابلًا للتعديل داخل Word**: يقرأ قالب التصميم الأصلي من `break-templates/`، ويضع عنوان كل فاصل مكان علامة `{{TITLE}}` بالخط والسماكة المختارين (مع دعم أكثر من سطر داخل نفس الفاصل)، ثم يكرر صفحة القالب بعدد الفواصل مع الحفاظ على الزخارف والصور والهوامش والترويسات الأصلية — فيمكنك تعديل النص أو الزخرفة أو الألوان في Word مباشرة. الأسماء: `chapter-breaks-<id>-<count>-pages.pdf` و`chapter-breaks-<id>-<count>-pages.docx`.
 - **واتساب**: زر «اطلب هذا التصميم عبر واتساب» يفتح `wa.me/201158430402` برسالة جاهزة تتضمن اسم التصميم والخط وسماكته وعدد الفواصل والعنوان ولغته.
 - **ثنائي اللغة**: عربي RTL / English LTR مع تبديل تلقائي للنصوص والأرقام (عربية/إنجليزية) وحفظ اختيار اللغة محليًا.
@@ -109,6 +109,23 @@
 - **أحداث Umami**: `I2W_Tool_Use` (الدخول) و`I2W_Select_Files` و`I2W_Convert` و`I2W_Download` و`I2W_WhatsApp`.
 - **الحدود**: حتى 10 ملفات وحتى 25 ميجابايت للملف و80 ميجابايت إجمالًا؛ OCR للصفحات الكثيرة قد يستغرق دقائق؛ الاستخراج والجداول تقديريان، والأداة لا تغني عن مراجعة الملف داخل Microsoft Word.
 - **CSP الخاصة بالصفحة**: `default-src 'self'` مع `img-src 'self' data: blob:`، و`script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'wasm-unsafe-eval'` (Umami + pdf.js + Tesseract WASM)، و`connect-src 'self' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com` وباقي نطاقات Umami، و`worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net`، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`.
+
+## حزمة أدوات PDF الجاهزة للطباعة (`pdf-tools.html`)
+- **الرابط**:
+  `https://mr-karimosaama.github.io/MrKarimosama.github.io/pdf-tools.html`
+- **الفكرة**: صفحة مستقلة تجمع **ثلاث أدوات PDF** تعمل 100% داخل المتصفح: **ضغط** الملفات بثلاثة مستويات، **دمج وترتيب** عدة ملفات أو **تقسيم/استخراج** صفحات بنطاقات، و**تخطيط طباعة N-up** (صفحتان أو أربع صفحات في ورقة A4). لا يُرفع أي ملف إلى أي سيرفر ولا يوجد تسجيل أو تثبيت.
+- **الملفات**: `pdf-tools.html` + `pdf-tools.css` + `pdf-tools.js` + pdf.js 3.11.174 من cdnjs (قراءة الصفحات وتصييرها) + pdf-lib 1.17.1 من cdnjs (بناء ملفات PDF الناتجة). فصل الصفحات إلى ZIP يتم بمكتبة ZIP صغيرة مكتوبة داخل الصفحة (CRC32 + store) دون أي مكتبة إضافية.
+- **الوصول إليها**: رابط «أدوات PDF» في شريط التنقل العلوي، ورابط «ضغط ودمج وتقسيم PDF وطباعة 2 / 4 صفحات» داخل كارت خدمة «معالجة PDF وتحويلها إلى Word»، ورابط «أدوات ضغط ودمج وتقسيم PDF» في الفوتر.
+- **ضغط PDF**: يعرض الحجم الأصلي وعدد الصفحات، ثم يعيد بناء كل صفحة كصورة JPEG عالية الجودة عبر pdf.js ويجمعها في PDF جديد عبر pdf-lib مع الحفاظ على مقاس الصفحة الأصلي بالنقاط. ثلاثة مستويات: **خفيف للطباعة** (150DPI، جودة 0.88)، **متوسط متوازن** (120DPI، جودة 0.74)، **قوي لأصغر حجم** (96DPI، جودة 0.56). بعد الانتهاء يظهر الحجم الجديد ونسبة التوفير وزر التحميل، مع تنبيه أن النص قد لا يبقى قابلًا للتحديد بعد الضغط.
+- **الدمج والترتيب**: إضافة حتى **20 ملفًا** (حتى 100 ميجابايت للملف و200 ميجابايت إجمالًا) مع بطاقة لكل ملف وعدد صفحاته، وإعادة الترتيب بالسحب أو بسهمي أعلى/أسفل، وحذف أي ملف، ثم دمج الكل في PDF واحد بترتيب القائمة عبر `copyPages` من pdf-lib.
+- **التقسيم والاستخراج**: ملف واحد حتى **600 صفحة**، ووضعان: **استخراج صفحات محددة** في PDF واحد بترتيب النطاقات مثل `1-5, 8, 12-15` (يقبل الأرقام العربية والفارسية، ويتحقق من الصيغة وحدود الملف فورًا)، أو **فصل كل صفحة** في ملف PDF مستقل داخل ZIP واحد. ملف الصفحة الواحدة يُنزَّل PDF مباشرة، وأكثر من صفحة يُنزَّل ZIP.
+- **تخطيط N-up**: من ملف واحد حتى **400 صفحة**، مع اختيار **2-up** (صفحتان: رأسيتان في ورقة رأسية أو جانبيتان في ورقة أفقية) أو **4-up** (2×2 في ورقة رأسية أو أفقية)، واتجاه الورقة **رأسي/أفقي**، وترتيب الصفحات **RTL** للمذكرات العربية (يبدأ من اليمين) أو **LTR** للمراجع الإنجليزية، وإطار فاصل رمادي اختياري. تُصيَّر الصفحات عند 150DPI وتُرتَّب في أوراق A4 (595.28×841.89pt) بهوامش 16pt وفاصل 8pt، مع معاينة تخطيط مصغّرة تُحدَّث فورًا قبل التوليد.
+- **التقدم والنتيجة**: شريط تقدم ونسبة مئوية ورسالة «جارٍ ضغط/دمج/استخراج الصفحة i من n» أثناء العمل، ثم بطاقة نجاح تعرض الحجم الأصلي/الجديد ونسبة التوفير أو عدد الملفات/الصفحات/الأوراق وحجم الناتج، وزر تحميل مباشر. شريط التقدم يختفي عند ظهور النتيجة.
+- **واتساب**: بعد كل عملية يظهر زر **«جاهز للطباعة أو تحتاج تنسيقاً احترافياً؟ تواصل معنا عبر واتساب»** يفتح `wa.me/201158430402` برسالة جاهزة تختلف حسب الأداة ولغة الواجهة.
+- **ثنائي اللغة**: عربي RTL / English LTR مع تبديل فوري لكل النصوص والأرقام وتنسيق الأحجام، وحفظ اختيار اللغة محليًا، ودعم لوحة المفاتيح لتبويبات الأدوات (الأسهم وHome/End).
+- **الحدود**: ضغط حتى 100 ميجابايت و500 صفحة؛ الدمج حتى 20 ملفًا و200 ميجابايت إجمالًا؛ التقسيم حتى 600 صفحة؛ N-up حتى 400 صفحة. الملفات المحمية بكلمة مرور أو التالفة تُرفض برسالة واضحة. الضغط وN-up يعيدان بناء الصفحات كصور، لذا لا يحتفظان بطبقة نص قابلة للتحديد؛ أدوات الدمج والتقسيم تحافظ على محتوى الصفحات الأصلي. راجع الناتج قبل الطباعة واحتفظ دائمًا بالنسخة الأصلية.
+- **أحداث Umami**: `PDFT_Tool_Use` (الدخول من الرئيسية) و`PDFT_Tab_Compress` / `PDFT_Tab_Merge` / `PDFT_Tab_Nup` (التبويبات) و`PDFT_Compress_Select` / `PDFT_Merge_Select` / `PDFT_Split_Select` / `PDFT_Nup_Select` (اختيار الملفات) و`PDFT_Compress_Run` / `PDFT_Merge_Run` / `PDFT_Split_Run` / `PDFT_Nup_Run` (التشغيل) و`PDFT_*_Download` و`PDFT_*_WhatsApp` (التحميل والواتساب) و`PDFT_Merge_Mode` / `PDFT_Split_Mode` (تبديل وضع الدمج/التقسيم).
+- **CSP الخاصة بالصفحة**: `default-src 'self'` مع `img-src 'self' data: blob:`، و`script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + pdf.js + pdf-lib)، و`connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://cdnjs.cloudflare.com`، و`worker-src 'self' blob: https://cdnjs.cloudflare.com` لعامل pdf.js، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`. لا يُرسل أي ملف أو اسم ملف إلى أي سيرفر.
 
 ## آراء العملاء (`#testimonials`)
 - القسم جاهز في `index.html` ويظهر حالياً بدعوة **«شارك رأيك على واتساب»**.
@@ -181,16 +198,17 @@
    - `ats-checker.html` + `ats-checker.css` + `ats-checker.js` (أداة فحص جاهزية السيرة ATS)
    - `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` (استوديو فواصل الفصول العلمية)
    - `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` (محوّل الصور وPDF إلى Word)
+   - `pdf-tools.html` + `pdf-tools.css` + `pdf-tools.js` (حزمة ضغط ودمج وتقسيم وطباعة PDF)
    - `break-art/` (14 خلفية تصميم + 14 صورة مصغّرة) — مطلوبة لتصدير PDF
    - `break-templates/` (قالب Word أصلي لكل تصميم) — مطلوبة لتصدير Word القابل للتعديل
    - وأي صور جديدة داخل `images` (مثل `images/ad-content-design.jpg`).
 3. تأكد أن أسماء الملفات مطابقة تمامًا، ثم **Commit changes**.
 4. GitHub Pages يحدّث الموقع تلقائيًا خلال دقيقة تقريبًا (اعمل Refresh مع `Ctrl + F5`).
 
-> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + `break-art/` + `break-templates/` + `images/` (+ `README.md` للتوثيق).
+> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + `pdf-tools.html` + `pdf-tools.css` + `pdf-tools.js` + `break-art/` + `break-templates/` + `images/` (+ `README.md` للتوثيق).
 
 ## التحليلات والأحداث (Umami)
-- **السكربت**: `https://cloud.umami.is/script.js` بمعرّف الموقع `13ddcbb4-361e-4507-b253-f2e53678ce14`، مضاف إلى **كل صفحات الموقع** (`index.html` و`cv-form.html` و`file-checker.html` و`ats-checker.html` و`chapter-breaks.html` و`image-pdf-to-word.html`).
+- **السكربت**: `https://cloud.umami.is/script.js` بمعرّف الموقع `13ddcbb4-361e-4507-b253-f2e53678ce14`، مضاف إلى **كل صفحات الموقع** (`index.html` و`cv-form.html` و`file-checker.html` و`ats-checker.html` و`chapter-breaks.html` و`image-pdf-to-word.html` و`pdf-tools.html`).
 - **الخصوصية**: Umami Cloud بلا كوكيز ولا تتبع شخصي، ويُستخدم لقياس الزيارات والأحداث فقط. لا تُرسل بيانات النماذج أو نصوص السير أو الملفات إطلاقًا.
 - **CSP**: يُسمح للسكربت من `https://cloud.umami.is` وللاتصال بـ`https://gateway.umami.is` و`https://cloud.umami.is` فقط.
 - **أسماء الأحداث الرئيسية** (`data-umami-event`):
@@ -206,6 +224,13 @@
   - `I2W_Convert` — بدء استخراج النص/OCR.
   - `I2W_Download` — تنزيل ملف Word الناتج.
   - `I2W_WhatsApp` — فتح واتساب من صفحة المحوّل.
+  - `PDFT_Tool_Use` — الدخول إلى حزمة أدوات PDF من الرئيسية.
+  - `PDFT_Tab_Compress` / `PDFT_Tab_Merge` / `PDFT_Tab_Nup` — التبديل بين تبويبات الأدوات.
+  - `PDFT_Compress_Select` و`PDFT_Merge_Select` و`PDFT_Split_Select` و`PDFT_Nup_Select` — اختيار ملفات في كل أداة.
+  - `PDFT_Compress_Run` و`PDFT_Merge_Run` و`PDFT_Split_Run` و`PDFT_Nup_Run` — بدء المعالجة.
+  - `PDFT_Compress_Download` / `PDFT_Merge_Download` / `PDFT_Split_Download` / `PDFT_Nup_Download` — تنزيل الملف الناتج.
+  - `PDFT_Compress_WhatsApp` / `PDFT_Merge_WhatsApp` / `PDFT_Split_WhatsApp` / `PDFT_Nup_WhatsApp` — فتح واتساب من نتيجة الأداة.
+  - `PDFT_Merge_Mode` و`PDFT_Split_Mode` — التبديل بين الدمج والتقسيم.
   - `Service_Ads_Preview` و`Service_Brochures_Preview` و`Service_Flipcharts_Preview` — فتح معاينات كروت الخدمات.
   - `Portfolio_View` — زر «تصفح أعمالي» في الهيرو.
   - `Portfolio_Filter` — أزرار تصفية معرض الأعمال (`data-umami-event-filter`: all / ppt / thesis / books / brochures / flipcharts / ats / ads).
@@ -217,10 +242,11 @@
 - **CSP أداة فحص السيرة ATS** (`ats-checker.html`): `script-src 'self'` مع سكربت Umami ومكتبتي `mammoth.js` و`pdf.js` من `https://cdnjs.cloudflare.com`، و`connect-src` لـ`https://cdnjs.cloudflare.com` و`https://gateway.umami.is` و`https://cloud.umami.is`، و`worker-src 'self' blob: https://cdnjs.cloudflare.com` لعامل pdf.js، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'`، ولا يتم إرسال ملف السيرة أو نصه إلى أي سيرفر — القراءة والتحليل داخل المتصفح فقط.
 - **CSP استوديو فواصل الفصول** (`chapter-breaks.html`): `script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + jsPDF)، مع السماح بـ`data:` و`blob:` للصور فقط لأن التصدير يتم داخل المتصفح، و`object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`. لا يُرسل العنوان أو التصميم لأي سيرفر.
 - **CSP محوّل الصور وPDF إلى Word** (`image-pdf-to-word.html`): `script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'wasm-unsafe-eval'` (Umami + pdf.js + Tesseract WASM)، و`connect-src 'self' data: blob:` مع نطاقات المكتبات وبيانات اللغة وUmami، و`worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net`، و`img-src 'self' data: blob:`، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`. لا يُرسل أي ملف أو نص مستخرج إلى أي سيرفر.
+- **CSP حزمة أدوات PDF** (`pdf-tools.html`): `script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + pdf.js + pdf-lib)، و`connect-src 'self' https://cdnjs.cloudflare.com https://gateway.umami.is https://cloud.umami.is`، و`worker-src 'self' blob: https://cdnjs.cloudflare.com` لعامل pdf.js، و`img-src 'self' data: blob:` للصور المؤقتة داخل المتصفح، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`. لا يُرسل أي ملف أو اسم ملف أو محتوى PDF إلى أي سيرفر؛ القراءة والضغط والدمج والتقسيم والتخطيط تتم محليًا.
 - **Referrer Policy**: `strict-origin-when-cross-origin` لتقليل تسريب روابط الصفحة للمواقع الخارجية.
 - **حماية من Clickjacking**: كود احتياطي في `script.js` يمنع تضمين الموقع داخل إطار من نطاق خارجي (لأن GitHub Pages لا يدعم هيدر `X-Frame-Options`).
 - **الروابط الخارجية**: كل روابط واتساب والـ PDF تفتح بـ `rel="noopener noreferrer"` لمنع وصول الصفحة المفتوحة إلى `window.opener`.
-- **لا توجد سكربتات مضمّنة**: نموذج السيرة الذاتية يبني رسالة واتساب داخل المتصفح فقط؛ السكربتات الخارجية محدودة بـUmami للتحليلات وjsPDF لتوليد PDF داخل صفحة فواصل الفصول وpdf.js وTesseract.js داخل صفحة تحويل الصور وPDF، لذلك `form-action 'none'` فعّال في كل الصفحات.
+- **لا توجد سكربتات مضمّنة**: نموذج السيرة الذاتية يبني رسالة واتساب داخل المتصفح فقط؛ السكربتات الخارجية محدودة بـUmami للتحليلات وjsPDF لتوليد PDF داخل صفحة فواصل الفصول وpdf.js وTesseract.js داخل صفحة تحويل الصور وPDF، وpdf.js وpdf-lib داخل صفحة أدوات PDF، لذلك `form-action 'none'` فعّال في كل الصفحات.
 - **على GitHub**: فعّل **Settings → Pages → Enforce HTTPS**، وفعّل المصادقة الثنائية (2FA) على الحساب.
 - عند إضافة خدمة خارجية جديدة (تحليلات / خطوط / فيديو) يجب إضافتها إلى CSP وإلا سيمنعها المتصفح.
 - ملاحظة: GitHub Pages لا يسمح بتعيين هيدرز HTTP مثل HSTS و`X-Frame-Options` و`Permissions-Policy`؛ لو احتجتها لاحقًا استخدم Cloudflare أمام الدومين.
