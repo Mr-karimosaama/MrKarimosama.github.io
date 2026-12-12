@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    سياسة أمان المحتوى (CSP):
+    - السكربتات المحلية + مكتبات CDN المحددة فقط (JSZip لقراءة OOXML و pdf.js للفحص المساعد لملفات PDF) + سكربت Umami للتحليلات.
+    - لا يتم رفع أي ملف لأي خادم خارجي؛ كل الفحص يتم 100% محلياً داخل المتصفح.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cdnjs.cloudflare.com https://cloud.umami.is; connect-src 'self' https://cdnjs.cloudflare.com https://gateway.umami.is https://cloud.umami.is; object-src 'none'; worker-src 'self' blob: https://cdnjs.cloudflare.com; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0f2942" />
+
+  <meta
+    name="description"
+    content="أداة مجانية تعمل داخل المتصفح لفحص وتقييم تنسيق البروتوكولات العلمية لجامعة المنصورة (طب الأسنان، الطب البشري، التمريض) اعتماداً على ملف Word (.docx) وقراءة XML الداخلية: الهوامش، الخطوط، التباعد مع قبول Hanging indent للقوائم، الأسطر الفارغة الزائدة (Enter)، المحاذاة، Hyphenation، Keep with next الاختياري، صفحة المشرفين، الترقيم واستثناء الغلاف، والمراجع. PDF فحص مساعد فقط."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="Mr/ Karim Osama" />
+  <meta property="og:title" content="أداة فحص تنسيق البروتوكولات العلمية – جامعة المنصورة | Mr/ Karim Osama" />
+  <meta
+    property="og:description"
+    content="افحص مدى التزام بروتوكولك العلمي بقواعد جامعة المنصورة (طب الأسنان، الطب البشري، التمريض) محلياً داخل المتصفح دون رفع ملفاتك."
+  />
+  <meta
+    property="og:url"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/protocol-checker.html"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>فحص تنسيق البروتوكولات العلمية – جامعة المنصورة | Mr/ Karim Osama</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="protocol-checker.css" />
+
+  <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
+  <script
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
+  ></script>
+
+  <!-- مكتبات مفتوحة المصدر عبر CDN للفحص المحلي داخل المتصفح -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+    defer
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+    defer
+  ></script>
+  <script src="protocol-checker.js" defer></script>
+</head>
+
+<body class="pc-page">
+  <!-- ======================================================================
+       الشريط العلوي
+       ====================================================================== -->
+  <header class="pc-topbar">
+    <div class="container pc-topbar-inner">
+      <a href="index.html" class="brand" aria-label="Mr/ Karim Osama — العودة إلى الموقع الرئيسي">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+      </a>
+
+      <div class="pc-topbar-actions">
+        <a href="index.html" class="pc-back-link" data-i18n="backHome">العودة للموقع</a>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="langToggle"
+          aria-label="التبديل إلى الإنجليزية"
+          data-umami-event="Protocol_Lang_Toggle"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="langToggleLabel" dir="ltr">English</span>
+        </button>
+
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary pc-top-wa"
+          id="topWaBtn"
+          aria-label="تواصل عبر واتساب"
+          data-umami-event="Protocol_WhatsApp_Click"
+          data-umami-event-location="topbar"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span data-i18n="waShort">واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         المقدمة (Hero)
+         ==================================================================== -->
+    <section class="pc-hero">
+      <div class="container pc-hero-inner">
+        <div class="pc-hero-content">
+          <span class="pc-eyebrow">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span data-i18n="heroBadge">جامعة المنصورة • فحص XML حقيقي 100% داخل المتصفح</span>
+          </span>
+
+          <h1>
+            <span data-i18n="heroTitle1">فحص تنسيق البروتوكولات العلمية</span>
+            <span class="pc-accent" data-i18n="heroTitle2">وفق شروط جامعة المنصورة</span>
+          </h1>
+
+          <p data-i18n="heroLead">
+            أداة متخصصة تعتمد الفحص الكامل والدقيق على ملف Word (.docx) وقراءة ملفات XML الداخلية مباشرة. ملفات PDF تُقبل كفحص مساعد إرشادي فقط وليست أساساً للتقييم الكامل. قِس التزام بروتوكولك بقواعد كليات طب الأسنان والطب البشري والتمريض بجامعة المنصورة دون رفع ملفاتك لأي خادم.
+          </p>
+
+          <ul class="pc-hero-points">
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint1">تبديل ديناميكي لقواعد الفحص حسب الكلية المختارة (الأسنان / الطب / التمريض)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint2">فحص الهوامش، الخطوط، التباعد، الأسطر الفارغة الزائدة (Enter)، المحاذاة، Hyphenation، وربط العناوين (Keep with next اختياري)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span data-i18n="heroPoint3">تدقيق صفحة المشرفين (عربي/إنجليزي)، ترقيم الصفحات (مع استثناء الغلاف والمشرفين)، والمراجع — دون تقييم تصميم الغلاف</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="pc-hero-card" aria-labelledby="pcPrivacyCardTitle">
+          <h2 id="pcPrivacyCardTitle" data-i18n="heroCardTitle">كيف تعمل الأداة؟</h2>
+          <ol class="pc-mini-steps">
+            <li>
+              <span class="pc-mini-num">1</span>
+              <div>
+                <strong data-i18n="step1Title">اختر الكلية</strong>
+                <p data-i18n="step1Text">حدّد كليتك بجامعة المنصورة لضبط معايير الفحص تلقائياً.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pc-mini-num">2</span>
+              <div>
+                <strong data-i18n="step2Title">ارفع البروتوكول</strong>
+                <p data-i18n="step2Text">ارفع ملف Word (.docx) — أساس الفحص الكامل والدقيق. ملفات PDF تُقبل كفحص مساعد فقط ولا تُعتمد للتقييم الكامل.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pc-mini-num">3</span>
+              <div>
+                <strong data-i18n="step3Title">تقرير تفصيلي فوري</strong>
+                <p data-i18n="step3Text">نسبة الالتزام مع القيم المكتشفة مقابل المطلوبة وزر واتساب مباشر.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="pc-hero-card-note" data-i18n="heroCardNote">
+            🔒 خصوصية كاملة: لا يتم رفع أي ملف لأي سيرفر، كل المعالجة داخل متصفحك فقط.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         جسم الأداة (اختيار الكلية + رفع الملف + التقرير التفصيلي)
+         ==================================================================== -->
+    <section class="pc-tool-section" id="tool">
+      <div class="container pc-shell">
+        <article class="pc-card">
+          <!-- الخطوة 1: اختيار الكلية -->
+          <div class="pc-step-block">
+            <div class="pc-step-head">
+              <span class="pc-step-badge">1</span>
+              <div>
+                <h2 class="pc-step-title" data-i18n="facultyHeading">اختر الكلية – جامعة المنصورة</h2>
+                <p class="pc-step-sub" data-i18n="facultySub">
+                  تتغير قواعد الأحجام وتباعد الأسطر والفقرات ونمط المراجع تلقائياً وفق لائحة الكلية المختارة.
+                </p>
+              </div>
+            </div>
+
+            <div class="pc-faculty-grid" role="radiogroup" aria-label="اختيار الكلية" data-i18n-aria="facultyAria">
+              <!-- كلية طب الأسنان -->
+              <button
+                type="button"
+                class="pc-faculty-btn is-selected"
+                role="radio"
+                aria-checked="true"
+                data-faculty="dentistry"
+                data-umami-event="Protocol_Faculty_Select"
+                data-umami-event-faculty="dentistry"
+              >
+                <span class="pc-faculty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3C4.8 3 3 5 3 7.5c0 2.7 1.3 4.5 2 7 .6 2.1 1 5.5 2.5 5.5 1.2 0 1.6-2.8 2.2-4.2.4-.9 1.2-1.3 2.3-1.3s1.9.4 2.3 1.3c.6 1.4 1 4.2 2.2 4.2 1.5 0 1.9-3.4 2.5-5.5.7-2.5 2-4.3 2-7C21 5 19.2 3 17 3c-1.8 0-3 .8-5 .8S8.8 3 7 3z" />
+                  </svg>
+                </span>
+                <span class="pc-faculty-meta">
+                  <strong data-i18n="facDentistryName">كلية طب الأسنان</strong>
+                  <small data-i18n="facUniversity">جامعة المنصورة</small>
+                  <span class="pc-faculty-tags" data-i18n="facDentistryTag">متن 14pt • فرعي 15–16pt • رئيسي 18pt • Vancouver</span>
+                </span>
+                <span class="pc-faculty-check" aria-hidden="true">✓</span>
+              </button>
+
+              <!-- كلية الطب البشري -->
+              <button
+                type="button"
+                class="pc-faculty-btn"
+                role="radio"
+                aria-checked="false"
+                data-faculty="medicine"
+                data-umami-event="Protocol_Faculty_Select"
+                data-umami-event-faculty="medicine"
+              >
+                <span class="pc-faculty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                    <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                    <circle cx="20" cy="10" r="2" />
+                  </svg>
+                </span>
+                <span class="pc-faculty-meta">
+                  <strong data-i18n="facMedicineName">كلية الطب البشري</strong>
+                  <small data-i18n="facUniversity">جامعة المنصورة</small>
+                  <span class="pc-faculty-tags" data-i18n="facMedicineTag">Times New Roman كامل • متن 14pt • رئيسي 16–18pt</span>
+                </span>
+                <span class="pc-faculty-check" aria-hidden="true">✓</span>
+              </button>
+
+              <!-- كلية التمريض -->
+              <button
+                type="button"
+                class="pc-faculty-btn"
+                role="radio"
+                aria-checked="false"
+                data-faculty="nursing"
+                data-umami-event="Protocol_Faculty_Select"
+                data-umami-event-faculty="nursing"
+              >
+                <span class="pc-faculty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                    <path d="M12 8v6" />
+                    <path d="M9 11h6" />
+                  </svg>
+                </span>
+                <span class="pc-faculty-meta">
+                  <strong data-i18n="facNursingName">كلية التمريض</strong>
+                  <small data-i18n="facUniversity">جامعة المنصورة</small>
+                  <span class="pc-faculty-tags" data-i18n="facNursingTag">متن 12pt • رئيسي 14–16pt • Double (2.0) • قبول 1.7–1.9</span>
+                </span>
+                <span class="pc-faculty-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+
+            <!-- شريط المعايير النشطة للكلية المختارة -->
+            <div class="pc-spec-strip" id="facultySpecStrip" aria-live="polite">
+              <div class="pc-spec-strip-head">
+                <span class="pc-spec-dot" aria-hidden="true"></span>
+                <strong id="specStripTitle">معايير الفحص النشطة — كلية طب الأسنان (جامعة المنصورة)</strong>
+              </div>
+              <div class="pc-spec-pills" id="specStripPills"></div>
+            </div>
+          </div>
+
+          <!-- الخطوة 2: رفع ملف البروتوكول -->
+          <div class="pc-step-block pc-step-block--upload">
+            <div class="pc-step-head">
+              <span class="pc-step-badge">2</span>
+              <div>
+                <h2 class="pc-step-title" data-i18n="uploadHeading">ارفع ملف البروتوكول العلمي</h2>
+                <p class="pc-step-sub" data-i18n="uploadSub">
+                  الفحص الكامل والدقيق يعتمد على ملف Word (.docx) لقراءة بنية XML الداخلية. يُقبل PDF كفحص مساعد إرشادي فقط، وليس أساساً للتقييم الكامل.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="pc-dropzone"
+              id="dropzone"
+              aria-describedby="dropHint"
+              data-umami-event="Protocol_File_Upload"
+              data-umami-event-action="open_picker"
+            >
+              <span class="pc-dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </span>
+              <span class="pc-dropzone-title" data-i18n="dropTitle">اسحب ملف Word (.docx) هنا أو اضغط للاختيار</span>
+              <span class="pc-dropzone-hint" id="dropHint" data-i18n="dropHint">ملف واحد فقط — الحد الأقصى 25 ميجابايت</span>
+              <span class="pc-dropzone-formats" data-i18n="formats">الفحص المعتمد: Word (.docx) • PDF مساعد فقط (غير معتمد للتقييم الكامل)</span>
+            </button>
+
+            <input
+              type="file"
+              id="fileInput"
+              class="visually-hidden"
+              accept=".docx,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf"
+            />
+
+            <!-- بطاقة الملف المحدد -->
+            <div class="pc-file-bar" id="fileBar" hidden>
+              <div class="pc-file-info">
+                <span class="pc-file-ext" id="fileExtBadge">DOCX</span>
+                <div class="pc-file-text">
+                  <strong id="fileNameLabel" dir="auto"></strong>
+                  <span id="fileMetaLabel"></span>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="pc-file-remove"
+                id="removeFileBtn"
+                aria-label="إزالة الملف"
+                data-i18n-aria="removeFileAria"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- رسالة الخطأ -->
+            <div class="pc-error" id="errorBox" role="alert" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span id="errorText"></span>
+            </div>
+
+            <!-- شريط التشغيل والخصوصية -->
+            <div class="pc-run-row">
+              <button
+                type="button"
+                class="btn btn-primary btn-lg pc-scan-btn"
+                id="scanBtn"
+                disabled
+                data-umami-event="Protocol_Scan_Start"
+              >
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.3-4.3" />
+                </svg>
+                <span data-i18n="scanBtn">ابدأ فحص البروتوكول الآن</span>
+              </button>
+
+              <p class="pc-privacy-inline">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span data-i18n="privacyInline">الفحص يتم 100% محلياً داخل متصفحك — ملفك لا يغادر جهازك أبداً.</span>
+              </p>
+            </div>
+
+            <!-- حالة المعالجة -->
+            <div class="pc-status" id="statusBox" hidden aria-live="polite">
+              <div class="pc-status-head">
+                <span class="pc-spinner" aria-hidden="true"></span>
+                <div>
+                  <strong id="statusTitle" data-i18n="statusTitle">جارٍ فحص بنية البروتوكول...</strong>
+                  <p id="statusDetail" data-i18n="statusDetail">قراءة إعدادات الصفحة والأنماط والعناوين والمراجع داخل المتصفح.</p>
+                </div>
+              </div>
+              <div class="pc-progress-track">
+                <div class="pc-progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================================================================
+             تقرير نتائج الفحص التفصيلي
+             ================================================================== -->
+        <section class="pc-report" id="reportSection" hidden aria-live="polite">
+          <!-- تنبيه وضع PDF المساعد (يظهر فقط عند رفع PDF) -->
+          <div class="pc-pdf-notice" id="pdfNotice" hidden role="note">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <p id="pdfNoticeText" data-i18n="pdfNoticeText">
+              هذه نتيجة إرشادية من وضع PDF المساعد فقط — التقييم الكامل والمعتمد يتطلب رفع ملف Word الأصلي (.docx)، لأن دقة الهوامش (سم) والخطوط وخصائص XML (مثل Hyphenation والمسافة المعلّقة Hanging indent) لا تُقرأ من PDF.
+            </p>
+          </div>
+
+          <!-- بطاقة النتيجة الكلية -->
+          <div class="pc-score-card">
+            <div class="pc-score-visual">
+              <div class="pc-score-ring" id="scoreRing">
+                <span class="pc-score-number" id="scoreNumber">0%</span>
+                <span class="pc-score-sub" data-i18n="scoreOf">نسبة الالتزام</span>
+              </div>
+            </div>
+
+            <div class="pc-score-details">
+              <div class="pc-score-badges">
+                <span class="pc-verdict-badge" id="verdictBadge"></span>
+                <span class="pc-mode-badge" id="modeBadge"></span>
+                <span class="pc-faculty-report-badge" id="reportFacultyBadge"></span>
+              </div>
+
+              <h2 class="pc-report-title" id="reportTitle" data-i18n="reportTitle">تقرير فحص تنسيق البروتوكول العلمي</h2>
+              <p class="pc-report-summary" id="reportSummaryText"></p>
+
+              <div class="pc-score-bar-track" aria-hidden="true">
+                <div class="pc-score-bar-fill" id="scoreBarFill"></div>
+              </div>
+
+              <div class="pc-kpis" id="reportKpis"></div>
+            </div>
+          </div>
+
+          <!-- شريط تصفية البنود وأزرار الإجراءات السريعة -->
+          <div class="pc-report-toolbar">
+            <div class="pc-filter-group" role="tablist" aria-label="تصفية بنود التقرير" data-i18n-aria="filterAria">
+              <button type="button" class="pc-filter-btn is-active" data-filter="all" data-i18n="filterAll">الكل</button>
+              <button type="button" class="pc-filter-btn" data-filter="issues" data-i18n="filterIssues">المخالفات والملاحظات</button>
+              <button type="button" class="pc-filter-btn" data-filter="pass" data-i18n="filterPass">المطابق فقط</button>
+            </div>
+
+            <div class="pc-toolbar-actions">
+              <button
+                type="button"
+                class="btn btn-outline pc-tool-btn"
+                id="copyReportBtn"
+                data-umami-event="Protocol_Copy_Report"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-i18n="copyReport">نسخ التقرير</span>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-outline pc-tool-btn"
+                id="resetBtn"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10" />
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                </svg>
+                <span data-i18n="scanAnother">فحص ملف آخر</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- بطاقات / جدول البنود التفصيلية (9 محاور) -->
+          <div class="pc-criteria-list" id="criteriaList"></div>
+
+          <!-- صندوق التحويل الذكي لواتساب -->
+          <div class="pc-wa-cta" id="reportWaCta">
+            <div class="pc-wa-cta-content">
+              <span class="pc-wa-cta-eyebrow" data-i18n="waCtaEyebrow">تنسيق بروتوكول احترافي 100% وفق شروط الكلية</span>
+              <h3 class="pc-wa-cta-title" id="waCtaMessage"></h3>
+              <p class="pc-wa-cta-sub" data-i18n="waCtaSub">
+                نضبط لك الهوامش، الخطوط، العناوين، صفحتي العنوان والمشرفين، الترقيم، وتوثيق المراجع بـ EndNote لتسليم بروتوكول جاهز للمناقشة والطباعة.
+              </p>
+            </div>
+            <div class="pc-wa-cta-actions">
+              <a
+                href="https://wa.me/201158430402"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent btn-lg pc-wa-cta-btn"
+                id="reportWaBtn"
+                data-umami-event="Protocol_WhatsApp_Click"
+                data-umami-event-location="report_cta"
+              >
+                <svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                <span data-i18n="waCtaBtn">أرسل البروتوكول والنتيجة على واتساب</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- تنويه أكاديمي -->
+          <div class="pc-disclaimer">
+            <strong data-i18n="disclaimerTitle">ملاحظة أكاديمية:</strong>
+            <span data-i18n="disclaimerText">
+              أساس الفحص الكامل والمعتمد هو ملف Word (.docx) وقراءة خصائصه وأنماطه الفعلية؛ أما ملفات PDF فتُعامل كفحص مساعد إرشادي فقط. يُعد التقرير مرجعاً عملياً دقيقاً قبل التسليم مع التوصية دائماً بالمراجعة النهائية مع المشرف العلمي ولوائح القسم المحدّثة.
+            </span>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       التذييل (Footer)
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand footer-brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+        </a>
+        <p class="footer-desc" data-i18n="footerAbout">
+          أدوات مجانية تعمل محلياً داخل المتصفح لفحص وتنسيق البروتوكولات والرسائل العلمية والسير الذاتية، مع خدمات تنفيذ وتصميم متخصصة.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3 data-i18n="footerLinksTitle">روابط سريعة</h3>
+        <ul>
+          <li><a href="index.html" data-i18n="footerLinkHome">الموقع الرئيسي</a></li>
+          <li><a href="file-checker.html" data-i18n="footerLinkFile">فحص تنسيق Word وPDF</a></li>
+          <li><a href="chapter-breaks.html" data-i18n="footerLinkBreaks">استوديو فواصل الرسالة</a></li>
+          <li><a href="pdf-tools.html" data-i18n="footerLinkPdf">أدوات PDF الجاهزة للطباعة</a></li>
+          <li><a href="ats-checker.html" data-i18n="footerLinkAts">فحص السيرة الذاتية ATS</a></li>
+          <li><a href="university-research.html" data-i18n="footerLinkResearch">الأبحاث الجامعية</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3 data-i18n="footerContactTitle">تواصل مباشر</h3>
+        <p data-i18n="footerContactText">تحتاج تنسيقاً كاملاً لبروتوكولك طبقاً لشروط كليتك؟ تواصل معنا عبر واتساب.</p>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+          id="footerWaBtn"
+          data-umami-event="Protocol_WhatsApp_Click"
+          data-umami-event-location="footer"
+        >
+          <span data-i18n="footerWa">تواصل عبر واتساب</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="currentYear">2026</span> Mr/ Karim Osama — <span data-i18n="footerRights">جميع الحقوق محفوظة.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- إشعار Toast -->
+  <div class="pc-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="whatsapp-profile.js" defer></script>
+</body>
+</html>

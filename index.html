@@ -18,9 +18,8 @@
   <meta name="description" content="خدمات التنسيق الأكاديمي للرسائل العلمية والبروتوكولات والكتب، تنظيم المراجع بـ EndNote، تحويل PDF إلى Word، تصميم عروض الباوربوينت والبروشورات والفليب شارت، وكتابة السير الذاتية المتوافقة مع أنظمة ATS." />
   <!--
     ==========================================================================
-    تعليمات سريعة للتخصيص قبل الرفع على Netlify:
+    تعليمات سريعة للتخصيص:
     1. ضع بقية صور أعمالك الحقيقية داخل مجلد "images" وراجع التعليقات بجانب كل صورة في قسم معرض الأعمال.
-    2. يمكنك تعديل أسعار الخدمات في أعلى ملف script.js بسهولة.
     ==========================================================================
   -->
   <title>Mr/ Karim Osama | التنسيق الأكاديمي والكتب وتصميم العروض والسير الذاتية</title>
@@ -66,7 +65,6 @@
           <a href="#portfolio" class="nav-link">الأعمال</a>
           <a href="#before-after" class="nav-link">قبل وبعد</a>
           <a href="#testimonials" class="nav-link">الآراء</a>
-          <a href="#calculator" class="nav-link">الأسعار</a>
         </div>
 
         <!-- الصف الثاني (الخدمات والأدوات التفاعلية بأيقونات وتكبير عند تمرير الماوس) -->
@@ -299,8 +297,400 @@
 
             <div class="showcase-footer">
               <span>تعديلات مجانية حتى الرضا التام</span>
-              <a href="#calculator" class="showcase-link">احسب التكلفة الآن ←</a>
+              <a href="#services" class="showcase-link">استعرض الخدمات الآن ←</a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         قسم التعريف الشامل بميزات الموقع وأدواته وخدماته (Platform Overview)
+         ==================================================================== -->
+    <section
+      class="section platform-overview"
+      id="platform-overview"
+      dir="rtl"
+      lang="ar"
+      aria-labelledby="poHeading"
+    >
+      <div class="container">
+        <!-- رسالة الترحيب والتعريف المباشر + محوّل اللغة عربي/إنجليزي -->
+        <div class="po-head">
+          <div class="po-top-bar">
+            <span class="po-eyebrow">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <span data-po-i18n="eyebrow">دليل سريع لكل ما يقدمه الموقع</span>
+            </span>
+
+            <button
+              type="button"
+              class="po-lang-toggle"
+              id="poLangToggle"
+              aria-label="التبديل إلى اللغة الإنجليزية"
+              aria-pressed="false"
+              data-umami-event="Overview_Lang_Toggle"
+              data-umami-event-location="platform_overview"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span id="poLangToggleLabel" dir="ltr">English</span>
+            </button>
+          </div>
+
+          <h2 class="po-title" id="poHeading" data-po-i18n="title">
+            منصة متكاملة تجمع الأدوات المجانية داخل المتصفح والخدمات الاحترافية حسب الطلب
+          </h2>
+
+          <p class="po-lead" data-po-i18n="lead">
+            أهلاً بك في موقع Mr/ Karim Osama — مساحتك العملية التي تجمع بين أدوات مجانية لمعالجة ملفات PDF وفحص وتنسيق السير الذاتية والمستندات تعمل 100% محلياً داخل متصفحك (Client-Side) دون رفع أي ملفات على سيرفر خارجي، وبين خدمات التنفيذ والتصميم الأكاديمي والمهني المخصصة عبر واتساب.
+          </p>
+
+          <div class="po-pillars" aria-label="ركائز المنصة" data-po-i18n-aria="pillarsAria">
+            <span class="po-pillar">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span data-po-i18n="pillar1">أدوات مجانية 100% داخل المتصفح (Client-Side)</span>
+            </span>
+            <span class="po-pillar">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              <span data-po-i18n="pillar2">خدمات تنفيذ وتصميم احترافية عبر واتساب</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- شبكة الميزات والأدوات والخدمات الحالية (4 بطاقات منظمة) -->
+        <div class="po-grid">
+          <!-- 1. أدوات PDF -->
+          <article class="po-card">
+            <div class="po-card-top">
+              <div class="po-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="9" y1="13" x2="15" y2="13" />
+                  <line x1="9" y1="17" x2="15" y2="17" />
+                </svg>
+              </div>
+              <span class="po-badge po-badge--local" data-po-i18n="badgeLocal">مجاني • داخل المتصفح</span>
+            </div>
+
+            <h3 class="po-card-title" data-po-i18n="card1Title">أدوات PDF التفاعلية</h3>
+            <p class="po-card-desc" data-po-i18n="card1Desc">
+              حزمة سريعة لتجهيز ومعالجة ملفات PDF للطباعة والمشاركة محلياً على جهازك دون رفع أي ملف.
+            </p>
+
+            <ul class="po-list">
+              <li data-po-i18n="card1Item1">ضغط حجم الملفات بثلاثة مستويات أو جودة مخصصة</li>
+              <li data-po-i18n="card1Item2">الدمج والترتيب والتقسيم واستخراج الصفحات بنطاقات</li>
+              <li data-po-i18n="card1Item3">تخطيط الصفحات المتعددة للطباعة (2 و4 صفحات في الورقة وأكثر)</li>
+              <li data-po-i18n="card1Item4">التعديل التفاعلي على PDF (صفحة بيضاء، قص، رسم وكتابة)</li>
+            </ul>
+
+            <div class="po-actions">
+              <a
+                href="pdf-tools.html"
+                class="po-link po-link--primary"
+                data-umami-event="PDFT_Tool_Use"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card1Btn">افتح أدوات PDF الآن</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. أدوات السير الذاتية والتنسيق -->
+          <article class="po-card">
+            <div class="po-card-top">
+              <div class="po-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <span class="po-badge po-badge--local" data-po-i18n="badgeLocal">مجاني • داخل المتصفح</span>
+            </div>
+
+            <h3 class="po-card-title" data-po-i18n="card2Title">أدوات السير الذاتية والتنسيق</h3>
+            <p class="po-card-desc" data-po-i18n="card2Desc">
+              أدوات فحص وتحويل وتجهيز مجانية تمنحك مراجعة فورية ودقيقة لملفاتك قبل الإرسال أو الطباعة.
+            </p>
+
+            <ul class="po-list">
+              <li data-po-i18n="card2Item1">فحص توافق السيرة الذاتية مع أنظمة ATS وتحليل الكلمات المفتاحية</li>
+              <li data-po-i18n="card2Item2">فحص وتقييم تنسيق ملفات Word وPDF واكتشاف الملاحظات</li>
+              <li data-po-i18n="card2Item3">تحويل الصور وملفات PDF إلى Word بمعايير منضبطة (A4 وهوامش)</li>
+              <li data-po-i18n="card2Item4">استوديو فواصل الرسالة العلمية (13 تصميماً بصيغتي PDF وWord)</li>
+            </ul>
+
+            <div class="po-actions po-actions--chips">
+              <a
+                href="ats-checker.html"
+                class="po-chip"
+                data-umami-event="ATS_Checker_Use"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card2Chip1">فحص ATS</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+              <a
+                href="file-checker.html"
+                class="po-chip"
+                data-umami-event="Doc_Checker_Use"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card2Chip2">فحص التنسيق</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+              <a
+                href="image-pdf-to-word.html"
+                class="po-chip"
+                data-umami-event="I2W_Tool_Use"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card2Chip3">تحويل إلى Word</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+              <a
+                href="chapter-breaks.html"
+                class="po-chip"
+                data-umami-event="Chapter_Breaks_Use"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card2Chip4">فواصل الرسالة</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+              <a
+                href="protocol-checker.html"
+                class="po-chip"
+                data-umami-event="Protocol_Checker_Open"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card2Chip5">فحص البروتوكولات</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. معرض قوالب السيرة الذاتية -->
+          <article class="po-card">
+            <div class="po-card-top">
+              <div class="po-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <circle cx="9" cy="10" r="2" />
+                  <path d="M15 9h3" />
+                  <path d="M15 13h3" />
+                  <path d="M7 16c.6-1.2 1.7-2 3-2s2.4.8 3 2" />
+                </svg>
+              </div>
+              <span class="po-badge po-badge--templates" data-po-i18n="badgeTemplates">35 قالباً • تحميل مباشر</span>
+            </div>
+
+            <h3 class="po-card-title" data-po-i18n="card3Title">معرض قوالب السيرة الذاتية</h3>
+            <p class="po-card-desc" data-po-i18n="card3Desc">
+              قوالب احترافية جاهزة للتحميل الفوري والتعديل السهل لتبدأ سيرتك الذاتية خلال دقائق.
+            </p>
+
+            <ul class="po-list">
+              <li data-po-i18n="card3Item1">قوالب جاهزة بصيغة Word (.docx) قابلة للتعديل (31 قالباً)</li>
+              <li data-po-i18n="card3Item2">قوالب جاهزة بصيغة PowerPoint (.pptx) بتصاميم عصرية (4 قوالب)</li>
+              <li data-po-i18n="card3Item3">معاينة مكبّرة وتصفية سريعة حسب النمط (عربي، حديث، كلاسيكي، أكاديمي)</li>
+              <li data-po-i18n="card3Item4">نموذج إلكتروني لطلب كتابة وتنسيق سيرة ذاتية مخصصة ATS</li>
+            </ul>
+
+            <div class="po-actions">
+              <a
+                href="cv-templates.html"
+                class="po-link po-link--primary"
+                data-umami-event="CV_Gallery_Open"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card3Btn1">تصفح وحمّل قوالب CV</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+              <a
+                href="cv-form.html"
+                class="po-chip"
+                data-cv-modal
+                aria-haspopup="dialog"
+                aria-controls="cvModal"
+                data-umami-event="CV_Form_Use"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card3Btn2">نموذج طلب CV مخصص</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. الخدمات المتخصصة -->
+          <article class="po-card">
+            <div class="po-card-top">
+              <div class="po-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <span class="po-badge po-badge--service" data-po-i18n="badgeService">تنفيذ احترافي حسب الطلب</span>
+            </div>
+
+            <h3 class="po-card-title" data-po-i18n="card4Title">الخدمات المتخصصة</h3>
+            <p class="po-card-desc" data-po-i18n="card4Desc">
+              خدمات تنفيذ وتصميم أكاديمية ومهنية بمعايير دقيقة وتواصل مباشر حتى التسليم النهائي.
+            </p>
+
+            <ul class="po-list">
+              <li data-po-i18n="card4Item1">عمل وإعداد الأبحاث للطلاب الجامعيين عبر نموذج بيانات متكامل</li>
+              <li data-po-i18n="card4Item2">تصميم الشهادات (تقدير، خبرة، دورات تدريبية، إنجاز)</li>
+              <li data-po-i18n="card4Item3">تنسيق الرسائل العلمية والبروتوكولات والكتب وتنظيم المراجع بـ EndNote</li>
+              <li data-po-i18n="card4Item4">تصميم عروض الباوربوينت والسير الذاتية ATS والمطبوعات الطبية والإعلانية</li>
+            </ul>
+
+            <div class="po-actions po-actions--chips">
+              <a
+                href="university-research.html"
+                class="po-chip"
+                data-umami-event="Uni_Research_Form_Open"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card4Chip1">الأبحاث الجامعية</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+              <a
+                href="certificate-design.html"
+                class="po-chip"
+                data-umami-event="Cert_Design_Form_Open"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card4Chip2">تصميم الشهادات</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+              <a
+                href="#services"
+                class="po-chip"
+                data-umami-event="Overview_Browse_Services"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card4Chip3">كل الخدمات</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+              <a
+                href="#portfolio"
+                class="po-chip"
+                data-umami-event="Overview_Browse_Portfolio"
+                data-umami-event-location="platform_overview"
+              >
+                <span data-po-i18n="card4Chip4">معرض الأعمال</span>
+                <svg class="po-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="M12 19l-7-7 7-7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- إبراز ميزة الخصوصية والسرعة + دعوة واضحة للتصفح والتواصل عبر واتساب -->
+        <div class="po-privacy-banner">
+          <div class="po-privacy-content">
+            <div class="po-privacy-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="po-privacy-title" data-po-i18n="privacyTitle">
+                خصوصية كاملة وسرعة فورية — كل الأدوات تعمل محلياً على جهازك
+              </h3>
+              <p class="po-privacy-text" data-po-i18n="privacyText">
+                جميع الأدوات التفاعلية في الموقع تعمل 100% داخل متصفحك بسرعة فائقة دون رفع أي ملف إلى خادم خارجي ودون تسجيل، للحفاظ التام على سرية مستنداتك وسيرتك الذاتية. وعندما تحتاج تنفيذاً أو تصميماً مخصصاً، تواصل معنا مباشرة عبر واتساب.
+              </p>
+              <div class="po-trust-tags">
+                <span class="po-trust-tag" data-po-i18n="trust1">بدون رفع ملفات</span>
+                <span class="po-trust-tag" data-po-i18n="trust2">معالجة فورية محلياً</span>
+                <span class="po-trust-tag" data-po-i18n="trust3">مجاني بدون تسجيل</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="po-banner-actions">
+            <a
+              href="cv-templates.html"
+              class="btn btn-light po-banner-btn"
+              data-umami-event="Overview_Browse_Templates"
+              data-umami-event-location="platform_overview"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span data-po-i18n="ctaBrowse">تصفح القوالب والأدوات</span>
+            </a>
+
+            <a
+              href="https://wa.me/201158430402"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-accent po-banner-btn"
+              id="poWhatsappBtn"
+              data-wa-message="السلام عليكم، تصفحت دليل ميزات الموقع وأرغب في طلب خدمة مخصصة."
+              data-umami-event="WhatsApp_Click"
+              data-umami-event-location="platform_overview"
+            >
+              <svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span data-po-i18n="ctaWhatsapp">اطلب خدمة مخصصة عبر واتساب</span>
+            </a>
           </div>
         </div>
       </div>
@@ -329,7 +719,6 @@
                   <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>تنسيق الرسائل العلمية والأبحاث</h3>
             <p>ضبط كامل لملفات Word وفق دليل جامعتك: الخطوط والعناوين والهوامش والفهارس الآلية وتنسيق الجداول والتوثيق.</p>
@@ -364,7 +753,6 @@
                   <path d="M9 16h6" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>تنسيق البروتوكولات العلمية</h3>
             <p>تنسيق البروتوكولات البحثية (Protocol) وفق نماذج الجامعة واللجان العلمية: العنوان، الخطة، الجداول، والملاحق.</p>
@@ -372,6 +760,18 @@
               <li>التزام تام بنموذج الجامعة واللجان</li>
               <li>تنسيق الجداول والملاحق والترقيم</li>
             </ul>
+            <a
+              href="protocol-checker.html"
+              class="service-link"
+              data-umami-event="Protocol_Checker_Open"
+              data-umami-event-location="services"
+            >
+              <span>افحص تنسيق بروتوكولك (جامعة المنصورة) مجانًا</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </a>
           </article>
 
           <!-- 3. مراجعة المراجع العلمية بـ EndNote -->
@@ -383,7 +783,6 @@
                   <path d="M14 21c3 0 7-1 7-8V5h-7v7h4c0 4-2 5-4 5z" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>مراجعة وتنسيق المراجع العلمية — EndNote</h3>
             <p>تنظيم المراجع وإدراج الاقتباسات آلياً باستخدام برنامج EndNote وفق APA 7 وVancouver وإخراج قائمة مراجع موحدة.</p>
@@ -403,7 +802,6 @@
                   <path d="M8 7h8" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>تنسيق وإخراج الكتب والمذكرات</h3>
             <p>إخراج احترافي للكتب والمذكرات التعليمية جاهز للطباعة أو النشر الإلكتروني: الغلاف والفهارس والترقيم.</p>
@@ -425,7 +823,6 @@
                   <path d="M7 13h10" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>تصميم قوالب وعروض الباوربوينت</h3>
             <p>عروض رسمية لمناقشات الماجستير والدكتوراه والخطة البحثية والمؤتمرات بهوية بصرية متزنة.</p>
@@ -444,7 +841,6 @@
                   <path d="M9 15l2 2 4-4" />
                 </svg>
               </div>
-              <span class="service-price">من 100 ج.م</span>
             </div>
             <h3>كتابة وتصميم السير الذاتية ATS</h3>
             <p>إعداد السيرة الذاتية عربي/إنجليزي وفق قواعد أنظمة التتبع (ATS) لإبراز خبراتك ورفع نسبة قبولك.</p>
@@ -505,7 +901,6 @@
                   <path d="M12 12v6" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>معالجة PDF وتحويلها إلى Word</h3>
             <p>معالجة ملفات PDF وتعديلها وتحويلها إلى Word قابل للتعديل مع الحفاظ على التنسيق الأصلي.</p>
@@ -549,7 +944,6 @@
                   <polyline points="21 15 16 10 5 21" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>تحرير الصور والتعديل عليها</h3>
             <p>تنقيح الصور وإزالة الخلفيات وتحسين الجودة والإضاءة للاستخدام الأكاديمي والإعلاني.</p>
@@ -577,7 +971,6 @@
                   <path d="M18 5a9 9 0 0 1 0 14" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>تصميم المحتوى الإعلاني</h3>
             <p>تصميم بوستات وإعلانات سوشيال ميديا احترافية بهوية بصرية موحدة تجذب العميل من أول نظرة.</p>
@@ -603,7 +996,6 @@
                   <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
                 </svg>
               </div>
-              <span class="service-price">12 ج.م / ورقة</span>
             </div>
             <h3>كتابة المحتوى المكتوب باليد</h3>
             <p>تفريغ وكتابة المحتوى المكتوب بخط اليد ومراجعته وتنسيقه بدقة وجاهزية للطباعة.</p>
@@ -631,7 +1023,6 @@
                   <path d="M15 3v18" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>تصميم البروشورات الطبية</h3>
             <p>بروشورات طبية ثلاثية الطي بتصميم أنيق ومنظم لعيادتك أو مركزك الطبي.</p>
@@ -666,7 +1057,6 @@
                   <path d="M8 22l4-2 4 2" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>تصميم الفليب شارت الطبي</h3>
             <p>فليب شارت طبي منظم يعرض التشريح والأدوية والبروتوكولات بشكل سهل القراءة.</p>
@@ -692,7 +1082,6 @@
                   <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                 </svg>
               </div>
-              <span class="service-price">150 ج.م / ساعة</span>
             </div>
             <h3>تصميم البورتفوليو</h3>
             <p>تصميم بورتفوليو احترافي للأكاديميين والمهنيين لإبراز الأعمال والإنجازات.</p>
@@ -1941,233 +2330,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ====================================================================
-         قسم حاسبة الأسعار التفاعلية (Interactive Price Calculator)
-         ==================================================================== -->
-    <section class="section calculator-section" id="calculator">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">تقدير فوري وشفاف</span>
-          <h2 class="section-title">حاسبة الأسعار التفاعلية</h2>
-          <p class="section-subtitle">
-            اختر نوع الخدمة وحدد عدد الساعات أو الصفحات أو الأوراق ومستوى الاستعجال للحصول على التكلفة الفورية وإرسالها مباشرة عبر واتساب.
-          </p>
-        </div>
-
-        <div class="calculator-shell">
-          <!-- العمود الأيمن: مدخلات الحاسبة -->
-          <div class="calc-controls">
-            <!-- 1. نوع الخدمة -->
-            <div class="calc-group">
-              <label class="calc-label">1. اختر نوع الخدمة</label>
-              <div class="service-selector" role="radiogroup" aria-label="نوع الخدمة">
-                <label class="selector-card active">
-                  <input type="radio" name="calcService" value="thesis" checked />
-                  <span class="selector-title">تنسيق رسائل وأبحاث</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="protocol" />
-                  <span class="selector-title">بروتوكولات علمية</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="endnote" />
-                  <span class="selector-title">مراجع EndNote</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="books" />
-                  <span class="selector-title">كتب ومذكرات</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="ppt" />
-                  <span class="selector-title">عروض باوربوينت</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="ats" />
-                  <span class="selector-title">سيرة ذاتية ATS</span>
-                  <span class="selector-meta">100 / 150 / 200 ج.م</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="pdfword" />
-                  <span class="selector-title">PDF إلى Word</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="imageedit" />
-                  <span class="selector-title">تحرير الصور</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="ads" />
-                  <span class="selector-title">محتوى إعلاني</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="handwriting" />
-                  <span class="selector-title">كتابة محتوى يدوي</span>
-                  <span class="selector-meta">12 ج.م / ورقة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="brochure" />
-                  <span class="selector-title">بروشورات طبية</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="flipchart" />
-                  <span class="selector-title">فليب شارت طبي</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-
-                <label class="selector-card">
-                  <input type="radio" name="calcService" value="portfolio" />
-                  <span class="selector-title">تصميم بورتفوليو</span>
-                  <span class="selector-meta">150 ج.م / ساعة</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- 2. عدد الساعات أو الصفحات -->
-            <div class="calc-group">
-              <div class="calc-label-row">
-                <label for="calcCountInput" class="calc-label" id="calcCountLabel">2. عدد ساعات العمل</label>
-                <span class="calc-unit-hint" id="calcUnitHint">150 ج.م للساعة الواحدة</span>
-              </div>
-
-              <div class="count-input-wrap">
-                <button type="button" class="stepper-btn" id="countDecrease" aria-label="تقليل العدد">−</button>
-                <input
-                  type="number"
-                  id="calcCountInput"
-                  class="count-number-input"
-                  value="1"
-                  min="1"
-                  max="50"
-                  step="1"
-                />
-                <button type="button" class="stepper-btn" id="countIncrease" aria-label="زيادة العدد">+</button>
-                <span class="count-unit-badge" id="calcUnitBadge">ساعة</span>
-              </div>
-
-              <input
-                type="range"
-                id="calcCountRange"
-                class="calc-range"
-                min="1"
-                max="20"
-                value="1"
-                aria-label="تحديد عدد الساعات أو الصفحات"
-              />
-            </div>
-
-            <!-- 3. مستوى الاستعجال -->
-            <div class="calc-group">
-              <label class="calc-label">3. مستوى الاستعجال وموعد التسليم</label>
-              <div class="urgency-selector" role="radiogroup" aria-label="مستوى الاستعجال">
-                <label class="urgency-card active">
-                  <input type="radio" name="calcUrgency" value="standard" checked />
-                  <span class="urgency-name">عادي</span>
-                  <span class="urgency-time">3 – 5 أيام</span>
-                  <span class="urgency-tag">السعر الأساسي</span>
-                </label>
-
-                <label class="urgency-card">
-                  <input type="radio" name="calcUrgency" value="express" />
-                  <span class="urgency-name">مستعجل</span>
-                  <span class="urgency-time">خلال 48 ساعة</span>
-                  <span class="urgency-tag">+30%</span>
-                </label>
-
-                <label class="urgency-card">
-                  <input type="radio" name="calcUrgency" value="urgent" />
-                  <span class="urgency-name">طارئ جداً</span>
-                  <span class="urgency-time">خلال 24 ساعة</span>
-                  <span class="urgency-tag" id="urgentTag">250 ج.م / ساعة</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- 4. اختيار العملة (الجنيه المصري أو الريال السعودي) -->
-            <div class="calc-group calc-currency-row">
-              <span class="calc-label-inline">عملة العرض:</span>
-              <div class="currency-pills" role="group" aria-label="اختيار العملة">
-                <button type="button" class="currency-btn active" data-currency="EGP">جنيه مصري (ج.م)</button>
-                <button type="button" class="currency-btn" data-currency="SAR">ريال سعودي (ر.س)</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- العمود الأيسر: ملخص السعر وزر الواتساب -->
-          <aside class="calc-summary" aria-live="polite">
-            <div class="summary-top">
-              <span class="summary-eyebrow">ملخص التكلفة التقديرية</span>
-              <div class="summary-price-box" id="summaryPriceBox">
-                <span class="summary-lock" id="summaryLockIcon" hidden aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="11" width="16" height="10" rx="2" />
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                  </svg>
-                </span>
-                <span class="summary-price" id="summaryPrice">150</span>
-                <span class="summary-currency" id="summaryCurrency">ج.م</span>
-              </div>
-              <p class="summary-note">
-                السعر تقديري ويُؤكد نهائياً بعد الاطلاع على الملف والمتطلبات الخاصة.
-              </p>
-            </div>
-
-            <dl class="summary-details">
-              <div class="summary-row">
-                <dt>نوع الخدمة</dt>
-                <dd id="summaryService">تنسيق وورد ورسائل علمية</dd>
-              </div>
-              <div class="summary-row">
-                <dt id="summaryCountTitle">عدد الساعات</dt>
-                <dd id="summaryCountValue">ساعة واحدة</dd>
-              </div>
-              <div class="summary-row">
-                <dt>مستوى الاستعجال</dt>
-                <dd id="summaryUrgency">عادي (3 – 5 أيام)</dd>
-              </div>
-              <div class="summary-row">
-                <dt id="summaryRateTitle">نظام التسعير</dt>
-                <dd id="summaryUnitRate">150 ج.م / ساعة</dd>
-              </div>
-            </dl>
-
-            <a
-              href="https://wa.me/201158430402"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-accent btn-lg btn-block calc-wa-btn"
-              id="calcWhatsAppBtn"
-              data-umami-event="WhatsApp_Click"
-              data-umami-event-location="calculator"
-            >
-              <svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-              </svg>
-              <span>إرسال التفاصيل على واتساب</span>
-            </a>
-          </aside>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ======================================================================
@@ -2198,7 +2360,6 @@
           <li><a href="#portfolio">معرض الأعمال</a></li>
           <li><a href="#before-after">مقارنة قبل وبعد</a></li>
           <li><a href="#testimonials">آراء العملاء</a></li>
-          <li><a href="#calculator">حاسبة الأسعار</a></li>
           <li>
             <a href="university-research.html" data-umami-event="Uni_Research_Form_Open" data-umami-event-location="footer">عمل وإعداد الأبحاث الجامعية</a>
           </li>
@@ -2215,6 +2376,9 @@
           </li>
           <li>
             <a href="file-checker.html" data-umami-event="Doc_Checker_Use" data-umami-event-location="footer">أداة فحص ملفات Word وPDF</a>
+          </li>
+          <li>
+            <a href="protocol-checker.html" data-umami-event="Protocol_Checker_Open" data-umami-event-location="footer">أداة فحص تنسيق البروتوكولات (جامعة المنصورة)</a>
           </li>
           <li>
             <a href="ats-checker.html" data-umami-event="ATS_Checker_Use" data-umami-event-location="footer">أداة فحص جاهزية السيرة ATS</a>
@@ -2444,6 +2608,7 @@
   <script src="script.js"></script>
   <script src="cv-templates-data.js" defer></script>
   <script src="cv-templates.js" defer></script>
+  <script src="whatsapp-profile.js" defer></script>
 </body>
 </html>
 

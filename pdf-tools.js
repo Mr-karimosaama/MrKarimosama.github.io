@@ -23,12 +23,14 @@
   var PDFJS_WORKER =
     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-  /* مستويات الضغط: dpi للتصيير وjpeg للجودة */
+  /* مستويات الضغط: dpi للتصيير وjpeg للجودة — قيم ملموسة لكل مستوى */
   var COMPRESS_LEVELS = {
-    light: { dpi: 150, quality: 0.88 },
-    balanced: { dpi: 120, quality: 0.74 },
-    strong: { dpi: 96, quality: 0.56 }
+    light: { dpi: 150, quality: 0.86 },
+    balanced: { dpi: 110, quality: 0.7 },
+    strong: { dpi: 84, quality: 0.45 }
   };
+  var COMPRESS_CUSTOM = { dpiMin: 72, dpiMax: 220, qualityMin: 30, qualityMax: 95 };
+  var COMPRESS_LEVEL_ORDER = ["light", "balanced", "strong"];
 
   var I18N = {
     ar: {
@@ -85,6 +87,31 @@
       compressLosslessNote: "تم الحفاظ على النصوص كعناصر متجهة نظيفة وتنظيف بيانات الملف دون إعادة تصيير الصور.",
       compressSaved: "تم توفير {percent}% من حجم الملف الأصلي.",
       compressFinalNote: "الأصلي {a} • الناتج {b} • عدد الصفحات {pages}.",
+      specLight: "الدقة {dpi} DPI • جودة الصور {q}% • الأفضل للطباعة",
+      specBalanced: "الدقة {dpi} DPI • جودة الصور {q}% • توازن مثالي للمذكرات",
+      specStrong: "الدقة {dpi} DPI • جودة الصور {q}% • أقصى تصغير للإرسال",
+      specCustom: "إعداد مخصص • الدقة {dpi} DPI • جودة الصور {q}%",
+      advToggle: "إعدادات متقدمة (اختياري)",
+      advEnable: "استخدام إعدادات مخصصة بدل المستوى المختار",
+      advResolution: "دقة التصيير (DPI)",
+      advResolutionHint: "أعلى = وضوح أكبر وحجم أكبر. 96–120 مناسب للمذكرات، و150+ للطباعة.",
+      advQuality: "جودة ضغط الصور (JPEG)",
+      advQualityHint: "أقل = حجم أصغر وجودة أقل. 55–75% توازن جيد للملفات المليئة بالصور.",
+      advReset: "إعادة القيم للمستوى المختار",
+      levelShortLight: "خفيف",
+      levelShortBalanced: "متوسط",
+      levelShortStrong: "قوي",
+      levelShortCustom: "مخصص",
+      compressSettingsNote: "المستوى: {level} • الدقة {dpi} DPI • جودة الصور {q}%.",
+      resultWarnTitle: "الملف الناتج ليس أصغر",
+      resultWarnHeadText: "جرّبنا التصيير والتنظيف لكن الحجم لم ينقص. اختر أحد الخيارين بالأسفل.",
+      resultWarnText: "الملف مضغوط مسبقًا أو يحتوي صورًا وعناصر عالية الجودة. جرّب مستوى أقوى، أو احتفظ بالنسخة الأصلية.",
+      resultSmallTitle: "تم الضغط — توفير محدود",
+      smallGainText: "التوفير محدود ({percent}%) — جرّب مستوى أقوى للحصول على حجم أقل.",
+      tryStronger: "جرّب ضغطًا أقوى",
+      keepOriginal: "تحميل الملف الأصلي",
+      toastNoGain: "لم ينكمش الملف — جرّب مستوى أقوى أو احتفظ بالأصل.",
+      toastRetryStronger: "جارٍ إعادة الضغط بمستوى أقوى…",
 
       mergeKicker: "دمج وتقسيم PDF",
       mergeTitle: "اجمع ملفاتك في ملف واحد أو استخرج صفحات محددة",
@@ -322,6 +349,31 @@
       compressLosslessNote: "Text and vectors were kept intact while cleaning unused PDF structure.",
       compressSaved: "Saved {percent}% of the original file size.",
       compressFinalNote: "Original {a} → new {b} • {pages} pages.",
+      specLight: "{dpi} DPI • JPEG {q}% • best for print",
+      specBalanced: "{dpi} DPI • JPEG {q}% • ideal balance for documents",
+      specStrong: "{dpi} DPI • JPEG {q}% • maximum reduction for sharing",
+      specCustom: "Custom • {dpi} DPI • JPEG {q}%",
+      advToggle: "Advanced settings (optional)",
+      advEnable: "Use custom values instead of the selected level",
+      advResolution: "Render resolution (DPI)",
+      advResolutionHint: "Higher = sharper and larger. 96–120 suits documents, 150+ for print.",
+      advQuality: "Image compression quality (JPEG)",
+      advQualityHint: "Lower = smaller and softer. 55–75% is a good balance for image-heavy files.",
+      advReset: "Reset to the selected level",
+      levelShortLight: "Light",
+      levelShortBalanced: "Balanced",
+      levelShortStrong: "Strong",
+      levelShortCustom: "Custom",
+      compressSettingsNote: "Level: {level} • {dpi} DPI • JPEG {q}%.",
+      resultWarnTitle: "The output is not smaller",
+      resultWarnHeadText: "Rendering and cleaning did not reduce the size. Pick one of the options below.",
+      resultWarnText: "The file is already optimised or holds very high-quality images. Try a stronger level, or keep the original.",
+      resultSmallTitle: "Compressed — limited savings",
+      smallGainText: "Savings are limited ({percent}%) — try a stronger level for a smaller file.",
+      tryStronger: "Try stronger compression",
+      keepOriginal: "Download original file",
+      toastNoGain: "The file did not shrink — try a stronger level or keep the original.",
+      toastRetryStronger: "Re-compressing at a stronger level…",
 
       mergeKicker: "Merge and split PDF",
       mergeTitle: "Combine your files into one, or extract selected pages",
@@ -510,7 +562,7 @@
     lang: "ar",
     tab: "compress",
     mergeMode: "merge",
-    compress: { file: null, pages: 0, busy: false, result: null },
+    compress: { file: null, pages: 0, busy: false, result: null, useCustom: false },
     merge: { sources: [], pages: [], nextSourceId: 1, nextPageId: 1, loadingCount: 0, busy: false, result: null },
     split: { file: null, pages: 0, busy: false, result: null },
     nup: { items: [], nextId: 1, loadingCount: 0, previewSheet: 0, busy: false, result: null }
@@ -838,12 +890,33 @@
     els.cPercent = document.getElementById("cPercent");
     els.cBar = document.getElementById("cBar");
     els.cResult = document.getElementById("cResult");
+    els.cResultTitle = document.getElementById("cResultTitle");
+    els.cResultText = document.getElementById("cResultText");
     els.cOrig = document.getElementById("cOrig");
     els.cNew = document.getElementById("cNew");
     els.cSaved = document.getElementById("cSaved");
     els.cResultNote = document.getElementById("cResultNote");
     els.cDownload = document.getElementById("cDownload");
     els.cWa = document.getElementById("cWa");
+    els.cLevelSpecs = document.getElementById("cLevelSpecs");
+    els.cAdvToggle = document.getElementById("cAdvToggle");
+    els.cAdvPanel = document.getElementById("cAdvPanel");
+    els.cCustom = document.getElementById("cCustom");
+    els.cDpi = document.getElementById("cDpi");
+    els.cDpiOut = document.getElementById("cDpiOut");
+    els.cDpiField = document.getElementById("cDpiField");
+    els.cQuality = document.getElementById("cQuality");
+    els.cQualityOut = document.getElementById("cQualityOut");
+    els.cQualityField = document.getElementById("cQualityField");
+    els.cAdvReset = document.getElementById("cAdvReset");
+    els.cWarn = document.getElementById("cWarn");
+    els.cWarnText = document.getElementById("cWarnText");
+    els.cStronger = document.getElementById("cStronger");
+    els.cKeepOrig = document.getElementById("cKeepOrig");
+    els.cCompareOrig = document.getElementById("cCompareOrig");
+    els.cCompareNew = document.getElementById("cCompareNew");
+    els.cCompareOrigVal = document.getElementById("cCompareOrigVal");
+    els.cCompareNewVal = document.getElementById("cCompareNewVal");
 
     /* دمج وتنظيم */
     els.mDrop = document.getElementById("mDrop");
@@ -992,6 +1065,12 @@
       Array.prototype.forEach.call(document.querySelectorAll('input[name="cLevel"]'), function (el) {
         el.disabled = busy;
       });
+      if (els.cAdvToggle) els.cAdvToggle.disabled = busy;
+      if (els.cCustom) els.cCustom.disabled = busy;
+      if (els.cAdvReset) els.cAdvReset.disabled = busy;
+      if (els.cStronger) els.cStronger.disabled = busy;
+      if (els.cKeepOrig) els.cKeepOrig.disabled = busy;
+      syncCompressControls();
     } else if (tool === "merge") {
       els.mRun.disabled = busy || !mergeReady();
       els.mDrop.disabled = busy;
@@ -2328,6 +2407,127 @@
     return input ? input.value : "balanced";
   }
 
+  function compressPreset() {
+    var name = compressLevel();
+    var preset = COMPRESS_LEVELS[name];
+    if (!preset) {
+      name = "balanced";
+      preset = COMPRESS_LEVELS.balanced;
+    }
+    return { name: name, dpi: preset.dpi, quality: preset.quality };
+  }
+
+  function levelKey(name) {
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  }
+
+  function currentCompressSettings() {
+    var preset = compressPreset();
+    if (!state.compress.useCustom) {
+      return { level: preset.name, dpi: preset.dpi, quality: preset.quality, custom: false };
+    }
+    var dpi = clamp(
+      parseInt(els.cDpi.value, 10) || preset.dpi,
+      COMPRESS_CUSTOM.dpiMin,
+      COMPRESS_CUSTOM.dpiMax
+    );
+    var quality = clamp(
+      parseInt(els.cQuality.value, 10) || Math.round(preset.quality * 100),
+      COMPRESS_CUSTOM.qualityMin,
+      COMPRESS_CUSTOM.qualityMax
+    );
+    return { level: preset.name, dpi: dpi, quality: quality / 100, custom: true };
+  }
+
+  function syncCompressControls() {
+    if (!els.cDpi || !els.cQuality) return;
+    var preset = compressPreset();
+    var custom = !!state.compress.useCustom;
+    var busy = !!state.compress.busy;
+
+    if (!custom) {
+      els.cDpi.value = String(preset.dpi);
+      els.cQuality.value = String(Math.round(preset.quality * 100));
+    }
+
+    var dpi = clamp(
+      parseInt(els.cDpi.value, 10) || preset.dpi,
+      COMPRESS_CUSTOM.dpiMin,
+      COMPRESS_CUSTOM.dpiMax
+    );
+    var quality = clamp(
+      parseInt(els.cQuality.value, 10) || Math.round(preset.quality * 100),
+      COMPRESS_CUSTOM.qualityMin,
+      COMPRESS_CUSTOM.qualityMax
+    );
+
+    els.cDpi.disabled = busy || !custom;
+    els.cQuality.disabled = busy || !custom;
+    if (els.cDpiField) els.cDpiField.classList.toggle("is-disabled", !custom);
+    if (els.cQualityField) els.cQualityField.classList.toggle("is-disabled", !custom);
+    if (els.cDpiOut) els.cDpiOut.textContent = String(dpi);
+    if (els.cQualityOut) els.cQualityOut.textContent = quality + "%";
+
+    if (els.cLevelSpecs) {
+      var specKey = custom ? "specCustom" : "spec" + levelKey(preset.name);
+      els.cLevelSpecs.textContent = fill(t(specKey), {
+        dpi: fmtNum(dpi),
+        q: fmtNum(quality)
+      });
+    }
+  }
+
+  function selectCompressLevel(name) {
+    var radio = document.querySelector('input[name="cLevel"][value="' + name + '"]');
+    if (radio) radio.checked = true;
+    state.compress.useCustom = false;
+    if (els.cCustom) els.cCustom.checked = false;
+    syncCompressControls();
+  }
+
+  function clearCompressResult() {
+    if (!state.compress.result) return;
+    state.compress.result = null;
+    if (els.cResult) els.cResult.hidden = true;
+  }
+
+  function tryStrongerCompress() {
+    if (state.compress.busy) return;
+    if (!state.compress.file) {
+      showToast(t("toastNoFile"), "error");
+      return;
+    }
+    if (state.compress.useCustom) {
+      var dpi = clamp(
+        (parseInt(els.cDpi.value, 10) || 96) - 16,
+        COMPRESS_CUSTOM.dpiMin,
+        COMPRESS_CUSTOM.dpiMax
+      );
+      var quality = clamp(
+        (parseInt(els.cQuality.value, 10) || 55) - 8,
+        COMPRESS_CUSTOM.qualityMin,
+        COMPRESS_CUSTOM.qualityMax
+      );
+      els.cDpi.value = String(dpi);
+      els.cQuality.value = String(quality);
+      syncCompressControls();
+    } else {
+      var index = COMPRESS_LEVEL_ORDER.indexOf(compressLevel());
+      if (index < COMPRESS_LEVEL_ORDER.length - 1) {
+        selectCompressLevel(COMPRESS_LEVEL_ORDER[index + 1]);
+      } else {
+        state.compress.useCustom = true;
+        if (els.cCustom) els.cCustom.checked = true;
+        els.cDpi.value = "84";
+        els.cQuality.value = "42";
+        syncCompressControls();
+      }
+    }
+    clearCompressResult();
+    showToast(t("toastRetryStronger"), "info");
+    runCompress();
+  }
+
   function runCompress() {
     var item = state.compress;
     if (item.busy) return;
@@ -2337,13 +2537,14 @@
     }
     if (!ensureLibs()) return;
 
-    var level = COMPRESS_LEVELS[compressLevel()] || COMPRESS_LEVELS.balanced;
+    var settings = currentCompressSettings();
     var file = item.file;
     var pagesTotal = item.pages;
     var outDoc = null;
     var source = null;
     var canvas = document.createElement("canvas");
 
+    state.compress.result = null;
     setBusy("compress", true);
     els.cResult.hidden = true;
     showProgress("compress", true);
@@ -2356,6 +2557,12 @@
       })
       .then(function (doc) {
         outDoc = doc;
+        outDoc.setTitle("");
+        outDoc.setAuthor("");
+        outDoc.setSubject("");
+        outDoc.setKeywords([]);
+        outDoc.setProducer("");
+        outDoc.setCreator("");
         var chain = Promise.resolve();
 
         for (var i = 1; i <= pagesTotal; i += 1) {
@@ -2369,9 +2576,9 @@
                   .replace("{n}", fmtNum(pagesTotal))
               );
               return source.getPage(index).then(function (page) {
-                return renderPage(page, level.dpi, canvas)
+                return renderPage(page, settings.dpi, canvas)
                   .then(function (info) {
-                    return canvasToBlob(canvas, "image/jpeg", level.quality)
+                    return canvasToBlob(canvas, "image/jpeg", settings.quality)
                       .then(function (blob) {
                         return blob.arrayBuffer();
                       })
@@ -2402,10 +2609,7 @@
       })
       .then(function (bytes) {
         var rasterBlob = new Blob([bytes], { type: "application/pdf" });
-        if (rasterBlob.size < file.size) {
-          return { blob: rasterBlob, lossless: false };
-        }
-        /* إذا كان التصيير أكبر من الأصل، نحاول إعادة البناء المتجه النظيف عبر pdf-lib */
+        /* نبني أيضًا نسخة متجهة نظيفة، ثم نختار الأصغر بين النسختين */
         return file.arrayBuffer()
           .then(function (buffer) {
             return window.PDFLib.PDFDocument.load(buffer, { ignoreEncryption: true });
@@ -2426,7 +2630,8 @@
           })
           .then(function (cleanBytes) {
             var cleanBlob = new Blob([cleanBytes], { type: "application/pdf" });
-            if (cleanBlob.size < rasterBlob.size) {
+            /* نختار النسخة النظيفة فقط إن كانت أصغر من الأصل ومن نسخة التصيير معًا */
+            if (cleanBlob.size < rasterBlob.size && cleanBlob.size < file.size) {
               return { blob: cleanBlob, lossless: true };
             }
             return { blob: rasterBlob, lossless: false };
@@ -2445,13 +2650,20 @@
           size: blob.size,
           pages: pagesTotal,
           gain: gain,
-          lossless: !!chosen.lossless
+          lossless: !!chosen.lossless,
+          level: settings.level,
+          custom: settings.custom,
+          dpi: settings.dpi,
+          quality: Math.round(settings.quality * 100)
         };
         state.compress.result = result;
         setProgress("compress", 100, t("progressFinal"));
         showProgress("compress", false);
         renderCompressResult(result);
-        showToast(t("toastDone"), "success");
+        showToast(
+          result.size >= result.original ? t("toastNoGain") : t("toastDone"),
+          result.size >= result.original ? "info" : "success"
+        );
       })
       .catch(function (err) {
         showProgress("compress", false);
@@ -2467,16 +2679,47 @@
   }
 
   function renderCompressResult(result) {
+    if (!els.cResult) return;
+    var warn = result.size >= result.original;
+    var smallGain = !warn && !result.lossless && result.gain < 8;
+
     els.cResult.hidden = false;
+    els.cResult.classList.toggle("is-warning", warn);
+
+    if (els.cResultTitle) {
+      els.cResultTitle.textContent = warn
+        ? t("resultWarnTitle")
+        : smallGain
+          ? t("resultSmallTitle")
+          : t("resultTitle");
+    }
+    if (els.cResultText) {
+      els.cResultText.textContent = warn ? t("resultWarnHeadText") : t("compressResultText");
+    }
+
     els.cOrig.textContent = formatBytes(result.original);
     els.cNew.textContent = formatBytes(result.size);
-    els.cSaved.textContent = fmtNum(Math.max(0, result.gain)) + "%";
+    var gainText = result.gain < 0
+      ? "−" + fmtNum(Math.abs(result.gain))
+      : fmtNum(result.gain);
+    els.cSaved.textContent = gainText + "%";
 
     var savedCard = els.cSaved.closest(".pt-stat");
     if (savedCard) {
       savedCard.classList.toggle("pt-stat--accent", result.gain > 0);
-      savedCard.classList.toggle("pt-stat--neutral", result.gain <= 0);
+      savedCard.classList.toggle("pt-stat--neutral", result.gain === 0);
+      savedCard.classList.toggle("pt-stat--warn", result.gain < 0);
     }
+
+    var compareBase = Math.max(result.original, result.size) || 1;
+    if (els.cCompareOrig) {
+      els.cCompareOrig.style.width = Math.max(3, (result.original / compareBase) * 100) + "%";
+    }
+    if (els.cCompareNew) {
+      els.cCompareNew.style.width = Math.max(3, (result.size / compareBase) * 100) + "%";
+    }
+    if (els.cCompareOrigVal) els.cCompareOrigVal.textContent = formatBytes(result.original);
+    if (els.cCompareNewVal) els.cCompareNewVal.textContent = formatBytes(result.size);
 
     var note = result.gain > 0
       ? fill(t("compressSaved"), { percent: fmtNum(result.gain) }) + " " +
@@ -2487,10 +2730,28 @@
         })
       : t("compressNoGain");
 
+    if (!result.lossless && result.level && result.dpi) {
+      note += " " + fill(t("compressSettingsNote"), {
+        level: t(result.custom ? "levelShortCustom" : "levelShort" + levelKey(result.level)),
+        dpi: fmtNum(result.dpi),
+        q: fmtNum(result.quality)
+      });
+    }
+
     if (result.lossless) {
       note += " " + t("compressLosslessNote");
     }
     els.cResultNote.textContent = note;
+
+    if (els.cWarn) {
+      els.cWarn.hidden = !(warn || smallGain);
+      if (!els.cWarn.hidden && els.cWarnText) {
+        els.cWarnText.textContent = warn
+          ? t("resultWarnText")
+          : fill(t("smallGainText"), { percent: fmtNum(result.gain) });
+      }
+    }
+    if (els.cDownload) els.cDownload.hidden = warn;
   }
 
   /* ========================================================================
@@ -3302,6 +3563,7 @@
         if (pair[1]) pair[1].href = waHref(pair[0]);
       });
 
+    syncCompressControls();
     renderCompressFile();
     renderMergeList();
     renderSplitFile();
@@ -3517,12 +3779,46 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll('input[name="cLevel"]'), function (radio) {
       radio.addEventListener("change", function () {
-        if (state.compress.result) {
-          state.compress.result = null;
-          els.cResult.hidden = true;
-        }
+        state.compress.useCustom = false;
+        if (els.cCustom) els.cCustom.checked = false;
+        syncCompressControls();
+        clearCompressResult();
       });
     });
+
+    if (els.cAdvToggle) {
+      els.cAdvToggle.addEventListener("click", function () {
+        var open = els.cAdvToggle.getAttribute("aria-expanded") === "true";
+        els.cAdvToggle.setAttribute("aria-expanded", open ? "false" : "true");
+        if (els.cAdvPanel) els.cAdvPanel.hidden = open;
+      });
+    }
+
+    if (els.cCustom) {
+      els.cCustom.addEventListener("change", function () {
+        state.compress.useCustom = !!els.cCustom.checked;
+        syncCompressControls();
+        clearCompressResult();
+      });
+    }
+
+    function onCustomCompressInput() {
+      if (!state.compress.useCustom) return;
+      syncCompressControls();
+      clearCompressResult();
+    }
+    if (els.cDpi) els.cDpi.addEventListener("input", onCustomCompressInput);
+    if (els.cQuality) els.cQuality.addEventListener("input", onCustomCompressInput);
+
+    if (els.cAdvReset) {
+      els.cAdvReset.addEventListener("click", function () {
+        state.compress.useCustom = false;
+        if (els.cCustom) els.cCustom.checked = false;
+        syncCompressControls();
+        clearCompressResult();
+      });
+    }
+
     els.cRun.addEventListener("click", runCompress);
     els.cReset.addEventListener("click", resetCompress);
     els.cDownload.addEventListener("click", function () {
@@ -3530,6 +3826,16 @@
         saveBlob(state.compress.result.blob, state.compress.result.filename);
       }
     });
+    if (els.cStronger) els.cStronger.addEventListener("click", tryStrongerCompress);
+    if (els.cKeepOrig) {
+      els.cKeepOrig.addEventListener("click", function () {
+        if (!state.compress.file) {
+          showToast(t("toastNoFile"), "error");
+          return;
+        }
+        saveBlob(state.compress.file, state.compress.file.name);
+      });
+    }
 
     /* دمج وتنظيم الصفحات */
     bindDropzone(els.mDrop, els.mInput, addMergeFiles);

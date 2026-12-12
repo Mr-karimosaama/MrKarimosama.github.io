@@ -1,7 +1,6 @@
 /**
  * ============================================================================
- * إعدادات الموقع وحاسبة الأسعار وروابط الواتساب
- * يمكنك تعديل الأسعار أدناه بسهولة لتناسب تسعيرك الخاص.
+ * إعدادات الموقع وروابط الواتساب
  * ============================================================================
  */
 const WHATSAPP_NUMBER = "201158430402";
@@ -51,132 +50,6 @@ if ("scrollRestoration" in history) {
   }
 })();
 
-const CURRENCIES = {
-  EGP: { symbol: "ج.م", rate: 1, roundTo: 1 },
-  SAR: { symbol: "ر.س", rate: 0.08, roundTo: 1 },
-};
-
-/**
- * إعداد موحد للخدمات التي تُحسب بالساعة (الساعة = 150 ج.م افتراضياً)
- */
-function hourlyService(name, overrides = {}) {
-  return {
-    name,
-    countLabel: "2. عدد ساعات العمل",
-    summaryCountTitle: "عدد الساعات",
-    unitType: "hour",
-    unitBadge: "ساعة",
-    unitLabel: "ساعة",
-    hint: "150 ج.م للساعة الواحدة (ساعتان = 300 ج.م)",
-    pricingMode: "hourly",
-    baseRateEGP: 150,
-    min: 1,
-    max: 50,
-    rangeMax: 20,
-    defaultCount: 1,
-    ...overrides,
-  };
-}
-
-const PRICING_CONFIG = {
-  thesis: hourlyService("تنسيق رسائل وأبحاث"),
-  protocol: hourlyService("تنسيق بروتوكولات علمية"),
-  endnote: hourlyService("مراجعة مراجع — EndNote"),
-  books: hourlyService("تنسيق وإخراج كتب ومذكرات"),
-  ppt: hourlyService("تصميم عروض باوربوينت"),
-  pdfword: hourlyService("تحويل PDF إلى Word"),
-  imageedit: hourlyService("تحرير الصور والتعديل عليها"),
-  ads: hourlyService("تصميم محتوى إعلاني"),
-  brochure: hourlyService("تصميم بروشورات طبية"),
-  flipchart: hourlyService("تصميم فليب شارت طبي"),
-  portfolio: hourlyService("تصميم بورتفوليو"),
-  handwriting: hourlyService("كتابة محتوى يدوي", {
-    countLabel: "2. عدد الأوراق",
-    summaryCountTitle: "عدد الأوراق",
-    unitType: "sheet",
-    unitBadge: "ورقة",
-    unitLabel: "ورقة",
-    hint: "12 ج.م للورقة الواحدة",
-    baseRateEGP: 12,
-    max: 100,
-    rangeMax: 50,
-  }),
-  ats: {
-    name: "سيرة ذاتية ATS",
-    countLabel: "2. عدد صفحات السيرة الذاتية",
-    summaryCountTitle: "عدد الصفحات",
-    unitType: "page",
-    unitBadge: "صفحة",
-    unitLabel: "صفحة",
-    hint: "صفحة: 100 ج.م | صفحتان: 150 ج.م | 3 صفحات: 200 ج.م | أكثر من 3: تواصل خاص",
-    pricingMode: "tiered",
-    tiersEGP: {
-      1: 100, // صفحة واحدة = 100 ج.م
-      2: 150, // صفحتان = 150 ج.م
-      3: 200, // 3 صفحات = 200 ج.م
-    },
-    extraPageEGP: 50,
-    min: 1,
-    max: 10,
-    rangeMax: 10,
-    defaultCount: 1,
-    customQuoteBeyond: 3, // أكثر من 3 صفحات = تسعير خاص
-  },
-};
-
-/**
- * تنسيق العدد والوحدة باللغة العربية بشكل طبيعي
- */
-function formatArabicCount(count, unitType) {
-  if (unitType === "hour") {
-    if (count === 1) return "ساعة واحدة";
-    if (count === 2) return "ساعتان";
-    if (count >= 3 && count <= 10) return `${count} ساعات`;
-    return `${count} ساعة`;
-  }
-  if (unitType === "sheet") {
-    if (count === 1) return "ورقة واحدة";
-    if (count === 2) return "ورقتان";
-    if (count >= 3 && count <= 10) return `${count} أوراق`;
-    return `${count} ورقة`;
-  }
-  if (count === 1) return "صفحة واحدة";
-  if (count === 2) return "صفحتان";
-  if (count >= 3 && count <= 10) return `${count} صفحات`;
-  return `${count} صفحة`;
-}
-
-/**
- * حساب السعر الأساسي بالجنيه المصري حسب نوع الخدمة
- */
-function calculateBaseEGP(cfg, count) {
-  if (cfg.pricingMode === "tiered") {
-    if (cfg.tiersEGP[count] !== undefined) {
-      return cfg.tiersEGP[count];
-    }
-    return cfg.tiersEGP[1] + (count - 1) * cfg.extraPageEGP;
-  }
-  return count * cfg.baseRateEGP;
-}
-
-/**
- * هل الخدمة تحتاج تسعيراً خاصاً بدلاً من السعر التلقائي؟
- * (السيرة الذاتية ATS: أكثر من 3 صفحات)
- */
-function isCustomQuote(cfg, count) {
-  return (
-    cfg.pricingMode === "tiered" &&
-    cfg.customQuoteBeyond != null &&
-    count > cfg.customQuoteBeyond
-  );
-}
-
-const URGENCY_CONFIG = {
-  standard: { label: "عادي (3 – 5 أيام)", multiplier: 1.0 },
-  express: { label: "مستعجل (خلال 48 ساعة)", multiplier: 1.3 },
-  urgent: { label: "طارئ جداً (خلال 24 ساعة)", multiplier: 250 / 150 },
-};
-
 /**
  * إنشاء رابط واتساب مشفر بشكل صحيح للنصوص العربية
  */
@@ -184,28 +57,15 @@ function buildWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-/**
- * تقريب السعر بشكل نظيف حسب العملة
- */
-function formatPrice(amountEGP, currencyCode) {
-  const currency = CURRENCIES[currencyCode] || CURRENCIES.EGP;
-  const raw = amountEGP * currency.rate;
-  const rounded = Math.max(
-    currency.roundTo,
-    Math.round(raw / currency.roundTo) * currency.roundTo
-  );
-  return rounded;
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   resetInitialScroll();
   initWhatsAppLinks();
+  initPlatformOverview();
   initNavbar();
   initSmoothScroll();
   initScrollReveal();
   initPortfolioAndLightbox();
   initBeforeAfterSlider();
-  initPriceCalculator();
   initFooterYear();
   initTestimonials();
   initCvModal();
@@ -280,11 +140,12 @@ function initScrollReveal() {
 
   const groups = [
     ".section-header",
+    ".po-card",
+    ".po-privacy-banner",
     ".service-card",
     ".portfolio-card",
     ".testimonial-card",
     ".before-after-block",
-    ".calculator-shell",
   ];
 
   const targets = [];
@@ -939,234 +800,7 @@ function initBeforeAfterSlider() {
 }
 
 /* ============================================================================
-   5. حاسبة الأسعار التفاعلية + توليد رسالة واتساب تلقائياً
-   ============================================================================ */
-function initPriceCalculator() {
-  const serviceRadios = Array.from(document.querySelectorAll('input[name="calcService"]'));
-  const urgencyRadios = Array.from(document.querySelectorAll('input[name="calcUrgency"]'));
-  const currencyBtns = Array.from(document.querySelectorAll(".currency-btn"));
-
-  const countLabel = document.getElementById("calcCountLabel");
-  const unitHint = document.getElementById("calcUnitHint");
-  const unitBadge = document.getElementById("calcUnitBadge");
-  const countInput = document.getElementById("calcCountInput");
-  const countRange = document.getElementById("calcCountRange");
-  const decreaseBtn = document.getElementById("countDecrease");
-  const increaseBtn = document.getElementById("countIncrease");
-
-  const summaryPrice = document.getElementById("summaryPrice");
-  const summaryCurrency = document.getElementById("summaryCurrency");
-  const summaryPriceBox = document.getElementById("summaryPriceBox");
-  const summaryLockIcon = document.getElementById("summaryLockIcon");
-  const summaryService = document.getElementById("summaryService");
-  const summaryCountTitle = document.getElementById("summaryCountTitle");
-  const summaryCountValue = document.getElementById("summaryCountValue");
-  const summaryUrgency = document.getElementById("summaryUrgency");
-  const summaryUnitRate = document.getElementById("summaryUnitRate");
-  const urgentTag = document.getElementById("urgentTag");
-  const calcWhatsAppBtn = document.getElementById("calcWhatsAppBtn");
-
-  if (!countInput || !countRange || !calcWhatsAppBtn) return;
-
-  const state = {
-    service: "thesis",
-    count: PRICING_CONFIG.thesis.defaultCount,
-    urgency: "standard",
-    currency: "EGP",
-  };
-
-  function syncServiceFields(resetCount) {
-    const cfg = PRICING_CONFIG[state.service];
-    if (countLabel) countLabel.textContent = cfg.countLabel;
-    if (unitHint) unitHint.textContent = cfg.hint;
-    if (unitBadge) unitBadge.textContent = cfg.unitBadge;
-
-    countInput.min = String(cfg.min);
-    countInput.max = String(cfg.max);
-    countRange.min = String(cfg.min);
-    countRange.max = String(cfg.rangeMax);
-
-    if (resetCount) {
-      state.count = cfg.defaultCount;
-    } else {
-      state.count = Math.min(cfg.max, Math.max(cfg.min, state.count));
-    }
-
-    countInput.value = String(state.count);
-    countRange.value = String(Math.min(cfg.rangeMax, state.count));
-  }
-
-  function updateCalculatorUI() {
-    const cfg = PRICING_CONFIG[state.service];
-    const urgency = URGENCY_CONFIG[state.urgency];
-    const currency = CURRENCIES[state.currency];
-
-    // حساب السعر التقديري (بالساعة للوورد والباوربوينت، وبشرائح الصفحات للسيرة الذاتية)
-    const baseTotalEGP = calculateBaseEGP(cfg, state.count);
-    const totalEGP = baseTotalEGP * urgency.multiplier;
-    const displayTotal = formatPrice(totalEGP, state.currency);
-    const formattedCount = formatArabicCount(state.count, cfg.unitType);
-    const customQuote = isCustomQuote(cfg, state.count);
-
-    if (customQuote) {
-      // أكثر من 3 صفحات في السيرة الذاتية: قفل خانة السعر والتحول لتسعير خاص
-      if (summaryPrice) summaryPrice.textContent = "تواصل خاص";
-      if (summaryPriceBox) summaryPriceBox.classList.add("is-locked");
-      if (summaryLockIcon) summaryLockIcon.hidden = false;
-      if (summaryCurrency) summaryCurrency.style.display = "none";
-    } else {
-      if (summaryPrice) summaryPrice.textContent = displayTotal.toLocaleString("en-US");
-      if (summaryPriceBox) summaryPriceBox.classList.remove("is-locked");
-      if (summaryLockIcon) summaryLockIcon.hidden = true;
-      if (summaryCurrency) {
-        summaryCurrency.style.display = "";
-        summaryCurrency.textContent = currency.symbol;
-      }
-    }
-
-    if (summaryService) summaryService.textContent = cfg.name;
-    if (summaryCountTitle) summaryCountTitle.textContent = cfg.summaryCountTitle;
-    if (summaryCountValue) summaryCountValue.textContent = formattedCount;
-    if (summaryUrgency) summaryUrgency.textContent = urgency.label;
-
-    if (summaryUnitRate) {
-      if (customQuote) {
-        summaryUnitRate.textContent = "سعر خاص حسب عدد الصفحات";
-      } else if (cfg.pricingMode === "hourly") {
-        const displayHourlyRate = formatPrice(
-          cfg.baseRateEGP * urgency.multiplier,
-          state.currency
-        );
-        summaryUnitRate.textContent = `${displayHourlyRate} ${currency.symbol} / ${cfg.unitLabel}`;
-      } else {
-        const p1 = formatPrice(cfg.tiersEGP[1] * urgency.multiplier, state.currency);
-        const p2 = formatPrice(cfg.tiersEGP[2] * urgency.multiplier, state.currency);
-        const p3 = formatPrice(cfg.tiersEGP[3] * urgency.multiplier, state.currency);
-        summaryUnitRate.textContent = `${p1} / ${p2} / ${p3} ${currency.symbol}`;
-      }
-    }
-
-    if (urgentTag) {
-      if (cfg.pricingMode === "hourly") {
-        const urgentHourly = formatPrice(
-          cfg.baseRateEGP * URGENCY_CONFIG.urgent.multiplier,
-          state.currency
-        );
-        urgentTag.textContent = `${urgentHourly} ${currency.symbol} / ${cfg.unitLabel}`;
-      } else {
-        urgentTag.textContent = "+67%";
-      }
-    }
-
-    // تحديث رسالة الواتساب الجاهزة تلقائياً
-    const priceLine = customQuote
-      ? "• التسعير: أرجو تسعيراً خاصاً (السيرة الذاتية أكثر من 3 صفحات)"
-      : `• السعر التقديري: ${displayTotal} ${currency.symbol}`;
-
-    const waMessage = [
-      "السلام عليكم، أرغب في طلب خدمة بناءً على حاسبة الأسعار في موقعكم:",
-      `• نوع الخدمة: ${cfg.name}`,
-      `• ${cfg.summaryCountTitle}: ${formattedCount}`,
-      `• مستوى الاستعجال: ${urgency.label}`,
-      priceLine,
-      "أرجو تأكيد التكلفة النهائية وموعد البدء.",
-    ].join("\n");
-
-    calcWhatsAppBtn.setAttribute("href", buildWhatsAppUrl(waMessage));
-
-    const ctaLabel = calcWhatsAppBtn.querySelector("span");
-    if (ctaLabel) {
-      ctaLabel.textContent = customQuote
-        ? "طلب تسعير خاص"
-        : "إرسال التفاصيل على واتساب";
-    }
-  }
-
-  // تغيير نوع الخدمة
-  serviceRadios.forEach((radio) => {
-    radio.addEventListener("change", () => {
-      state.service = radio.value;
-      serviceRadios.forEach((r) => {
-        r.closest(".selector-card")?.classList.toggle("active", r.checked);
-      });
-      syncServiceFields(true);
-      updateCalculatorUI();
-    });
-  });
-
-  // تغيير مستوى الاستعجال
-  urgencyRadios.forEach((radio) => {
-    radio.addEventListener("change", () => {
-      state.urgency = radio.value;
-      urgencyRadios.forEach((r) => {
-        r.closest(".urgency-card")?.classList.toggle("active", r.checked);
-      });
-      updateCalculatorUI();
-    });
-  });
-
-  // تغيير العملة
-  currencyBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.currency = btn.getAttribute("data-currency") || "EGP";
-      currencyBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      updateCalculatorUI();
-    });
-  });
-
-  // تغيير العدد عبر الإدخال الرقمي
-  countInput.addEventListener("input", () => {
-    const cfg = PRICING_CONFIG[state.service];
-    const parsed = parseInt(countInput.value, 10);
-    if (!Number.isNaN(parsed)) {
-      state.count = Math.min(cfg.max, Math.max(cfg.min, parsed));
-      countRange.value = String(Math.min(cfg.rangeMax, Math.max(cfg.min, state.count)));
-      updateCalculatorUI();
-    }
-  });
-
-  countInput.addEventListener("blur", () => {
-    const cfg = PRICING_CONFIG[state.service];
-    const parsed = parseInt(countInput.value, 10);
-    state.count = Number.isNaN(parsed)
-      ? cfg.defaultCount
-      : Math.min(cfg.max, Math.max(cfg.min, parsed));
-    countInput.value = String(state.count);
-    countRange.value = String(Math.min(cfg.rangeMax, state.count));
-    updateCalculatorUI();
-  });
-
-  // تغيير العدد عبر شريط التمرير
-  countRange.addEventListener("input", () => {
-    state.count = parseInt(countRange.value, 10);
-    countInput.value = String(state.count);
-    updateCalculatorUI();
-  });
-
-  // أزرار + و − (زيادة أو تقليل بساعة واحدة أو صفحة واحدة)
-  decreaseBtn?.addEventListener("click", () => {
-    const cfg = PRICING_CONFIG[state.service];
-    state.count = Math.max(cfg.min, state.count - 1);
-    countInput.value = String(state.count);
-    countRange.value = String(Math.min(cfg.rangeMax, state.count));
-    updateCalculatorUI();
-  });
-
-  increaseBtn?.addEventListener("click", () => {
-    const cfg = PRICING_CONFIG[state.service];
-    state.count = Math.min(cfg.max, state.count + 1);
-    countInput.value = String(state.count);
-    countRange.value = String(Math.min(cfg.rangeMax, state.count));
-    updateCalculatorUI();
-  });
-
-  // تهيئة أولية
-  syncServiceFields(true);
-  updateCalculatorUI();
-}
-
-/* ============================================================================
-   6. تحديث سنة حقوق النشر تلقائياً
+   5. تحديث سنة حقوق النشر تلقائياً
    ============================================================================ */
 function initFooterYear() {
   const yearEl = document.getElementById("currentYear");
@@ -1323,4 +957,233 @@ function initCvModal() {
       closeModal();
     }
   });
+}
+
+/* ============================================================================
+   قسم التعريف الشامل بميزات الموقع (ثنائي اللغة: عربي RTL / إنجليزي LTR)
+   ============================================================================ */
+function initPlatformOverview() {
+  const section = document.getElementById("platform-overview");
+  if (!section) return;
+
+  const toggleBtn = document.getElementById("poLangToggle");
+  const toggleLabel = document.getElementById("poLangToggleLabel");
+  const waBtn = document.getElementById("poWhatsappBtn");
+  const STORAGE_KEY = "ko-platform-overview-lang";
+
+  const COPY = {
+    ar: {
+      toggleLabel: "English",
+      toggleAria: "التبديل إلى اللغة الإنجليزية",
+      eyebrow: "دليل سريع لكل ما يقدمه الموقع",
+      title:
+        "منصة متكاملة تجمع الأدوات المجانية داخل المتصفح والخدمات الاحترافية حسب الطلب",
+      lead:
+        "أهلاً بك في موقع Mr/ Karim Osama — مساحتك العملية التي تجمع بين أدوات مجانية لمعالجة ملفات PDF وفحص وتنسيق السير الذاتية والمستندات تعمل 100% محلياً داخل متصفحك (Client-Side) دون رفع أي ملفات على سيرفر خارجي، وبين خدمات التنفيذ والتصميم الأكاديمي والمهني المخصصة عبر واتساب.",
+      pillarsAria: "ركائز المنصة",
+      pillar1: "أدوات مجانية 100% داخل المتصفح (Client-Side)",
+      pillar2: "خدمات تنفيذ وتصميم احترافية عبر واتساب",
+      badgeLocal: "مجاني • داخل المتصفح",
+      badgeTemplates: "35 قالباً • تحميل مباشر",
+      badgeService: "تنفيذ احترافي حسب الطلب",
+      card1Title: "أدوات PDF التفاعلية",
+      card1Desc:
+        "حزمة سريعة لتجهيز ومعالجة ملفات PDF للطباعة والمشاركة محلياً على جهازك دون رفع أي ملف.",
+      card1Item1: "ضغط حجم الملفات بثلاثة مستويات أو جودة مخصصة",
+      card1Item2: "الدمج والترتيب والتقسيم واستخراج الصفحات بنطاقات",
+      card1Item3: "تخطيط الصفحات المتعددة للطباعة (2 و4 صفحات في الورقة وأكثر)",
+      card1Item4: "التعديل التفاعلي على PDF (صفحة بيضاء، قص، رسم وكتابة)",
+      card1Btn: "افتح أدوات PDF الآن",
+      card2Title: "أدوات السير الذاتية والتنسيق",
+      card2Desc:
+        "أدوات فحص وتحويل وتجهيز مجانية تمنحك مراجعة فورية ودقيقة لملفاتك قبل الإرسال أو الطباعة.",
+      card2Item1:
+        "فحص توافق السيرة الذاتية مع أنظمة ATS وتحليل الكلمات المفتاحية",
+      card2Item2: "فحص وتقييم تنسيق ملفات Word وPDF واكتشاف الملاحظات",
+      card2Item3:
+        "تحويل الصور وملفات PDF إلى Word بمعايير منضبطة (A4 وهوامش)",
+      card2Item4:
+        "استوديو فواصل الرسالة العلمية (13 تصميماً بصيغتي PDF وWord)",
+      card2Chip1: "فحص ATS",
+      card2Chip2: "فحص التنسيق",
+      card2Chip3: "تحويل إلى Word",
+      card2Chip4: "فواصل الرسالة",
+      card2Chip5: "فحص البروتوكولات",
+      card3Title: "معرض قوالب السيرة الذاتية",
+      card3Desc:
+        "قوالب احترافية جاهزة للتحميل الفوري والتعديل السهل لتبدأ سيرتك الذاتية خلال دقائق.",
+      card3Item1: "قوالب جاهزة بصيغة Word (.docx) قابلة للتعديل (31 قالباً)",
+      card3Item2:
+        "قوالب جاهزة بصيغة PowerPoint (.pptx) بتصاميم عصرية (4 قوالب)",
+      card3Item3:
+        "معاينة مكبّرة وتصفية سريعة حسب النمط (عربي، حديث، كلاسيكي، أكاديمي)",
+      card3Item4: "نموذج إلكتروني لطلب كتابة وتنسيق سيرة ذاتية مخصصة ATS",
+      card3Btn1: "تصفح وحمّل قوالب CV",
+      card3Btn2: "نموذج طلب CV مخصص",
+      card4Title: "الخدمات المتخصصة",
+      card4Desc:
+        "خدمات تنفيذ وتصميم أكاديمية ومهنية بمعايير دقيقة وتواصل مباشر حتى التسليم النهائي.",
+      card4Item1:
+        "عمل وإعداد الأبحاث للطلاب الجامعيين عبر نموذج بيانات متكامل",
+      card4Item2: "تصميم الشهادات (تقدير، خبرة، دورات تدريبية، إنجاز)",
+      card4Item3:
+        "تنسيق الرسائل العلمية والبروتوكولات والكتب وتنظيم المراجع بـ EndNote",
+      card4Item4:
+        "تصميم عروض الباوربوينت والسير الذاتية ATS والمطبوعات الطبية والإعلانية",
+      card4Chip1: "الأبحاث الجامعية",
+      card4Chip2: "تصميم الشهادات",
+      card4Chip3: "كل الخدمات",
+      card4Chip4: "معرض الأعمال",
+      privacyTitle:
+        "خصوصية كاملة وسرعة فورية — كل الأدوات تعمل محلياً على جهازك",
+      privacyText:
+        "جميع الأدوات التفاعلية في الموقع تعمل 100% داخل متصفحك بسرعة فائقة دون رفع أي ملف إلى خادم خارجي ودون تسجيل، للحفاظ التام على سرية مستنداتك وسيرتك الذاتية. وعندما تحتاج تنفيذاً أو تصميماً مخصصاً، تواصل معنا مباشرة عبر واتساب.",
+      trust1: "بدون رفع ملفات",
+      trust2: "معالجة فورية محلياً",
+      trust3: "مجاني بدون تسجيل",
+      ctaBrowse: "تصفح القوالب والأدوات",
+      ctaWhatsapp: "اطلب خدمة مخصصة عبر واتساب",
+      waMessage:
+        "السلام عليكم، تصفحت دليل ميزات الموقع وأرغب في طلب خدمة مخصصة.",
+    },
+    en: {
+      toggleLabel: "العربية",
+      toggleAria: "Switch to Arabic",
+      eyebrow: "Quick Guide to Everything on the Site",
+      title:
+        "One Platform Combining Free Client-Side Tools & Specialized Services on Demand",
+      lead:
+        "Welcome to Mr/ Karim Osama — your practical workspace combining free PDF, CV, and formatting tools that run 100% client-side inside your browser without uploading any files to an external server, alongside tailored academic and professional design services via WhatsApp.",
+      pillarsAria: "Platform pillars",
+      pillar1: "100% Free Client-Side Browser Tools",
+      pillar2: "Custom Execution & Design via WhatsApp",
+      badgeLocal: "Free • Client-Side",
+      badgeTemplates: "35 Templates • Direct Download",
+      badgeService: "Custom Service on Demand",
+      card1Title: "Interactive PDF Tools",
+      card1Desc:
+        "A fast print-ready PDF suite running locally on your device with zero file uploads.",
+      card1Item1: "Compress PDF files with 3 presets or custom DPI & quality",
+      card1Item2: "Merge, reorder, split, and extract page ranges effortlessly",
+      card1Item3:
+        "Multi-page print layout (2 & 4+ pages per sheet with RTL/LTR support)",
+      card1Item4:
+        "Interactive PDF editing (blank pages, crop, draw & text annotations)",
+      card1Btn: "Open PDF Tools Suite",
+      card2Title: "CV & Formatting Tools",
+      card2Desc:
+        "Free checking, conversion, and prep tools that give you instant feedback before submitting.",
+      card2Item1:
+        "ATS resume compatibility checker with job keyword analysis",
+      card2Item2:
+        "Word & PDF formatting checker to catch layout and text issues early",
+      card2Item3:
+        "Convert images & PDFs to structured Word (.docx) with clean A4 standards",
+      card2Item4:
+        "Thesis chapter-break studio (13 designs exported as PDF & editable Word)",
+      card2Chip1: "ATS Checker",
+      card2Chip2: "File Checker",
+      card2Chip3: "Convert to Word",
+      card2Chip4: "Chapter Breaks",
+      card2Chip5: "Protocol Checker",
+      card3Title: "CV Templates Gallery",
+      card3Desc:
+        "Ready-to-download, editable resume templates in Word and PowerPoint to get started fast.",
+      card3Item1: "31 ready-to-edit Word (.docx) templates in Arabic & English",
+      card3Item2: "4 modern PowerPoint (.pptx) visual resume templates",
+      card3Item3:
+        "Instant zoom preview & style filters (Arabic, Modern, Classic, Academic)",
+      card3Item4:
+        "Structured CV intake form to order a custom ATS-optimized resume",
+      card3Btn1: "Browse & Download CV Templates",
+      card3Btn2: "Custom CV Request Form",
+      card4Title: "Specialized Services",
+      card4Desc:
+        "Tailored academic and professional execution with strict formatting standards and direct WhatsApp support.",
+      card4Item1:
+        "University student research preparation via a structured intake form",
+      card4Item2:
+        "Professional certificate design (appreciation, experience, courses, awards)",
+      card4Item3:
+        "Academic formatting for theses, protocols, books & EndNote references",
+      card4Item4:
+        "Custom PowerPoint presentations, ATS resumes, medical brochures & ads",
+      card4Chip1: "University Research",
+      card4Chip2: "Certificate Design",
+      card4Chip3: "All Services",
+      card4Chip4: "Portfolio",
+      privacyTitle:
+        "Complete Privacy & Instant Speed — Every Tool Runs Locally on Your Device",
+      privacyText:
+        "All interactive tools run 100% locally in your browser with instant performance, zero file uploads, and no sign-up required, keeping your documents and CVs strictly private. Whenever you need custom execution or design, message us directly on WhatsApp.",
+      trust1: "No File Uploads",
+      trust2: "Instant Local Speed",
+      trust3: "Free • No Sign-up",
+      ctaBrowse: "Browse Templates & Tools",
+      ctaWhatsapp: "Request a Custom Service on WhatsApp",
+      waMessage:
+        "Hello Mr. Karim, I reviewed the site features overview and would like to request a custom service.",
+    },
+  };
+
+  let currentLang = "ar";
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "ar" || saved === "en") {
+      currentLang = saved;
+    }
+  } catch (error) {
+    /* التخزين المحلي غير متاح */
+  }
+
+  function applyLang(lang) {
+    const dict = COPY[lang] || COPY.ar;
+    currentLang = lang === "en" ? "en" : "ar";
+
+    section.setAttribute("dir", currentLang === "en" ? "ltr" : "rtl");
+    section.setAttribute("lang", currentLang);
+
+    section.querySelectorAll("[data-po-i18n]").forEach((node) => {
+      const key = node.getAttribute("data-po-i18n");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        node.textContent = dict[key];
+      }
+    });
+
+    section.querySelectorAll("[data-po-i18n-aria]").forEach((node) => {
+      const key = node.getAttribute("data-po-i18n-aria");
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        node.setAttribute("aria-label", dict[key]);
+      }
+    });
+
+    if (toggleLabel) {
+      toggleLabel.textContent = dict.toggleLabel;
+      toggleLabel.setAttribute("dir", currentLang === "en" ? "rtl" : "ltr");
+    }
+
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-label", dict.toggleAria);
+      toggleBtn.setAttribute("aria-pressed", String(currentLang === "en"));
+    }
+
+    if (waBtn) {
+      waBtn.setAttribute("data-wa-message", dict.waMessage);
+      waBtn.setAttribute("href", buildWhatsAppUrl(dict.waMessage));
+    }
+  }
+
+  applyLang(currentLang);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const next = currentLang === "ar" ? "en" : "ar";
+      applyLang(next);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      } catch (error) {
+        /* تجاهل تعذر الكتابة في التخزين المحلي */
+      }
+    });
+  }
 }
