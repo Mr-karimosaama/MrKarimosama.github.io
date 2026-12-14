@@ -11,14 +11,14 @@
   -->
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com; connect-src 'self' https://gateway.umami.is https://cloud.umami.is; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com; connect-src 'self' https://gateway.umami.is https://cloud.umami.is; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0f2942" />
 
   <meta
     name="description"
-    content="استوديو مجاني لتصميم فواصل فصول الرسائل العلمية: اكتب كل فاصل في خانته، اختر تصميمًا من 13 تصميمًا أصليًا وخطًا للعنوان، عاين A4 حيًا، ونزّل كل الفواصل بصيغة PDF أو Word — داخل المتصفح فقط."
+    content="استوديو مجاني لتصميم فواصل فصول الرسائل العلمية: اكتب كل فاصل في خانته، اختر تصميمًا من 13 تصميمًا أصليًا وخطًا للعنوان، عاين A4 حيًا، ونزّل كل الفواصل بصيغة PDF أو Word، أو ارفع الرسالة كاملة ليُدرج الاستوديو الفواصل تلقائيًا في مواضعها داخل ملف PDF — داخل المتصفح فقط."
   />
 
   <meta property="og:type" content="website" />
@@ -50,7 +50,7 @@
   />
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261213" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261215d" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -64,7 +64,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261213" defer></script>
+  <script src="chapter-breaks.js?v=20261215d" defer></script>
 </head>
 
 <body class="cb-page">
@@ -154,6 +154,24 @@
               <span data-i18n="heroPoint3">تصدير PDF أو Word: صفحة A4 لكل فاصل بنفس التصميم</span>
             </li>
           </ul>
+
+          <div class="cb-hero-actions">
+            <a
+              href="#smart-merge"
+              class="btn btn-primary btn-lg cb-btn cb-hero-jump"
+              data-i18n="heroJumpMerge"
+              data-umami-event="Thesis_Dividers_Jump_Merge"
+            >أدرج فواصل رسالتك داخل PDF تلقائيًا</a>
+            <a
+              href="#studio"
+              class="btn btn-outline btn-lg cb-btn"
+              data-i18n="heroJumpStudio"
+              data-umami-event="Thesis_Dividers_Jump_Studio"
+            >استوديو الفواصل</a>
+          </div>
+          <p class="cb-hero-jump-hint" data-i18n="heroJumpHint">
+            ارفع ملف الرسالة، وسنرصد بدايات الأقسام ونعرض لك معاينة الفواصل داخل الملف قبل التنزيل.
+          </p>
         </div>
 
         <aside class="cb-hero-card" aria-labelledby="heroStatsTitle">
@@ -449,6 +467,327 @@
         </div>
       </div>
     </section>
+
+    <!-- ====================================================================
+         الدمج الذكي: إدراج الفواصل داخل الرسالة
+         ==================================================================== -->
+    <section class="cb-merge-section" id="smart-merge">
+      <div class="container cb-shell">
+        <div class="cb-merge-card">
+          <header class="cb-merge-head">
+            <div class="cb-merge-head-copy">
+              <span class="cb-kicker cb-kicker--light" data-i18n="mergeKicker">دمج ذكي داخل المتصفح</span>
+              <h2 data-i18n="mergeTitle">أدرج فواصل الرسالة تلقائيًا داخل ملف PDF</h2>
+              <p data-i18n="mergeLead">
+                ارفع ملف الرسالة كاملًا، وسيقرأ pdf.js النصوص وإحداثياتها للعثور
+                على الهيدر العلوي والعناوين العلوية، ثم تراجع كل موضع وتنزّل
+                الرسالة مدموجة بالفواصل — دون رفع الملف لأي سيرفر.
+              </p>
+            </div>
+            <ul class="cb-merge-badges">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M8 13h8M8 17h5" /></svg>
+                <span data-i18n="mergeBadge1">قراءة دقيقة بـ pdf.js</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+                <span data-i18n="mergeBadge2">مراجعة وتعديل يدوي كامل</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+                <span data-i18n="mergeBadge3">صفحاتك الأصلية دون تغيير</span>
+              </li>
+            </ul>
+          </header>
+
+          <div class="cb-merge-grid">
+            <div class="cb-merge-main">
+              <!-- الخطوة 1: أسماء الفواصل -->
+              <section class="cb-merge-step" aria-labelledby="mergeStep1Title">
+                <span class="cb-merge-num" aria-hidden="true">1</span>
+                <div class="cb-merge-step-body">
+                  <div class="cb-merge-step-head">
+                    <h3 id="mergeStep1Title" data-i18n="mergeStep1">أسماء الفواصل</h3>
+                    <span class="cb-optional" id="mergeTitlesCount">لا توجد أسماء بعد</span>
+                  </div>
+                  <label class="cb-merge-sr" for="mergeTitles" data-i18n="mergeTitlesLabel">كل فاصل في سطر</label>
+                  <textarea
+                    id="mergeTitles"
+                    class="cb-input cb-merge-textarea"
+                    rows="5"
+                    spellcheck="false"
+                    placeholder="المقدمة&#10;مراجعة الأدبيات&#10;هدف الدراسة&#10;الموضوعات والطرق"
+                    data-i18n-placeholder="mergeTitlesPlaceholder"
+                    aria-describedby="mergeTitlesHint"
+                  ></textarea>
+                  <div class="cb-merge-inline">
+                    <p class="cb-merge-hint" id="mergeTitlesHint" data-i18n="mergeTitlesHint">
+                      اكتب كل فاصل في سطر بنفس ترتيب الرسالة. المطابقة مرنة
+                      بالعربية والإنجليزية وتتجاهل التشكيل وعلامات الترقيم.
+                    </p>
+                    <button type="button" class="cb-text-btn" id="mergeFromStudio" data-i18n="mergeFromStudio">استخدم عناوين الاستوديو</button>
+                  </div>
+                  <div class="cb-merge-title-suggest" id="mergeTitleSuggest" hidden></div>
+                </div>
+              </section>
+
+              <!-- الخطوة 2: رفع الرسالة -->
+              <section class="cb-merge-step" aria-labelledby="mergeStep2Title">
+                <span class="cb-merge-num" aria-hidden="true">2</span>
+                <div class="cb-merge-step-body">
+                  <div class="cb-merge-step-head">
+                    <h3 id="mergeStep2Title" data-i18n="mergeStep2">ملف الرسالة PDF</h3>
+                    <span class="cb-optional" data-i18n="mergePdfOnly">PDF فقط</span>
+                  </div>
+                  <label class="cb-merge-drop" id="mergeDrop" for="mergeFile">
+                    <input
+                      type="file"
+                      id="mergeFile"
+                      class="cb-merge-file"
+                      accept=".pdf,application/pdf"
+                      data-i18n-aria="mergeFileAria"
+                      data-umami-event="Thesis_PDF_Upload"
+                      data-umami-event-location="chapter_breaks_merge"
+                    />
+                    <span class="cb-merge-drop-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4" /><path d="M7 9l5-5 5 5" /><path d="M20 16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3" /></svg>
+                    </span>
+                    <span class="cb-merge-drop-title" data-i18n="mergeDropTitle">اسحب ملف PDF هنا</span>
+                    <span class="cb-merge-drop-sub"><span data-i18n="mergeDropOr">أو</span> <span class="cb-merge-drop-btn" data-i18n="mergeDropBtn">اختر ملف PDF</span></span>
+                    <span class="cb-merge-drop-note" data-i18n="mergeDropNote">تتم المعالجة داخل المتصفح ولا يُرفع الملف لأي سيرفر</span>
+                  </label>
+                  <div class="cb-merge-file-info" id="mergeFileInfo" hidden>
+                    <span class="cb-merge-file-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /></svg>
+                    </span>
+                    <span class="cb-merge-file-text">
+                      <strong id="mergeFileName">—</strong>
+                      <span id="mergeFileMeta">—</span>
+                    </span>
+                    <span class="cb-merge-file-ok" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                    </span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- الخطوة 3: تصميم الفاصل -->
+              <section class="cb-merge-step" aria-labelledby="mergeStep3Title">
+                <span class="cb-merge-num" aria-hidden="true">3</span>
+                <div class="cb-merge-step-body">
+                  <h3 id="mergeStep3Title" data-i18n="mergeStep3">تصميم صفحة الفاصل</h3>
+                  <div class="cb-merge-style">
+                    <div class="cb-merge-style-fields">
+                      <div class="cb-field cb-field--wide">
+                        <label class="cb-label" for="mergeDesign" data-i18n="mergeDesignLabel">القالب</label>
+                        <select id="mergeDesign" class="cb-input cb-select"></select>
+                      </div>
+                      <div class="cb-field">
+                        <label class="cb-label" for="mergeFontSelect" data-i18n="mergeFontLabel">الخط</label>
+                        <select id="mergeFontSelect" class="cb-input cb-select">
+                          <option value="rockwell" data-i18n="fontRockwell">Rockwell Condensed</option>
+                          <option value="cairo" data-i18n="fontCairo">Cairo</option>
+                          <option value="times" data-i18n="fontTimes">Times New Roman</option>
+                          <option value="amiri" data-i18n="fontAmiri">Amiri</option>
+                        </select>
+                      </div>
+                      <div class="cb-field">
+                        <span class="cb-label" data-i18n="mergeColorLabel">لون العنوان</span>
+                        <div class="cb-merge-color-row">
+                          <label class="cb-bold-toggle cb-merge-color-toggle" for="mergeColorOn">
+                            <input type="checkbox" id="mergeColorOn" class="cb-bold-input" />
+                            <span class="cb-bold-track" aria-hidden="true"><span class="cb-bold-dot"></span></span>
+                            <span class="cb-bold-text" data-i18n="mergeColorOn">لون مخصص</span>
+                          </label>
+                          <input
+                            type="color"
+                            id="mergeColor"
+                            class="cb-merge-color"
+                            value="#0f2942"
+                            disabled
+                            data-i18n-aria="mergeColorAria"
+                          />
+                        </div>
+                      </div>
+                      <div class="cb-field">
+                        <span class="cb-label" data-i18n="mergeBoldLabel">سماكة الخط</span>
+                        <label class="cb-bold-toggle" for="mergeBold">
+                          <input type="checkbox" id="mergeBold" class="cb-bold-input" checked />
+                          <span class="cb-bold-track" aria-hidden="true"><span class="cb-bold-dot"></span></span>
+                          <span class="cb-bold-text" data-i18n="mergeBoldOn">خط عريض</span>
+                        </label>
+                      </div>
+                      <div class="cb-field cb-field--wide">
+                        <span class="cb-label" data-i18n="mergeLogoLabel">شعار (اختياري)</span>
+                        <div class="cb-merge-logo-row">
+                          <label class="cb-merge-logo-btn" for="mergeLogo">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="M21 15l-5-5L5 21" /></svg>
+                            <span data-i18n="mergeLogoChoose">اختر صورة</span>
+                          </label>
+                          <input type="file" id="mergeLogo" class="cb-merge-file" accept="image/png,image/jpeg,image/webp" />
+                          <span class="cb-merge-logo-name" id="mergeLogoName">لا يوجد شعار</span>
+                          <button type="button" class="cb-text-btn" id="mergeLogoClear" hidden data-i18n="mergeLogoClear">إزالة</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="cb-merge-preview">
+                      <span class="cb-merge-preview-label" data-i18n="mergePreviewTitle">معاينة الفاصل</span>
+                      <canvas id="mergePreview" width="310" height="439" role="img" data-i18n-aria="mergePreviewAria"></canvas>
+                    </div>
+                  </div>
+                  <p class="cb-merge-hint" data-i18n="mergeStyleHint">
+                    يُولّد كل فاصل بنفس مقاس واتجاه الصفحة التي يسبقها بجودة
+                    300DPI، وتظل صفحات الرسالة الأصلية كما هي تمامًا.
+                  </p>
+                  <div class="cb-merge-actions">
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-lg cb-btn cb-merge-scan"
+                      id="mergeScan"
+                      disabled
+                      data-umami-event="Thesis_Dividers_Scan"
+                      data-umami-event-location="chapter_breaks_merge"
+                    >
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg>
+                      <span data-i18n="mergeScanBtn">افحص الرسالة وحدد المواضع تلقائيًا</span>
+                    </button>
+                    <p class="cb-merge-status" id="mergeStatus" role="status" aria-live="polite"></p>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- مراجعة المواضع قبل الدمج -->
+            <aside class="cb-merge-review" id="mergeReview" aria-labelledby="mergeReviewTitle">
+              <header class="cb-merge-review-head">
+                <div>
+                  <span class="cb-kicker" data-i18n="mergeReviewKicker">قبل الدمج</span>
+                  <h3 id="mergeReviewTitle" data-i18n="mergeReviewTitle">مراجعة مواضع الفواصل</h3>
+                </div>
+                <span class="cb-merge-count" id="mergeReviewCount" hidden>0</span>
+              </header>
+              <p class="cb-merge-review-hint" data-i18n="mergeReviewHint">
+                عدّل الصفحة أو الاسم، وأضف أي فاصل لم يُرصد يدويًا.
+              </p>
+
+              <div class="cb-merge-empty" id="mergeReviewEmpty">
+                <span class="cb-merge-empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+                </span>
+                <p data-i18n="mergeReviewEmpty">
+                  ارفع الرسالة واكتب الفواصل ثم اضغط «افحص الرسالة» لعرض
+                  المواضع المقترحة هنا.
+                </p>
+              </div>
+
+              <div class="cb-merge-table-wrap" id="mergeTableWrap" hidden>
+                <table class="cb-merge-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="cb-merge-col-idx">#</th>
+                      <th scope="col" data-i18n="mergeColName">اسم الفاصل</th>
+                      <th scope="col" data-i18n="mergeColPage">صفحة الإدراج</th>
+                      <th scope="col" data-i18n="mergeColSource">مصدر الرصد</th>
+                      <th scope="col"><span class="cb-merge-sr" data-i18n="mergeColActions">حذف</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="mergeRows"></tbody>
+                </table>
+              </div>
+
+              <form class="cb-merge-add" id="mergeAddForm" novalidate hidden>
+                <span class="cb-merge-add-title" data-i18n="mergeAddTitle">إضافة فاصل يدويًا</span>
+                <div class="cb-merge-add-row">
+                  <input type="text" id="mergeAddName" class="cb-input" placeholder="اسم الفاصل" data-i18n-placeholder="mergeAddNamePlaceholder" data-i18n-aria="mergeAddNameAria" />
+                  <input type="number" id="mergeAddPage" class="cb-input" min="1" step="1" inputmode="numeric" placeholder="الصفحة" data-i18n-placeholder="mergeAddPagePlaceholder" data-i18n-aria="mergeAddPageAria" />
+                  <button type="submit" class="btn btn-outline cb-merge-add-btn" data-i18n="mergeAddBtn">إضافة</button>
+                </div>
+              </form>
+
+              <div class="cb-merge-merge-foot">
+                <button
+                  type="button"
+                  class="btn btn-outline btn-lg cb-btn cb-merge-preview-btn"
+                  id="mergePreviewBtn"
+                  disabled
+                  data-umami-event="Thesis_Dividers_Preview"
+                  data-umami-event-location="chapter_breaks_merge"
+                >
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg>
+                  <span data-i18n="mergePreviewOpen">معاينة الفواصل داخل الرسالة</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-lg cb-btn cb-merge-download"
+                  id="mergeDownload"
+                  disabled
+                  data-umami-event="Thesis_Dividers_Merge_Download"
+                  data-umami-event-location="chapter_breaks_merge"
+                >
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg>
+                  <span data-i18n="mergeDownload">تحميل الرسالة مدمجة بالفواصل (PDF)</span>
+                </button>
+                <p class="cb-merge-summary" id="mergeSummary" hidden></p>
+                <p class="cb-merge-note" data-i18n="mergeDownloadNote">
+                  لن تتغير نصوص صفحات الرسالة أو تنسيقها؛ تُضاف صفحات الفواصل
+                  فقط قبل بداية كل قسم.
+                </p>
+                <p class="cb-merge-privacy">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                  <span data-i18n="mergePrivacy">ملفك لا يغادر جهازك.</span>
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- معاينة الفواصل داخل الملف النهائي -->
+    <div class="cb-modal" id="mergePreviewModal" hidden>
+      <div class="cb-modal-backdrop" data-merge-modal-close></div>
+      <div
+        class="cb-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mergePreviewModalTitle"
+      >
+        <header class="cb-modal-head">
+          <div>
+            <span class="cb-kicker" data-i18n="mergePreviewKicker">قبل التنزيل</span>
+            <h2 id="mergePreviewModalTitle" data-i18n="mergePreviewTitle">معاينة الفواصل داخل الرسالة</h2>
+          </div>
+          <button
+            type="button"
+            class="cb-modal-close"
+            id="mergePreviewClose"
+            aria-label="إغلاق المعاينة"
+            data-i18n-aria="mergePreviewCloseAria"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
+        </header>
+
+        <p class="cb-modal-hint" data-i18n="mergePreviewHint">
+          هذه هي صفحات الملف النهائي كما ستُحمَّل تمامًا. عدّل اسم الفاصل أو رقم صفحته من البطاقة ثم اضغط «تحديث المعاينة» لترى النتيجة.
+        </p>
+
+        <div class="cb-modal-body">
+          <div class="cb-merge-pages" id="mergePreviewPages"></div>
+          <p class="cb-merge-pages-empty" id="mergePreviewEmpty" hidden data-i18n="mergePreviewEmpty">
+            لا توجد صفحات لعرضها.
+          </p>
+        </div>
+
+        <footer class="cb-modal-foot">
+          <p class="cb-merge-status cb-modal-status" id="mergePreviewStatus" role="status" aria-live="polite"></p>
+          <div class="cb-modal-actions">
+            <button type="button" class="btn btn-outline" id="mergePreviewRefresh" data-i18n="mergePreviewRefresh">تحديث المعاينة</button>
+            <button type="button" class="btn btn-primary" id="mergePreviewDownload" data-i18n="mergePreviewDownload">تحميل الملف النهائي</button>
+          </div>
+        </footer>
+      </div>
+    </div>
 
     <!-- ====================================================================
          كيف تعمل الأداة

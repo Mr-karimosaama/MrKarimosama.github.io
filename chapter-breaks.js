@@ -220,6 +220,138 @@
       waTitle: "أول عنوان",
       waLanguage: "لغة العنوان",
       waFooter: "أرفقت لكم لقطة من المعاينة، وأحتاج مراجعة الفواصل قبل الطباعة.",
+      mergeKicker: "دمج ذكي داخل المتصفح",
+      mergeTitle: "أدرج فواصل الرسالة تلقائيًا داخل ملف PDF",
+      mergeLead: "ارفع ملف الرسالة كاملًا، وسيقرأ pdf.js النصوص وإحداثياتها للعثور على الهيدر العلوي والعناوين العلوية، ثم تراجع كل موضع وتنزّل الرسالة مدموجة بالفواصل — دون رفع الملف لأي سيرفر.",
+      mergeBadge1: "قراءة دقيقة بـ pdf.js",
+      mergeBadge2: "مراجعة وتعديل يدوي كامل",
+      mergeBadge3: "صفحاتك الأصلية دون تغيير",
+      mergeStep1: "أسماء الفواصل",
+      mergeTitlesLabel: "كل فاصل في سطر",
+      mergeTitlesPlaceholder: "المقدمة\nمراجعة الأدبيات\nهدف الدراسة\nالموضوعات والطرق",
+      mergeTitlesHint: "اكتب كل فاصل في سطر بنفس ترتيب الرسالة. المطابقة مرنة بالعربية والإنجليزية وتتجاهل التشكيل وعلامات الترقيم، وسنقترح تصحيحًا تلقائيًا إن لاحظنا خطأً في أي عنوان.",
+      mergeFromStudio: "استخدم عناوين الاستوديو",
+      mergeStep2: "ملف الرسالة PDF",
+      mergePdfOnly: "PDF فقط",
+      mergeFileAria: "اختر ملف الرسالة PDF",
+      mergeDropTitle: "اسحب ملف PDF هنا",
+      mergeDropOr: "أو",
+      mergeDropBtn: "اختر ملف PDF",
+      mergeDropNote: "تتم المعالجة داخل المتصفح ولا يُرفع الملف لأي سيرفر",
+      mergeStep3: "تصميم صفحة الفاصل",
+      mergeDesignLabel: "القالب",
+      mergeFontLabel: "الخط",
+      mergeColorLabel: "لون العنوان",
+      mergeColorOn: "لون مخصص",
+      mergeColorAria: "اختر لون عنوان الفاصل",
+      mergeBoldLabel: "سماكة الخط",
+      mergeBoldOn: "خط عريض",
+      mergeLogoLabel: "شعار (اختياري)",
+      mergeLogoChoose: "اختر صورة",
+      mergeLogoClear: "إزالة",
+      mergeNoLogo: "لا يوجد شعار",
+      mergePreviewTitle: "معاينة الفاصل",
+      mergePreviewAria: "معاينة تصميم الفاصل",
+      mergePreviewSample: "الفصل الأول",
+      mergeStyleHint: "يُولّد كل فاصل بنفس مقاس واتجاه الصفحة التي يسبقها بجودة 300DPI، وتظل صفحات الرسالة الأصلية كما هي تمامًا.",
+      mergeScanBtn: "افحص الرسالة وحدد المواضع تلقائيًا",
+      mergeReviewKicker: "قبل الدمج",
+      mergeReviewTitle: "مراجعة مواضع الفواصل",
+      mergeReviewHint: "عدّل الصفحة أو الاسم، وأضف أي فاصل لم يُرصد يدويًا.",
+      mergeReviewEmpty: "ارفع الرسالة واكتب الفواصل ثم اضغط «افحص الرسالة» لعرض المواضع المقترحة هنا.",
+      mergeReviewNoRows: "لا توجد فواصل في الجدول — أضف فاصلًا من القائمة أو يدويًا.",
+      mergeColName: "اسم الفاصل",
+      mergeColPage: "صفحة الإدراج",
+      mergeColSource: "مصدر الرصد",
+      mergeColActions: "حذف",
+      mergeAddTitle: "إضافة فاصل يدويًا",
+      mergeAddNamePlaceholder: "اسم الفاصل",
+      mergeAddNameAria: "اسم الفاصل الجديد",
+      mergeAddPagePlaceholder: "الصفحة",
+      mergeAddPageAria: "رقم صفحة الفاصل الجديد",
+      mergeAddBtn: "إضافة",
+      mergeDownload: "تحميل الرسالة مدمجة بالفواصل (PDF)",
+      mergeDownloadNote: "لن تتغير نصوص صفحات الرسالة أو تنسيقها؛ تُضاف صفحات الفواصل فقط قبل بداية كل قسم.",
+      mergePrivacy: "ملفك لا يغادر جهازك.",
+      mergeNoNames: "لا توجد أسماء بعد",
+      mergeOneDivider: "فاصل واحد",
+      mergeManyDividers: "{n} فواصل",
+      mergeFileMeta: "{pages} صفحة • {size} • {paper}",
+      mergePaperA4: "A4",
+      mergePaperA5: "A5",
+      mergePaperA3: "A3",
+      mergePaperLetter: "Letter",
+      mergePaperCustom: "{w}×{h} مم",
+      mergeOrientationPortrait: "طولي",
+      mergeOrientationLandscape: "عرضي",
+      mergeLoadingFile: "جارٍ فتح ملف PDF…",
+      mergeFileReady: "الملف جاهز — {pages} صفحة. اكتب الفواصل ثم افحص الرسالة.",
+      mergeScanning: "جارٍ قراءة الصفحة {i} من {n}…",
+      mergeScanDone: "تم رصد {found} من {total}. راجع الصفحات ثم نزّل الملف المدمج.",
+      mergeScanNone: "لم يُرصد أي فاصل تلقائيًا — أضف المواضع يدويًا من الجدول.",
+      mergeScanStale: "تغيّرت الأسماء — أعد الفحص لتحديث الجدول.",
+      mergeBuilding: "جارٍ تجهيز الفاصل {i} من {n}…",
+      mergeMerging: "جارٍ دمج صفحات الرسالة…",
+      mergeDone: "تم إنشاء الملف ({n} صفحة فاصل داخل {total} صفحة).",
+      mergeToastNoTitles: "اكتب اسم فاصل واحد على الأقل",
+      mergeToastNoFile: "ارفع ملف الرسالة PDF أولًا",
+      mergeToastPdfOnly: "الملف يجب أن يكون PDF",
+      mergeToastTooBig: "الملف كبير جدًا — الحد الأقصى 120 ميجابايت",
+      mergeToastPassword: "الملف محمي بكلمة مرور — أزل الحماية ثم أعد المحاولة",
+      mergeToastLibFail: "تعذّر تحميل مكتبة قراءة PDF — تحقق من الاتصال.",
+      mergeToastScanFail: "تعذّرت قراءة الملف — تأكد أنه ليس محميًا بكلمة مرور.",
+      mergeToastMergeFail: "تعذّر دمج الملف — جرّب ملفًا آخر أو متصفحًا مختلفًا.",
+      mergeToastPageInvalid: "أدخل رقم صفحة صحيحًا لكل فاصل",
+      mergeToastAddName: "اكتب اسم الفاصل الجديد",
+      mergeToastLogoFail: "تعذّر تحميل صورة الشعار",
+      mergeToastLogoBig: "صورة الشعار كبيرة — الحد الأقصى 5 ميجابايت",
+      mergeSourceHeader: "هيدر علوي",
+      mergeSourceCenter: "عنوان في المنتصف",
+      mergeSourceHeading: "عنوان كبير",
+      mergeSourceManual: "إضافة يدوية",
+      mergeSourceEdited: "تعديل يدوي",
+      mergeSourceMissing: "لم يُرصد",
+      mergeSummaryReady: "جاهز للدمج: {n} فاصل قبل {pages} صفحة.",
+      mergeSummaryMissing: "حدد صفحة صحيحة لـ {n} فاصل قبل الدمج.",
+      mergeDividerFallback: "فاصل",
+      mergeRemoveAria: "حذف الفاصل {name}",
+      mergePageAria: "صفحة إدراج الفاصل {name}",
+      mergeNameAria: "اسم الفاصل {name}",
+      heroJumpMerge: "أدرج فواصل رسالتك داخل PDF تلقائيًا",
+      heroJumpStudio: "استوديو الفواصل",
+      heroJumpHint: "ارفع ملف الرسالة، وسنرصد بدايات الأقسام ونعرض لك معاينة الفواصل داخل الملف قبل التنزيل.",
+      mergePreviewOpen: "معاينة الفواصل داخل الرسالة",
+      mergePreviewKicker: "قبل التنزيل",
+      mergePreviewTitle: "معاينة الفواصل داخل الرسالة",
+      mergePreviewHint: "هذه هي صفحات الملف النهائي كما ستُحمَّل تمامًا. عدّل اسم الفاصل أو رقم صفحته من البطاقة ثم اضغط «تحديث المعاينة» لترى النتيجة.",
+      mergePreviewEmpty: "لا توجد صفحات لعرضها.",
+      mergePreviewRefresh: "تحديث المعاينة",
+      mergePreviewDownload: "تحميل الملف النهائي",
+      mergePreviewCloseAria: "إغلاق المعاينة",
+      mergePreviewBuilding: "جارٍ تجهيز معاينة الملف…",
+      mergePreviewRendering: "جارٍ عرض الصفحات…",
+      mergePreviewReady: "المعاينة جاهزة — {n} فاصل داخل {total} صفحة. راجعها ثم نزّل الملف.",
+      mergePreviewStale: "تغيّرت المواضع — اضغط «تحديث المعاينة» لعرض النتيجة الجديدة.",
+      mergePreviewPageTag: "صفحة {n}",
+      mergePreviewTagDivider: "فاصل",
+      mergePreviewTagOriginal: "صفحة أصلية",
+      mergePreviewNameLabel: "اسم الفاصل",
+      mergePreviewPageLabel: "يُدرج قبل صفحة",
+      mergePreviewCanvasAria: "صفحة {n} من الملف النهائي",
+      mergeSuggestTitle: "تصحيح مقترح",
+      mergeSuggestApply: "تطبيق التصحيح",
+      mergeSuggestDismiss: "تجاهل",
+      mergeSuggestApplied: "تم تطبيق التصحيح على اسم الفاصل.",
+      mergeSuggestReasonWord: "كلمة «{from}» تظهر في الصفحة {n} بصيغة «{to}»",
+      mergeSuggestReasonCanonical: "قريب من اسم قسم شائع في الرسائل: «{text}»",
+      mergeSuggestReasonCanonicalWord: "كلمة «{from}» قريبة من اسم قسم شائع: «{to}»",
+      mergeSuggestReasonDuplicate: "يوجد تكرار غير مقصود في العنوان.",
+      mergeSuggestReasonClean: "تنسيق العنوان فيه مسافات أو رموز زائدة.",
+      mergeTitleSuggestHeading: "تحقق تلقائي من العناوين",
+      mergeToastMergeMemory: "الملف كبير على ذاكرة المتصفح — أغلق التبويبات الأخرى أو قسّم الرسالة ثم أعد المحاولة.",
+      mergeToastMergeUnsupported: "تعذّر نسخ صفحات هذا الملف كما هي — قد يكون تالفًا أو محميًا. جرّب حفظه من برنامج آخر ثم أعد المحاولة.",
+      mergeToastArtFail: "تعذّر تحميل قالب الفاصل — تحقق من الاتصال بالإنترنت ثم أعد المحاولة.",
+      mergeToastDownloadBlocked: "منع المتصفح بدء التنزيل — اسمح بالتنزيلات لهذا الموقع ثم أعد المحاولة.",
       defaultTitle: "المقدمة"
     },
 
@@ -329,6 +461,138 @@
       waTitle: "First title",
       waLanguage: "Title language",
       waFooter: "I have attached a preview screenshot; I need the breaks reviewed before printing.",
+      mergeKicker: "Smart in-browser merge",
+      mergeTitle: "Insert thesis dividers automatically into the PDF",
+      mergeLead: "Upload the full thesis PDF; pdf.js reads the text and its coordinates to find top headers and centered headings, you review each placement, then download the thesis with dividers merged in — no server upload.",
+      mergeBadge1: "Accurate pdf.js reading",
+      mergeBadge2: "Full manual review and editing",
+      mergeBadge3: "Original pages untouched",
+      mergeStep1: "Divider names",
+      mergeTitlesLabel: "One divider per line",
+      mergeTitlesPlaceholder: "Introduction\nReview of Literature\nAim of the Study\nSubjects and Methods",
+      mergeTitlesHint: "Enter one divider per line in thesis order. Matching is flexible for Arabic and English and ignores diacritics and punctuation, and we will suggest a fix automatically if a title looks misspelled.",
+      mergeFromStudio: "Use studio titles",
+      mergeStep2: "Thesis PDF file",
+      mergePdfOnly: "PDF only",
+      mergeFileAria: "Choose the thesis PDF file",
+      mergeDropTitle: "Drag the PDF here",
+      mergeDropOr: "or",
+      mergeDropBtn: "Choose a PDF",
+      mergeDropNote: "Processed in your browser; the file is never uploaded to a server",
+      mergeStep3: "Divider page design",
+      mergeDesignLabel: "Template",
+      mergeFontLabel: "Font",
+      mergeColorLabel: "Title colour",
+      mergeColorOn: "Custom colour",
+      mergeColorAria: "Choose the divider title colour",
+      mergeBoldLabel: "Font weight",
+      mergeBoldOn: "Bold title",
+      mergeLogoLabel: "Logo (optional)",
+      mergeLogoChoose: "Choose image",
+      mergeLogoClear: "Remove",
+      mergeNoLogo: "No logo",
+      mergePreviewTitle: "Divider preview",
+      mergePreviewAria: "Divider design preview",
+      mergePreviewSample: "Chapter One",
+      mergeStyleHint: "Each divider takes the size and orientation of the page it precedes at 300 DPI, while the original thesis pages stay exactly as they are.",
+      mergeScanBtn: "Scan the thesis and detect placements",
+      mergeReviewKicker: "Before merging",
+      mergeReviewTitle: "Review divider placements",
+      mergeReviewHint: "Edit the page or the name, and add anything that was not detected manually.",
+      mergeReviewEmpty: "Upload the thesis and enter the dividers, then click “Scan the thesis” to see suggested placements here.",
+      mergeReviewNoRows: "No dividers in the table — add one from the list or manually.",
+      mergeColName: "Divider",
+      mergeColPage: "Insert before page",
+      mergeColSource: "Detected from",
+      mergeColActions: "Remove",
+      mergeAddTitle: "Add a divider manually",
+      mergeAddNamePlaceholder: "Divider name",
+      mergeAddNameAria: "New divider name",
+      mergeAddPagePlaceholder: "Page",
+      mergeAddPageAria: "New divider page number",
+      mergeAddBtn: "Add",
+      mergeDownload: "Download thesis with dividers (PDF)",
+      mergeDownloadNote: "The thesis page text and formatting are unchanged; divider pages are only added before each section.",
+      mergePrivacy: "Your file never leaves your device.",
+      mergeNoNames: "No names yet",
+      mergeOneDivider: "1 divider",
+      mergeManyDividers: "{n} dividers",
+      mergeFileMeta: "{pages} pages • {size} • {paper}",
+      mergePaperA4: "A4",
+      mergePaperA5: "A5",
+      mergePaperA3: "A3",
+      mergePaperLetter: "Letter",
+      mergePaperCustom: "{w}×{h} mm",
+      mergeOrientationPortrait: "Portrait",
+      mergeOrientationLandscape: "Landscape",
+      mergeLoadingFile: "Opening the PDF…",
+      mergeFileReady: "File ready — {pages} pages. Enter the dividers, then scan the thesis.",
+      mergeScanning: "Reading page {i} of {n}…",
+      mergeScanDone: "Detected {found} of {total}. Review the pages, then download the merged file.",
+      mergeScanNone: "No divider was detected automatically — add placements manually in the table.",
+      mergeScanStale: "The names changed — rescan to update the table.",
+      mergeBuilding: "Rendering divider {i} of {n}…",
+      mergeMerging: "Merging the thesis pages…",
+      mergeDone: "PDF created ({n} divider pages inside {total} pages).",
+      mergeToastNoTitles: "Enter at least one divider name",
+      mergeToastNoFile: "Upload the thesis PDF first",
+      mergeToastPdfOnly: "The file must be a PDF",
+      mergeToastTooBig: "The file is too large — 120 MB maximum",
+      mergeToastPassword: "This PDF is password-protected — remove the protection and try again",
+      mergeToastLibFail: "Could not load the PDF reader — check your connection.",
+      mergeToastScanFail: "Could not read the file — make sure it is not password-protected.",
+      mergeToastMergeFail: "Could not merge the file — try another file or browser.",
+      mergeToastPageInvalid: "Enter a valid page number for every divider",
+      mergeToastAddName: "Enter the new divider name",
+      mergeToastLogoFail: "Could not load the logo image",
+      mergeToastLogoBig: "The logo image is too large — 5 MB maximum",
+      mergeSourceHeader: "Top header",
+      mergeSourceCenter: "Centered heading",
+      mergeSourceHeading: "Large heading",
+      mergeSourceManual: "Manual",
+      mergeSourceEdited: "Manually edited",
+      mergeSourceMissing: "Not found",
+      mergeSummaryReady: "Ready to merge: {n} dividers before {pages} pages.",
+      mergeSummaryMissing: "Set a valid page for {n} divider(s) before merging.",
+      mergeDividerFallback: "Divider",
+      mergeRemoveAria: "Remove divider {name}",
+      mergePageAria: "Insertion page for {name}",
+      mergeNameAria: "Divider name {name}",
+      heroJumpMerge: "Add thesis dividers into your PDF automatically",
+      heroJumpStudio: "Divider studio",
+      heroJumpHint: "Upload the thesis and we will detect section starts, then show you a preview of the dividers inside the file before download.",
+      mergePreviewOpen: "Preview dividers inside the thesis",
+      mergePreviewKicker: "Before download",
+      mergePreviewTitle: "Preview dividers inside the thesis",
+      mergePreviewHint: "These are the final pages exactly as they will download. Edit a divider name or page from its card, then press “Refresh preview” to see the result.",
+      mergePreviewEmpty: "No pages to show.",
+      mergePreviewRefresh: "Refresh preview",
+      mergePreviewDownload: "Download final file",
+      mergePreviewCloseAria: "Close preview",
+      mergePreviewBuilding: "Building the file preview…",
+      mergePreviewRendering: "Rendering pages…",
+      mergePreviewReady: "Preview ready — {n} dividers inside {total} pages. Review them, then download.",
+      mergePreviewStale: "Placements changed — press “Refresh preview” to see the new result.",
+      mergePreviewPageTag: "Page {n}",
+      mergePreviewTagDivider: "Divider",
+      mergePreviewTagOriginal: "Original page",
+      mergePreviewNameLabel: "Divider name",
+      mergePreviewPageLabel: "Insert before page",
+      mergePreviewCanvasAria: "Page {n} of the final file",
+      mergeSuggestTitle: "Suggested fix",
+      mergeSuggestApply: "Apply fix",
+      mergeSuggestDismiss: "Dismiss",
+      mergeSuggestApplied: "The divider name was corrected.",
+      mergeSuggestReasonWord: "The word “{from}” appears on page {n} as “{to}”",
+      mergeSuggestReasonCanonical: "Close to a common thesis section name: “{text}”",
+      mergeSuggestReasonCanonicalWord: "The word “{from}” is close to a common section name: “{to}”",
+      mergeSuggestReasonDuplicate: "The title contains an unintended repetition.",
+      mergeSuggestReasonClean: "The title has extra spaces or punctuation.",
+      mergeTitleSuggestHeading: "Automatic title check",
+      mergeToastMergeMemory: "The file is too large for browser memory — close other tabs or split the thesis and try again.",
+      mergeToastMergeUnsupported: "Could not copy this file's pages as they are — it may be damaged or protected. Re-save it from another app and try again.",
+      mergeToastArtFail: "Could not load the divider template — check your connection and try again.",
+      mergeToastDownloadBlocked: "The browser blocked the download — allow downloads for this site and try again.",
       defaultTitle: "Introduction"
     }
   };
@@ -584,7 +848,7 @@
 
   /* يحسب حجم الخط وتقسيم الأسطر الأنسب ليبقى العنوان داخل المنطقة الآمنة.
      scale معامل تكبير/تصغير يدوي يطبّقه المستخدم على حجم النص (1 = الحجم التلقائي). */
-  function fitTitle(design, text, fKey, scale) {
+  function fitTitle(design, text, fKey, scale, boldOpt) {
     text = String(text || "").trim();
 
     var st = TITLE_STYLES[design.style] || TITLE_STYLES.metal;
@@ -601,7 +865,7 @@
     var lines = text ? [text] : [""];
     var widest = 0;
     var ctx = measureContext();
-    var weight = state.bold ? 700 : 400;
+    var weight = (typeof boldOpt === "boolean" ? boldOpt : state.bold) ? 700 : 400;
 
     for (var guard = 0; guard < 90; guard += 1) {
       ctx.font = weight + " " + size + "px " + family;
@@ -662,8 +926,25 @@
     };
   }
 
-  function paintTitle(ctx, design, text, fKey, scale) {
-    var fit = fitTitle(design, text, fKey, scale);
+  function paintLogo(ctx, logo, cx, titleTop) {
+    if (!logo || !logo.width || !logo.height) return;
+    var maxW = 380;
+    var maxH = 100;
+    var factor = Math.min(maxW / logo.width, maxH / logo.height);
+    var w = logo.width * factor;
+    var h = logo.height * factor;
+    /* مسافة كافية فوق كتلة العنوان حتى لا يغطي الشعار خطوط التصميم */
+    var y = Math.max(30, titleTop - 205 - h);
+
+    ctx.save();
+    ctx.globalAlpha = 0.98;
+    ctx.drawImage(logo, cx - w / 2, y, w, h);
+    ctx.restore();
+  }
+
+  function paintTitle(ctx, design, text, fKey, scale, opts) {
+    opts = opts || {};
+    var fit = fitTitle(design, text, fKey, scale, opts.bold);
     if (!fit.text) return;
 
     var st = fit.style;
@@ -672,6 +953,11 @@
     var lineH = fit.lineH;
     var cx = design.cx || TITLE_CENTER_X;
     var startY = TITLE_CENTER_Y - ((lines.length - 1) * lineH) / 2;
+    var color = opts.color || st.color;
+
+    if (opts.logo) {
+      paintLogo(ctx, opts.logo, cx, startY - lineH / 2);
+    }
 
     ctx.font = fit.font;
     ctx.save();
@@ -683,9 +969,9 @@
     for (var j = 0; j < lines.length; j += 1) {
       var ly = startY + j * lineH;
       if (st.kind === "metal") {
-        drawMetal(ctx, lines[j], cx, ly, size, st.color);
+        drawMetal(ctx, lines[j], cx, ly, size, color);
       } else {
-        drawPlain(ctx, lines[j], cx, ly, st.color);
+        drawPlain(ctx, lines[j], cx, ly, color);
       }
     }
 
@@ -702,7 +988,7 @@
     return DESIGNS[0];
   }
 
-  function paint(canvas, design, title, hires, fKey, scale) {
+  function paint(canvas, design, title, hires, fKey, scale, opts) {
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -722,7 +1008,7 @@
       } catch (e) { /* صورة غير جاهزة */ }
     }
 
-    paintTitle(ctx, design, title, fKey || state.font, scale);
+    paintTitle(ctx, design, title, fKey || state.font, scale, opts);
     ctx.restore();
   }
 
@@ -753,6 +1039,39 @@
   var rafId = 0;
   var previewTimer = 0;
   var exportBusy = false;
+
+  /* حالة الدمج الذكي: قراءة الرسالة، رصد المواضع، ثم الدمج */
+  var mergeState = {
+    bytes: null,
+    fileName: "",
+    fileSize: 0,
+    pageCount: 0,
+    pageSize: null,
+    items: [],
+    scanned: false,
+    foundCount: 0,
+    busy: false,
+    logo: null,
+    logoUrl: "",
+    logoName: "",
+    dismissedSuggest: {},
+    loadToken: 0,
+    scanToken: 0,
+    mergeToken: 0
+  };
+
+  var previewState = {
+    open: false,
+    bytes: null,
+    stale: false,
+    doc: null,
+    token: 0,
+    observer: null,
+    lastFocus: null,
+    count: 0
+  };
+  var mergePreviewTimer = 0;
+  var mergeScripts = {};
 
   function t(key) {
     var dict = I18N[state.lang] || I18N.ar;
@@ -827,6 +1146,46 @@
     els.statTemplates = document.getElementById("statTemplates");
     els.statFormats = document.getElementById("statFormats");
     els.statDpi = document.getElementById("statDpi");
+
+    /* الدمج الذكي */
+    els.mergeTitles = document.getElementById("mergeTitles");
+    els.mergeTitlesCount = document.getElementById("mergeTitlesCount");
+    els.mergeTitleSuggest = document.getElementById("mergeTitleSuggest");
+    els.mergeFromStudio = document.getElementById("mergeFromStudio");
+    els.mergeDrop = document.getElementById("mergeDrop");
+    els.mergeFile = document.getElementById("mergeFile");
+    els.mergeFileInfo = document.getElementById("mergeFileInfo");
+    els.mergeFileName = document.getElementById("mergeFileName");
+    els.mergeFileMeta = document.getElementById("mergeFileMeta");
+    els.mergeStatus = document.getElementById("mergeStatus");
+    els.mergeDesign = document.getElementById("mergeDesign");
+    els.mergeFontSelect = document.getElementById("mergeFontSelect");
+    els.mergeBold = document.getElementById("mergeBold");
+    els.mergeColorOn = document.getElementById("mergeColorOn");
+    els.mergeColor = document.getElementById("mergeColor");
+    els.mergeLogo = document.getElementById("mergeLogo");
+    els.mergeLogoName = document.getElementById("mergeLogoName");
+    els.mergeLogoClear = document.getElementById("mergeLogoClear");
+    els.mergePreview = document.getElementById("mergePreview");
+    els.mergeScan = document.getElementById("mergeScan");
+    els.mergeReview = document.getElementById("mergeReview");
+    els.mergeReviewCount = document.getElementById("mergeReviewCount");
+    els.mergeReviewEmpty = document.getElementById("mergeReviewEmpty");
+    els.mergeTableWrap = document.getElementById("mergeTableWrap");
+    els.mergeRows = document.getElementById("mergeRows");
+    els.mergeAddForm = document.getElementById("mergeAddForm");
+    els.mergeAddName = document.getElementById("mergeAddName");
+    els.mergeAddPage = document.getElementById("mergeAddPage");
+    els.mergeDownload = document.getElementById("mergeDownload");
+    els.mergeSummary = document.getElementById("mergeSummary");
+    els.mergePreviewBtn = document.getElementById("mergePreviewBtn");
+    els.mergePreviewModal = document.getElementById("mergePreviewModal");
+    els.mergePreviewPages = document.getElementById("mergePreviewPages");
+    els.mergePreviewEmpty = document.getElementById("mergePreviewEmpty");
+    els.mergePreviewStatus = document.getElementById("mergePreviewStatus");
+    els.mergePreviewClose = document.getElementById("mergePreviewClose");
+    els.mergePreviewRefresh = document.getElementById("mergePreviewRefresh");
+    els.mergePreviewDownload = document.getElementById("mergePreviewDownload");
   }
 
   function updateTitlesCount() {
@@ -1977,6 +2336,40 @@
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
   }
 
+  /* تنزيل مع مسار بديل لو منع المتصفح رابط التنزيل */
+  function savePdfBytes(bytes, name) {
+    var blob = new Blob([bytes], { type: "application/pdf" });
+    var url = URL.createObjectURL(blob);
+    var isIOS =
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (!isIOS) {
+      try {
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+        return true;
+      } catch (error) {
+        /* نكمل إلى فتح تبويب جديد */
+      }
+    }
+
+    var opened = window.open(url, "_blank");
+    if (!opened) {
+      URL.revokeObjectURL(url);
+      var blocked = new Error("download blocked");
+      blocked.name = "DownloadBlocked";
+      throw blocked;
+    }
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    return true;
+  }
+
   function buildImageWord(titles, design, fKey) {
     return ensureArtAsync(design.n).then(function () {
       if (artState[design.n] === 2) throw new Error("art missing");
@@ -2086,6 +2479,2289 @@
   }
 
   /* ========================================================================
+     13) الدمج الذكي: رصد مواضع الفواصل داخل الرسالة ودمجها في PDF
+     ======================================================================== */
+  var MERGE_MAX_BYTES = 120 * 1024 * 1024;
+  var MERGE_LOGO_MAX = 5 * 1024 * 1024;
+  var MERGE_DPI = 300;
+  var MERGE_MAX_SIDE = 3508;
+
+  function mergeSetStatus(text, kind) {
+    if (!els.mergeStatus) return;
+    els.mergeStatus.textContent = text || "";
+    els.mergeStatus.classList.toggle("is-ok", kind === "ok");
+    els.mergeStatus.classList.toggle("is-error", kind === "error");
+  }
+
+  function loadMergeScript(src) {
+    if (mergeScripts[src]) return mergeScripts[src];
+    mergeScripts[src] = new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = function () { resolve(); };
+      script.onerror = function () { reject(new Error("Failed to load " + src)); };
+      document.head.appendChild(script);
+    });
+    return mergeScripts[src];
+  }
+
+  function ensureMergePdfJs() {
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+      return Promise.resolve(window.pdfjsLib);
+    }
+    return loadMergeScript("vendor/pdf.min.js")
+      .then(function () {
+        if (!window.pdfjsLib) throw new Error("pdfjs missing");
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+        return window.pdfjsLib;
+      })
+      .catch(function (error) {
+        mergeScripts["vendor/pdf.min.js"] = null;
+        throw error;
+      });
+  }
+
+  function ensureMergePdfLib() {
+    if (window.PDFLib) return Promise.resolve(window.PDFLib);
+    return loadMergeScript("vendor/pdf-lib.min.js")
+      .then(function () {
+        if (!window.PDFLib) throw new Error("pdf-lib missing");
+        return window.PDFLib;
+      })
+      .catch(function (error) {
+        mergeScripts["vendor/pdf-lib.min.js"] = null;
+        throw error;
+      });
+  }
+
+  /* ------------------------- أسماء الفواصل ------------------------- */
+  function mergeTitleValues() {
+    if (!els.mergeTitles) return [];
+    var out = [];
+    String(els.mergeTitles.value || "")
+      .split(/\r?\n/)
+      .forEach(function (line) {
+        var name = line.replace(/\s+/g, " ").trim();
+        if (name && out.length < MAX_TITLES) out.push(name);
+      });
+    return out;
+  }
+
+  function updateMergeTitlesCount() {
+    if (!els.mergeTitlesCount) return;
+    var n = mergeTitleValues().length;
+    els.mergeTitlesCount.textContent =
+      n === 0
+        ? t("mergeNoNames")
+        : n === 1
+          ? t("mergeOneDivider")
+          : t("mergeManyDividers").replace("{n}", fmtNum(n));
+  }
+
+  function syncMergeTitles() {
+    var titles = mergeTitleValues();
+    updateMergeTitlesCount();
+
+    if (
+      mergeState.scanned &&
+      titles.join("\u0001") !== mergeState.scannedSignature
+    ) {
+      mergeState.items = [];
+      mergeState.scanned = false;
+      mergeState.scannedSignature = "";
+      if (previewState.open) closeMergePreview();
+      if (mergeState.bytes) mergeSetStatus(t("mergeScanStale"));
+      renderMergeRows();
+    }
+
+    if (els.mergeScan) {
+      els.mergeScan.disabled =
+        mergeState.busy || !mergeState.bytes || !titles.length;
+    }
+    updateMergeSummary();
+    renderTitleSuggestions();
+  }
+
+  /* اقتراحات فورية على أسطر العناوين قبل/بعد الفحص */
+  function renderTitleSuggestions() {
+    var box = els.mergeTitleSuggest;
+    if (!box) return;
+    box.innerHTML = "";
+    if (!els.mergeTitles) {
+      box.hidden = true;
+      return;
+    }
+
+    var lines = String(els.mergeTitles.value || "").split(/\r?\n/);
+    var found = [];
+    lines.forEach(function (line, index) {
+      var name = line.replace(/\s+/g, " ").trim();
+      if (!name) return;
+      var suggestion = suggestMergeTitle({ name: name, snippet: "", page: null });
+      if (!suggestion) return;
+      var key = mergeSuggestKey(suggestion, { name: name });
+      if (mergeState.dismissedSuggest[key]) return;
+      found.push({ index: index, name: name, suggestion: suggestion, key: key });
+    });
+
+    if (!found.length) {
+      box.hidden = true;
+      return;
+    }
+
+    box.hidden = false;
+    var head = document.createElement("p");
+    head.className = "cb-merge-suggest-head cb-merge-title-suggest-head";
+    head.textContent = t("mergeTitleSuggestHeading");
+    box.appendChild(head);
+
+    found.slice(0, 6).forEach(function (entry) {
+      var row = document.createElement("div");
+      row.className = "cb-merge-title-suggest-row";
+
+      var text = document.createElement("p");
+      text.className = "cb-merge-title-suggest-text";
+      var from = document.createElement("span");
+      from.className = "cb-merge-title-suggest-from";
+      from.textContent = entry.name;
+      var arrow = document.createElement("span");
+      arrow.className = "cb-merge-title-suggest-arrow";
+      arrow.textContent = "←";
+      arrow.setAttribute("aria-hidden", "true");
+      var to = document.createElement("span");
+      to.className = "cb-merge-suggest-value";
+      to.textContent = entry.suggestion.value;
+      text.appendChild(from);
+      text.appendChild(arrow);
+      text.appendChild(to);
+      row.appendChild(text);
+
+      var reason = document.createElement("p");
+      reason.className = "cb-merge-suggest-reason";
+      reason.textContent = entry.suggestion.reason;
+      row.appendChild(reason);
+
+      var actions = document.createElement("div");
+      actions.className = "cb-merge-suggest-actions";
+
+      var apply = document.createElement("button");
+      apply.type = "button";
+      apply.className = "cb-merge-suggest-apply";
+      apply.textContent = t("mergeSuggestApply");
+      apply.addEventListener("click", function () {
+        var current = String(els.mergeTitles.value || "").split(/\r?\n/);
+        current[entry.index] = entry.suggestion.value;
+        els.mergeTitles.value = current.join("\n");
+        els.mergeTitles.dispatchEvent(new Event("input", { bubbles: true }));
+        els.mergeTitles.focus();
+      });
+
+      var skip = document.createElement("button");
+      skip.type = "button";
+      skip.className = "cb-merge-suggest-dismiss";
+      skip.textContent = t("mergeSuggestDismiss");
+      skip.addEventListener("click", function () {
+        mergeState.dismissedSuggest[entry.key] = 1;
+        row.remove();
+        if (!box.querySelector(".cb-merge-title-suggest-row")) box.hidden = true;
+      });
+
+      actions.appendChild(apply);
+      actions.appendChild(skip);
+      row.appendChild(actions);
+      box.appendChild(row);
+    });
+  }
+
+  function setMergeBusy(busy) {
+    mergeState.busy = busy;
+    if (els.mergeFile) els.mergeFile.disabled = busy;
+    if (els.mergeScan) {
+      els.mergeScan.disabled = busy || !mergeState.bytes || !mergeTitleValues().length;
+      if (busy) els.mergeScan.setAttribute("aria-busy", "true");
+      else els.mergeScan.removeAttribute("aria-busy");
+    }
+    updateMergeSummary();
+  }
+
+  /* ------------------------- ملف الرسالة ------------------------- */
+  function nearPt(a, b) {
+    return Math.abs(a - b) <= 3;
+  }
+
+  function formatBytes(n) {
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+    return (n / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  function mergePaperBase(size) {
+    var w = Math.round(size.width);
+    var h = Math.round(size.height);
+    var a = Math.min(w, h);
+    var b = Math.max(w, h);
+    if (nearPt(a, 595) && nearPt(b, 842)) return t("mergePaperA4");
+    if (nearPt(a, 420) && nearPt(b, 595)) return t("mergePaperA5");
+    if (nearPt(a, 842) && nearPt(b, 1191)) return t("mergePaperA3");
+    if (nearPt(a, 612) && nearPt(b, 792)) return t("mergePaperLetter");
+    return t("mergePaperCustom")
+      .replace("{w}", fmtNum(Math.round((size.width * 25.4) / 72)))
+      .replace("{h}", fmtNum(Math.round((size.height * 25.4) / 72)));
+  }
+
+  function mergePaperLabel(size) {
+    if (!size) return "";
+    return (
+      mergePaperBase(size) +
+      " • " +
+      t(size.height >= size.width ? "mergeOrientationPortrait" : "mergeOrientationLandscape")
+    );
+  }
+
+  function updateMergeFileUI() {
+    if (!els.mergeFileInfo) return;
+    var has = !!mergeState.bytes;
+    els.mergeFileInfo.hidden = !has;
+    if (!has) return;
+    els.mergeFileName.textContent = mergeState.fileName;
+    els.mergeFileMeta.textContent = t("mergeFileMeta")
+      .replace("{pages}", fmtNum(mergeState.pageCount))
+      .replace("{size}", fmtNum(formatBytes(mergeState.fileSize)))
+      .replace("{paper}", mergePaperLabel(mergeState.pageSize));
+  }
+
+  function resetMergeFile() {
+    mergeState.bytes = null;
+    mergeState.fileName = "";
+    mergeState.fileSize = 0;
+    mergeState.pageCount = 0;
+    mergeState.pageSize = null;
+    mergeState.items = [];
+    mergeState.scanned = false;
+    mergeState.scannedSignature = "";
+    if (els.mergeFile) els.mergeFile.value = "";
+    updateMergeFileUI();
+    renderMergeRows();
+    updateMergeSummary();
+  }
+
+  function readFileBuffer(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = function () { reject(reader.error || new Error("read failed")); };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  function looksLikePdf(buffer) {
+    var bytes = new Uint8Array(buffer, 0, Math.min(buffer.byteLength, 1024));
+    var marker = [0x25, 0x50, 0x44, 0x46, 0x2d];
+    for (var i = 0; i <= bytes.length - marker.length; i += 1) {
+      var ok = true;
+      for (var j = 0; j < marker.length; j += 1) {
+        if (bytes[i + j] !== marker[j]) { ok = false; break; }
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
+
+  /* خطأ كلمة المرور يصل باسم PasswordException من pdf.js */
+  function isPasswordError(error) {
+    return !!error && (error.name === "PasswordException" || /password/i.test(error.message || ""));
+  }
+
+  async function handleMergeFile(file) {
+    if (!file) return;
+    if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
+      showToast(t("mergeToastPdfOnly"));
+      if (els.mergeFile) els.mergeFile.value = "";
+      return;
+    }
+    if (file.size > MERGE_MAX_BYTES) {
+      showToast(t("mergeToastTooBig"));
+      if (els.mergeFile) els.mergeFile.value = "";
+      return;
+    }
+
+    var token = ++mergeState.loadToken;
+    if (previewState.open) closeMergePreview();
+    setMergeBusy(true);
+    mergeSetStatus(t("mergeLoadingFile"));
+
+    try {
+      var buffer = await readFileBuffer(file);
+      if (!looksLikePdf(buffer)) throw new Error("not pdf");
+
+      var pdfjs = await ensureMergePdfJs();
+      var doc = await pdfjs.getDocument({
+        data: buffer.slice(0),
+        isEvalSupported: false
+      }).promise;
+      var pageCount = doc.numPages;
+      var firstPage = await doc.getPage(1);
+      var viewport = firstPage.getViewport({ scale: 1 });
+      await doc.destroy();
+
+      if (token !== mergeState.loadToken) return;
+
+      mergeState.bytes = buffer;
+      mergeState.fileName = file.name;
+      mergeState.fileSize = file.size;
+      mergeState.pageCount = pageCount;
+      mergeState.pageSize = { width: viewport.width, height: viewport.height };
+      mergeState.items = [];
+      mergeState.scanned = false;
+      mergeState.scannedSignature = "";
+      mergeState.dismissedSuggest = {};
+
+      updateMergeFileUI();
+      renderMergeRows();
+      updateMergeSummary();
+      mergeSetStatus(
+        t("mergeFileReady").replace("{pages}", fmtNum(pageCount)),
+        "ok"
+      );
+    } catch (error) {
+      if (token !== mergeState.loadToken) return;
+      resetMergeFile();
+      var loadMessage = isPasswordError(error)
+        ? t("mergeToastPassword")
+        : window.pdfjsLib
+          ? t("mergeToastScanFail")
+          : t("mergeToastLibFail");
+      showToast(loadMessage);
+      mergeSetStatus(loadMessage, "error");
+    } finally {
+      if (token === mergeState.loadToken) setMergeBusy(false);
+    }
+  }
+
+  /* ------------------------- خيارات التصميم ------------------------- */
+  function mergeOptions() {
+    return {
+      bold: els.mergeBold ? !!els.mergeBold.checked : true,
+      color:
+        els.mergeColorOn && els.mergeColorOn.checked ? els.mergeColor.value : "",
+      logo: mergeState.logo
+    };
+  }
+
+  function buildMergeDesignOptions() {
+    if (!els.mergeDesign) return;
+    var current = els.mergeDesign.value || state.tpl;
+    els.mergeDesign.innerHTML = "";
+    DESIGNS.forEach(function (design) {
+      var option = document.createElement("option");
+      option.value = design.id;
+      option.textContent = design.name[state.lang] || design.name.ar;
+      els.mergeDesign.appendChild(option);
+    });
+    els.mergeDesign.value = getDesign(current).id;
+  }
+
+  function updateMergeLogoUI() {
+    if (!els.mergeLogoName) return;
+    var has = !!mergeState.logo;
+    els.mergeLogoName.textContent = has
+      ? mergeState.logoName || t("mergeLogoChoose")
+      : t("mergeNoLogo");
+    els.mergeLogoName.title = has ? mergeState.logoName : "";
+    els.mergeLogoClear.hidden = !has;
+  }
+
+  function handleMergeLogo(file) {
+    if (!file) return;
+    if (file.size > MERGE_LOGO_MAX) {
+      showToast(t("mergeToastLogoBig"));
+      els.mergeLogo.value = "";
+      return;
+    }
+    if (file.type && !/^image\//i.test(file.type)) {
+      showToast(t("mergeToastLogoFail"));
+      els.mergeLogo.value = "";
+      return;
+    }
+
+    var url = URL.createObjectURL(file);
+    var image = new Image();
+    image.decoding = "async";
+    image.onload = function () {
+      if (mergeState.logoUrl) URL.revokeObjectURL(mergeState.logoUrl);
+      mergeState.logo = image;
+      mergeState.logoUrl = url;
+      mergeState.logoName = file.name;
+      updateMergeLogoUI();
+      drawMergePreview();
+    };
+    image.onerror = function () {
+      URL.revokeObjectURL(url);
+      showToast(t("mergeToastLogoFail"));
+      els.mergeLogo.value = "";
+    };
+    image.src = url;
+  }
+
+  function clearMergeLogo() {
+    if (mergeState.logoUrl) URL.revokeObjectURL(mergeState.logoUrl);
+    mergeState.logo = null;
+    mergeState.logoUrl = "";
+    mergeState.logoName = "";
+    if (els.mergeLogo) els.mergeLogo.value = "";
+    updateMergeLogoUI();
+    drawMergePreview();
+  }
+
+  /* ------------------------- معاينة الفاصل ------------------------- */
+  function drawMergePreview() {
+    var canvas = els.mergePreview;
+    if (!canvas) return;
+    var design = getDesign(els.mergeDesign.value || state.tpl);
+    var titles = mergeTitleValues();
+    var title = titles[0] || t("mergePreviewSample");
+    var fKey = fontKey(els.mergeFontSelect ? els.mergeFontSelect.value : state.font);
+    ensureArtAsync(design.n).then(function () {
+      paint(canvas, design, title, false, fKey, 1, mergeOptions());
+    });
+  }
+
+  function scheduleMergePreview() {
+    window.clearTimeout(mergePreviewTimer);
+    mergePreviewTimer = window.setTimeout(drawMergePreview, 90);
+  }
+
+  /* ------------------------- جدول المراجعة ------------------------- */
+  function mergeSourceLabel(source) {
+    if (source === "header") return t("mergeSourceHeader");
+    if (source === "center") return t("mergeSourceCenter");
+    if (source === "heading") return t("mergeSourceHeading");
+    if (source === "manual") return t("mergeSourceManual");
+    return t("mergeSourceMissing");
+  }
+
+  function mergeSourceInfo(item) {
+    if (item.page == null) return { cls: "is-missing", label: t("mergeSourceMissing") };
+    if (item.manual) return { cls: "is-manual", label: t("mergeSourceManual") };
+    if (item.edited) return { cls: "is-edited", label: t("mergeSourceEdited") };
+    return { cls: "is-" + item.source, label: mergeSourceLabel(item.source) };
+  }
+
+  function applyMergeRowState(tr, item, badge, pageInput) {
+    var info = mergeSourceInfo(item);
+    if (badge) {
+      badge.className = "cb-merge-source " + info.cls;
+      badge.textContent = info.label;
+      badge.title =
+        item.edited && item.source !== "manual" && item.source !== "missing"
+          ? mergeSourceLabel(item.source)
+          : info.label;
+    }
+    var validPage =
+      item.page != null && item.page >= 1 && item.page <= mergeState.pageCount;
+    if (pageInput) pageInput.setAttribute("aria-invalid", validPage ? "false" : "true");
+    tr.classList.toggle("is-missing", item.page == null);
+    tr.classList.toggle("is-invalid", item.page != null && !validPage);
+  }
+
+  function buildMergeRow(item, index) {
+    var tr = document.createElement("tr");
+    tr.setAttribute("data-index", String(index));
+
+    var tdIdx = document.createElement("td");
+    tdIdx.className = "cb-merge-idx";
+    tdIdx.textContent = fmtNum(index + 1);
+
+    var tdName = document.createElement("td");
+    var nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.className = "cb-merge-name-input";
+    nameInput.value = item.name || "";
+    nameInput.setAttribute(
+      "aria-label",
+      t("mergeNameAria").replace("{name}", item.name || t("mergeDividerFallback"))
+    );
+    tdName.appendChild(nameInput);
+    if (item.snippet) {
+      var snippet = document.createElement("span");
+      snippet.className = "cb-merge-snippet";
+      snippet.textContent = item.snippet;
+      snippet.title = item.snippet;
+      tdName.appendChild(snippet);
+    }
+    var suggestSlot = document.createElement("div");
+    suggestSlot.className = "cb-merge-suggest-slot";
+    var suggestBox = buildMergeSuggestionBox(item);
+    if (suggestBox) suggestSlot.appendChild(suggestBox);
+    tdName.appendChild(suggestSlot);
+
+    var tdPage = document.createElement("td");
+    var pageInput = document.createElement("input");
+    pageInput.type = "number";
+    pageInput.min = "1";
+    pageInput.step = "1";
+    pageInput.inputMode = "numeric";
+    pageInput.className = "cb-merge-page-input";
+    if (item.page != null) pageInput.value = String(item.page);
+    pageInput.setAttribute(
+      "aria-label",
+      t("mergePageAria").replace("{name}", item.name || t("mergeDividerFallback"))
+    );
+    tdPage.appendChild(pageInput);
+
+    var tdSource = document.createElement("td");
+    var badge = document.createElement("span");
+    badge.className = "cb-merge-source";
+    tdSource.appendChild(badge);
+
+    var tdActions = document.createElement("td");
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "cb-merge-remove";
+    remove.setAttribute("data-action", "remove");
+    remove.setAttribute(
+      "aria-label",
+      t("mergeRemoveAria").replace("{name}", item.name || t("mergeDividerFallback"))
+    );
+    remove.innerHTML =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10L18 6"/></svg>';
+    tdActions.appendChild(remove);
+
+    tr.appendChild(tdIdx);
+    tr.appendChild(tdName);
+    tr.appendChild(tdPage);
+    tr.appendChild(tdSource);
+    tr.appendChild(tdActions);
+    applyMergeRowState(tr, item, badge, pageInput);
+    return tr;
+  }
+
+  function renderMergeRows() {
+    if (!els.mergeRows) return;
+    els.mergeRows.innerHTML = "";
+
+    var items = mergeState.items;
+    els.mergeReviewEmpty.hidden = items.length > 0;
+    els.mergeTableWrap.hidden = items.length === 0;
+    els.mergeAddForm.hidden = !mergeState.bytes;
+    els.mergeReviewCount.hidden = items.length === 0;
+    els.mergeReviewCount.textContent = fmtNum(items.length);
+
+    var emptyText = els.mergeReviewEmpty.querySelector("p");
+    if (emptyText) {
+      emptyText.textContent = mergeState.scanned
+        ? t("mergeScanNone")
+        : t("mergeReviewEmpty");
+    }
+
+    items.forEach(function (item, index) {
+      els.mergeRows.appendChild(buildMergeRow(item, index));
+    });
+  }
+
+  function updateMergeSummary() {
+    if (!els.mergeDownload) return;
+
+    var items = mergeState.items;
+    var missing = 0;
+    var valid = 0;
+    items.forEach(function (item) {
+      if (item.page == null || item.page < 1 || item.page > mergeState.pageCount) {
+        missing += 1;
+      } else {
+        valid += 1;
+      }
+    });
+
+    els.mergeDownload.disabled =
+      mergeState.busy || !mergeState.bytes || valid === 0 || missing > 0;
+    if (els.mergePreviewBtn) {
+      els.mergePreviewBtn.disabled = els.mergeDownload.disabled;
+    }
+
+    if (!items.length) {
+      els.mergeSummary.hidden = true;
+      els.mergeSummary.textContent = "";
+      els.mergeSummary.classList.remove("is-warn");
+      return;
+    }
+
+    els.mergeSummary.hidden = false;
+    if (missing > 0) {
+      els.mergeSummary.textContent = t("mergeSummaryMissing").replace(
+        "{n}",
+        fmtNum(missing)
+      );
+      els.mergeSummary.classList.add("is-warn");
+    } else {
+      els.mergeSummary.textContent = t("mergeSummaryReady")
+        .replace("{n}", fmtNum(valid))
+        .replace("{pages}", fmtNum(mergeState.pageCount));
+      els.mergeSummary.classList.remove("is-warn");
+    }
+  }
+
+  function onMergeRowsInput(event) {
+    var target = event.target;
+    var tr = target.closest ? target.closest("tr[data-index]") : null;
+    if (!tr) return;
+    var item = mergeState.items[Number(tr.getAttribute("data-index"))];
+    if (!item) return;
+
+    var nameInput = tr.querySelector(".cb-merge-name-input");
+    var pageInput = tr.querySelector(".cb-merge-page-input");
+    var badge = tr.querySelector(".cb-merge-source");
+
+    if (target === nameInput) {
+      item.name = nameInput.value.replace(/\s+/g, " ").trim();
+      if (!item.manual && item.source !== "missing") item.edited = true;
+      var slot = tr.querySelector(".cb-merge-suggest-slot");
+      if (slot) {
+        slot.innerHTML = "";
+        var fresh = buildMergeSuggestionBox(item);
+        if (fresh) slot.appendChild(fresh);
+      }
+    } else if (target === pageInput) {
+      var raw = pageInput.value.trim();
+      var value = raw ? Number(raw) : NaN;
+      item.page = isFinite(value) && value >= 1 ? Math.round(value) : null;
+      if (!item.manual) item.edited = true;
+    }
+
+    applyMergeRowState(tr, item, badge, pageInput);
+    updateMergeSummary();
+  }
+
+  function onMergeRowsClick(event) {
+    var button = event.target.closest
+      ? event.target.closest("[data-action='remove']")
+      : null;
+    if (!button) return;
+    var tr = button.closest("tr[data-index]");
+    if (!tr) return;
+    mergeState.items.splice(Number(tr.getAttribute("data-index")), 1);
+    renderMergeRows();
+    updateMergeSummary();
+  }
+
+  function onMergeAddSubmit(event) {
+    event.preventDefault();
+    var name = els.mergeAddName.value.replace(/\s+/g, " ").trim();
+    if (!name) {
+      showToast(t("mergeToastAddName"));
+      els.mergeAddName.focus();
+      return;
+    }
+    var page = Number(els.mergeAddPage.value);
+    if (!isFinite(page) || page < 1 || page > mergeState.pageCount) {
+      showToast(t("mergeToastPageInvalid"));
+      els.mergeAddPage.focus();
+      return;
+    }
+
+    mergeState.items.push({
+      name: name,
+      page: Math.round(page),
+      source: "manual",
+      snippet: "",
+      edited: false,
+      manual: true,
+      titleIndex: null
+    });
+    els.mergeAddName.value = "";
+    els.mergeAddPage.value = "";
+    renderMergeRows();
+    updateMergeSummary();
+    els.mergeAddName.focus();
+    if (els.mergeTableWrap) els.mergeTableWrap.scrollTop = els.mergeTableWrap.scrollHeight;
+  }
+
+  /* ------------------------- قراءة النصوص والمطابقة ------------------------- */
+  function mergeNormalize(text) {
+    var value = String(text || "");
+    try { value = value.normalize("NFKC"); } catch (e) { /* متصفح قديم */ }
+    return value
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+      .replace(/\u0640/g, "")
+      .replace(/[\u0622\u0623\u0625\u0627\u0671]/g, "\u0627")
+      .replace(/\u0649/g, "\u064A")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/[\u0660-\u0669]/g, function (digit) {
+        return String(digit.charCodeAt(0) - 0x0660);
+      })
+      .replace(/[\u06F0-\u06F9]/g, function (digit) {
+        return String(digit.charCodeAt(0) - 0x06F0);
+      })
+      .toLowerCase()
+      .replace(/[^\u0621-\u064Aa-z0-9\u0660-\u0669\u06F0-\u06F9]+/g, "");
+  }
+
+  function reverseText(text) {
+    return Array.from(String(text || "")).reverse().join("");
+  }
+
+  function withoutAl(text) {
+    return String(text || "").replace(/ال/g, "");
+  }
+
+  function buildMergeTitleNorms(name) {
+    var base = mergeNormalize(name);
+    var out = [];
+    if (base.length >= 3) out.push(base);
+    var light = withoutAl(base);
+    if (light.length >= 3 && light !== base) out.push(light);
+    return out;
+  }
+
+  /* ------------------- كشف أخطاء العناوين واقتراح تصحيح ------------------- */
+  var MERGE_CANONICAL_AR = [
+    "المقدمة", "الملخص", "شكر وتقدير", "فهرس المحتويات", "قائمة الجداول",
+    "قائمة الأشكال", "الإطار النظري", "الدراسات السابقة", "منهجية البحث",
+    "المواد والطرق", "النتائج", "المناقشة", "الخاتمة", "التوصيات",
+    "المراجع", "الملاحق"
+  ];
+
+  var MERGE_CANONICAL_EN = [
+    "Introduction", "Abstract", "Acknowledgements", "Table of Contents",
+    "List of Tables", "List of Figures", "Literature Review", "Methodology",
+    "Materials and Methods", "Results", "Discussion", "Conclusion",
+    "Recommendations", "References", "Appendices"
+  ];
+
+  var MERGE_DIGIT_TOKEN = /^[\d\u0660-\u0669\u06F0-\u06F9]+$/;
+
+  function levenshtein(a, b) {
+    if (a === b) return 0;
+    var al = a.length;
+    var bl = b.length;
+    if (!al) return bl;
+    if (!bl) return al;
+
+    var prev2 = null;
+    var prev = new Array(bl + 1);
+    var curr = new Array(bl + 1);
+    for (var j = 0; j <= bl; j += 1) prev[j] = j;
+
+    for (var i = 1; i <= al; i += 1) {
+      curr[0] = i;
+      for (var k = 1; k <= bl; k += 1) {
+        var cost = a.charAt(i - 1) === b.charAt(k - 1) ? 0 : 1;
+        var best = prev[k] + 1;
+        if (curr[k - 1] + 1 < best) best = curr[k - 1] + 1;
+        if (prev[k - 1] + cost < best) best = prev[k - 1] + cost;
+        /* تبديل حرفين متجاورين يُحسب خطأً واحدًا */
+        if (
+          prev2 &&
+          i > 1 &&
+          k > 1 &&
+          a.charAt(i - 1) === b.charAt(k - 2) &&
+          a.charAt(i - 2) === b.charAt(k - 1)
+        ) {
+          var swapped = prev2[k - 2] + 1;
+          if (swapped < best) best = swapped;
+        }
+        curr[k] = best;
+      }
+      prev2 = prev.slice();
+      var swap = prev;
+      prev = curr;
+      curr = swap;
+    }
+    return prev[bl];
+  }
+
+  /* أفضل تشابه بين العنوان وأي مقطع داخل سطر طويل (لملفات بلا مسافات) */
+  function substringSimilarity(titleNorm, lineNorm) {
+    var n = titleNorm.length;
+    var m = lineNorm.length;
+    if (!n || !m) return 0;
+    if (m <= n + 2) {
+      return 1 - levenshtein(titleNorm, lineNorm) / Math.max(n, m, 1);
+    }
+
+    var prev2 = null;
+    var prev = new Array(m + 1);
+    var curr = new Array(m + 1);
+    for (var j = 0; j <= m; j += 1) prev[j] = 0;
+
+    for (var i = 1; i <= n; i += 1) {
+      curr[0] = i;
+      for (var k = 1; k <= m; k += 1) {
+        var cost = titleNorm.charAt(i - 1) === lineNorm.charAt(k - 1) ? 0 : 1;
+        var best = prev[k] + 1;
+        if (curr[k - 1] + 1 < best) best = curr[k - 1] + 1;
+        if (prev[k - 1] + cost < best) best = prev[k - 1] + cost;
+        if (
+          prev2 &&
+          i > 1 &&
+          k > 1 &&
+          titleNorm.charAt(i - 1) === lineNorm.charAt(k - 2) &&
+          titleNorm.charAt(i - 2) === lineNorm.charAt(k - 1)
+        ) {
+          var swapped = prev2[k - 2] + 1;
+          if (swapped < best) best = swapped;
+        }
+        curr[k] = best;
+      }
+      prev2 = prev.slice();
+      var swap = prev;
+      prev = curr;
+      curr = swap;
+    }
+
+    var minDist = Infinity;
+    for (var q = 0; q <= m; q += 1) {
+      if (prev[q] < minDist) minDist = prev[q];
+    }
+    return 1 - minDist / Math.max(n, 1);
+  }
+
+  function duplicatedHeadingFix(name) {
+    var parts = String(name || "").trim().split(/\s+/);
+    for (var i = 1; i < parts.length; i += 1) {
+      var a = mergeNormalize(parts[i]);
+      var b = mergeNormalize(parts[i - 1]);
+      if (a && a.length >= 2 && a === b) {
+        var copy = parts.slice();
+        copy.splice(i, 1);
+        return copy.join(" ");
+      }
+    }
+    var triple = /([\u0621-\u064A])\1\1+/.exec(name);
+    if (triple) {
+      return String(name).replace(/([\u0621-\u064A])\1\1+/g, "$1");
+    }
+    /* حرف مكرر في نهاية كلمة عربية */
+    var doubledEnd = /([\u0621-\u064A])\1(?![\u0621-\u064A])/.exec(name);
+    if (doubledEnd) {
+      return String(name).replace(/([\u0621-\u064A])\1(?![\u0621-\u064A])/g, "$1");
+    }
+    return null;
+  }
+
+  function cleanedHeadingFix(name) {
+    var fixed = String(name || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/\s+([،,;؛:.!?])/g, "$1")
+      .replace(/[،,;؛:.\-–—_]+$/g, "")
+      .replace(/^[\-–—_]+/g, "")
+      .trim();
+    return fixed && fixed !== name ? fixed : null;
+  }
+
+  function bestCanonicalMatch(text, list) {
+    var base = mergeNormalize(text);
+    if (!base) return null;
+    var light = withoutAl(base);
+    var best = null;
+    var bestScore = 0;
+
+    list.forEach(function (canon) {
+      var cBase = mergeNormalize(canon);
+      if (!cBase || Math.abs(cBase.length - base.length) > 3) return;
+      var cLight = withoutAl(cBase);
+      var score = 1 - levenshtein(base, cBase) / Math.max(base.length, cBase.length, 1);
+      if (light && light.length >= 3 && cLight.length >= 3) {
+        var lightScore =
+          1 - levenshtein(light, cLight) / Math.max(light.length, cLight.length, 1);
+        if (lightScore > score) score = lightScore;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = canon;
+      }
+    });
+
+    if (!best) return null;
+    return { canon: best, score: bestScore };
+  }
+
+  function canonicalHeadingFix(name) {
+    var list = hasArabic(name) ? MERGE_CANONICAL_AR : MERGE_CANONICAL_EN;
+    var match = bestCanonicalMatch(name, list);
+    if (!match || match.score < 0.82 || match.score > 0.999) return null;
+    if (mergeNormalize(match.canon) === mergeNormalize(name)) return null;
+    return match.canon;
+  }
+
+  /* يصحح كلمة أو عبارة داخل عنوان طويل مثل «الفصل الأول: المقمة» */
+  function canonicalWindowFix(name) {
+    var tokens = headingTokens(name);
+    if (tokens.length < 2) return null;
+    var list = hasArabic(name) ? MERGE_CANONICAL_AR : MERGE_CANONICAL_EN;
+    var best = null;
+
+    for (var size = 1; size <= 3; size += 1) {
+      for (var start = 0; start + size <= tokens.length; start += 1) {
+        if (size === tokens.length) continue;
+        var windowText = tokens.slice(start, start + size).join(" ");
+        if (mergeNormalize(windowText).length < 4) continue;
+        var match = bestCanonicalMatch(windowText, list);
+        if (!match || match.score < 0.82 || match.score > 0.999) continue;
+        if (mergeNormalize(match.canon) === mergeNormalize(windowText)) continue;
+        if (!best || match.score > best.score) {
+          var copy = tokens
+            .slice(0, start)
+            .concat([match.canon], tokens.slice(start + size));
+          best = {
+            value: copy.join(" "),
+            from: windowText,
+            to: match.canon,
+            score: match.score
+          };
+        }
+      }
+    }
+    return best;
+  }
+
+  /* يقترح تصحيحًا واحدًا لأقوى إشارة متاحة مع سبب واضح */
+  function headingTokens(text) {
+    return String(text || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .split(" ")
+      .filter(Boolean);
+  }
+
+  function isNumberToken(token) {
+    return (
+      MERGE_DIGIT_TOKEN.test(token) ||
+      /^[\d\u0660-\u0669\u06F0-\u06F9]+[.)\-–:]?$/.test(token)
+    );
+  }
+
+  function matchWordCase(source, target) {
+    if (!target || !/[A-Za-z]/.test(target)) return target;
+    var upper = source === source.toUpperCase() && /[A-Za-z]/.test(source);
+    if (upper && target !== target.toUpperCase()) return target.toUpperCase();
+    if (
+      !upper &&
+      /^[A-Z]/.test(source) &&
+      /^[a-z]/.test(target)
+    ) {
+      return target.charAt(0).toUpperCase() + target.slice(1);
+    }
+    return target;
+  }
+
+  /* يستبدل الكلمة المشتبه في خطئها من النص الفعلي الذي رُصد في الصفحة */
+  function wordFixFromSnippet(name, snippet) {
+    if (!snippet) return null;
+    var nameTokens = headingTokens(name);
+    var snipTokens = headingTokens(snippet).filter(function (token) {
+      return !isNumberToken(token);
+    });
+    if (!nameTokens.length || !snipTokens.length) return null;
+
+    var snipNorms = snipTokens.map(function (token) {
+      return mergeNormalize(token);
+    });
+
+    var best = null;
+    nameTokens.forEach(function (word, index) {
+      if (isNumberToken(word)) return;
+      var normWord = mergeNormalize(word);
+      if (normWord.length < 3) return;
+      /* الكلمة موجودة فعليًا كما هي في الصفحة: لا خطأ فيها */
+      if (snipNorms.indexOf(normWord) >= 0) return;
+
+      snipTokens.forEach(function (cand, ci) {
+        var normCand = snipNorms[ci];
+        if (!normCand || normCand.length < 3) return;
+        if (Math.abs(normCand.length - normWord.length) > 2) return;
+        var sim =
+          1 -
+          levenshtein(normWord, normCand) /
+            Math.max(normWord.length, normCand.length, 1);
+        if (sim >= 0.7 && sim < 1 && (!best || sim > best.sim)) {
+          var shown = cand;
+          try { shown = cand.normalize("NFKC"); } catch (error) { /* تجاهل */ }
+          best = {
+            index: index,
+            word: word,
+            cand: matchWordCase(word, shown),
+            sim: sim
+          };
+        }
+      });
+    });
+
+    if (!best) return null;
+    var fixedTokens = nameTokens.slice();
+    fixedTokens[best.index] = best.cand;
+    return {
+      value: fixedTokens.join(" "),
+      from: best.word,
+      to: best.cand
+    };
+  }
+
+  function suggestMergeTitle(item) {
+    var name = String((item && item.name) || "").replace(/\s+/g, " ").trim();
+    if (name.length < 3) return null;
+
+    var dup = duplicatedHeadingFix(name);
+    if (dup && mergeNormalize(dup) && mergeNormalize(dup) !== mergeNormalize(name)) {
+      return {
+        type: "duplicate",
+        value: dup,
+        reason: t("mergeSuggestReasonDuplicate")
+      };
+    }
+
+    var wordFix = wordFixFromSnippet(name, item.snippet);
+    if (wordFix) {
+      return {
+        type: "snippet",
+        value: wordFix.value,
+        reason: t("mergeSuggestReasonWord")
+          .replace("{from}", wordFix.from)
+          .replace("{to}", wordFix.to)
+          .replace("{n}", item.page != null ? fmtNum(item.page) : "—")
+      };
+    }
+
+    var canon = canonicalHeadingFix(name);
+    if (canon) {
+      return {
+        type: "canonical",
+        value: canon,
+        reason: t("mergeSuggestReasonCanonical").replace("{text}", canon)
+      };
+    }
+
+    var windowFix = canonicalWindowFix(name);
+    if (windowFix) {
+      return {
+        type: "canonical",
+        value: windowFix.value,
+        reason: t("mergeSuggestReasonCanonicalWord")
+          .replace("{from}", windowFix.from)
+          .replace("{to}", windowFix.to)
+      };
+    }
+
+    var clean = cleanedHeadingFix(name);
+    if (clean) {
+      return {
+        type: "clean",
+        value: clean,
+        reason: t("mergeSuggestReasonClean")
+      };
+    }
+
+    return null;
+  }
+
+  function mergeSuggestKey(suggestion, item) {
+    return (
+      suggestion.type +
+      "|" +
+      mergeNormalize(suggestion.value) +
+      "|" +
+      mergeNormalize(item.name)
+    );
+  }
+
+  function applyMergeSuggestion(item, suggestion) {
+    if (!item || !suggestion || !suggestion.value) return;
+    item.name = suggestion.value;
+    if (!item.manual) item.edited = true;
+    syncMergeTitleLine(item, suggestion.value);
+    renderMergeRows();
+    updateMergeSummary();
+    renderTitleSuggestions();
+    if (previewState.open) {
+      previewState.stale = true;
+      setPreviewStatus(t("mergePreviewStale"), "warn");
+    }
+    showToast(t("mergeSuggestApplied"));
+  }
+
+  /* يعكس التصحيح على سطر العنوان الأصلي حتى يبقى كل شيء متزامنًا */
+  function syncMergeTitleLine(item, value) {
+    if (!els.mergeTitles || item.titleIndex == null) return;
+    var lines = String(els.mergeTitles.value || "").split(/\r?\n/);
+    var count = 0;
+    for (var i = 0; i < lines.length; i += 1) {
+      var name = lines[i].replace(/\s+/g, " ").trim();
+      if (!name) continue;
+      if (count === item.titleIndex) {
+        lines[i] = value;
+        els.mergeTitles.value = lines.join("\n");
+        updateMergeTitlesCount();
+        if (mergeState.scanned) {
+          mergeState.scannedSignature = mergeTitleValues().join("\u0001");
+        }
+        return;
+      }
+      count += 1;
+    }
+  }
+
+  function buildMergeSuggestionBox(item, onApplied) {
+    if (!item) return null;
+    var suggestion = suggestMergeTitle(item);
+    if (!suggestion) return null;
+    var key = mergeSuggestKey(suggestion, item);
+    if (mergeState.dismissedSuggest[key]) return null;
+
+    var box = document.createElement("div");
+    box.className = "cb-merge-suggest";
+    box.setAttribute("role", "note");
+
+    var head = document.createElement("p");
+    head.className = "cb-merge-suggest-head";
+
+    var icon = document.createElement("span");
+    icon.className = "cb-merge-suggest-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML =
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
+
+    var label = document.createElement("span");
+    label.className = "cb-merge-suggest-label";
+    label.textContent = t("mergeSuggestTitle");
+
+    var value = document.createElement("span");
+    value.className = "cb-merge-suggest-value";
+    value.textContent = "«" + suggestion.value + "»";
+
+    head.appendChild(icon);
+    head.appendChild(label);
+    head.appendChild(value);
+    box.appendChild(head);
+
+    var reason = document.createElement("p");
+    reason.className = "cb-merge-suggest-reason";
+    reason.textContent = suggestion.reason;
+    box.appendChild(reason);
+
+    var actions = document.createElement("div");
+    actions.className = "cb-merge-suggest-actions";
+
+    var apply = document.createElement("button");
+    apply.type = "button";
+    apply.className = "cb-merge-suggest-apply";
+    apply.textContent = t("mergeSuggestApply");
+    apply.addEventListener("click", function () {
+      if (!suggestion.value) return;
+      applyMergeSuggestion(item, suggestion);
+      if (onApplied) onApplied(suggestion);
+    });
+
+    var skip = document.createElement("button");
+    skip.type = "button";
+    skip.className = "cb-merge-suggest-dismiss";
+    skip.textContent = t("mergeSuggestDismiss");
+    skip.addEventListener("click", function () {
+      mergeState.dismissedSuggest[key] = 1;
+      box.remove();
+    });
+
+    actions.appendChild(apply);
+    actions.appendChild(skip);
+    box.appendChild(actions);
+    return box;
+  }
+
+  function buildMergeLine(items, baseline, width, height) {
+    var asc = "";
+    var minX = Infinity;
+    var maxX = -Infinity;
+    var top = Infinity;
+    var size = 0;
+    var bold = false;
+    var sorted = items.slice().sort(function (a, b) { return a.x - b.x; });
+
+    sorted.forEach(function (item) {
+      asc += item.str;
+      if (item.x < minX) minX = item.x;
+      if (item.x + item.w > maxX) maxX = item.x + item.w;
+      if (item.top < top) top = item.top;
+      if (item.h > size) size = item.h;
+      if (item.bold) bold = true;
+    });
+
+    var desc = sorted
+      .slice()
+      .reverse()
+      .map(function (item) { return item.str; })
+      .join("");
+
+    var compacts = [];
+    [asc, reverseText(asc), desc].forEach(function (raw) {
+      var compact = mergeNormalize(raw);
+      if (compact && compacts.indexOf(compact) < 0) compacts.push(compact);
+    });
+
+    var rtl = hasArabic(asc);
+    var display = asc;
+    if (rtl) {
+      display = reverseText(asc).replace(
+        /[\u0660-\u0669\u06F0-\u06F9A-Za-z][\u0660-\u0669\u06F0-\u06F9A-Za-z0-9.%-]*/g,
+        function (token) { return reverseText(token); }
+      );
+    }
+    display = display.replace(/\s+/g, " ").trim().slice(0, 90);
+
+    var wordBag = {};
+    [asc, reverseText(asc), desc].forEach(function (raw) {
+      String(raw)
+        .split(/\s+/)
+        .forEach(function (word) {
+          var normalized = mergeNormalize(word);
+          if (normalized.length >= 2) wordBag[normalized] = 1;
+        });
+    });
+
+    return {
+      compacts: compacts,
+      words: Object.keys(wordBag),
+      top: Math.max(0, top),
+      baseline: baseline,
+      center: (minX + maxX) / 2,
+      width: Math.max(0, maxX - minX),
+      left: minX,
+      right: maxX,
+      h: size,
+      bold: bold,
+      display: display,
+      items: sorted,
+      pageW: width,
+      pageH: height
+    };
+  }
+
+  function buildMergePage(textContent, viewport) {
+    var width = viewport.width;
+    var height = viewport.height;
+    var items = [];
+
+    (textContent.items || []).forEach(function (item) {
+      if (!item || !item.str || !item.str.trim()) return;
+      var tr = window.pdfjsLib.Util.transform(viewport.transform, item.transform);
+      var size = Math.hypot(tr[2], tr[3]) || item.height || 10;
+      var font = String(item.fontName || "");
+      items.push({
+        str: item.str,
+        x: tr[4],
+        w: item.width || 0,
+        baseline: tr[5],
+        h: size,
+        top: tr[5] - size,
+        bold: /bold|black|heavy|semibold|demi/i.test(font)
+      });
+    });
+
+    items.sort(function (a, b) {
+      return (a.baseline - b.baseline) || (a.x - b.x);
+    });
+
+    var groups = [];
+    items.forEach(function (item) {
+      var line = groups[groups.length - 1];
+      var sameBaseline =
+        line && Math.abs(item.baseline - line.baseline) <= Math.max(2.5, line.h * 0.5);
+      /* فجوة أفقية كبيرة = عمود أو خلية جديدة داخل نفس السطر */
+      var nearPrevious =
+        line && item.x - line.right <= Math.max(28, line.h * 2.2);
+
+      if (line && sameBaseline && nearPrevious) {
+        line.items.push(item);
+        line.h = Math.max(line.h, item.h);
+        line.right = Math.max(line.right, item.x + item.w);
+      } else {
+        groups.push({
+          items: [item],
+          baseline: item.baseline,
+          h: item.h,
+          right: item.x + item.w
+        });
+      }
+    });
+
+    var lines = groups
+      .map(function (group) { return buildMergeLine(group.items, group.baseline, width, height); })
+      .filter(function (line) { return line.compacts.length && line.display; });
+
+    /* تجميع المقاطع التي تشترك في نفس السطر (هيدر مقسوم بفجوة، أو أعمدة) */
+    var rows = [];
+    lines.forEach(function (line) {
+      var row = rows[rows.length - 1];
+      if (row && Math.abs(line.baseline - row.baseline) <= Math.max(2.5, row.h * 0.5)) {
+        row.lines.push(line);
+        row.h = Math.max(row.h, line.h);
+      } else {
+        rows.push({ lines: [line], baseline: line.baseline, h: line.h });
+      }
+    });
+
+    var combined = [];
+    rows.forEach(function (row) {
+      var segments = row.lines.slice().sort(function (a, b) { return a.left - b.left; });
+      for (var start = 0; start < segments.length; start += 1) {
+        for (var count = 2; count <= 3 && start + count <= segments.length; count += 1) {
+          var mergedItems = [];
+          for (var index = start; index < start + count; index += 1) {
+            mergedItems = mergedItems.concat(segments[index].items);
+          }
+          var merged = buildMergeLine(mergedItems, row.baseline, width, height);
+          if (merged.compacts.length && merged.display) combined.push(merged);
+        }
+      }
+    });
+
+    var allLines = lines.concat(combined).sort(function (a, b) {
+      return (a.top - b.top) || (a.left - b.left);
+    });
+
+    var totalChars = 0;
+    lines.forEach(function (line) {
+      totalChars += (line.compacts[0] || "").length;
+    });
+
+    /* الوسيط الموزون بعدد الحروف: سطر العنوان القصير لا يرفع الخط الأساسي */
+    var median = 10;
+    if (totalChars > 0) {
+      var accumulated = 0;
+      var byHeight = lines.slice().sort(function (a, b) { return a.h - b.h; });
+      for (var i = 0; i < byHeight.length; i += 1) {
+        accumulated += (byHeight[i].compacts[0] || "").length;
+        if (accumulated >= totalChars / 2) {
+          median = byHeight[i].h;
+          break;
+        }
+      }
+    }
+
+    return { width: width, height: height, lines: allLines, median: median };
+  }
+
+  function titleWords(name) {
+    return String(name || "")
+      .split(/\s+/)
+      .map(mergeNormalize)
+      .filter(function (word) { return word.length >= 2; });
+  }
+
+  function lineMatchesTitle(line, norms, name) {
+    for (var i = 0; i < line.compacts.length; i += 1) {
+      var text = line.compacts[i];
+      for (var j = 0; j < norms.length; j += 1) {
+        var norm = norms[j];
+        if (!norm || norm.length < 3) continue;
+        if (text.indexOf(norm) >= 0 && text.length <= norm.length * 4 + 30) {
+          return true;
+        }
+      }
+    }
+
+    /* مطابقة جزئية للعناوين الطويلة: تسمح بسقوط كلمة واحدة من الهيدر */
+    if (!line.words || !line.words.length) return false;
+    var words = titleWords(name);
+    if (words.length < 4) return false;
+
+    var hit = 0;
+    words.forEach(function (word) {
+      var found = line.words.some(function (lineWord) {
+        if (lineWord === word) return true;
+        return word.length >= 3 && lineWord.indexOf(word) >= 0;
+      });
+      if (found) hit += 1;
+    });
+
+    return hit >= words.length - 1;
+  }
+
+  function mergeLineRegion(line, page) {
+    if (line.top > page.height * 0.36) return "";
+    var nearCenter =
+      line.center >= page.width * 0.28 && line.center <= page.width * 0.72;
+    var big = line.h >= page.median * 1.3;
+    var bold = line.bold;
+
+    if (line.top <= page.height * 0.16 && !big) return "header";
+    if (nearCenter || big || bold) return big || bold ? "heading" : "center";
+    return "";
+  }
+
+  function lineLooksLikeTocEntry(line) {
+    return (
+      /[\d\u0660-\u0669\u06F0-\u06F9]\s*$/.test(line.display) ||
+      /\.{3,}|…{2,}/.test(line.display)
+    );
+  }
+
+  function detectMergePlacements(titles, pages) {
+    var norms = titles.map(buildMergeTitleNorms);
+
+    /* حماية من صفحات الفهرس: 3 عناوين أو أكثر مع أرقام صفحات أو نقاط قائدة */
+    var tocPages = pages.map(function (page) {
+      var seen = {};
+      var count = 0;
+      var entries = 0;
+      page.lines.forEach(function (line) {
+        var isEntry = lineLooksLikeTocEntry(line);
+        for (var i = 0; i < norms.length; i += 1) {
+          if (!seen[i] && lineMatchesTitle(line, norms[i], titles[i])) {
+            seen[i] = 1;
+            count += 1;
+            if (isEntry) entries += 1;
+          }
+        }
+      });
+      return count >= 3 && entries >= 2;
+    });
+
+    var items = [];
+    var cursor = 0;
+    var usedPages = {};
+    var searchFrom = function (name, index, from, skipUsed) {
+      for (var p = from; p < pages.length; p += 1) {
+        if (tocPages[p]) continue;
+        if (skipUsed && usedPages[p + 1]) continue;
+        var page = pages[p];
+        for (var i = 0; i < page.lines.length; i += 1) {
+          var line = page.lines[i];
+          var region = mergeLineRegion(line, page);
+          if (!region) continue;
+          if (!lineMatchesTitle(line, norms[index], name)) continue;
+          return { page: p + 1, source: region, snippet: line.display };
+        }
+      }
+      return null;
+    };
+
+    /* مطابقة تقريبية قوية عندما يمنع خطأ إملائي بسيط المطابقة العادية */
+    var lineScore = function (index, line) {
+      var best = 0;
+      var titleNorms = norms[index] || [];
+      var compacts = line.compacts || [];
+      for (var a = 0; a < titleNorms.length; a += 1) {
+        var na = titleNorms[a];
+        if (!na || na.length < 4) continue;
+        for (var b = 0; b < compacts.length; b += 1) {
+          var nb = compacts[b];
+          if (!nb) continue;
+          var ratio = nb.length / na.length;
+          if (ratio < 0.6) continue;
+          var sim = 1 - levenshtein(na, nb) / Math.max(na.length, nb.length, 1);
+          var sub = substringSimilarity(na, nb);
+          if (sub > sim) sim = sub;
+          if (sim > best) best = sim;
+        }
+      }
+      return best;
+    };
+
+    var closestHeading = function (index, fromPage, minScore, skipUsed) {
+      var best = null;
+      for (var p = Math.max(0, fromPage - 1); p < pages.length; p += 1) {
+        if (tocPages[p]) continue;
+        if (skipUsed && usedPages[p + 1]) continue;
+        var page = pages[p];
+        for (var i = 0; i < page.lines.length; i += 1) {
+          var line = page.lines[i];
+          var region = mergeLineRegion(line, page);
+          if (!region) continue;
+          var score = lineScore(index, line);
+          if (score < minScore) continue;
+          if (!best || score > best.score) {
+            best = { page: p + 1, source: region, snippet: line.display, score: score };
+          }
+        }
+      }
+      return best;
+    };
+
+    titles.forEach(function (name, index) {
+      /* البحث بالترتيب من موضع الفاصل السابق أولًا */
+      var found = searchFrom(name, index, cursor, false);
+      /* إن لم يوجد (أسماء مكتوبة بترتيب مختلف) نعيد البحث من البداية بصفحات غير مستخدمة */
+      if (!found) found = searchFrom(name, index, 0, true);
+      /* محاولة أخيرة: أقرب عنوان ولو فيه خطأ إملائي بسيط، مع احترام الترتيب */
+      if (!found) found = closestHeading(index, cursor || 1, 0.86, true);
+      if (!found) found = closestHeading(index, 1, 0.94, true);
+      if (found) {
+        cursor = found.page;
+        usedPages[found.page] = 1;
+      }
+      items.push({
+        name: name,
+        page: found ? found.page : null,
+        source: found ? found.source : "missing",
+        snippet: found ? found.snippet : "",
+        edited: false,
+        manual: false,
+        titleIndex: index
+      });
+    });
+
+    return items;
+  }
+
+  /* ------------------------- الفحص ------------------------- */
+  async function scanMerge() {
+    if (mergeState.busy) return;
+
+    var titles = mergeTitleValues();
+    if (!titles.length) {
+      showToast(t("mergeToastNoTitles"));
+      els.mergeTitles.focus();
+      return;
+    }
+    if (!mergeState.bytes) {
+      showToast(t("mergeToastNoFile"));
+      return;
+    }
+
+    var token = ++mergeState.scanToken;
+    var doc = null;
+    setMergeBusy(true);
+    mergeSetStatus(
+      t("mergeScanning")
+        .replace("{i}", fmtNum(1))
+        .replace("{n}", fmtNum(mergeState.pageCount))
+    );
+
+    try {
+      var pdfjs = await ensureMergePdfJs();
+      doc = await pdfjs.getDocument({
+        data: mergeState.bytes.slice(0),
+        isEvalSupported: false
+      }).promise;
+
+      if (token !== mergeState.scanToken) return;
+
+      mergeState.pageCount = doc.numPages;
+      var pages = [];
+
+      for (var p = 1; p <= doc.numPages; p += 1) {
+        if (token !== mergeState.scanToken) return;
+        mergeSetStatus(
+          t("mergeScanning")
+            .replace("{i}", fmtNum(p))
+            .replace("{n}", fmtNum(doc.numPages))
+        );
+        var page = await doc.getPage(p);
+        var viewport = page.getViewport({ scale: 1 });
+        var content = await page.getTextContent();
+        pages.push(buildMergePage(content, viewport));
+        if (page.cleanup) page.cleanup();
+        if (p % 2 === 0) await nextTick();
+      }
+
+      var items = detectMergePlacements(titles, pages);
+      mergeState.items = items;
+      mergeState.scanned = true;
+      mergeState.scannedSignature = titles.join("\u0001");
+      mergeState.foundCount = items.filter(function (item) {
+        return item.page != null;
+      }).length;
+
+      updateMergeFileUI();
+      renderMergeRows();
+      updateMergeSummary();
+
+      if (mergeState.foundCount) {
+        mergeSetStatus(
+          t("mergeScanDone")
+            .replace("{found}", fmtNum(mergeState.foundCount))
+            .replace("{total}", fmtNum(titles.length)),
+          "ok"
+        );
+      } else {
+        mergeSetStatus(t("mergeScanNone"));
+      }
+    } catch (error) {
+      var scanMessage = isPasswordError(error)
+        ? t("mergeToastPassword")
+        : window.pdfjsLib
+          ? t("mergeToastScanFail")
+          : t("mergeToastLibFail");
+      showToast(scanMessage);
+      mergeSetStatus(scanMessage, "error");
+    } finally {
+      if (doc) {
+        try { await doc.destroy(); } catch (error) { /* تجاهل */ }
+      }
+      if (token === mergeState.scanToken) setMergeBusy(false);
+    }
+  }
+
+  /* ------------------------- توليد الفاصل والدمج ------------------------- */
+  function paintMergeDivider(canvas, design, title, fKey, opts, widthPt, heightPt, dpi) {
+    var factor = (dpi || MERGE_DPI) / 72;
+    var maxSide = Math.max(widthPt, heightPt) * factor;
+    var cap = Math.min(1, MERGE_MAX_SIDE / Math.max(1, maxSide));
+
+    canvas.width = Math.max(1, Math.round(widthPt * factor * cap));
+    canvas.height = Math.max(1, Math.round(heightPt * factor * cap));
+
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    var k = Math.min(canvas.width / PREVIEW_W, canvas.height / PREVIEW_H);
+    var ox = (canvas.width - PREVIEW_W * k) / 2;
+    var oy = (canvas.height - PREVIEW_H * k) / 2;
+
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(k, k);
+
+    var source = artFull[design.n] || artPreview[design.n];
+    if (source) {
+      try {
+        ctx.drawImage(source, 0, 0, PREVIEW_W, PREVIEW_H);
+      } catch (error) { /* صورة غير جاهزة */ }
+    }
+
+    paintTitle(ctx, design, title, fKey, 1, opts);
+    ctx.restore();
+  }
+
+  function mergedFileName() {
+    var base = String(mergeState.fileName || "thesis").replace(/\.pdf$/i, "");
+    return base + "-with-dividers.pdf";
+  }
+
+  /* الصفحات القابلة للدمج، أو null بعد عرض سبب الرفض */
+  function mergeItemsOrToast() {
+    var titles = mergeTitleValues();
+    if (!titles.length) {
+      showToast(t("mergeToastNoTitles"));
+      if (els.mergeTitles) els.mergeTitles.focus();
+      return null;
+    }
+    if (!mergeState.bytes) {
+      showToast(t("mergeToastNoFile"));
+      return null;
+    }
+    return mergeItemsValid(true);
+  }
+
+  function mergeItemsValid(toast) {
+    var items = mergeState.items.filter(function (item) {
+      return (
+        item.page != null &&
+        item.page >= 1 &&
+        item.page <= mergeState.pageCount
+      );
+    });
+    if (!items.length || items.length !== mergeState.items.length) {
+      if (toast) showToast(t("mergeToastPageInvalid"));
+      return null;
+    }
+    return items;
+  }
+
+  function pdfPageSize(page) {
+    var size = page.getSize();
+    var angle = page.getRotation ? page.getRotation().angle || 0 : 0;
+    angle = ((angle % 360) + 360) % 360;
+    if (angle === 90 || angle === 270) {
+      return { width: size.height, height: size.width };
+    }
+    return { width: size.width, height: size.height };
+  }
+
+  function mergeErrorMessage(error) {
+    var text = String((error && error.name) || "") + " " + String((error && error.message) || "");
+    if (/download blocked/i.test(text)) return t("mergeToastDownloadBlocked");
+    if (/art missing/i.test(text)) return t("mergeToastArtFail");
+    if (/encrypt|password/i.test(text)) return t("mergeToastPassword");
+    if (/memory|allocation|array buffer|out of memory/i.test(text)) {
+      return t("mergeToastMergeMemory");
+    }
+    if (/copy|page tree|xref|invalid|parse|expected/i.test(text)) {
+      return t("mergeToastMergeUnsupported");
+    }
+    return t("mergeToastMergeFail");
+  }
+
+  /* يبني الملف النهائي في الذاكرة (فواصل + صفحات أصلية كما هي) */
+  async function buildMergedPdf(items) {
+    var PdfLib = await ensureMergePdfLib();
+    var design = getDesign(els.mergeDesign.value);
+    var fKey = fontKey(
+      els.mergeFontSelect ? els.mergeFontSelect.value : state.font
+    );
+    var opts = mergeOptions();
+
+    await ensureArtAsync(design.n);
+    if (!artFull[design.n] && !artPreview[design.n]) {
+      /* محاولة ثانية سريعة قبل إظهار الخطأ */
+      artState[design.n] = -1;
+      await ensureArtAsync(design.n);
+    }
+    if (!artFull[design.n] && !artPreview[design.n]) {
+      throw new Error("art missing");
+    }
+
+    var srcDoc = await PdfLib.PDFDocument.load(mergeState.bytes.slice(0), {
+      updateMetadata: false
+    });
+
+    var srcPages = srcDoc.getPages();
+    var total = srcPages.length;
+    var out = await PdfLib.PDFDocument.create();
+
+    var byPage = {};
+    items
+      .slice()
+      .sort(function (a, b) { return (a.page - b.page) || 0; })
+      .forEach(function (item) {
+        if (!byPage[item.page]) byPage[item.page] = [];
+        byPage[item.page].push(item);
+      });
+
+    /* نسخ مجمّع أسرع، وإن فشل ننسخ صفحة بصفحة */
+    var copied = null;
+    var bulk = true;
+    try {
+      var indices = [];
+      for (var i = 0; i < total; i += 1) indices.push(i);
+      copied = await out.copyPages(srcDoc, indices);
+    } catch (error) {
+      bulk = false;
+      copied = null;
+    }
+
+    var canvas = document.createElement("canvas");
+    var outline = [];
+    var built = 0;
+
+    for (var pageNo = 1; pageNo <= total; pageNo += 1) {
+      var group = byPage[pageNo] || [];
+      var pageBox = pdfPageSize(srcPages[pageNo - 1]);
+
+      for (var g = 0; g < group.length; g += 1) {
+        built += 1;
+        mergeSetStatus(
+          t("mergeBuilding")
+            .replace("{i}", fmtNum(built))
+            .replace("{n}", fmtNum(items.length))
+        );
+
+        paintMergeDivider(
+          canvas,
+          design,
+          group[g].name || t("mergeDividerFallback"),
+          fKey,
+          opts,
+          pageBox.width,
+          pageBox.height
+        );
+
+        var jpeg = null;
+        var levels = [MERGE_DPI, 200, 150];
+        for (var l = 0; l < levels.length && !jpeg; l += 1) {
+          if (l > 0) {
+            paintMergeDivider(
+              canvas,
+              design,
+              group[g].name || t("mergeDividerFallback"),
+              fKey,
+              opts,
+              pageBox.width,
+              pageBox.height,
+              levels[l]
+            );
+          }
+          try {
+            jpeg = await canvasJpegBytes(canvas, 0.93);
+          } catch (error) {
+            jpeg = null;
+          }
+        }
+        if (!jpeg) throw new Error("divider encode failed");
+        var image = await out.embedJpg(jpeg);
+        var dividerPage = out.addPage([pageBox.width, pageBox.height]);
+        dividerPage.drawImage(image, {
+          x: 0,
+          y: 0,
+          width: pageBox.width,
+          height: pageBox.height
+        });
+        outline.push({
+          kind: "divider",
+          name: group[g].name || t("mergeDividerFallback"),
+          item: group[g],
+          page: group[g].page
+        });
+        await nextTick();
+      }
+
+      var copiedPage;
+      if (bulk) {
+        copiedPage = copied[pageNo - 1];
+      } else {
+        var one = await out.copyPages(srcDoc, [pageNo - 1]);
+        copiedPage = one[0];
+      }
+      out.addPage(copiedPage);
+      outline.push({ kind: "original", source: pageNo });
+    }
+
+    mergeSetStatus(t("mergeMerging"));
+    var bytes = await out.save();
+    return {
+      bytes: bytes,
+      outline: outline,
+      pages: out.getPageCount(),
+      dividers: items.length
+    };
+  }
+
+  async function downloadMergedPdf() {
+    if (mergeState.busy) return;
+
+    var items = mergeItemsOrToast();
+    if (!items) return;
+
+    var token = ++mergeState.mergeToken;
+    setMergeBusy(true);
+
+    try {
+      var result = await buildMergedPdf(items);
+      if (token !== mergeState.mergeToken) return;
+
+      savePdfBytes(result.bytes, mergedFileName());
+      mergeSetStatus(
+        t("mergeDone")
+          .replace("{n}", fmtNum(result.dividers))
+          .replace("{total}", fmtNum(result.pages)),
+        "ok"
+      );
+    } catch (error) {
+      if (window.console && console.error) console.error("merge failed", error);
+      var message = mergeErrorMessage(error);
+      showToast(message);
+      mergeSetStatus(message, "error");
+    } finally {
+      if (token === mergeState.mergeToken) setMergeBusy(false);
+    }
+  }
+
+  /* ------------------------- معاينة الملف النهائي ------------------------- */
+  function setPreviewStatus(text, tone) {
+    if (!els.mergePreviewStatus) return;
+    els.mergePreviewStatus.textContent = text || "";
+    els.mergePreviewStatus.className =
+      "cb-merge-status cb-modal-status" + (tone ? " is-" + tone : "");
+  }
+
+  function setPreviewBusy(busy) {
+    [els.mergePreviewRefresh, els.mergePreviewDownload].forEach(function (btn) {
+      if (btn) btn.disabled = busy;
+    });
+  }
+
+  function openMergePreview() {
+    if (!els.mergePreviewModal) return;
+    var items = mergeItemsOrToast();
+    if (!items) return;
+
+    previewState.lastFocus = document.activeElement;
+    previewState.open = true;
+    previewState.stale = false;
+    previewState.bytes = null;
+    previewState.outline = null;
+    els.mergePreviewModal.hidden = false;
+    document.body.classList.add("cb-modal-open");
+    if (els.mergePreviewClose) els.mergePreviewClose.focus();
+    renderMergePreview(true);
+  }
+
+  function closeMergePreview() {
+    if (!els.mergePreviewModal) return;
+    previewState.open = false;
+    previewState.token += 1;
+    previewState.stale = false;
+    if (previewState.observer) {
+      previewState.observer.disconnect();
+      previewState.observer = null;
+    }
+    if (previewState.doc) {
+      try { previewState.doc.destroy(); } catch (error) { /* تجاهل */ }
+      previewState.doc = null;
+    }
+    els.mergePreviewModal.hidden = true;
+    if (els.mergePreviewPages) els.mergePreviewPages.innerHTML = "";
+    document.body.classList.remove("cb-modal-open");
+
+    var target = previewState.lastFocus;
+    if (!target || target === document.body) target = els.mergePreviewBtn;
+    if (target && target.focus) {
+      try { target.focus(); } catch (error) { /* تجاهل */ }
+    }
+  }
+
+  function buildPreviewCard(entry, index) {
+    var card = document.createElement("article");
+    card.className = "cb-merge-page";
+    card.setAttribute("data-kind", entry.kind);
+
+    var thumb = document.createElement("div");
+    thumb.className = "cb-merge-page-thumb";
+
+    var canvas = document.createElement("canvas");
+    canvas.setAttribute(
+      "aria-label",
+      t("mergePreviewCanvasAria").replace("{n}", fmtNum(index + 1))
+    );
+    canvas.setAttribute("role", "img");
+
+    var num = document.createElement("span");
+    num.className = "cb-merge-page-num";
+    num.textContent = fmtNum(index + 1);
+
+    thumb.appendChild(canvas);
+    thumb.appendChild(num);
+    card.appendChild(thumb);
+
+    var tag = document.createElement("span");
+    tag.className = "cb-merge-page-tag";
+    tag.textContent =
+      entry.kind === "divider"
+        ? t("mergePreviewTagDivider")
+        : t("mergePreviewTagOriginal");
+    card.appendChild(tag);
+
+    if (entry.kind === "divider") {
+      var item = entry.item;
+      var fields = document.createElement("div");
+      fields.className = "cb-merge-page-fields";
+
+      var nameLabel = document.createElement("label");
+      nameLabel.appendChild(document.createTextNode(t("mergePreviewNameLabel")));
+      var nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "cb-input";
+      nameInput.value = entry.name;
+      nameInput.setAttribute("dir", "auto");
+      nameLabel.appendChild(nameInput);
+
+      var pageLabel = document.createElement("label");
+      pageLabel.appendChild(document.createTextNode(t("mergePreviewPageLabel")));
+      var pageInput = document.createElement("input");
+      pageInput.type = "number";
+      pageInput.className = "cb-input";
+      pageInput.min = "1";
+      pageInput.max = String(mergeState.pageCount);
+      pageInput.step = "1";
+      pageInput.value = String(entry.page || "");
+      pageLabel.appendChild(pageInput);
+
+      fields.appendChild(nameLabel);
+      fields.appendChild(pageLabel);
+      card.appendChild(fields);
+
+      var onChange = function () {
+        if (!item) return;
+        if (nameInput.value.trim()) item.name = nameInput.value.replace(/\s+/g, " ").trim();
+        var raw = pageInput.value.trim();
+        var page = raw ? Number(raw) : NaN;
+        item.page = isFinite(page) && page >= 1 ? Math.round(page) : null;
+        renderMergeRows();
+        updateMergeSummary();
+        previewState.stale = true;
+        setPreviewStatus(t("mergePreviewStale"), "warn");
+      };
+      nameInput.addEventListener("change", onChange);
+      pageInput.addEventListener("change", onChange);
+
+      var suggestBox = buildMergeSuggestionBox(item, function () {
+        nameInput.value = item.name;
+        previewState.stale = true;
+        setPreviewStatus(t("mergePreviewStale"), "warn");
+      });
+      if (suggestBox) {
+        suggestBox.classList.add("cb-merge-suggest--compact");
+        card.appendChild(suggestBox);
+      }
+    } else {
+      var meta = document.createElement("p");
+      meta.className = "cb-merge-page-count";
+      meta.textContent = t("mergePreviewPageTag").replace("{n}", fmtNum(entry.source));
+      card.appendChild(meta);
+    }
+
+    return { card: card, canvas: canvas };
+  }
+
+  async function paintPreviewPages(bytes, outline, token) {
+    var pdfjs = await ensureMergePdfJs();
+    var doc = await pdfjs.getDocument({
+      data: bytes.slice(0),
+      isEvalSupported: false
+    }).promise;
+
+    if (token !== previewState.token || !previewState.open) {
+      try { doc.destroy(); } catch (error) { /* تجاهل */ }
+      return;
+    }
+
+    if (previewState.doc) {
+      try { previewState.doc.destroy(); } catch (error) { /* تجاهل */ }
+    }
+    previewState.doc = doc;
+
+    if (previewState.observer) previewState.observer.disconnect();
+    els.mergePreviewPages.innerHTML = "";
+    els.mergePreviewEmpty.hidden = true;
+
+    var cards = [];
+    outline.forEach(function (entry, index) {
+      var built = buildPreviewCard(entry, index);
+      els.mergePreviewPages.appendChild(built.card);
+      cards.push(built);
+    });
+
+    if (!outline.length) {
+      els.mergePreviewEmpty.hidden = false;
+    }
+
+    var renderCard = function (outputPage, canvas) {
+      doc.getPage(outputPage).then(function (page) {
+        var base = page.getViewport({ scale: 1 });
+        var scale = Math.min(1, 190 / Math.max(1, base.width));
+        var viewport = page.getViewport({ scale: scale });
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport });
+      }).catch(function () { /* تجاهل */ });
+    };
+
+    var pending = [];
+    cards.forEach(function (built, index) {
+      pending.push({ page: index + 1, canvas: built.canvas, card: built.card });
+    });
+
+    if ("IntersectionObserver" in window) {
+      previewState.observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (item) {
+            if (!item.isIntersecting) return;
+            previewState.observer.unobserve(item.target);
+            var found = pending.filter(function (p) { return p.card === item.target; })[0];
+            if (found) renderCard(found.page, found.canvas);
+          });
+        },
+        { root: els.mergePreviewPages.parentElement, rootMargin: "400px" }
+      );
+      pending.forEach(function (p) {
+        previewState.observer.observe(p.card);
+      });
+    } else {
+      pending.forEach(function (p) { renderCard(p.page, p.canvas); });
+    }
+
+    setPreviewStatus(
+      t("mergePreviewReady")
+        .replace("{n}", fmtNum(outline.filter(function (e) { return e.kind === "divider"; }).length))
+        .replace("{total}", fmtNum(doc.numPages)),
+      "ok"
+    );
+    setPreviewBusy(false);
+  }
+
+  async function renderMergePreview(rebuild) {
+    if (!previewState.open) return;
+
+    var items = mergeItemsValid(false);
+    if (!items) {
+      setPreviewStatus(t("mergeToastPageInvalid"), "error");
+      if (els.mergePreviewPages) els.mergePreviewPages.innerHTML = "";
+      return;
+    }
+
+    var token = ++previewState.token;
+    setPreviewBusy(true);
+    setPreviewStatus(t("mergePreviewBuilding"));
+
+    try {
+      if (rebuild || !previewState.bytes || !previewState.outline) {
+        var result = await buildMergedPdf(items);
+        if (token !== previewState.token) return;
+        previewState.bytes = result.bytes;
+        previewState.outline = result.outline;
+        previewState.stale = false;
+      }
+
+      setPreviewStatus(t("mergePreviewRendering"));
+      await paintPreviewPages(previewState.bytes, previewState.outline, token);
+    } catch (error) {
+      if (window.console && console.error) console.error("preview failed", error);
+      if (token !== previewState.token) return;
+      var message = mergeErrorMessage(error);
+      setPreviewStatus(message, "error");
+      setPreviewBusy(false);
+    }
+  }
+
+  function downloadFromPreview() {
+    var items = mergeItemsOrToast();
+    if (!items) return;
+
+    if (previewState.bytes && !previewState.stale) {
+      var bytes = previewState.bytes;
+      var outline = previewState.outline || [];
+      savePdfBytes(bytes, mergedFileName());
+      var message = t("mergeDone")
+        .replace(
+          "{n}",
+          fmtNum(outline.filter(function (e) { return e.kind === "divider"; }).length)
+        )
+        .replace("{total}", fmtNum(outline.length));
+      setPreviewStatus(message, "ok");
+      mergeSetStatus(message, "ok");
+      return;
+    }
+
+    closeMergePreview();
+    downloadMergedPdf();
+  }
+
+  /* ------------------------- ربط أحداث القسم ------------------------- */
+  function bindMergeEvents() {
+    els.mergeTitles.addEventListener("input", function () {
+      syncMergeTitles();
+      scheduleMergePreview();
+    });
+
+    els.mergeFromStudio.addEventListener("click", function () {
+      var titles = state.titles
+        .map(function (name) {
+          return String(name || "").replace(/\s*\n+\s*/g, " ").trim();
+        })
+        .filter(Boolean);
+
+      if (!titles.length) {
+        showToast(t("mergeToastNoTitles"));
+        return;
+      }
+      els.mergeTitles.value = titles.join("\n");
+      syncMergeTitles();
+      scheduleMergePreview();
+    });
+
+    els.mergeDesign.addEventListener("change", scheduleMergePreview);
+    els.mergeFontSelect.addEventListener("change", scheduleMergePreview);
+    els.mergeBold.addEventListener("change", scheduleMergePreview);
+
+    els.mergeColorOn.addEventListener("change", function () {
+      els.mergeColor.disabled = !els.mergeColorOn.checked;
+      scheduleMergePreview();
+    });
+    els.mergeColor.addEventListener("input", scheduleMergePreview);
+
+    els.mergeFile.addEventListener("change", function () {
+      var file = els.mergeFile.files && els.mergeFile.files[0];
+      if (file) handleMergeFile(file);
+    });
+
+    ["dragenter", "dragover"].forEach(function (type) {
+      els.mergeDrop.addEventListener(type, function (event) {
+        event.preventDefault();
+        els.mergeDrop.classList.add("is-dragover");
+      });
+    });
+
+    ["dragleave", "dragend", "drop"].forEach(function (type) {
+      els.mergeDrop.addEventListener(type, function (event) {
+        if (type === "drop") event.preventDefault();
+        els.mergeDrop.classList.remove("is-dragover");
+      });
+    });
+
+    els.mergeDrop.addEventListener("drop", function (event) {
+      var files = event.dataTransfer && event.dataTransfer.files;
+      var file = files && files[0];
+      if (file) handleMergeFile(file);
+    });
+
+    els.mergeLogo.addEventListener("change", function () {
+      var file = els.mergeLogo.files && els.mergeLogo.files[0];
+      if (file) handleMergeLogo(file);
+    });
+    els.mergeLogoClear.addEventListener("click", clearMergeLogo);
+
+    els.mergeScan.addEventListener("click", scanMerge);
+    els.mergeDownload.addEventListener("click", downloadMergedPdf);
+    els.mergeRows.addEventListener("input", onMergeRowsInput);
+    els.mergeRows.addEventListener("click", onMergeRowsClick);
+    els.mergeAddForm.addEventListener("submit", onMergeAddSubmit);
+
+    if (els.mergePreviewBtn) {
+      els.mergePreviewBtn.addEventListener("click", openMergePreview);
+    }
+    if (els.mergePreviewClose) {
+      els.mergePreviewClose.addEventListener("click", closeMergePreview);
+    }
+    if (els.mergePreviewModal) {
+      els.mergePreviewModal.addEventListener("click", function (event) {
+        if (event.target && event.target.hasAttribute("data-merge-modal-close")) {
+          closeMergePreview();
+        }
+      });
+    }
+    if (els.mergePreviewRefresh) {
+      els.mergePreviewRefresh.addEventListener("click", function () {
+        renderMergePreview(true);
+      });
+    }
+    if (els.mergePreviewDownload) {
+      els.mergePreviewDownload.addEventListener("click", downloadFromPreview);
+    }
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && previewState.open) {
+        closeMergePreview();
+      }
+    });
+  }
+
+  function initMerge() {
+    if (!els.mergeScan || !els.mergePreview || !els.mergeDesign) return;
+    buildMergeDesignOptions();
+    bindMergeEvents();
+    updateMergeTitlesCount();
+    updateMergeFileUI();
+    updateMergeLogoUI();
+    renderMergeRows();
+    updateMergeSummary();
+    drawMergePreview();
+  }
+
+  /* إعادة ترجمة نصوص قسم الدمج بعد تبديل اللغة */
+  function refreshMergeLanguage() {
+    if (!els.mergeTitles) return;
+    if (previewState.open) closeMergePreview();
+    if (!mergeState.busy) mergeSetStatus("");
+    buildMergeDesignOptions();
+    updateMergeTitlesCount();
+    updateMergeFileUI();
+    updateMergeLogoUI();
+    renderMergeRows();
+    updateMergeSummary();
+    renderTitleSuggestions();
+    if (els.mergeScan) {
+      els.mergeScan.disabled =
+        mergeState.busy || !mergeState.bytes || !mergeTitleValues().length;
+    }
+    scheduleMergePreview();
+  }
+
+  /* ========================================================================
      14) اللغة
      ======================================================================== */
   function applyTexts(lang) {
@@ -2101,6 +4777,11 @@
       if (dict[key] != null) node.setAttribute("placeholder", dict[key]);
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (node) {
+      var key = node.getAttribute("data-i18n-aria");
+      if (dict[key] != null) node.setAttribute("aria-label", dict[key]);
+    });
+
     document.title = dict.pageTitle;
 
     els.langLabel.textContent = lang === "ar" ? "English" : "العربية";
@@ -2111,6 +4792,7 @@
 
     updateScaleUI();
     syncCollapseUI();
+    refreshMergeLanguage();
   }
 
   function updateStats() {
@@ -2389,6 +5071,7 @@
     renderRows([t("defaultTitle")], 0, false);
     buildGallery();
     drawPreview();
+    initMerge();
     updateWa();
     watchLivePreview();
     initScrollReveal();
@@ -2462,6 +5145,7 @@
   function whenFontsReady() {
     var run = function () {
       drawPreview();
+      drawMergePreview();
       Array.prototype.forEach.call(
         document.querySelectorAll("#templateGrid .cb-tpl"),
         function (btn) {
