@@ -11,7 +11,7 @@
   -->
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com; connect-src 'self' https://gateway.umami.is https://cloud.umami.is; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; connect-src 'self' https://gateway.umami.is https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0f2942" />
@@ -41,16 +41,16 @@
 
   <title>استوديو فواصل الفصول والرسائل العلمية | Mr/ Karim Osama</title>
 
-  <!-- Google Fonts: Cairo لواجهة الموقع + Amiri لعناوين الفواصل العربية -->
+  <!-- Google Fonts: Cairo لواجهة الموقع + Amiri للعناوين العربية + Rokkitt لبديل Rockwell Condensed -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700;800&family=Rokkitt:wght@400;700&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261215g" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261215i" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -59,12 +59,14 @@
     data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
   ></script>
 
-  <!-- jsPDF: لتجميع كل صفحات الفواصل في ملف PDF واحد داخل المتصفح (cdnjs) -->
+  <!-- مكتبات PDF المحلية (مع بديل CDN تلقائي عند الحاجة) + jsPDF -->
+  <script src="vendor/pdf.min.js" defer></script>
+  <script src="vendor/pdf-lib.min.js" defer></script>
   <script
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261215g" defer></script>
+  <script src="chapter-breaks.js?v=20261215i" defer></script>
 </head>
 
 <body class="cb-page">
@@ -285,6 +287,15 @@
                       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                     </button>
                   </div>
+                </div>
+
+                <div class="cb-wrap-row">
+                  <label class="cb-size-label" for="wrapSelect" data-i18n="mergeWrapLabel">التفاف العنوان</label>
+                  <select id="wrapSelect" class="cb-input cb-select cb-wrap-select">
+                    <option value="auto" data-i18n="mergeWrapAuto">تلقائي (أسطر أقصى 3)</option>
+                    <option value="one" data-i18n="mergeWrapOne">سطر واحد دائمًا</option>
+                    <option value="two" data-i18n="mergeWrapTwo">سطران كحد أقصى</option>
+                  </select>
                 </div>
               </div>
             </div>
@@ -633,6 +644,14 @@
                           <option value="cairo" data-i18n="fontCairo">Cairo</option>
                           <option value="times" data-i18n="fontTimes">Times New Roman</option>
                           <option value="amiri" data-i18n="fontAmiri">Amiri</option>
+                        </select>
+                      </div>
+                      <div class="cb-field">
+                        <label class="cb-label" for="mergeWrap" data-i18n="mergeWrapLabel">التفاف العنوان</label>
+                        <select id="mergeWrap" class="cb-input cb-select">
+                          <option value="auto" data-i18n="mergeWrapAuto">تلقائي (أسطر أقصى 3)</option>
+                          <option value="one" data-i18n="mergeWrapOne">سطر واحد دائمًا</option>
+                          <option value="two" data-i18n="mergeWrapTwo">سطران كحد أقصى</option>
                         </select>
                       </div>
                       <div class="cb-field">

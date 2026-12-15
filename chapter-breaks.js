@@ -35,8 +35,8 @@
      ومعامل ارتفاع السطر المناسب له. */
   var FONT_OPTIONS = {
     rockwell: {
-      ar: '"Rockwell Condensed", "Amiri", "Times New Roman", serif',
-      en: '"Rockwell Condensed", "Times New Roman", serif',
+      ar: '"Rockwell Condensed", "Amiri", "Rokkitt", "Times New Roman", serif',
+      en: '"Rockwell Condensed", "Rokkitt", "Rockwell", "Times New Roman", serif',
       lineAr: 1.34,
       lineEn: 1.2,
       label: "Rockwell Condensed"
@@ -241,6 +241,11 @@
       mergeStep3: "تصميم صفحة الفاصل",
       mergeDesignLabel: "القالب",
       mergeFontLabel: "الخط",
+      mergeWrapLabel: "التفاف العنوان",
+      mergeWrapAuto: "تلقائي (أسطر أقصى 3)",
+      mergeWrapOne: "سطر واحد دائمًا",
+      mergeWrapTwo: "سطران كحد أقصى",
+      mergeWrapHint: "«سطر واحد» يقلّل حجم الخط تلقائيًا حتى لا يتجزأ العنوان؛ «تلقائي» يدول على عدد أسطر أقصى حسب البداية.",
       mergeColorLabel: "لون العنوان",
       mergeColorOn: "لون مخصص",
       mergeColorAria: "اختر لون عنوان الفاصل",
@@ -354,12 +359,19 @@
       mergePreviewBuilding: "جارٍ تجهيز معاينة الملف…",
       mergePreviewRendering: "جارٍ عرض الصفحات…",
       mergePreviewReady: "المعاينة جاهزة — {n} فاصل داخل {total} صفحة. راجعها ثم نزّل الملف.",
-      mergePreviewStale: "تغيّرت المواضع — اضغط «تحديث المعاينة» لعرض النتيجة الجديدة.",
+      mergePreviewStale: "تغيّر النص أو التنسيق أو المواضع — اضغط «تحديث المعاينة» أو نزّل الملف مباشرة.",
       mergePreviewPageTag: "صفحة {n}",
       mergePreviewTagDivider: "فاصل",
       mergePreviewTagOriginal: "صفحة أصلية",
       mergePreviewNameLabel: "اسم الفاصل",
       mergePreviewPageLabel: "يُدرج قبل صفحة",
+      mergePreviewWrapLabel: "سطور العنوان",
+      mergePreviewScaleLabel: "حجم الخط",
+      mergeRowWrapInherit: "حسب الإعداد العام",
+      mergeRowWrapAria: "التفاف السطور للفاصل {name}",
+      mergeRowScaleDown: "تصغير خط الفاصل",
+      mergeRowScaleUp: "تكبير خط الفاصل",
+      mergeRowScaleReset: "إعادة حجم خط الفاصل إلى 100%",
       mergePreviewCanvasAria: "صفحة {n} من الملف النهائي",
       mergeSuggestTitle: "تصحيح مقترح",
       mergeSuggestApply: "تطبيق التصحيح",
@@ -505,6 +517,11 @@
       mergeStep3: "Divider page design",
       mergeDesignLabel: "Template",
       mergeFontLabel: "Font",
+      mergeWrapLabel: "Title wrapping",
+      mergeWrapAuto: "Automatic (max 3 lines)",
+      mergeWrapOne: "Always one line (auto-shrink)",
+      mergeWrapTwo: "At most two lines",
+      mergeWrapHint: "“Always one line” shrinks the font automatically so the title stays on a single line; “Automatic” lets the text wrap up to the limit.",
       mergeColorLabel: "Title colour",
       mergeColorOn: "Custom colour",
       mergeColorAria: "Choose the divider title colour",
@@ -618,12 +635,19 @@
       mergePreviewBuilding: "Building the file preview…",
       mergePreviewRendering: "Rendering pages…",
       mergePreviewReady: "Preview ready — {n} dividers inside {total} pages. Review them, then download.",
-      mergePreviewStale: "Placements changed — press “Refresh preview” to see the new result.",
+      mergePreviewStale: "Divider text, layout, or placements changed — press “Refresh preview” or download directly.",
       mergePreviewPageTag: "Page {n}",
       mergePreviewTagDivider: "Divider",
       mergePreviewTagOriginal: "Original page",
       mergePreviewNameLabel: "Divider name",
       mergePreviewPageLabel: "Insert before page",
+      mergePreviewWrapLabel: "Title lines",
+      mergePreviewScaleLabel: "Font size",
+      mergeRowWrapInherit: "Follow global setting",
+      mergeRowWrapAria: "Line wrapping for {name}",
+      mergeRowScaleDown: "Decrease divider font size",
+      mergeRowScaleUp: "Increase divider font size",
+      mergeRowScaleReset: "Reset divider font size to 100%",
       mergePreviewCanvasAria: "Page {n} of the final file",
       mergeSuggestTitle: "Suggested fix",
       mergeSuggestApply: "Apply fix",
@@ -892,9 +916,77 @@
     return measureCanvas.getContext("2d");
   }
 
+  var rockwellLocalCache = {};
+
+  /* يتحقق فعليًا هل خط Rockwell Condensed مثبت ومتاح للمتصفح أم لا */
+  function hasLocalRockwellCondensed(bold) {
+    var cacheKey = bold ? "700" : "400";
+    if (cacheKey in rockwellLocalCache) return rockwellLocalCache[cacheKey];
+
+    var ctx = measureContext();
+    if (!ctx) {
+      rockwellLocalCache[cacheKey] = false;
+      return false;
+    }
+
+    var sample = "HIMWmw12345";
+    ctx.font = cacheKey + ' 80px monospace';
+    var monoW = ctx.measureText(sample).width;
+    ctx.font = cacheKey + ' 80px "Times New Roman", monospace';
+    var timesW = ctx.measureText(sample).width;
+    ctx.font = cacheKey + ' 80px "Rockwell Condensed", monospace';
+    var rockW = ctx.measureText(sample).width;
+
+    /* Rockwell Condensed أضيق بوضوح من monospace ومن Times New Roman */
+    var available =
+      Math.abs(rockW - monoW) > 0.8 &&
+      rockW < timesW * 0.92;
+    rockwellLocalCache[cacheKey] = available;
+    return available;
+  }
+
+  function rockwellCondenseX(key, arabic, bold) {
+    if (key !== "rockwell" || arabic) return 1;
+    return hasLocalRockwellCondensed(bold) ? 1 : 0.74;
+  }
+
+  function ensureFontsLoaded(fKey, bold) {
+    if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+    var weight = bold ? "700" : "400";
+    var key = fontKey(fKey);
+    var loads = [];
+    if (typeof document.fonts.load === "function") {
+      var names =
+        key === "cairo"
+          ? ['"Cairo"']
+          : key === "amiri"
+            ? ['"Amiri"']
+            : key === "rockwell"
+              ? ['"Rockwell Condensed"', '"Rokkitt"', '"Amiri"']
+              : ['"Amiri"'];
+      names.forEach(function (name) {
+        try {
+          loads.push(document.fonts.load(weight + " 48px " + name));
+        } catch (e) { /* تجاهل */ }
+      });
+    }
+    var ready = Promise.all([
+      document.fonts.ready.catch(function () { return null; }),
+      Promise.all(loads).catch(function () { return null; })
+    ]);
+    var timeout = new Promise(function (resolve) {
+      window.setTimeout(resolve, 1400);
+    });
+    return Promise.race([ready, timeout]).then(function () {
+      rockwellLocalCache = {};
+    });
+  }
+
   /* يحسب حجم الخط وتقسيم الأسطر الأنسب ليبقى العنوان داخل المنطقة الآمنة.
-     scale معامل تكبير/تصغير يدوي يطبّقه المستخدم على حجم النص (1 = الحجم التلقائي). */
-  function fitTitle(design, text, fKey, scale, boldOpt) {
+     scale معامل تكبير/تصغير يدوي يطبّقه المستخدم على حجم النص (1 = الحجم التلقائي).
+     wrapMode: "one" يضبط العنوان على سطر واحد (يقلّص الخط حتى يكفّي)،
+     "two" يسمح سطرين كحد أقصى، و"auto" يدول على عدد أسطر أقصى. */
+  function fitTitle(design, text, fKey, scale, boldOpt, wrapMode) {
     text = String(text || "").trim();
 
     var st = TITLE_STYLES[design.style] || TITLE_STYLES.metal;
@@ -903,29 +995,45 @@
     var family = fontFamily(key, arabic);
     var maxW = design.w || TITLE_MAX_W;
     var lineFactor = arabic ? FONT_OPTIONS[key].lineAr : FONT_OPTIONS[key].lineEn;
+    var wrap = (wrapMode === "one" || wrapMode === "two") ? wrapMode : "auto";
+    if (wrap === "one") {
+      text = String(text || "").replace(/\s*\n+\s*/g, " ").trim();
+    }
     var manualLines = String(text || "").split(/\n+/).length;
-    var maxLines = manualLines > 1 ? 4 : 3;
+    var maxLines = wrap === "one" ? 1 : (wrap === "two" ? 2 : (manualLines > 1 ? 4 : 3));
+    var single = wrap === "one";
 
     var base = (st.sizePt * 150) / 72;
     var size = base;
     var lines = text ? [text] : [""];
     var widest = 0;
     var ctx = measureContext();
-    var weight = (typeof boldOpt === "boolean" ? boldOpt : state.bold) ? 700 : 400;
+    var isBold = typeof boldOpt === "boolean" ? boldOpt : state.bold;
+    var weight = isBold ? 700 : 400;
+    var condenseX = rockwellCondenseX(key, arabic, isBold);
+    var wrapMaxW = maxW / condenseX;
 
     for (var guard = 0; guard < 90; guard += 1) {
       ctx.font = weight + " " + size + "px " + family;
-      lines = wrapText(ctx, text, maxW);
-      widest = 0;
-      for (var i = 0; i < lines.length; i += 1) {
-        widest = Math.max(widest, ctx.measureText(lines[i]).width);
-      }
-      var blockHeight = lines.length * size * lineFactor;
-      if (
-        (lines.length <= maxLines && widest <= maxW && blockHeight <= TITLE_MAX_H) ||
-        size <= base * 0.46
-      ) {
-        break;
+      if (single) {
+        lines = text ? [text] : [""];
+        widest = text ? ctx.measureText(text).width * condenseX : 0;
+        var blockHeight = (text ? size * lineFactor : 0);
+        if ((widest <= maxW && blockHeight <= TITLE_MAX_H) || size <= 6) break;
+      } else {
+        lines = wrapText(ctx, text, wrapMaxW);
+        widest = 0;
+        for (var i = 0; i < lines.length; i += 1) {
+          widest = Math.max(widest, ctx.measureText(lines[i]).width * condenseX);
+        }
+        var blockHeight = lines.length * size * lineFactor;
+        var floorReached = (wrap === "auto") ? (size <= base * 0.46) : (size <= 6);
+        if (
+          (lines.length <= maxLines && widest <= maxW && blockHeight <= TITLE_MAX_H) ||
+          floorReached
+        ) {
+          break;
+        }
       }
       size -= 1.5;
     }
@@ -938,24 +1046,32 @@
     if (factor !== 1) {
       size = Math.max(6, size * factor);
       var limitH = TITLE_MAX_H * 1.3;
-      var floorSize = Math.max(6, size * 0.5);
+      var floorSize = (single || wrap === "two") ? 6 : Math.max(6, size * 0.5);
 
       for (var guard2 = 0; guard2 < 140; guard2 += 1) {
         ctx.font = weight + " " + size + "px " + family;
-        lines = text ? wrapText(ctx, text, maxW) : [""];
-        widest = 0;
-        for (var i2 = 0; i2 < lines.length; i2 += 1) {
-          widest = Math.max(widest, ctx.measureText(lines[i2]).width);
+        if (single) {
+          lines = text ? [text] : [""];
+          widest = text ? ctx.measureText(text).width * condenseX : 0;
+          var blockH = (text ? size * lineFactor : 0);
+          if (widest <= maxW && blockH <= limitH) break;
+          if (size <= floorSize) break;
+        } else {
+          lines = text ? wrapText(ctx, text, wrapMaxW) : [""];
+          widest = 0;
+          for (var i2 = 0; i2 < lines.length; i2 += 1) {
+            widest = Math.max(widest, ctx.measureText(lines[i2]).width * condenseX);
+          }
+          var blockH2 = lines.length * size * lineFactor;
+          if (
+            lines.length <= maxLines &&
+            widest <= maxW &&
+            blockH2 <= limitH
+          ) {
+            break;
+          }
+          if (size <= floorSize) break;
         }
-        var blockH = lines.length * size * lineFactor;
-        if (
-          lines.length <= maxLines &&
-          widest <= maxW &&
-          blockH <= limitH
-        ) {
-          break;
-        }
-        if (size <= floorSize) break;
         size -= 2;
       }
     }
@@ -968,6 +1084,7 @@
       font: weight + " " + size + "px " + family,
       size: size,
       lineH: size * lineFactor,
+      condenseX: condenseX,
       lines: lines
     };
   }
@@ -990,7 +1107,7 @@
 
   function paintTitle(ctx, design, text, fKey, scale, opts) {
     opts = opts || {};
-    var fit = fitTitle(design, text, fKey, scale, opts.bold);
+    var fit = fitTitle(design, text, fKey, scale, opts.bold, opts.wrap);
     if (!fit.text) return;
 
     var st = fit.style;
@@ -1014,10 +1131,22 @@
 
     for (var j = 0; j < lines.length; j += 1) {
       var ly = startY + j * lineH;
-      if (st.kind === "metal") {
-        drawMetal(ctx, lines[j], cx, ly, size, color);
+      if (fit.condenseX && fit.condenseX !== 1) {
+        ctx.save();
+        ctx.translate(cx, ly);
+        ctx.scale(fit.condenseX, 1);
+        if (st.kind === "metal") {
+          drawMetal(ctx, lines[j], 0, 0, size, color);
+        } else {
+          drawPlain(ctx, lines[j], 0, 0, color);
+        }
+        ctx.restore();
       } else {
-        drawPlain(ctx, lines[j], cx, ly, color);
+        if (st.kind === "metal") {
+          drawMetal(ctx, lines[j], cx, ly, size, color);
+        } else {
+          drawPlain(ctx, lines[j], cx, ly, color);
+        }
       }
     }
 
@@ -1074,6 +1203,7 @@
     font: "rockwell",
     bold: true,
     scale: 1,
+    wrap: "auto",
     titles: [],
     titleRows: [],
     page: 0,
@@ -1107,7 +1237,10 @@
     autoOpen: false,
     loadToken: 0,
     scanToken: 0,
-    mergeToken: 0
+    mergeToken: 0,
+    pdfWorkerSrc: "",
+    workerBlobUrl: "",
+    workerReadyPromise: null
   };
 
   var previewState = {
@@ -1157,6 +1290,7 @@
     els.sizeDown = document.getElementById("sizeDown");
     els.sizeUp = document.getElementById("sizeUp");
     els.sizeValue = document.getElementById("sizeValue");
+    els.wrapSelect = document.getElementById("wrapSelect");
     els.previewCol = document.getElementById("previewCol");
     els.previewCard = document.getElementById("previewCard");
     els.previewPaper = document.getElementById("previewPaper");
@@ -1210,6 +1344,7 @@
     els.mergeStatus = document.getElementById("mergeStatus");
     els.mergeDesign = document.getElementById("mergeDesign");
     els.mergeFontSelect = document.getElementById("mergeFontSelect");
+    els.mergeWrap = document.getElementById("mergeWrap");
     els.mergeBold = document.getElementById("mergeBold");
     els.mergeColorOn = document.getElementById("mergeColorOn");
     els.mergeColor = document.getElementById("mergeColor");
@@ -1468,7 +1603,9 @@
   function drawPreview() {
     var design = getDesign(state.tpl);
     ensureArt(design.n);
-    paint(els.preview, design, currentTitle(), false, state.font, state.scale);
+    paint(els.preview, design, currentTitle(), false, state.font, state.scale, {
+      wrap: state.wrap
+    });
 
     var total = state.titles.length;
     els.previewTemplate.textContent = design.name[state.lang] || design.name.ar;
@@ -1535,7 +1672,9 @@
 
     var design = getDesign(state.tpl);
     ensureArt(design.n);
-    paint(els.zoomCanvas, design, currentTitle(), false, state.font, state.scale);
+    paint(els.zoomCanvas, design, currentTitle(), false, state.font, state.scale, {
+      wrap: state.wrap
+    });
 
     var total = state.titles.length;
     var counterText = fmtNum(total ? state.page + 1 : 0) + " / " + fmtNum(total);
@@ -1855,7 +1994,7 @@
     setBusy(true, els.pdfBtn);
     showToast(t("toastPdfPrep").replace("{n}", fmtNum(titles.length)));
 
-    ensureArtAsync(design.n)
+    Promise.all([ensureArtAsync(design.n), ensureFontsLoaded(fKey, state.bold)])
       .then(function () {
         if (artState[design.n] === 2) throw new Error("art missing");
 
@@ -1872,7 +2011,9 @@
         var chain = Promise.resolve();
         titles.forEach(function (title, index) {
           chain = chain.then(function () {
-            paint(canvas, design, title, true, fKey, state.scale);
+            paint(canvas, design, title, true, fKey, state.scale, {
+              wrap: state.wrap
+            });
             var dataUrl = canvas.toDataURL("image/jpeg", 0.94);
 
             if (index > 0) doc.addPage("a4", "portrait");
@@ -2121,7 +2262,7 @@
       .map(xmlEscape)
       .join('</w:t><w:br/><w:t xml:space="preserve">');
     var paragraph = template.replace("{{TITLE}}", runText);
-    var fit = fitTitle(design, text, fKey, state.scale);
+    var fit = fitTitle(design, text, fKey, state.scale, state.bold, state.wrap);
     var halfPoints = Math.max(16, Math.round((fit.size * 72 * 2) / 150));
     var fonts = WORD_FONTS[fontKey(fKey)];
     var arabic = hasArabic(text);
@@ -2229,6 +2370,44 @@
 
       try {
         var base64 = canvas.toDataURL("image/jpeg", quality).split(",")[1] || "";
+        var binary = atob(base64);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i += 1) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        resolve(bytes);
+      } catch (error) {
+        reject(error);
+      }
+    });
+  }
+
+  /* تحويل Canvas إلى PNG بدون فقدان لون — يُستخدم لتثبيت النصوص فقط */
+  function canvasPngBytes(canvas) {
+    return new Promise(function (resolve, reject) {
+      if (canvas.toBlob) {
+        canvas.toBlob(
+          function (blob) {
+            if (!blob) {
+              reject(new Error("png encode failed"));
+              return;
+            }
+            if (blob.arrayBuffer) {
+              blob.arrayBuffer().then(function (buffer) { resolve(new Uint8Array(buffer)); }).catch(reject);
+            } else {
+              var reader = new FileReader();
+              reader.onload = function () { resolve(new Uint8Array(reader.result)); };
+              reader.onerror = function () { reject(reader.error); };
+              reader.readAsArrayBuffer(blob);
+            }
+          },
+          "image/png"
+        );
+        return;
+      }
+
+      try {
+        var base64 = canvas.toDataURL("image/png").split(",")[1] || "";
         var binary = atob(base64);
         var bytes = new Uint8Array(binary.length);
         for (var i = 0; i < binary.length; i += 1) {
@@ -2545,6 +2724,23 @@
   var MERGE_DPI = 300;
   var MERGE_MAX_SIDE = 3508;
 
+  /* مصادر المكتبات: المحلي أولًا ثم CDN عند نقص مجلد vendor على الاستضافة */
+  var MERGE_PDFJS_SOURCES = [
+    "vendor/pdf.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"
+  ];
+  var MERGE_PDFJS_WORKER_SOURCES = [
+    "vendor/pdf.worker.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"
+  ];
+  var MERGE_PDFLIB_SOURCES = [
+    "vendor/pdf-lib.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js",
+    "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+  ];
+
   function mergeSetStatus(text, kind) {
     if (!els.mergeStatus) return;
     els.mergeStatus.textContent = text || "";
@@ -2559,40 +2755,127 @@
       script.src = src;
       script.async = true;
       script.onload = function () { resolve(); };
-      script.onerror = function () { reject(new Error("Failed to load " + src)); };
+      script.onerror = function () {
+        /* لا نخزّن فشلًا دائمًا حتى يمكن للمصدر التالي أو إعادة المحاولة العمل */
+        delete mergeScripts[src];
+        reject(new Error("Failed to load " + src));
+      };
       document.head.appendChild(script);
     });
     return mergeScripts[src];
   }
 
-  /* تحميل عامل pdf.js كسكربت عادي: يفيد عندما يمنع المتصفح Workers (فتح الصفحة من القرص) */
-  function preloadPdfJsWorker() {
-    if (window.pdfjsWorker) return Promise.resolve();
-    if (mergeScripts["vendor/pdf.worker.min.js"]) {
-      return mergeScripts["vendor/pdf.worker.min.js"];
+  /* يجرّب عدة مصادر بالترتيب حتى يتحقق الشرط (وجود المكتبة في window) */
+  function loadScriptCandidates(sources, isReady) {
+    var index = 0;
+    function next(lastError) {
+      if (isReady && isReady()) {
+        return Promise.resolve(sources[Math.max(0, index - 1)] || sources[0] || "");
+      }
+      if (index >= sources.length) {
+        return Promise.reject(lastError || new Error("library unavailable"));
+      }
+      var src = sources[index];
+      index += 1;
+      return loadMergeScript(src)
+        .then(function () {
+          if (!isReady || isReady()) return src;
+          return next(new Error("library missing after " + src));
+        })
+        .catch(function (error) {
+          return next(error);
+        });
     }
-    return loadMergeScript("vendor/pdf.worker.min.js").catch(function (error) {
-      mergeScripts["vendor/pdf.worker.min.js"] = null;
-      throw error;
-    });
+    return next(null);
   }
 
-  function ensureMergePdfJs() {
-    var ready = window.pdfjsLib
-      ? Promise.resolve(window.pdfjsLib)
-      : loadMergeScript("vendor/pdf.min.js").catch(function (error) {
-        mergeScripts["vendor/pdf.min.js"] = null;
-        throw error;
+  /* تحميل عامل pdf.js كسكربت عادي: يفيد عندما يمنع المتصفح Workers (فتح الصفحة من القرص أو القيود) */
+  function preloadPdfJsWorker() {
+    if (window.pdfjsWorker) return Promise.resolve();
+    var candidates = [];
+    if (mergeState.pdfWorkerSrc) candidates.push(mergeState.pdfWorkerSrc);
+    MERGE_PDFJS_WORKER_SOURCES.forEach(function (src) {
+      if (candidates.indexOf(src) < 0) candidates.push(src);
+    });
+    return loadScriptCandidates(candidates, function () {
+      return !!window.pdfjsWorker;
+    }).then(function () { /* جاهز */ });
+  }
+
+  /* يتحقق من مصدر العامل قبل استدعاء getDocument حتى لا يعلق pdf.js على عامل معطوب */
+  async function ensureMergePdfJsWorker(pdfjs) {
+    if (window.pdfjsWorker) return;
+    if (mergeState.workerBlobUrl) {
+      pdfjs.GlobalWorkerOptions.workerSrc = mergeState.workerBlobUrl;
+      return;
+    }
+    if (mergeState.workerReadyPromise) {
+      return mergeState.workerReadyPromise;
+    }
+
+    mergeState.workerReadyPromise = (async function () {
+      if (location.protocol === "file:" || typeof Worker === "undefined") {
+        await preloadPdfJsWorker();
+        return;
+      }
+
+      var candidates = [];
+      if (mergeState.pdfWorkerSrc) candidates.push(mergeState.pdfWorkerSrc);
+      MERGE_PDFJS_WORKER_SOURCES.forEach(function (src) {
+        if (candidates.indexOf(src) < 0) candidates.push(src);
       });
 
-    return ready.then(function (pdfjs) {
-      if (!window.pdfjsLib) throw new Error("pdfjs missing");
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
-      if (location.protocol === "file:" && !window.pdfjsWorker) {
-        return preloadPdfJsWorker().then(function () { return window.pdfjsLib; });
+      if (typeof window.fetch === "function") {
+        for (var i = 0; i < candidates.length; i += 1) {
+          var src = candidates[i];
+          try {
+            var res = await window.fetch(src);
+            if (!res || !res.ok) continue;
+            if (src.indexOf("http") !== 0) {
+              mergeState.pdfWorkerSrc = src;
+              pdfjs.GlobalWorkerOptions.workerSrc = src;
+              return;
+            }
+            var code = await res.text();
+            if (code && typeof Blob !== "undefined" && URL && URL.createObjectURL) {
+              var blob = new Blob([code], { type: "application/javascript" });
+              mergeState.workerBlobUrl = URL.createObjectURL(blob);
+              mergeState.pdfWorkerSrc = src;
+              pdfjs.GlobalWorkerOptions.workerSrc = mergeState.workerBlobUrl;
+              return;
+            }
+          } catch (e) { /* نجرب المصدر التالي */ }
+        }
       }
-      return window.pdfjsLib;
+
+      await preloadPdfJsWorker();
+    })().catch(function (error) {
+      mergeState.workerReadyPromise = null;
+      throw error;
     });
+
+    return mergeState.workerReadyPromise;
+  }
+
+  async function ensureMergePdfJs() {
+    if (!window.pdfjsLib) {
+      var loadedSrc = await loadScriptCandidates(MERGE_PDFJS_SOURCES, function () {
+        return !!window.pdfjsLib;
+      });
+      if (loadedSrc && loadedSrc.indexOf("cdnjs") >= 0) {
+        mergeState.pdfWorkerSrc = MERGE_PDFJS_WORKER_SOURCES[1];
+      } else if (loadedSrc && loadedSrc.indexOf("jsdelivr") >= 0) {
+        mergeState.pdfWorkerSrc = MERGE_PDFJS_WORKER_SOURCES[2];
+      } else {
+        mergeState.pdfWorkerSrc = MERGE_PDFJS_WORKER_SOURCES[0];
+      }
+    }
+    if (!window.pdfjsLib) throw new Error("pdfjs missing");
+    if (!mergeState.pdfWorkerSrc) mergeState.pdfWorkerSrc = MERGE_PDFJS_WORKER_SOURCES[0];
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      mergeState.workerBlobUrl || mergeState.pdfWorkerSrc;
+    await ensureMergePdfJsWorker(window.pdfjsLib);
+    return window.pdfjsLib;
   }
 
   /* فتح مستند: إعادة محاولة واحدة عبر العامل المحلي إن فشل Worker المتصفح */
@@ -2621,15 +2904,12 @@
 
   function ensureMergePdfLib() {
     if (window.PDFLib) return Promise.resolve(window.PDFLib);
-    return loadMergeScript("vendor/pdf-lib.min.js")
-      .then(function () {
-        if (!window.PDFLib) throw new Error("pdf-lib missing");
-        return window.PDFLib;
-      })
-      .catch(function (error) {
-        mergeScripts["vendor/pdf-lib.min.js"] = null;
-        throw error;
-      });
+    return loadScriptCandidates(MERGE_PDFLIB_SOURCES, function () {
+      return !!window.PDFLib;
+    }).then(function () {
+      if (!window.PDFLib) throw new Error("pdf-lib missing");
+      return window.PDFLib;
+    });
   }
 
   /* ------------------------- أسماء الفواصل ------------------------- */
@@ -2931,6 +3211,7 @@
         "ok"
       );
     } catch (error) {
+      if (window.console && console.error) console.error("merge file load failed", error);
       if (token !== mergeState.loadToken) return;
       resetMergeFile();
       var loadMessage = mergeFileLoadMessage(error);
@@ -2947,7 +3228,8 @@
       bold: els.mergeBold ? !!els.mergeBold.checked : true,
       color:
         els.mergeColorOn && els.mergeColorOn.checked ? els.mergeColor.value : "",
-      logo: mergeState.logo
+      logo: mergeState.logo,
+      wrap: els.mergeWrap ? els.mergeWrap.value : "auto"
     };
   }
 
@@ -3032,6 +3314,7 @@
   function scheduleMergePreview() {
     window.clearTimeout(mergePreviewTimer);
     mergePreviewTimer = window.setTimeout(drawMergePreview, 90);
+    markPreviewStale();
   }
 
   /* ------------------------- جدول المراجعة ------------------------- */
@@ -3067,6 +3350,100 @@
     tr.classList.toggle("is-invalid", item.page != null && !validPage);
   }
 
+  function markPreviewStale() {
+    if (!previewState.open) return;
+    previewState.stale = true;
+    setPreviewStatus(t("mergePreviewStale"), "warn");
+  }
+
+  function itemDividerScale(item) {
+    var s = item && typeof item.scale === "number" && isFinite(item.scale) ? item.scale : 1;
+    return Math.min(SCALE_MAX, Math.max(SCALE_MIN, Math.round(s * 100) / 100));
+  }
+
+  function buildDividerWrapSelect(item, onUpdate, cls) {
+    var select = document.createElement("select");
+    select.className = cls || "cb-merge-row-wrap";
+    select.setAttribute(
+      "aria-label",
+      t("mergeRowWrapAria").replace("{name}", (item && item.name) || t("mergeDividerFallback"))
+    );
+    [
+      { value: "", key: "mergeRowWrapInherit" },
+      { value: "one", key: "mergeWrapOne" },
+      { value: "two", key: "mergeWrapTwo" },
+      { value: "auto", key: "mergeWrapAuto" }
+    ].forEach(function (opt) {
+      var option = document.createElement("option");
+      option.value = opt.value;
+      option.textContent = t(opt.key);
+      select.appendChild(option);
+    });
+    select.value = (item && item.wrap) || "";
+    select.addEventListener("change", function () {
+      if (!item) return;
+      item.wrap = select.value || "";
+      if (!item.manual && item.source !== "missing") item.edited = true;
+      if (onUpdate) onUpdate();
+    });
+    return select;
+  }
+
+  function buildDividerScaleStepper(item, onUpdate) {
+    var wrap = document.createElement("div");
+    wrap.className = "cb-merge-row-stepper";
+
+    var down = document.createElement("button");
+    down.type = "button";
+    down.className = "cb-merge-row-step";
+    down.textContent = "−";
+    down.setAttribute("aria-label", t("mergeRowScaleDown"));
+
+    var val = document.createElement("button");
+    val.type = "button";
+    val.className = "cb-merge-row-scale";
+    val.setAttribute("aria-label", t("mergeRowScaleReset"));
+
+    var up = document.createElement("button");
+    up.type = "button";
+    up.className = "cb-merge-row-step";
+    up.textContent = "+";
+    up.setAttribute("aria-label", t("mergeRowScaleUp"));
+
+    var sync = function () {
+      var cur = itemDividerScale(item);
+      val.textContent = Math.round(cur * 100) + "%";
+      down.disabled = cur <= SCALE_MIN + 0.0001;
+      up.disabled = cur >= SCALE_MAX - 0.0001;
+    };
+
+    var setItemScale = function (next) {
+      if (!item) return;
+      var clamped = Math.min(SCALE_MAX, Math.max(SCALE_MIN, Math.round(next * 100) / 100));
+      if (clamped === itemDividerScale(item)) return;
+      item.scale = clamped;
+      if (!item.manual && item.source !== "missing") item.edited = true;
+      sync();
+      if (onUpdate) onUpdate();
+    };
+
+    down.addEventListener("click", function () {
+      setItemScale(itemDividerScale(item) - SCALE_STEP);
+    });
+    up.addEventListener("click", function () {
+      setItemScale(itemDividerScale(item) + SCALE_STEP);
+    });
+    val.addEventListener("click", function () {
+      setItemScale(1);
+    });
+
+    sync();
+    wrap.appendChild(down);
+    wrap.appendChild(val);
+    wrap.appendChild(up);
+    return wrap;
+  }
+
   function buildMergeRow(item, index) {
     var tr = document.createElement("tr");
     tr.setAttribute("data-index", String(index));
@@ -3085,6 +3462,18 @@
       t("mergeNameAria").replace("{name}", item.name || t("mergeDividerFallback"))
     );
     tdName.appendChild(nameInput);
+
+    var rowOpts = document.createElement("div");
+    rowOpts.className = "cb-merge-row-opts";
+    var refreshRowMeta = function () {
+      applyMergeRowState(tr, item, badge, pageInput);
+      updateMergeSummary();
+      markPreviewStale();
+    };
+    rowOpts.appendChild(buildDividerWrapSelect(item, refreshRowMeta, "cb-merge-row-wrap"));
+    rowOpts.appendChild(buildDividerScaleStepper(item, refreshRowMeta));
+    tdName.appendChild(rowOpts);
+
     if (item.snippet) {
       var snippet = document.createElement("span");
       snippet.className = "cb-merge-snippet";
@@ -3218,17 +3607,20 @@
     if (target === nameInput) {
       item.name = nameInput.value.replace(/\s+/g, " ").trim();
       if (!item.manual && item.source !== "missing") item.edited = true;
+      syncMergeTitleLine(item, item.name);
       var slot = tr.querySelector(".cb-merge-suggest-slot");
       if (slot) {
         slot.innerHTML = "";
         var fresh = buildMergeSuggestionBox(item);
         if (fresh) slot.appendChild(fresh);
       }
+      markPreviewStale();
     } else if (target === pageInput) {
       var raw = pageInput.value.trim();
       var value = raw ? Number(raw) : NaN;
       item.page = isFinite(value) && value >= 1 ? Math.round(value) : null;
       if (!item.manual) item.edited = true;
+      markPreviewStale();
     }
 
     applyMergeRowState(tr, item, badge, pageInput);
@@ -4376,7 +4768,7 @@
     var order = [];
 
     pages.forEach(function (page, p) {
-      if (p > 0 && (autoLooksLikeCoverPage(page) || autoLooksLikeFrontPage(page))) {
+      if (autoLooksLikeCoverPage(page) || autoLooksLikeFrontPage(page)) {
         return;
       }
       (page.lines || []).forEach(function (line) {
@@ -4811,14 +5203,29 @@
   }
 
   /* ------------------------- توليد الفاصل والدمج ------------------------- */
-  function paintMergeDivider(canvas, design, title, fKey, opts, widthPt, heightPt, dpi) {
+  /* أعمدة طبقات منفصلة (خلفية + عنوان) حتى تكون النصوص نقية بدون ضغط JPEG */
+  function mergeLayerSize(widthPt, heightPt, dpi) {
     var factor = (dpi || MERGE_DPI) / 72;
     var maxSide = Math.max(widthPt, heightPt) * factor;
     var cap = Math.min(1, MERGE_MAX_SIDE / Math.max(1, maxSide));
+    return {
+      width: Math.max(1, Math.round(widthPt * factor * cap)),
+      height: Math.max(1, Math.round(heightPt * factor * cap))
+    };
+  }
 
-    canvas.width = Math.max(1, Math.round(widthPt * factor * cap));
-    canvas.height = Math.max(1, Math.round(heightPt * factor * cap));
+  function mergeLayerContext(canvas) {
+    var k = Math.min(canvas.width / PREVIEW_W, canvas.height / PREVIEW_H);
+    var ox = (canvas.width - PREVIEW_W * k) / 2;
+    var oy = (canvas.height - PREVIEW_H * k) / 2;
+    var ctx = canvas.getContext("2d");
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(k, k);
+    return ctx;
+  }
 
+  function paintMergeArtLayer(canvas, design) {
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -4826,23 +5233,55 @@
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    var k = Math.min(canvas.width / PREVIEW_W, canvas.height / PREVIEW_H);
-    var ox = (canvas.width - PREVIEW_W * k) / 2;
-    var oy = (canvas.height - PREVIEW_H * k) / 2;
-
-    ctx.save();
-    ctx.translate(ox, oy);
-    ctx.scale(k, k);
-
+    var layerCtx = mergeLayerContext(canvas);
     var source = artFull[design.n] || artPreview[design.n];
     if (source) {
-      try {
-        ctx.drawImage(source, 0, 0, PREVIEW_W, PREVIEW_H);
-      } catch (error) { /* صورة غير جاهزة */ }
+      try { layerCtx.drawImage(source, 0, 0, PREVIEW_W, PREVIEW_H); } catch (error) { /* صورة غير جاهزة */ }
     }
+    layerCtx.restore();
+  }
 
-    paintTitle(ctx, design, title, fKey, 1, opts);
-    ctx.restore();
+  function paintMergeTitleLayer(canvas, design, title, fKey, opts, scale) {
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    var layerCtx = mergeLayerContext(canvas);
+    paintTitle(layerCtx, design, title, fKey, scale || 1, opts);
+    layerCtx.restore();
+  }
+
+  function paintDividerCardPreview(canvas, item) {
+    if (!canvas || !item) return;
+    var design = getDesign(els.mergeDesign ? els.mergeDesign.value : state.tpl);
+    var fKey = fontKey(els.mergeFontSelect ? els.mergeFontSelect.value : state.font);
+    var opts = mergeOptions();
+    var itemOpts = {
+      bold: opts.bold,
+      color: opts.color,
+      logo: opts.logo,
+      wrap: item.wrap || opts.wrap
+    };
+    var itemScale = itemDividerScale(item);
+    var title = item.name || t("mergeDividerFallback");
+
+    Promise.all([ensureArtAsync(design.n), ensureFontsLoaded(fKey, opts.bold)]).then(function () {
+      if (!canvas.width || !canvas.height) {
+        var base = mergeState.pageSize || { width: 595, height: 842 };
+        var k = 380 / Math.max(1, base.width);
+        canvas.width = Math.round(base.width * k);
+        canvas.height = Math.round(base.height * k);
+      } else if (canvas.width < 320) {
+        var ratio = canvas.height / Math.max(1, canvas.width);
+        canvas.width = 380;
+        canvas.height = Math.round(380 * ratio);
+      }
+      paintMergeArtLayer(canvas, design);
+      var layerCtx = mergeLayerContext(canvas);
+      paintTitle(layerCtx, design, title, fKey, itemScale, itemOpts);
+      layerCtx.restore();
+    });
   }
 
   function mergedFileName() {
@@ -4853,7 +5292,7 @@
   /* الصفحات القابلة للدمج، أو null بعد عرض سبب الرفض */
   function mergeItemsOrToast() {
     var titles = mergeTitleValues();
-    if (!titles.length) {
+    if (!titles.length && !mergeState.items.length) {
       showToast(t("mergeToastNoTitles"));
       if (els.mergeTitles) els.mergeTitles.focus();
       return null;
@@ -4917,11 +5356,11 @@
     );
     var opts = mergeOptions();
 
-    await ensureArtAsync(design.n);
+    await Promise.all([ensureArtAsync(design.n), ensureFontsLoaded(fKey, opts.bold)]);
     if (!artFull[design.n] && !artPreview[design.n]) {
       /* محاولة ثانية سريعة قبل إظهار الخطأ */
       artState[design.n] = -1;
-      await ensureArtAsync(design.n);
+      await Promise.all([ensureArtAsync(design.n), ensureFontsLoaded(fKey, opts.bold)]);
     }
     if (!artFull[design.n] && !artPreview[design.n]) {
       throw new Error("art missing");
@@ -4956,7 +5395,6 @@
       copied = null;
     }
 
-    var canvas = document.createElement("canvas");
     var outline = [];
     var built = 0;
 
@@ -4972,41 +5410,39 @@
             .replace("{n}", fmtNum(items.length))
         );
 
-        paintMergeDivider(
-          canvas,
-          design,
-          group[g].name || t("mergeDividerFallback"),
-          fKey,
-          opts,
-          pageBox.width,
-          pageBox.height
-        );
+        /* طبقتان: الخلفية كـ JPEG وعنوان النص كـ PNG نقية، فيصبح الخط مطابقًا لخلفية Word */
+        var dividerItem = group[g];
+        var dividerName = dividerItem.name || t("mergeDividerFallback");
+        var itemOpts = {
+          bold: opts.bold,
+          color: opts.color,
+          logo: opts.logo,
+          wrap: dividerItem.wrap || opts.wrap
+        };
+        var itemScale = itemDividerScale(dividerItem);
+        var artCanvas = document.createElement("canvas");
+        var artSize = mergeLayerSize(pageBox.width, pageBox.height, MERGE_DPI);
+        artCanvas.width = artSize.width;
+        artCanvas.height = artSize.height;
+        paintMergeArtLayer(artCanvas, design);
 
-        var jpeg = null;
-        var levels = [MERGE_DPI, 200, 150];
-        for (var l = 0; l < levels.length && !jpeg; l += 1) {
-          if (l > 0) {
-            paintMergeDivider(
-              canvas,
-              design,
-              group[g].name || t("mergeDividerFallback"),
-              fKey,
-              opts,
-              pageBox.width,
-              pageBox.height,
-              levels[l]
-            );
-          }
-          try {
-            jpeg = await canvasJpegBytes(canvas, 0.93);
-          } catch (error) {
-            jpeg = null;
-          }
-        }
-        if (!jpeg) throw new Error("divider encode failed");
-        var image = await out.embedJpg(jpeg);
+        var titleCanvas = document.createElement("canvas");
+        titleCanvas.width = artSize.width;
+        titleCanvas.height = artSize.height;
+        paintMergeTitleLayer(titleCanvas, design, dividerName, fKey, itemOpts, itemScale);
+
+        var bgJpeg = await canvasJpegBytes(artCanvas, 0.92);
+        var bgImage = await out.embedJpg(bgJpeg);
+        var titlePng = await canvasPngBytes(titleCanvas);
+        var titleImage = await out.embedPng(titlePng);
         var dividerPage = out.addPage([pageBox.width, pageBox.height]);
-        dividerPage.drawImage(image, {
+        dividerPage.drawImage(bgImage, {
+          x: 0,
+          y: 0,
+          width: pageBox.width,
+          height: pageBox.height
+        });
+        dividerPage.drawImage(titleImage, {
           x: 0,
           y: 0,
           width: pageBox.width,
@@ -5014,7 +5450,7 @@
         });
         outline.push({
           kind: "divider",
-          name: group[g].name || t("mergeDividerFallback"),
+          name: dividerName,
           item: group[g],
           page: group[g].page
         });
@@ -5155,10 +5591,33 @@
       entry.kind === "divider"
         ? t("mergePreviewTagDivider")
         : t("mergePreviewTagOriginal");
-    card.appendChild(tag);
 
     if (entry.kind === "divider") {
       var item = entry.item;
+      var head = document.createElement("div");
+      head.className = "cb-merge-page-head";
+      head.appendChild(tag);
+
+      var removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "cb-merge-page-remove";
+      removeBtn.setAttribute(
+        "aria-label",
+        t("mergeRemoveAria").replace("{name}", (item && item.name) || entry.name || t("mergeDividerFallback"))
+      );
+      removeBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10L18 6"/></svg>';
+      removeBtn.addEventListener("click", function () {
+        var idx = mergeState.items.indexOf(item);
+        if (idx >= 0) mergeState.items.splice(idx, 1);
+        card.remove();
+        renderMergeRows();
+        updateMergeSummary();
+        markPreviewStale();
+      });
+      head.appendChild(removeBtn);
+      card.appendChild(head);
+
       var fields = document.createElement("div");
       fields.className = "cb-merge-page-fields";
 
@@ -5182,34 +5641,68 @@
       pageInput.value = String(entry.page || "");
       pageLabel.appendChild(pageInput);
 
+      var wrapLabel = document.createElement("label");
+      wrapLabel.appendChild(document.createTextNode(t("mergePreviewWrapLabel")));
+      var repaintCard = function () {
+        paintDividerCardPreview(canvas, item);
+        renderMergeRows();
+        updateMergeSummary();
+        markPreviewStale();
+      };
+      wrapLabel.appendChild(buildDividerWrapSelect(item, repaintCard, "cb-input cb-select"));
+
+      var optsBar = document.createElement("div");
+      optsBar.className = "cb-merge-page-opts";
+      var scaleLabel = document.createElement("span");
+      scaleLabel.className = "cb-merge-row-scale-lbl";
+      scaleLabel.textContent = t("mergePreviewScaleLabel");
+      optsBar.appendChild(scaleLabel);
+      optsBar.appendChild(buildDividerScaleStepper(item, repaintCard));
+
       fields.appendChild(nameLabel);
       fields.appendChild(pageLabel);
+      fields.appendChild(wrapLabel);
+      fields.appendChild(optsBar);
       card.appendChild(fields);
 
-      var onChange = function () {
+      var onNameChange = function () {
         if (!item) return;
-        if (nameInput.value.trim()) item.name = nameInput.value.replace(/\s+/g, " ").trim();
+        var clean = nameInput.value.replace(/\s+/g, " ").trim();
+        if (clean) {
+          item.name = clean;
+          if (!item.manual && item.source !== "missing") item.edited = true;
+          syncMergeTitleLine(item, item.name);
+        }
+        paintDividerCardPreview(canvas, item);
+        renderMergeRows();
+        updateMergeSummary();
+        markPreviewStale();
+      };
+      var onPageChange = function () {
+        if (!item) return;
         var raw = pageInput.value.trim();
         var page = raw ? Number(raw) : NaN;
         item.page = isFinite(page) && page >= 1 ? Math.round(page) : null;
+        if (!item.manual && item.source !== "missing") item.edited = true;
         renderMergeRows();
         updateMergeSummary();
-        previewState.stale = true;
-        setPreviewStatus(t("mergePreviewStale"), "warn");
+        markPreviewStale();
       };
-      nameInput.addEventListener("change", onChange);
-      pageInput.addEventListener("change", onChange);
+      nameInput.addEventListener("input", onNameChange);
+      nameInput.addEventListener("change", onNameChange);
+      pageInput.addEventListener("change", onPageChange);
 
       var suggestBox = buildMergeSuggestionBox(item, function () {
         nameInput.value = item.name;
-        previewState.stale = true;
-        setPreviewStatus(t("mergePreviewStale"), "warn");
+        paintDividerCardPreview(canvas, item);
+        markPreviewStale();
       });
       if (suggestBox) {
         suggestBox.classList.add("cb-merge-suggest--compact");
         card.appendChild(suggestBox);
       }
     } else {
+      card.appendChild(tag);
       var meta = document.createElement("p");
       meta.className = "cb-merge-page-count";
       meta.textContent = t("mergePreviewPageTag").replace("{n}", fmtNum(entry.source));
@@ -5373,6 +5866,7 @@
 
     els.mergeDesign.addEventListener("change", scheduleMergePreview);
     els.mergeFontSelect.addEventListener("change", scheduleMergePreview);
+    if (els.mergeWrap) els.mergeWrap.addEventListener("change", scheduleMergePreview);
     els.mergeBold.addEventListener("change", scheduleMergePreview);
 
     els.mergeColorOn.addEventListener("change", function () {
@@ -5697,6 +6191,13 @@
       });
     }
 
+    if (els.wrapSelect) {
+      els.wrapSelect.addEventListener("change", function () {
+        state.wrap = els.wrapSelect.value || "auto";
+        schedulePreview();
+      });
+    }
+
     if (els.addRowBtn) {
       els.addRowBtn.addEventListener("click", addBreak);
     }
@@ -5736,8 +6237,10 @@
       state.font = "rockwell";
       state.bold = true;
       state.scale = 1;
+      state.wrap = "auto";
       els.fontSelect.value = "rockwell";
       if (els.boldToggle) els.boldToggle.checked = true;
+      if (els.wrapSelect) els.wrapSelect.value = "auto";
       updateScaleUI();
       Array.prototype.forEach.call(els.filters.querySelectorAll(".cb-filter"), function (item) {
         var active = item.getAttribute("data-cat") === "all";
@@ -5879,6 +6382,7 @@
   /* إعادة الرسم بعد تحميل الخطوط لضمان دقة التصدير */
   function whenFontsReady() {
     var run = function () {
+      rockwellLocalCache = {};
       drawPreview();
       drawMergePreview();
       Array.prototype.forEach.call(

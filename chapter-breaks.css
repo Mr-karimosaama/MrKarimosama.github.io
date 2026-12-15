@@ -5,7 +5,11 @@
 
 @font-face {
   font-family: "Rockwell Condensed";
-  src: local("Rockwell Condensed"), local("Rockwell-Condensed");
+  src:
+    local("Rockwell Condensed"),
+    local("Rockwell-Condensed"),
+    local("RockwellCondensed"),
+    local("Rockwell Condensed Regular");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -13,7 +17,13 @@
 
 @font-face {
   font-family: "Rockwell Condensed";
-  src: local("Rockwell Condensed Bold"), local("Rockwell-Condensed-Bold"), local("Rockwell Condensed");
+  src:
+    local("Rockwell Condensed Bold"),
+    local("Rockwell-Condensed-Bold"),
+    local("RockwellCondensed-Bold"),
+    local("Rockwell-CondensedBold"),
+    local("Rockwell Condensed"),
+    local("Rockwell-Condensed");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -545,6 +555,19 @@ html[dir="rtl"] .cb-bold-input:checked + .cb-bold-track .cb-bold-dot {
 .cb-size-value:focus-visible {
   outline: 2px solid var(--blue-500);
   outline-offset: 1px;
+}
+
+.cb-wrap-row {
+  display: grid;
+  gap: 5px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--slate-200);
+}
+
+.cb-wrap-select {
+  padding-block: 7px;
+  font-size: 0.82rem;
 }
 
 .cb-field {
@@ -2125,6 +2148,83 @@ html[dir="rtl"] .cb-bold-input:checked + .cb-bold-track .cb-bold-dot {
   white-space: nowrap;
 }
 
+.cb-merge-row-opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.cb-merge-row-wrap {
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 6px;
+  border: 1px solid var(--slate-200);
+  border-radius: 6px;
+  background-color: var(--slate-50);
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cb-merge-row-wrap:focus {
+  border-color: var(--blue-500);
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+}
+
+.cb-merge-row-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--slate-200);
+  border-radius: 999px;
+  background-color: var(--slate-50);
+}
+
+.cb-merge-row-step,
+.cb-merge-row-scale {
+  border: 0;
+  background: transparent;
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 0.67rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cb-merge-row-step {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.cb-merge-row-step:hover:not(:disabled),
+.cb-merge-row-scale:hover {
+  color: var(--blue-500);
+}
+
+.cb-merge-row-step:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cb-merge-row-scale {
+  min-width: 36px;
+  padding: 0 3px;
+  text-align: center;
+  direction: ltr;
+}
+
+.cb-merge-row-scale-lbl {
+  color: var(--slate-600);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
 /* ------------------- اقتراح تصحيح عنوان الفاصل ------------------- */
 
 .cb-merge-suggest-slot:empty {
@@ -2583,6 +2683,42 @@ body.cb-modal-open {
 .cb-merge-page-fields .cb-input {
   padding: 6px 8px;
   font-size: 0.78rem;
+}
+
+.cb-merge-page-opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.cb-merge-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cb-merge-page-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  background-color: #fff1f2;
+  color: #b91c1c;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.cb-merge-page-remove:hover {
+  border-color: #fca5a5;
+  background-color: #fee2e2;
 }
 
 .cb-merge-page-count {
