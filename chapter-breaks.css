@@ -1465,6 +1465,216 @@ html[dir="rtl"] .cb-bold-input:checked + .cb-bold-track .cb-bold-dot {
   flex-shrink: 0;
 }
 
+/* ------------------- اكتشاف الفواصل المقترحة ------------------- */
+
+.cb-merge-auto-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--slate-200);
+}
+
+.cb-merge-auto-row .cb-merge-hint {
+  flex: 1 1 240px;
+}
+
+.cb-merge-auto-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #1d4ed8;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -12px rgba(37, 99, 235, 0.75);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+.cb-merge-auto-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -12px rgba(37, 99, 235, 0.85);
+}
+
+.cb-merge-auto-btn:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.4);
+  outline-offset: 2px;
+}
+
+.cb-merge-auto-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cb-merge-auto-btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+.cb-merge-auto {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fbff, #eef5ff);
+}
+
+.cb-merge-auto-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cb-merge-auto-head .cb-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--blue-600);
+}
+
+.cb-merge-auto-head h4 {
+  margin: 0;
+  color: var(--navy-900);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.cb-merge-auto-count {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background-color: var(--navy-900);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cb-merge-auto-hint {
+  margin: 6px 0 10px;
+  color: var(--slate-600);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+.cb-merge-auto-list {
+  display: grid;
+  gap: 6px;
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.cb-merge-auto-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  background-color: var(--white);
+}
+
+.cb-merge-auto-page {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: #e0edff;
+  color: #1d4ed8;
+  font-size: 0.66rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cb-merge-auto-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cb-merge-auto-name {
+  color: var(--navy-900);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+.cb-merge-auto-snippet {
+  overflow: hidden;
+  color: var(--slate-500);
+  font-size: 0.64rem;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  unicode-bidi: plaintext;
+}
+
+.cb-merge-auto-item .cb-merge-source {
+  font-size: 0.58rem;
+}
+
+.cb-merge-auto-empty {
+  margin: 0;
+  padding: 14px;
+  border: 1px dashed var(--slate-300);
+  border-radius: 10px;
+  background-color: var(--white);
+  color: var(--slate-600);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.cb-merge-auto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.cb-merge-auto-actions .btn {
+  font-size: 0.82rem;
+}
+
+.cb-merge-auto-actions .cb-text-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cb-merge-auto-status {
+  margin: 8px 0 0;
+  color: var(--slate-600);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.cb-merge-auto-status.is-ok {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.cb-merge-auto-status.is-error {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
 /* رفع ملف الرسالة */
 .cb-merge-drop {
   position: relative;
@@ -2512,6 +2722,29 @@ html[lang="en"] .cb-merge-head .cb-kicker {
 
   .cb-merge-add-btn {
     grid-column: 1 / -1;
+  }
+
+  .cb-merge-auto {
+    padding: 12px;
+  }
+
+  .cb-merge-auto-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cb-merge-auto-item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .cb-merge-auto-item .cb-merge-source {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .cb-merge-auto-item .cb-merge-remove {
+    grid-column: 3;
+    grid-row: 1 / span 2;
   }
 
   .cb-merge-table {

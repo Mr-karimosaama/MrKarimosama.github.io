@@ -50,7 +50,7 @@
   />
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261215d" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261215g" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -64,7 +64,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261215d" defer></script>
+  <script src="chapter-breaks.js?v=20261215g" defer></script>
 </head>
 
 <body class="cb-page">
@@ -567,6 +567,50 @@
                     <span class="cb-merge-file-ok" aria-hidden="true">
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
                     </span>
+                  </div>
+
+                  <!-- اكتشاف الفواصل التي تحتاجها الرسالة -->
+                  <div class="cb-merge-auto-row">
+                    <button
+                      type="button"
+                      class="cb-merge-auto-btn"
+                      id="mergeAutoDetect"
+                      disabled
+                      data-umami-event="Thesis_Dividers_Auto_Detect"
+                      data-umami-event-location="chapter_breaks_merge"
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z" /><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" /><path d="M5 15l.7 1.6L7.3 17.3 5.7 18 5 19.6 4.3 18 2.7 17.3 4.3 16.6z" /></svg>
+                      <span data-i18n="mergeAutoDetect">اكتشف الفواصل التي تحتاجها الرسالة</span>
+                    </button>
+                    <p class="cb-merge-hint" data-i18n="mergeAutoDetectHint">
+                      سنعرض لك أولًا كل بدايات الأقسام التي رصدناها، فتحذف ما لا
+                      تحتاجه ثم ترتّب الباقي داخل الرسالة.
+                    </p>
+                  </div>
+
+                  <div class="cb-merge-auto" id="mergeAutoPanel" hidden>
+                    <div class="cb-merge-auto-head">
+                      <div>
+                        <span class="cb-kicker" data-i18n="mergeAutoKicker">اقتراح تلقائي</span>
+                        <h4 data-i18n="mergeAutoTitle">الفواصل التي تحتاجها الرسالة</h4>
+                      </div>
+                      <span class="cb-merge-auto-count" id="mergeAutoCount" hidden>0</span>
+                    </div>
+                    <p class="cb-merge-auto-hint" data-i18n="mergeAutoHint">
+                      احذف أي فاصل لا تحتاجه، ثم رتّب الباقي داخل الرسالة. يمكنك
+                      تعديل الأسماء والصفحات بعد ذلك من جدول المراجعة.
+                    </p>
+                    <ul class="cb-merge-auto-list" id="mergeAutoList"></ul>
+                    <p class="cb-merge-auto-empty" id="mergeAutoEmpty" hidden data-i18n="mergeAutoEmpty">
+                      لم نعثر على عناوين أقسام واضحة في هذا الملف — اكتب الفواصل
+                      يدويًا في الخطوة الأولى.
+                    </p>
+                    <div class="cb-merge-auto-actions">
+                      <button type="button" class="btn btn-primary cb-btn" id="mergeAutoConfirm" data-i18n="mergeAutoConfirm">رتّب هذه الفواصل داخل الرسالة</button>
+                      <button type="button" class="cb-text-btn" id="mergeAutoRestore" data-i18n="mergeAutoRestore">استعادة المحذوف</button>
+                      <button type="button" class="cb-text-btn" id="mergeAutoCancel" data-i18n="mergeAutoCancel">إلغاء</button>
+                    </div>
+                    <p class="cb-merge-auto-status" id="mergeAutoStatus" role="status" aria-live="polite"></p>
                   </div>
                 </div>
               </section>

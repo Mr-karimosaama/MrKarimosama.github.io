@@ -229,7 +229,7 @@
       mergeStep1: "أسماء الفواصل",
       mergeTitlesLabel: "كل فاصل في سطر",
       mergeTitlesPlaceholder: "المقدمة\nمراجعة الأدبيات\nهدف الدراسة\nالموضوعات والطرق",
-      mergeTitlesHint: "اكتب كل فاصل في سطر بنفس ترتيب الرسالة. المطابقة مرنة بالعربية والإنجليزية وتتجاهل التشكيل وعلامات الترقيم، وسنقترح تصحيحًا تلقائيًا إن لاحظنا خطأً في أي عنوان.",
+      mergeTitlesHint: "اكتب كل فاصل في سطر بنفس ترتيب الرسالة، أو استخدم الاكتشاف التلقائي من ملف الرسالة في الخطوة الثانية. المطابقة مرنة بالعربية والإنجليزية وتتجاهل التشكيل وعلامات الترقيم، وسنقترح تصحيحًا تلقائيًا إن لاحظنا خطأً في أي عنوان.",
       mergeFromStudio: "استخدم عناوين الاستوديو",
       mergeStep2: "ملف الرسالة PDF",
       mergePdfOnly: "PDF فقط",
@@ -255,10 +255,32 @@
       mergePreviewSample: "الفصل الأول",
       mergeStyleHint: "يُولّد كل فاصل بنفس مقاس واتجاه الصفحة التي يسبقها بجودة 300DPI، وتظل صفحات الرسالة الأصلية كما هي تمامًا.",
       mergeScanBtn: "افحص الرسالة وحدد المواضع تلقائيًا",
+      mergeAutoDetect: "اكتشف الفواصل التي تحتاجها الرسالة",
+      mergeAutoDetectHint: "سنعرض لك أولًا كل بدايات الأقسام التي رصدناها، فتحذف ما لا تحتاجه ثم ترتّب الباقي داخل الرسالة.",
+      mergeAutoKicker: "اقتراح تلقائي",
+      mergeAutoTitle: "الفواصل التي تحتاجها الرسالة",
+      mergeAutoHint: "احذف أي فاصل لا تحتاجه، ثم رتّب الباقي داخل الرسالة. يمكنك تعديل الأسماء والصفحات بعد ذلك من جدول المراجعة.",
+      mergeAutoEmpty: "لم نعثر على عناوين أقسام واضحة في هذا الملف — اكتب الفواصل يدويًا في الخطوة الأولى.",
+      mergeAutoConfirm: "رتّب هذه الفواصل داخل الرسالة",
+      mergeAutoRestore: "استعادة المحذوف",
+      mergeAutoCancel: "إلغاء",
+      mergeAutoDetecting: "جارٍ تحليل الرسالة واكتشاف الفواصل…",
+      mergeAutoFound: "وجدنا {n} فاصلًا محتملًا — احذف ما لا تحتاجه ثم أكّد الترتيب.",
+      mergeAutoNone: "لم نعثر على فواصل واضحة — يمكنك كتابة الأسماء يدويًا.",
+      mergeAutoApplied: "تم ترتيب {n} فاصل داخل الرسالة — راجع المواضع ثم نزّل الملف.",
+      mergeAutoNeedFile: "ارفع ملف الرسالة PDF أولًا.",
+      mergeAutoRestored: "تمت استعادة كل الاقتراحات.",
+      mergeAutoCount: "{n} مقترح",
+      mergeAutoPage: "صفحة {n}",
+      mergeAutoRemove: "حذف الفاصل المقترح {name}",
+      mergeAutoSourceCanonical: "اسم قسم",
+      mergeAutoSourceChapter: "عنوان فصل",
+      mergeAutoSourceHeading: "عنوان بارز",
+      mergeAutoSourceHeader: "هيدر متكرر",
       mergeReviewKicker: "قبل الدمج",
       mergeReviewTitle: "مراجعة مواضع الفواصل",
       mergeReviewHint: "عدّل الصفحة أو الاسم، وأضف أي فاصل لم يُرصد يدويًا.",
-      mergeReviewEmpty: "ارفع الرسالة واكتب الفواصل ثم اضغط «افحص الرسالة» لعرض المواضع المقترحة هنا.",
+      mergeReviewEmpty: "ارفع الرسالة، ثم اكتشف الفواصل تلقائيًا أو اكتبها يدويًا، واضغط «افحص الرسالة» لعرض المواضع هنا.",
       mergeReviewNoRows: "لا توجد فواصل في الجدول — أضف فاصلًا من القائمة أو يدويًا.",
       mergeColName: "اسم الفاصل",
       mergeColPage: "صفحة الإدراج",
@@ -285,7 +307,7 @@
       mergeOrientationPortrait: "طولي",
       mergeOrientationLandscape: "عرضي",
       mergeLoadingFile: "جارٍ فتح ملف PDF…",
-      mergeFileReady: "الملف جاهز — {pages} صفحة. اكتب الفواصل ثم افحص الرسالة.",
+      mergeFileReady: "الملف جاهز — {pages} صفحة. اكتشف الفواصل تلقائيًا أو اكتبها يدويًا ثم افحص الرسالة.",
       mergeScanning: "جارٍ قراءة الصفحة {i} من {n}…",
       mergeScanDone: "تم رصد {found} من {total}. راجع الصفحات ثم نزّل الملف المدمج.",
       mergeScanNone: "لم يُرصد أي فاصل تلقائيًا — أضف المواضع يدويًا من الجدول.",
@@ -297,9 +319,10 @@
       mergeToastNoFile: "ارفع ملف الرسالة PDF أولًا",
       mergeToastPdfOnly: "الملف يجب أن يكون PDF",
       mergeToastTooBig: "الملف كبير جدًا — الحد الأقصى 120 ميجابايت",
-      mergeToastPassword: "الملف محمي بكلمة مرور — أزل الحماية ثم أعد المحاولة",
+      mergeToastPassword: "الملف محمي أو مشفّر — افتحه واطبعه كـ PDF (أو أزل الحماية) ثم أعد المحاولة",
       mergeToastLibFail: "تعذّر تحميل مكتبة قراءة PDF — تحقق من الاتصال.",
       mergeToastScanFail: "تعذّرت قراءة الملف — تأكد أنه ليس محميًا بكلمة مرور.",
+      mergeToastFileUrl: "المتصفح يمنع قراءة PDF عند فتح الصفحة من الملف مباشرة — افتحها من الموقع المنشور أو عبر خادم محلي ثم أعد المحاولة.",
       mergeToastMergeFail: "تعذّر دمج الملف — جرّب ملفًا آخر أو متصفحًا مختلفًا.",
       mergeToastPageInvalid: "أدخل رقم صفحة صحيحًا لكل فاصل",
       mergeToastAddName: "اكتب اسم الفاصل الجديد",
@@ -470,7 +493,7 @@
       mergeStep1: "Divider names",
       mergeTitlesLabel: "One divider per line",
       mergeTitlesPlaceholder: "Introduction\nReview of Literature\nAim of the Study\nSubjects and Methods",
-      mergeTitlesHint: "Enter one divider per line in thesis order. Matching is flexible for Arabic and English and ignores diacritics and punctuation, and we will suggest a fix automatically if a title looks misspelled.",
+      mergeTitlesHint: "Enter one divider per line in thesis order, or use automatic discovery from the thesis file in step 2. Matching is flexible for Arabic and English and ignores diacritics and punctuation, and we will suggest a fix automatically if a title looks misspelled.",
       mergeFromStudio: "Use studio titles",
       mergeStep2: "Thesis PDF file",
       mergePdfOnly: "PDF only",
@@ -496,10 +519,32 @@
       mergePreviewSample: "Chapter One",
       mergeStyleHint: "Each divider takes the size and orientation of the page it precedes at 300 DPI, while the original thesis pages stay exactly as they are.",
       mergeScanBtn: "Scan the thesis and detect placements",
+      mergeAutoDetect: "Discover the dividers this thesis needs",
+      mergeAutoDetectHint: "We will list every section start we found first, so you can remove what you do not need and then arrange the rest inside the thesis.",
+      mergeAutoKicker: "Automatic suggestion",
+      mergeAutoTitle: "Dividers this thesis needs",
+      mergeAutoHint: "Remove any divider you do not need, then arrange the rest inside the thesis. You can still edit names and pages in the review table afterwards.",
+      mergeAutoEmpty: "We could not find clear section headings in this file — enter the dividers manually in step 1.",
+      mergeAutoConfirm: "Arrange these dividers inside the thesis",
+      mergeAutoRestore: "Restore removed",
+      mergeAutoCancel: "Cancel",
+      mergeAutoDetecting: "Analysing the thesis and discovering dividers…",
+      mergeAutoFound: "We found {n} possible dividers — remove what you do not need, then confirm.",
+      mergeAutoNone: "No clear dividers were found — you can enter the names manually.",
+      mergeAutoApplied: "Arranged {n} dividers inside the thesis — review the placements, then download.",
+      mergeAutoNeedFile: "Upload the thesis PDF first.",
+      mergeAutoRestored: "All suggestions were restored.",
+      mergeAutoCount: "{n} suggestions",
+      mergeAutoPage: "Page {n}",
+      mergeAutoRemove: "Remove suggested divider {name}",
+      mergeAutoSourceCanonical: "Section name",
+      mergeAutoSourceChapter: "Chapter heading",
+      mergeAutoSourceHeading: "Prominent heading",
+      mergeAutoSourceHeader: "Repeated header",
       mergeReviewKicker: "Before merging",
       mergeReviewTitle: "Review divider placements",
       mergeReviewHint: "Edit the page or the name, and add anything that was not detected manually.",
-      mergeReviewEmpty: "Upload the thesis and enter the dividers, then click “Scan the thesis” to see suggested placements here.",
+      mergeReviewEmpty: "Upload the thesis, then discover the dividers automatically or enter them manually, and click “Scan the thesis” to see the placements here.",
       mergeReviewNoRows: "No dividers in the table — add one from the list or manually.",
       mergeColName: "Divider",
       mergeColPage: "Insert before page",
@@ -526,7 +571,7 @@
       mergeOrientationPortrait: "Portrait",
       mergeOrientationLandscape: "Landscape",
       mergeLoadingFile: "Opening the PDF…",
-      mergeFileReady: "File ready — {pages} pages. Enter the dividers, then scan the thesis.",
+      mergeFileReady: "File ready — {pages} pages. Discover the dividers automatically or enter them manually, then scan the thesis.",
       mergeScanning: "Reading page {i} of {n}…",
       mergeScanDone: "Detected {found} of {total}. Review the pages, then download the merged file.",
       mergeScanNone: "No divider was detected automatically — add placements manually in the table.",
@@ -538,9 +583,10 @@
       mergeToastNoFile: "Upload the thesis PDF first",
       mergeToastPdfOnly: "The file must be a PDF",
       mergeToastTooBig: "The file is too large — 120 MB maximum",
-      mergeToastPassword: "This PDF is password-protected — remove the protection and try again",
+      mergeToastPassword: "This PDF is protected or encrypted — open it, print/save as PDF (or remove protection), then try again",
       mergeToastLibFail: "Could not load the PDF reader — check your connection.",
       mergeToastScanFail: "Could not read the file — make sure it is not password-protected.",
+      mergeToastFileUrl: "The browser blocks PDF reading when the page is opened directly from disk — open it from the published site or a local server, then try again.",
       mergeToastMergeFail: "Could not merge the file — try another file or browser.",
       mergeToastPageInvalid: "Enter a valid page number for every divider",
       mergeToastAddName: "Enter the new divider name",
@@ -1055,6 +1101,10 @@
     logoUrl: "",
     logoName: "",
     dismissedSuggest: {},
+    pages: null,
+    autoCandidates: [],
+    autoDismissed: {},
+    autoOpen: false,
     loadToken: 0,
     scanToken: 0,
     mergeToken: 0
@@ -1168,6 +1218,15 @@
     els.mergeLogoClear = document.getElementById("mergeLogoClear");
     els.mergePreview = document.getElementById("mergePreview");
     els.mergeScan = document.getElementById("mergeScan");
+    els.mergeAutoDetect = document.getElementById("mergeAutoDetect");
+    els.mergeAutoPanel = document.getElementById("mergeAutoPanel");
+    els.mergeAutoCount = document.getElementById("mergeAutoCount");
+    els.mergeAutoList = document.getElementById("mergeAutoList");
+    els.mergeAutoEmpty = document.getElementById("mergeAutoEmpty");
+    els.mergeAutoConfirm = document.getElementById("mergeAutoConfirm");
+    els.mergeAutoRestore = document.getElementById("mergeAutoRestore");
+    els.mergeAutoCancel = document.getElementById("mergeAutoCancel");
+    els.mergeAutoStatus = document.getElementById("mergeAutoStatus");
     els.mergeReview = document.getElementById("mergeReview");
     els.mergeReviewCount = document.getElementById("mergeReviewCount");
     els.mergeReviewEmpty = document.getElementById("mergeReviewEmpty");
@@ -2506,21 +2565,58 @@
     return mergeScripts[src];
   }
 
-  function ensureMergePdfJs() {
-    if (window.pdfjsLib) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
-      return Promise.resolve(window.pdfjsLib);
+  /* تحميل عامل pdf.js كسكربت عادي: يفيد عندما يمنع المتصفح Workers (فتح الصفحة من القرص) */
+  function preloadPdfJsWorker() {
+    if (window.pdfjsWorker) return Promise.resolve();
+    if (mergeScripts["vendor/pdf.worker.min.js"]) {
+      return mergeScripts["vendor/pdf.worker.min.js"];
     }
-    return loadMergeScript("vendor/pdf.min.js")
-      .then(function () {
-        if (!window.pdfjsLib) throw new Error("pdfjs missing");
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
-        return window.pdfjsLib;
-      })
-      .catch(function (error) {
+    return loadMergeScript("vendor/pdf.worker.min.js").catch(function (error) {
+      mergeScripts["vendor/pdf.worker.min.js"] = null;
+      throw error;
+    });
+  }
+
+  function ensureMergePdfJs() {
+    var ready = window.pdfjsLib
+      ? Promise.resolve(window.pdfjsLib)
+      : loadMergeScript("vendor/pdf.min.js").catch(function (error) {
         mergeScripts["vendor/pdf.min.js"] = null;
         throw error;
       });
+
+    return ready.then(function (pdfjs) {
+      if (!window.pdfjsLib) throw new Error("pdfjs missing");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+      if (location.protocol === "file:" && !window.pdfjsWorker) {
+        return preloadPdfJsWorker().then(function () { return window.pdfjsLib; });
+      }
+      return window.pdfjsLib;
+    });
+  }
+
+  /* فتح مستند: إعادة محاولة واحدة عبر العامل المحلي إن فشل Worker المتصفح */
+  async function openMergePdf(bytes) {
+    var pdfjs = await ensureMergePdfJs();
+    var options = { data: bytes.slice(0), isEvalSupported: false };
+
+    try {
+      return await pdfjs.getDocument(options).promise;
+    } catch (error) {
+      if (window.pdfjsWorker || isPasswordError(error)) throw error;
+      await preloadPdfJsWorker();
+      return await pdfjs.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
+    }
+  }
+
+  function mergeFileLoadMessage(error) {
+    if (location.protocol === "file:") return t("mergeToastFileUrl");
+    if (isPasswordError(error)) return t("mergeToastPassword");
+    var text = String((error && error.name) || "") + " " + String((error && error.message) || "");
+    if (/worker|importscripts|fake worker|failed to load|fetch|network/i.test(text)) {
+      return t("mergeToastLibFail");
+    }
+    return window.pdfjsLib ? t("mergeToastScanFail") : t("mergeToastLibFail");
   }
 
   function ensureMergePdfLib() {
@@ -2683,6 +2779,7 @@
       if (busy) els.mergeScan.setAttribute("aria-busy", "true");
       else els.mergeScan.removeAttribute("aria-busy");
     }
+    updateMergeAutoButton();
     updateMergeSummary();
   }
 
@@ -2741,9 +2838,15 @@
     mergeState.items = [];
     mergeState.scanned = false;
     mergeState.scannedSignature = "";
+    mergeState.pages = null;
+    mergeState.autoCandidates = [];
+    mergeState.autoDismissed = {};
+    mergeState.autoOpen = false;
     if (els.mergeFile) els.mergeFile.value = "";
     updateMergeFileUI();
     renderMergeRows();
+    renderMergeAutoPanel();
+    updateMergeAutoButton();
     updateMergeSummary();
   }
 
@@ -2796,11 +2899,7 @@
       var buffer = await readFileBuffer(file);
       if (!looksLikePdf(buffer)) throw new Error("not pdf");
 
-      var pdfjs = await ensureMergePdfJs();
-      var doc = await pdfjs.getDocument({
-        data: buffer.slice(0),
-        isEvalSupported: false
-      }).promise;
+      var doc = await openMergePdf(buffer);
       var pageCount = doc.numPages;
       var firstPage = await doc.getPage(1);
       var viewport = firstPage.getViewport({ scale: 1 });
@@ -2817,9 +2916,15 @@
       mergeState.scanned = false;
       mergeState.scannedSignature = "";
       mergeState.dismissedSuggest = {};
+      mergeState.pages = null;
+      mergeState.autoCandidates = [];
+      mergeState.autoDismissed = {};
+      mergeState.autoOpen = false;
 
       updateMergeFileUI();
       renderMergeRows();
+      renderMergeAutoPanel();
+      updateMergeAutoButton();
       updateMergeSummary();
       mergeSetStatus(
         t("mergeFileReady").replace("{pages}", fmtNum(pageCount)),
@@ -2828,11 +2933,7 @@
     } catch (error) {
       if (token !== mergeState.loadToken) return;
       resetMergeFile();
-      var loadMessage = isPasswordError(error)
-        ? t("mergeToastPassword")
-        : window.pdfjsLib
-          ? t("mergeToastScanFail")
-          : t("mergeToastLibFail");
+      var loadMessage = mergeFileLoadMessage(error);
       showToast(loadMessage);
       mergeSetStatus(loadMessage, "error");
     } finally {
@@ -3678,7 +3779,19 @@
     var bold = false;
     var sorted = items.slice().sort(function (a, b) { return a.x - b.x; });
 
-    sorted.forEach(function (item) {
+    sorted.forEach(function (item, index) {
+      if (index > 0) {
+        var prev = sorted[index - 1];
+        var gap = item.x - (prev.x + prev.w);
+        var joinSpace = Math.max(1.2, Math.min(prev.h, item.h) * 0.18);
+        if (
+          gap > joinSpace &&
+          !/\s$/.test(asc) &&
+          !/^\s/.test(item.str)
+        ) {
+          asc += " ";
+        }
+      }
       asc += item.str;
       if (item.x < minX) minX = item.x;
       if (item.x + item.w > maxX) maxX = item.x + item.w;
@@ -3702,10 +3815,8 @@
     var rtl = hasArabic(asc);
     var display = asc;
     if (rtl) {
-      display = reverseText(asc).replace(
-        /[\u0660-\u0669\u06F0-\u06F9A-Za-z][\u0660-\u0669\u06F0-\u06F9A-Za-z0-9.%-]*/g,
-        function (token) { return reverseText(token); }
-      );
+      /* الترتيب المنطقي العربي = عكس ترتيب الكلمات المرئية من اليسار لليمين */
+      display = asc.trim().split(/\s+/).reverse().join(" ");
     }
     display = display.replace(/\s+/g, " ").trim().slice(0, 90);
 
@@ -4005,6 +4116,414 @@
     return items;
   }
 
+  /* ------------------- اكتشاف الفواصل التي تحتاجها الرسالة ------------------- */
+  var MERGE_AUTO_SECTION_RE = /^(chapter|section|part|unit|book|appendix|appendices|introduction|abstract|acknowledg|table of contents|list of|literature review|methodology|materials and methods|subjects and methods|patients and methods|study design|results|discussion|conclusion|summary|recommendations|references|bibliography)\b/i;
+  var MERGE_AUTO_SECTION_AR = /^(الفصل|الباب|القسم|المبحث|الملحق|الملاحق|المقدمة|الملخص|شكر|فهرس|قائمة|الإطار|الدراسات|المنهج|المواد|النتائج|المناقشة|الخاتمة|التوصيات|المراجع|موضوعات|أهداف|هدف)\b/;
+  var MERGE_AUTO_SKIP_RE = /^(figure|fig\.?|table|chart|diagram|image|source|شكل|جدول|رسم|صورة|مصدر|المرجع)\b/i;
+  /* صفحات وألقاب تمهيدية لا تحتاج فاصلًا داخل الرسالة */
+  var MERGE_AUTO_FRONT_RE = /^(table of contents?|contents?|list of (tables?|figures?|illustrations?|abbreviations?|symbols?|appendices)|supervisors?(?:'s)?(?: (?:sheet|page))?|approval(?: sheet)?|acknowledg(?:e)?ments?|dedication|abstract|declaration|certificate(?: of approval)?|abbreviations?|symbols?|preface|foreword)\b/i;
+  var MERGE_AUTO_FRONT_AR_RE = /^(فهرس|المحتويات|قائمة المحتويات|قائمة الجداول|قائمة الأشكال|قائمة المختصرات|قائمة الرموز|شكر وتقدير|الشكر والتقدير|الشكر|الاهداء|اهداء|الملخص|ملخص|ورقة المشرف|صحيفة المشرف|ورقة الاشراف|ورقة الموافقة|الموافقة|اقرار|إقرار|تصدير|تقديم)(?=\s|$)/;
+
+  function mergeNfkc(text) {
+    var value = String(text || "");
+    try { return value.normalize("NFKC"); } catch (error) { return value; }
+  }
+
+  function autoCleanDisplay(line) {
+    var text = mergeNfkc(line && line.display);
+    text = text.replace(/\s+/g, " ").trim();
+    text = text.replace(/^[\s•·▪◦*\-–—]+/, "");
+    var parts = text.split(" ");
+    if (
+      parts.length >= 3 &&
+      /^[\d\u0660-\u0669\u06F0-\u06F9]{1,4}$/.test(parts[parts.length - 1])
+    ) {
+      parts.pop();
+      text = parts.join(" ");
+    }
+    return text.trim().slice(0, 80);
+  }
+
+  /* يرجّح الشكل المقروء من نص عربي قد يصل معكوسًا أو بصيغة العرض */
+  function autoTextScore(text) {
+    if (!text) return 0;
+    var score = 0;
+    var list = hasArabic(text) ? MERGE_CANONICAL_AR : MERGE_CANONICAL_EN;
+    var match = bestCanonicalMatch(text, list);
+    if (match) score += match.score * 2;
+    if (MERGE_AUTO_SECTION_RE.test(text) || MERGE_AUTO_SECTION_AR.test(text)) {
+      score += 1.4;
+    }
+    if (hasArabic(text)) {
+      text.split(/\s+/).forEach(function (token) {
+        if (/^ال[\u0621-\u064A]{2,}/.test(token)) score += 0.12;
+        else if (/[\u0621-\u064A]لا$/.test(token)) score -= 0.12;
+      });
+    }
+    return score;
+  }
+
+  function autoReadableDisplay(line) {
+    var text = autoCleanDisplay(line);
+    if (!hasArabic(text)) return text;
+    var flipped = reverseText(text);
+    return autoTextScore(flipped) > autoTextScore(text) + 0.25 ? flipped : text;
+  }
+
+  /* مفتاح نظيف للمقارنة: يحذف التشكيل ويوحّد الهمزات والأقواس */
+  function autoFrontKey(name) {
+    return mergeNfkc(name)
+      .toLowerCase()
+      .replace(/[’‘`´]/g, "'")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/^[("'\[\-–—•\s]+/, "")
+      .replace(/[)"'\]\-–—:.,\s]+$/, "");
+  }
+
+  function autoIsFrontMatter(name) {
+    var key = autoFrontKey(name);
+    if (!key) return false;
+    return MERGE_AUTO_FRONT_RE.test(key) || MERGE_AUTO_FRONT_AR_RE.test(key);
+  }
+
+  /* صفحة فهرس: عنوانها Contents/فهرس أو سطور بأرقام صفحات */
+  function autoLooksLikeTocPage(page) {
+    var lines = page.lines || [];
+    if (!lines.length) return false;
+
+    var head = lines
+      .filter(function (line) { return line.top <= page.height * 0.32; })
+      .map(function (line) { return autoFrontKey(autoReadableDisplay(line)); })
+      .join(" ");
+    if (/(table of contents|contents|فهرس|المحتويات)/.test(head)) return true;
+
+    var entries = 0;
+    lines.forEach(function (line) {
+      if (line.top > page.height * 0.9) return;
+      if (!mergeLineRegion(line, page)) return;
+      if (!lineLooksLikeTocEntry(line)) return;
+      if (mergeNormalize(autoCleanDisplay(line)).length >= 3) entries += 1;
+    });
+    return entries >= 4;
+  }
+
+  /* صفحة تمهيدية كاملة (شكر/إهداء/ملخص/مختصرات/فهارس) لا تُنتج فواصل */
+  function autoLooksLikeFrontPage(page) {
+    if (autoLooksLikeTocPage(page)) return true;
+    var lines = page.lines || [];
+    for (var i = 0; i < lines.length; i += 1) {
+      var line = lines[i];
+      if (line.top > page.height * 0.6) break;
+      var name = autoReadableDisplay(line);
+      if (!name) continue;
+      if (name.split(/\s+/).length > 8) continue;
+      if (autoIsFrontMatter(name)) return true;
+    }
+    return false;
+  }
+
+  /* كلمات عربية معكوسة الحروف (نص بصيغة عرض) = لا تصلح اسم فاصل */
+  function autoReversedArabic(name) {
+    var tokens = name.split(/\s+/).filter(hasArabic);
+    if (!tokens.length) return false;
+    var weird = 0;
+    tokens.forEach(function (token) {
+      if (/^ة/.test(token) || /لا$/.test(token) || /^[A-Za-z]\u0621/.test(token)) {
+        weird += 1;
+      }
+    });
+    return weird * 2 >= tokens.length;
+  }
+
+  function mergeAutoCandidate(line, page, pageIndex) {
+    if (pageIndex === 0) return null;
+    var region = mergeLineRegion(line, page);
+    if (!region) return null;
+
+    var name = autoReadableDisplay(line);
+    if (!name) return null;
+    var norm = mergeNormalize(name);
+    if (norm.length < 3 || norm.length > 80) return null;
+    if (MERGE_AUTO_SKIP_RE.test(name)) return null;
+    /* تمهيد الرسالة (فهرس، شكر، إهداء، ملخص، أوراق المشرف والموافقة...) بلا فاصل */
+    if (autoIsFrontMatter(name)) return null;
+    /* أسطر إحصائية أو جداول وليست عناوين */
+    if (/[=<>%]/.test(name)) return null;
+    if ((name.match(/\d+/g) || []).length >= 5) return null;
+    if (/^https?:|www\.|@/.test(name)) return null;
+    if (/^[\d\u0660-\u0669\u06F0-\u06F9\s.,:;\-–—/()]+$/.test(name)) return null;
+
+    var words = name.split(/\s+/).filter(Boolean);
+    if (!words.length) return null;
+    /* سطر عربي طويل بلا مسافات = نص مشوّه لا يصلح كاسم فاصل */
+    if (words.length === 1 && norm.length > 24) return null;
+
+    var list = hasArabic(name) ? MERGE_CANONICAL_AR : MERGE_CANONICAL_EN;
+    var canon = bestCanonicalMatch(name, list);
+    var canonical = !!(canon && canon.score >= 0.86);
+    var sectionLike =
+      MERGE_AUTO_SECTION_RE.test(name) || MERGE_AUTO_SECTION_AR.test(name);
+    var big = line.h >= page.median * 1.18;
+    var centered =
+      line.center >= page.width * 0.3 &&
+      line.center <= page.width * 0.7 &&
+      line.width <= page.width * 0.62;
+    var topShort =
+      line.top <= page.height * 0.22 && line.width <= page.width * 0.65;
+    var headingVisual = big || line.bold || centered || topShort;
+
+    /* كلمة قسم داخل جملة عادية ليست عنوانًا */
+    if (!headingVisual) {
+      canonical = false;
+      sectionLike = false;
+    }
+    if (sectionLike && (words.length > 10 || /[.,;:]$/.test(name))) {
+      sectionLike = false;
+    }
+    if (sectionLike && /[.;]\s/.test(name)) sectionLike = false;
+    /* عناوين فرعية مرقّمة بحرف مثل «B) omalizumab» ليست فواصل أقسام */
+    if (/^[A-Za-z][).]\s*/.test(name) && !canonical && !sectionLike) return null;
+    /* نص عربي معكوس الحروف أو غير مفهوم من ملفات مصممة بصريًا */
+    if (hasArabic(name) && !canonical && !sectionLike) {
+      if (autoReversedArabic(name) || autoTextScore(name) < 0.4) return null;
+    }
+
+    var strong = canonical || sectionLike;
+    if (!strong && !big) return null;
+    if (!strong && line.top > page.height * 0.3) return null;
+    if (line.top > page.height * 0.36) return null;
+    if (!/[A-Za-z\u0600-\u06FF]/.test(name)) return null;
+
+    var score = 0;
+    if (canonical) score += 3;
+    if (sectionLike) score += 2;
+    if (big) score += 1;
+    if (line.bold) score += 1;
+    if (line.top <= page.height * 0.2) score += 0.5;
+
+    return {
+      name: name,
+      norm: norm,
+      source: big || line.bold ? "heading" : centered ? "center" : "header",
+      autoSource: canonical ? "canonical" : sectionLike ? "chapter" : "heading",
+      score: score,
+      lineTop: line.top,
+      hasAnchor: big && centered
+    };
+  }
+
+  function autoIsGenericChapter(name) {
+    var core = autoFrontKey(name);
+    return (
+      /^(chapter|section|part|unit|book)\s+([ivxlcdm]+|\d+)\s*[:\-–]?\s*$/i.test(core) ||
+      /^(الفصل|الباب|القسم|المبحث)\s+[^\s]+\s*[:\-–]?\s*$/.test(core)
+    );
+  }
+
+  /* أول سطر عنوان فعلي أسفل عنوان فصل عام مثل «Chapter I» */
+  function autoHeadingAfter(page, top) {
+    var best = null;
+    var bestGap = Infinity;
+
+    (page.lines || []).forEach(function (line) {
+      var gap = line.top - top;
+      if (gap <= 1 || gap > 150) return;
+      if (!mergeLineRegion(line, page)) return;
+
+      var name = autoReadableDisplay(line);
+      if (!name) return;
+      if (MERGE_AUTO_SKIP_RE.test(name)) return;
+      var norm = mergeNormalize(name);
+      if (norm.length < 2 || norm.length > 80) return;
+
+      var words = name.split(/\s+/).filter(Boolean);
+      if (!words.length) return;
+      if (words.length === 1 && norm.length > 24) return;
+      if (line.width > page.width * 0.82) return;
+
+      var big = line.h >= page.median * 1.18;
+      var centered =
+        line.center >= page.width * 0.3 &&
+        line.center <= page.width * 0.7 &&
+        line.width <= page.width * 0.62;
+      if (!big && !line.bold && !centered) return;
+
+      if (gap < bestGap) {
+        bestGap = gap;
+        best = { line: line, name: name };
+      }
+    });
+
+    return best;
+  }
+
+  /* صفحة غلاف عربية/إنجليزية: جامعة + درجة علمية = ليست فاصلًا */
+  function autoLooksLikeCoverPage(page) {
+    var text = (page.lines || [])
+      .map(function (line) { return autoReadableDisplay(line); })
+      .join(" ");
+    if (!text) return false;
+    var place = /(جامعة|كلية|معهد|university|faculty|college|institute)/i.test(text);
+    var kind = /(بحث|رسالة|أطروحة|مقدم|إشراف|درجة|بكالوريوس|ماجستير|دكتوراه|thesis|dissertation|submitted|supervisor|degree|bachelor|master|doctor)/i.test(text);
+    return place && kind && (page.lines || []).length <= 40;
+  }
+
+  function detectDividerCandidates(pages) {
+    var byKey = {};
+    var order = [];
+
+    pages.forEach(function (page, p) {
+      if (p > 0 && (autoLooksLikeCoverPage(page) || autoLooksLikeFrontPage(page))) {
+        return;
+      }
+      (page.lines || []).forEach(function (line) {
+        var cand = mergeAutoCandidate(line, page, p);
+        if (!cand) return;
+
+        var entry = byKey[cand.norm];
+        if (!entry) {
+          entry = byKey[cand.norm] = {
+            key: cand.norm,
+            norm: cand.norm,
+            name: cand.name,
+            page: p + 1,
+            source: cand.source,
+            autoSource: cand.autoSource,
+            snippet: String(line.display || "").replace(/\s+/g, " ").slice(0, 90),
+            score: cand.score,
+            lineTop: cand.lineTop,
+            hasAnchor: !!cand.hasAnchor,
+            pagesSeen: {}
+          };
+          order.push(entry);
+        } else if (cand.hasAnchor && !entry.hasAnchor) {
+          entry.page = p + 1;
+          entry.name = cand.name;
+          entry.source = cand.source;
+          entry.autoSource = cand.autoSource;
+          entry.lineTop = cand.lineTop;
+          entry.hasAnchor = true;
+        }
+        entry.pagesSeen[p + 1] = 1;
+        if (cand.score > entry.score) entry.score = cand.score;
+      });
+    });
+
+    /* دمج عنوان الفصل العام مع عنوانه الفعلي في نفس الصفحة */
+    var consumed = {};
+    order.forEach(function (entry) {
+      if (!autoIsGenericChapter(entry.name)) return;
+      var page = pages[entry.page - 1];
+      if (!page) return;
+
+      var next = autoHeadingAfter(page, entry.lineTop);
+      if (!next) return;
+      var nextName = next.name.replace(/\s*[:\-–]\s*$/, "").trim();
+      var nextNorm = mergeNormalize(nextName);
+      if (!nextNorm || nextNorm === entry.key) return;
+
+      var baseName = entry.name
+        .replace(/^\s*[(\[]+/, "")
+        .replace(/[)\]]+\s*$/, "")
+        .replace(/\s*[:\-–]\s*$/, "")
+        .trim();
+      entry.name = baseName + ": " + nextName;
+      entry.key = mergeNormalize(entry.name);
+      entry.norm = entry.key;
+      entry.snippet = String(next.line.display || "")
+        .replace(/\s+/g, " ")
+        .slice(0, 90);
+      entry.autoSource = "chapter";
+      entry.score += 1;
+      consumed[entry.page + "|" + nextNorm] = 1;
+    });
+
+    order = order.filter(function (entry) {
+      return !consumed[entry.page + "|" + entry.key];
+    });
+
+    var maxRepeat = Math.max(3, Math.ceil(pages.length * 0.35));
+    var list = order.filter(function (entry) {
+      var repeated = Object.keys(entry.pagesSeen).length;
+      if (entry.page === 1) return false;
+      /* هيدر متكرر في أغلب الصفحات وليس اسم قسم = عنوان الرسالة أو الجامعة */
+      if (
+        repeated > maxRepeat &&
+        !entry.hasAnchor &&
+        entry.autoSource !== "canonical" &&
+        entry.autoSource !== "chapter"
+      ) {
+        return false;
+      }
+      return true;
+    });
+
+    /* عنوان فرعي مكرر داخل عنوان قسم أوسع قريب منه */
+    list = list.filter(function (entry) {
+      if (entry.norm.length < 8) return true;
+      for (var i = 0; i < list.length; i += 1) {
+        var parent = list[i];
+        if (parent === entry) continue;
+        if (parent.page > entry.page || entry.page - parent.page > 3) continue;
+        if (parent.norm.length <= entry.norm.length + 3) continue;
+        if (parent.norm.indexOf(entry.norm) >= 0) return false;
+      }
+      return true;
+    });
+
+    list.sort(function (a, b) {
+      return a.page - b.page || (a.lineTop || 0) - (b.lineTop || 0);
+    });
+
+    /* أكثر من عنوان في نفس الصفحة = فاصل واحد فقط (الأعلى ترجيحًا) */
+    var bestByPage = {};
+    list.forEach(function (entry) {
+      var prev = bestByPage[entry.page];
+      if (!prev || entry.score > prev.score) bestByPage[entry.page] = entry;
+    });
+    list = list.filter(function (entry) {
+      return bestByPage[entry.page] === entry;
+    });
+
+    list.forEach(function (entry) { delete entry.pagesSeen; });
+    return list.slice(0, MAX_TITLES);
+  }
+
+  async function loadMergePages(token) {
+    if (mergeState.pages) return mergeState.pages;
+
+    var doc = await openMergePdf(mergeState.bytes);
+
+    try {
+      mergeState.pageCount = doc.numPages;
+      var pages = [];
+
+      for (var p = 1; p <= doc.numPages; p += 1) {
+        if (token !== mergeState.scanToken) return null;
+        mergeSetStatus(
+          t("mergeScanning")
+            .replace("{i}", fmtNum(p))
+            .replace("{n}", fmtNum(doc.numPages))
+        );
+        var page = await doc.getPage(p);
+        var viewport = page.getViewport({ scale: 1 });
+        var content = await page.getTextContent();
+        pages.push(buildMergePage(content, viewport));
+        if (page.cleanup) page.cleanup();
+        if (p % 2 === 0) await nextTick();
+      }
+
+      if (token !== mergeState.scanToken) return null;
+      mergeState.pages = pages;
+      return pages;
+    } finally {
+      try { await doc.destroy(); } catch (error) { /* تجاهل */ }
+    }
+  }
+
   /* ------------------------- الفحص ------------------------- */
   async function scanMerge() {
     if (mergeState.busy) return;
@@ -4021,7 +4540,6 @@
     }
 
     var token = ++mergeState.scanToken;
-    var doc = null;
     setMergeBusy(true);
     mergeSetStatus(
       t("mergeScanning")
@@ -4030,31 +4548,8 @@
     );
 
     try {
-      var pdfjs = await ensureMergePdfJs();
-      doc = await pdfjs.getDocument({
-        data: mergeState.bytes.slice(0),
-        isEvalSupported: false
-      }).promise;
-
-      if (token !== mergeState.scanToken) return;
-
-      mergeState.pageCount = doc.numPages;
-      var pages = [];
-
-      for (var p = 1; p <= doc.numPages; p += 1) {
-        if (token !== mergeState.scanToken) return;
-        mergeSetStatus(
-          t("mergeScanning")
-            .replace("{i}", fmtNum(p))
-            .replace("{n}", fmtNum(doc.numPages))
-        );
-        var page = await doc.getPage(p);
-        var viewport = page.getViewport({ scale: 1 });
-        var content = await page.getTextContent();
-        pages.push(buildMergePage(content, viewport));
-        if (page.cleanup) page.cleanup();
-        if (p % 2 === 0) await nextTick();
-      }
+      var pages = await loadMergePages(token);
+      if (!pages) return;
 
       var items = detectMergePlacements(titles, pages);
       mergeState.items = items;
@@ -4079,18 +4574,239 @@
         mergeSetStatus(t("mergeScanNone"));
       }
     } catch (error) {
-      var scanMessage = isPasswordError(error)
-        ? t("mergeToastPassword")
-        : window.pdfjsLib
-          ? t("mergeToastScanFail")
-          : t("mergeToastLibFail");
+      var scanMessage = mergeFileLoadMessage(error);
       showToast(scanMessage);
       mergeSetStatus(scanMessage, "error");
     } finally {
-      if (doc) {
-        try { await doc.destroy(); } catch (error) { /* تجاهل */ }
-      }
       if (token === mergeState.scanToken) setMergeBusy(false);
+    }
+  }
+
+  /* ------------------- واجهة الفواصل المقترحة ------------------- */
+  function updateMergeAutoButton() {
+    if (!els.mergeAutoDetect) return;
+    els.mergeAutoDetect.disabled = mergeState.busy || !mergeState.bytes;
+    if (mergeState.busy) els.mergeAutoDetect.setAttribute("aria-busy", "true");
+    else els.mergeAutoDetect.removeAttribute("aria-busy");
+  }
+
+  function setMergeAutoStatus(text, kind) {
+    if (!els.mergeAutoStatus) return;
+    els.mergeAutoStatus.textContent = text || "";
+    els.mergeAutoStatus.className = "cb-merge-auto-status" +
+      (kind ? " is-" + kind : "");
+  }
+
+  function mergeAutoSourceLabel(candidate) {
+    if (candidate.autoSource === "canonical") return t("mergeAutoSourceCanonical");
+    if (candidate.autoSource === "chapter") return t("mergeAutoSourceChapter");
+    return t("mergeAutoSourceHeading");
+  }
+
+  function remainingAutoCandidates() {
+    return mergeState.autoCandidates.filter(function (candidate) {
+      return !mergeState.autoDismissed[candidate.key];
+    });
+  }
+
+  function buildMergeAutoItem(candidate) {
+    var li = document.createElement("li");
+    li.className = "cb-merge-auto-item";
+    li.setAttribute("data-auto-key", candidate.key);
+
+    var page = document.createElement("span");
+    page.className = "cb-merge-auto-page";
+    page.textContent = t("mergeAutoPage").replace("{n}", fmtNum(candidate.page));
+    li.appendChild(page);
+
+    var copy = document.createElement("span");
+    copy.className = "cb-merge-auto-copy";
+    var name = document.createElement("strong");
+    name.className = "cb-merge-auto-name";
+    name.textContent = candidate.name;
+    copy.appendChild(name);
+    if (
+      candidate.snippet &&
+      mergeNormalize(candidate.snippet) !== candidate.key
+    ) {
+      var snippet = document.createElement("span");
+      snippet.className = "cb-merge-auto-snippet";
+      snippet.textContent = candidate.snippet;
+      snippet.title = candidate.snippet;
+      copy.appendChild(snippet);
+    }
+    li.appendChild(copy);
+
+    var badge = document.createElement("span");
+    badge.className = "cb-merge-source is-" + (candidate.source || "heading");
+    badge.textContent = mergeAutoSourceLabel(candidate);
+    li.appendChild(badge);
+
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "cb-merge-remove";
+    remove.setAttribute("data-auto-remove", "1");
+    remove.setAttribute(
+      "aria-label",
+      t("mergeAutoRemove").replace("{name}", candidate.name)
+    );
+    remove.innerHTML =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10L18 6"/></svg>';
+    li.appendChild(remove);
+
+    return li;
+  }
+
+  function renderMergeAutoPanel() {
+    if (!els.mergeAutoPanel) return;
+    els.mergeAutoPanel.hidden = !mergeState.autoOpen;
+    if (!mergeState.autoOpen) return;
+
+    var list = remainingAutoCandidates();
+    if (els.mergeAutoCount) {
+      els.mergeAutoCount.hidden = list.length === 0;
+      els.mergeAutoCount.textContent = t("mergeAutoCount").replace(
+        "{n}",
+        fmtNum(list.length)
+      );
+    }
+    if (els.mergeAutoEmpty) els.mergeAutoEmpty.hidden = list.length > 0;
+    if (els.mergeAutoList) {
+      els.mergeAutoList.innerHTML = "";
+      list.forEach(function (candidate) {
+        els.mergeAutoList.appendChild(buildMergeAutoItem(candidate));
+      });
+    }
+    if (els.mergeAutoConfirm) els.mergeAutoConfirm.disabled = list.length === 0;
+    if (els.mergeAutoRestore) {
+      els.mergeAutoRestore.disabled =
+        mergeState.busy || !Object.keys(mergeState.autoDismissed).length;
+    }
+  }
+
+  async function detectMergeDividers() {
+    if (mergeState.busy) return;
+    if (!mergeState.bytes) {
+      showToast(t("mergeAutoNeedFile"));
+      return;
+    }
+
+    var token = ++mergeState.scanToken;
+    setMergeBusy(true);
+    mergeSetStatus(t("mergeAutoDetecting"));
+    setMergeAutoStatus("");
+
+    try {
+      var pages = await loadMergePages(token);
+      if (!pages) return;
+
+      mergeState.autoCandidates = detectDividerCandidates(pages);
+      mergeState.autoOpen = true;
+      renderMergeAutoPanel();
+
+      if (!mergeState.autoCandidates.length) {
+        mergeSetStatus(t("mergeAutoNone"));
+      } else {
+        mergeSetStatus(
+          t("mergeAutoFound").replace(
+            "{n}",
+            fmtNum(remainingAutoCandidates().length)
+          ),
+          "ok"
+        );
+      }
+    } catch (error) {
+      var message = mergeFileLoadMessage(error);
+      showToast(message);
+      mergeSetStatus(message, "error");
+    } finally {
+      if (token === mergeState.scanToken) setMergeBusy(false);
+      updateMergeAutoButton();
+    }
+  }
+
+  function onMergeAutoListClick(event) {
+    var button = event.target.closest
+      ? event.target.closest("[data-auto-remove]")
+      : null;
+    if (!button) return;
+    var item = button.closest("[data-auto-key]");
+    if (!item) return;
+    mergeState.autoDismissed[item.getAttribute("data-auto-key")] = 1;
+    renderMergeAutoPanel();
+    setMergeAutoStatus("");
+    if (!remainingAutoCandidates().length) {
+      mergeSetStatus(t("mergeAutoNone"));
+    }
+  }
+
+  function restoreMergeAutoCandidates() {
+    mergeState.autoDismissed = {};
+    renderMergeAutoPanel();
+    setMergeAutoStatus(t("mergeAutoRestored"), "ok");
+    mergeSetStatus(
+      t("mergeAutoFound").replace("{n}", fmtNum(remainingAutoCandidates().length)),
+      "ok"
+    );
+  }
+
+  function cancelMergeAuto() {
+    mergeState.autoOpen = false;
+    renderMergeAutoPanel();
+    setMergeAutoStatus("");
+  }
+
+  function confirmMergeAutoDividers() {
+    var list = remainingAutoCandidates();
+    if (!list.length) {
+      showToast(t("mergeAutoNone"));
+      return;
+    }
+
+    var titles = [];
+    var items = [];
+    list.forEach(function (candidate) {
+      if (titles.length >= MAX_TITLES) return;
+      var titleIndex = items.length;
+      titles.push(candidate.name);
+      items.push({
+        name: candidate.name,
+        page: candidate.page,
+        source: candidate.source || "heading",
+        snippet: candidate.snippet || "",
+        edited: false,
+        manual: false,
+        titleIndex: titleIndex
+      });
+    });
+
+    if (!items.length) return;
+
+    els.mergeTitles.value = titles.join("\n");
+    mergeState.items = items;
+    mergeState.scanned = true;
+    mergeState.scannedSignature = titles.join("\u0001");
+    mergeState.foundCount = items.length;
+    mergeState.autoOpen = false;
+
+    updateMergeTitlesCount();
+    renderTitleSuggestions();
+    renderMergeRows();
+    updateMergeSummary();
+    renderMergeAutoPanel();
+
+    var message = t("mergeAutoApplied").replace("{n}", fmtNum(items.length));
+    mergeSetStatus(message, "ok");
+    showToast(message);
+
+    if (
+      window.matchMedia &&
+      window.matchMedia("(max-width: 980px)").matches &&
+      els.mergeReview
+    ) {
+      try {
+        els.mergeReview.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) { /* تجاهل */ }
     }
   }
 
@@ -4178,6 +4894,10 @@
     var text = String((error && error.name) || "") + " " + String((error && error.message) || "");
     if (/download blocked/i.test(text)) return t("mergeToastDownloadBlocked");
     if (/art missing/i.test(text)) return t("mergeToastArtFail");
+    if (location.protocol === "file:") return t("mergeToastFileUrl");
+    if (/worker|importscripts|fake worker|failed to load|network/i.test(text)) {
+      return t("mergeToastLibFail");
+    }
     if (/encrypt|password/i.test(text)) return t("mergeToastPassword");
     if (/memory|allocation|array buffer|out of memory/i.test(text)) {
       return t("mergeToastMergeMemory");
@@ -4500,11 +5220,7 @@
   }
 
   async function paintPreviewPages(bytes, outline, token) {
-    var pdfjs = await ensureMergePdfJs();
-    var doc = await pdfjs.getDocument({
-      data: bytes.slice(0),
-      isEvalSupported: false
-    }).promise;
+    var doc = await openMergePdf(bytes);
 
     if (token !== previewState.token || !previewState.open) {
       try { doc.destroy(); } catch (error) { /* تجاهل */ }
@@ -4697,6 +5413,21 @@
     els.mergeLogoClear.addEventListener("click", clearMergeLogo);
 
     els.mergeScan.addEventListener("click", scanMerge);
+    if (els.mergeAutoDetect) {
+      els.mergeAutoDetect.addEventListener("click", detectMergeDividers);
+    }
+    if (els.mergeAutoList) {
+      els.mergeAutoList.addEventListener("click", onMergeAutoListClick);
+    }
+    if (els.mergeAutoConfirm) {
+      els.mergeAutoConfirm.addEventListener("click", confirmMergeAutoDividers);
+    }
+    if (els.mergeAutoRestore) {
+      els.mergeAutoRestore.addEventListener("click", restoreMergeAutoCandidates);
+    }
+    if (els.mergeAutoCancel) {
+      els.mergeAutoCancel.addEventListener("click", cancelMergeAuto);
+    }
     els.mergeDownload.addEventListener("click", downloadMergedPdf);
     els.mergeRows.addEventListener("input", onMergeRowsInput);
     els.mergeRows.addEventListener("click", onMergeRowsClick);
@@ -4738,6 +5469,8 @@
     updateMergeFileUI();
     updateMergeLogoUI();
     renderMergeRows();
+    renderMergeAutoPanel();
+    updateMergeAutoButton();
     updateMergeSummary();
     drawMergePreview();
   }
@@ -4752,6 +5485,8 @@
     updateMergeFileUI();
     updateMergeLogoUI();
     renderMergeRows();
+    renderMergeAutoPanel();
+    updateMergeAutoButton();
     updateMergeSummary();
     renderTitleSuggestions();
     if (els.mergeScan) {
