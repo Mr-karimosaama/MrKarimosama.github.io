@@ -6,12 +6,12 @@
 
   <!--
     سياسة أمان المحتوى (CSP):
-    - سكربتات محلية + Umami للتحليلات + jsPDF من cdnjs لتجميع صفحات PDF داخليًا.
+    - سكربتات محلية + Umami للتحليلات + jsPDF/pdf.js/pdf-lib من CDN عند الحاجة.
     - لا يُرسل تصميمك أو عناوينك لأي سيرفر؛ كل الرسم والتصدير داخل المتصفح.
   -->
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; connect-src 'self' https://gateway.umami.is https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://gateway.umami.is https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0f2942" />
@@ -50,7 +50,7 @@
   />
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261215i" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261216a" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -59,14 +59,15 @@
     data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
   ></script>
 
-  <!-- مكتبات PDF المحلية (مع بديل CDN تلقائي عند الحاجة) + jsPDF -->
+  <!-- مكتبات PDF المحلية (مع بديل CDN تلقائي عند الحاجة) + jsPDF + fontkit لتضمين الخطوط -->
   <script src="vendor/pdf.min.js" defer></script>
   <script src="vendor/pdf-lib.min.js" defer></script>
+  <script src="vendor/fontkit.umd.min.js" defer></script>
   <script
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261215i" defer></script>
+  <script src="chapter-breaks.js?v=20261216a" defer></script>
 </head>
 
 <body class="cb-page">
@@ -581,6 +582,21 @@
                   </div>
 
                   <!-- اكتشاف الفواصل التي تحتاجها الرسالة -->
+                  <div class="cb-merge-auto-source">
+                    <label for="mergeAutoSource" data-i18n="mergeAutoSourceLabel">مصدر التقاط العناوين</label>
+                    <select id="mergeAutoSource" class="cb-input cb-select">
+                      <option value="both" data-i18n="mergeAutoSourceBoth">الهيدر + العنوان العلوي في المنتصف</option>
+                      <option value="toc" data-i18n="mergeAutoSourceTocOption">أول فهرس في الرسالة (فهرس العناوين الرئيسية)</option>
+                      <option value="header" data-i18n="mergeAutoSourceHeaderOption">الهيدر فقط</option>
+                      <option value="center" data-i18n="mergeAutoSourceCenterOption">العنوان العلوي في المنتصف فقط</option>
+                    </select>
+                    <p class="cb-merge-hint" data-i18n="mergeAutoSourceHint">
+                      اختر من أين تُقرأ عناوين الفواصل: أول فهرس في الرسالة
+                      (فهرس العناوين الرئيسية)، شريط الهيدر أعلى الصفحة، العنوان
+                      الكبير في منتصف أعلى الصفحة، أو الاثنين معًا. لكل عنوان
+                      فاصل واحد فقط حسب أول ظهور صحيح.
+                    </p>
+                  </div>
                   <div class="cb-merge-auto-row">
                     <button
                       type="button"
@@ -645,6 +661,24 @@
                           <option value="times" data-i18n="fontTimes">Times New Roman</option>
                           <option value="amiri" data-i18n="fontAmiri">Amiri</option>
                         </select>
+                      </div>
+                      <div class="cb-field cb-field--wide">
+                        <span class="cb-label" data-i18n="mergeEmbedFontLabel">تضمين خط الفاصل في PDF (اختياري)</span>
+                        <div class="cb-merge-font-row">
+                          <label class="cb-merge-logo-btn" for="mergeFontFile">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3" /><path d="M9 20h6" /><path d="M12 4v16" /></svg>
+                            <span data-i18n="mergeFontChoose">اختر ملف خط .ttf / .otf</span>
+                          </label>
+                          <input type="file" id="mergeFontFile" class="cb-merge-file" accept=".ttf,.otf,font/ttf,font/otf" />
+                          <span class="cb-merge-logo-name" id="mergeFontName">لم يُرفع ملف خط</span>
+                          <button type="button" class="cb-text-btn" id="mergeFontClear" hidden data-i18n="mergeFontClear">إزالة</button>
+                        </div>
+                        <p class="cb-merge-font-note" id="mergeFontNotice" role="status" aria-live="polite" hidden></p>
+                        <p class="cb-merge-hint" data-i18n="mergeFontHint">
+                          ارفع ملف خط Rockwell Condensed (أو أي خط .ttf/.otf) ليُضمَّن
+                          داخل PDF كنص متجهي مطابق تمامًا للورد. بدون رفعه تُرسم
+                          الصفحة بالخط المثبّت على جهازك إن وُجد.
+                        </p>
                       </div>
                       <div class="cb-field">
                         <label class="cb-label" for="mergeWrap" data-i18n="mergeWrapLabel">التفاف العنوان</label>
@@ -731,6 +765,15 @@
               </header>
               <p class="cb-merge-review-hint" data-i18n="mergeReviewHint">
                 عدّل الصفحة أو الاسم، وأضف أي فاصل لم يُرصد يدويًا.
+              </p>
+              <label class="cb-merge-repeat" for="mergeAllowRepeat">
+                <input type="checkbox" id="mergeAllowRepeat" class="cb-bold-input" />
+                <span class="cb-bold-track" aria-hidden="true"><span class="cb-bold-dot"></span></span>
+                <span class="cb-bold-text" data-i18n="mergeAllowRepeat">السماح بتكرار نفس العنوان (اختياري)</span>
+              </label>
+              <p class="cb-merge-hint cb-merge-repeat-hint" data-i18n="mergeAllowRepeatHint">
+                بدون هذا الخيار يُضاف فاصل واحد فقط لكل عنوان، ويُتجاهل أي
+                تكرار تلقائي في الهيدر أو الصفحات التالية.
               </p>
 
               <div class="cb-merge-empty" id="mergeReviewEmpty">

@@ -1698,6 +1698,110 @@ html[dir="rtl"] .cb-bold-input:checked + .cb-bold-track .cb-bold-dot {
   font-weight: 700;
 }
 
+/* اختيار مصدر التقاط العناوين */
+.cb-merge-auto-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--slate-200);
+}
+
+.cb-merge-auto-source label {
+  flex: 0 0 auto;
+  color: var(--navy-900);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.cb-merge-auto-source select {
+  flex: 0 1 280px;
+  min-width: 0;
+}
+
+.cb-merge-auto-source .cb-merge-hint {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+/* رقم الصفحة القابل للتعديل داخل قائمة المقترحات */
+.cb-merge-auto-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cb-merge-auto-page-input {
+  width: 58px;
+  min-width: 0;
+  padding: 3px 5px;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  background-color: var(--white);
+  color: #1d4ed8;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.cb-merge-auto-page-input:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 1px;
+}
+
+.cb-merge-auto-page-input[aria-invalid="true"] {
+  border-color: #dc2626;
+  color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+/* رفع خط مخصص مطابق لخط Word */
+.cb-merge-font-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.cb-merge-font-note {
+  margin: 6px 0 0;
+  color: var(--slate-600);
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+.cb-merge-font-note.is-ok {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.cb-merge-font-note.is-warn {
+  color: #b45309;
+  font-weight: 700;
+}
+
+/* خيار السماح بتكرار العنوان */
+.cb-merge-repeat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.cb-merge-repeat .cb-bold-text {
+  color: var(--navy-900);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cb-merge-repeat-hint {
+  margin: 4px 0 10px;
+}
+
 /* رفع ملف الرسالة */
 .cb-merge-drop {
   position: relative;
