@@ -86,8 +86,8 @@
      2) أنماط العنوان لكل تصميم (مطابقة لخصائص Word الأصلية)
      ======================================================================== */
   var TITLE_STYLES = {
-    metal:       { kind: "metal", sizePt: 50, color: "#141414" },
-    metalScript: { kind: "metal", sizePt: 50, color: "#141414" },
+    metal:       { kind: "metal", sizePt: 50, color: "#000000" },
+    metalScript: { kind: "metal", sizePt: 50, color: "#000000" },
     plainRed:    { kind: "plain", sizePt: 44, color: "#C00000" }
   };
 
@@ -933,41 +933,29 @@
      7) رسم العنوان
      ======================================================================== */
   function drawMetal(ctx, text, x, y, size, color) {
-    var depth = size * 0.085;
-    var blur = size * 0.075;
-
-    /* ظل ناعم */
+    /* قوالب Word تعرض العنوان بخط مسطّح أسود مع ظل خفيف فقط (وليس بتدرّج
+       أو بروز معدني)، فنطابق ظل Word نفسه: ضبابية 4pt وإزاحة 3pt بزاوية 135°
+       وشفافية 60% كما في خصائص w14:shadow داخل قالب break-*.docx. */
+    var face = color || "#000000";
     ctx.save();
-    ctx.fillStyle = "rgba(0,0,0,0.5)";
-    ctx.shadowColor = "rgba(0,0,0,0.55)";
-    ctx.shadowBlur = blur;
-    ctx.shadowOffsetX = depth * 0.85;
-    ctx.shadowOffsetY = depth * 0.85;
+    ctx.fillStyle = face;
+    ctx.shadowColor = "rgba(0,0,0,0.6)";
+    ctx.shadowBlur = size * 0.08;
+    ctx.shadowOffsetX = -size * 0.0424;
+    ctx.shadowOffsetY = size * 0.0424;
     ctx.fillText(text, x, y);
     ctx.restore();
 
-    /* بروز معدني خلف الحروف */
+    /* سماكة خفيفة تحاكي حرف Word العريض بعد إسقاط تأثير القالب */
     ctx.save();
-    ctx.fillStyle = mix(color, "#9a9a9a", 0.42);
-    var steps = Math.max(3, Math.round(depth));
-    for (var i = steps; i >= 1; i -= 1) {
-      var o = (depth * i) / steps;
-      ctx.fillText(text, x + o * 0.86, y + o * 0.86);
-    }
-    ctx.restore();
-
-    /* وجه الحرف بتدرّج معدني */
-    var g = ctx.createLinearGradient(0, y - size * 0.62, 0, y + size * 0.62);
-    g.addColorStop(0, shade(color, 0.58));
-    g.addColorStop(0.22, shade(color, 0.08));
-    g.addColorStop(0.46, shade(color, -0.42));
-    g.addColorStop(0.62, shade(color, 0.32));
-    g.addColorStop(0.82, shade(color, -0.2));
-    g.addColorStop(1, shade(color, -0.56));
-
-    ctx.save();
-    ctx.fillStyle = g;
+    ctx.fillStyle = face;
+    ctx.strokeStyle = face;
+    ctx.lineWidth = /(?:^|\s)(?:700|bold)(?:\s|$)/i.test(ctx.font)
+      ? size * 0.012
+      : size * 0.004;
+    ctx.lineJoin = "round";
     ctx.fillText(text, x, y);
+    ctx.strokeText(text, x, y);
     ctx.restore();
   }
 
@@ -1203,7 +1191,11 @@
     ctx.save();
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.direction = fit.arabic ? "rtl" : "ltr";
+    /* نفس اتجاه فقرة عنوان Word تمامًا: العنوان المختلط (عربي + لاتيني) يظهر
+       بترتيب Word (العربي يسارًا ثم اللاتيني يمينًا)، والعربي الخالص يبقى RTL
+       حتى تأخذ علامات الترقيم والأقواس موضعها الصحيح. */
+    var hasLatin = /[A-Za-z]/.test(fit.text);
+    ctx.direction = fit.arabic && !hasLatin ? "rtl" : "ltr";
     ctx.lineJoin = "round";
 
     for (var j = 0; j < lines.length; j += 1) {
@@ -6705,23 +6697,15 @@
     var cx = (design.cx || TITLE_CENTER_X) * sx;
     var firstY = (TITLE_CENTER_Y - ((fit.lines.length - 1) * fit.lineH) / 2) * sy;
     var st = fit.style;
-    var colorHex = itemOpts.color || st.color;
-    var base = parseHex(colorHex);
-    function shadeRgb(arr, amt) {
-      return arr.map(function (v) {
-        var n = amt >= 0 ? v + (255 - v) * amt : v * (1 + amt);
-        return Math.max(0, Math.min(255, Math.round(n)));
-      });
-    }
-    var bevel = base.map(function (v) {
-      return Math.round(v + (154 - v) * 0.42);
-    });
-    var main = shadeRgb(base, 0.06);
-    var shadow = shadeRgb(base, -0.9);
+    var stColor = itemOpts.color || st.color;
 
-    function paintColor(arr) {
+    function paintColor(hex) {
+      var arr = parseHex(hex);
       return PdfLib.rgb(arr[0] / 255, arr[1] / 255, arr[2] / 255);
     }
+
+    var mainColor = paintColor(stColor);
+    var shadowColor = PdfLib.rgb(0, 0, 0);
 
     for (var j = 0; j < fit.lines.length; j += 1) {
       var line = fit.lines[j];
@@ -6732,43 +6716,28 @@
       var baseline = yCenter - size * 0.34;
 
       if (st.kind === "metal") {
-        var depth = size * 0.05;
-        page.drawText(line, {
-          x: x + depth * 0.85,
-          y: baseline - depth * 0.85,
-          size: size,
-          font: font,
-          color: paintColor(shadow),
-          opacity: 0.3
-        });
-        var steps = 3;
-        for (var s = steps; s >= 1; s -= 1) {
-          var o = (depth * s) / steps;
+        /* نفس أسلوب Word: حروف مسطّحة سوداء مع ظل خفيف فقط (بدون بروز معدني) */
+        var shadowDx = -size * 0.0424;
+        var shadowDy = -size * 0.0424;
+        for (var s = 1; s <= 3; s += 1) {
+          var f = s / 3;
           page.drawText(line, {
-            x: x + o,
-            y: baseline - o,
+            x: x + shadowDx * f,
+            y: baseline + shadowDy * f,
             size: size,
             font: font,
-            color: paintColor(bevel),
-            opacity: 0.9
+            color: shadowColor,
+            opacity: 0.2
           });
         }
-        page.drawText(line, {
-          x: x,
-          y: baseline,
-          size: size,
-          font: font,
-          color: paintColor(main)
-        });
-      } else {
-        page.drawText(line, {
-          x: x,
-          y: baseline,
-          size: size,
-          font: font,
-          color: paintColor(base)
-        });
       }
+      page.drawText(line, {
+        x: x,
+        y: baseline,
+        size: size,
+        font: font,
+        color: mainColor
+      });
     }
     return true;
   }
