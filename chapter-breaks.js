@@ -293,20 +293,25 @@
       mergeAutoTocEmpty: "وُجد الفهرس الرئيسي لكن تعذّرت مطابقة عناوينه بصفحات الرسالة — جرّب مصدر التقاط آخر أو عدّل الصفحات بعد الالتقاط.",
       mergeAutoPagePrefix: "صفحة",
       mergeAutoPageAria: "رقم صفحة الفاصل {name}",
-      mergeEmbedFontLabel: "تضمين خط الفاصل في PDF (اختياري)",
-      mergeFontChoose: "اختر ملف خط .ttf / .otf",
-      mergeFontClear: "إزالة",
-      mergeFontNone: "لم يُرفع ملف خط",
-      mergeFontHint: "ارفع ملف خط Rockwell Condensed (أو أي خط .ttf/.otf) ليُضمَّن داخل PDF كنص متجهي مطابق تمامًا للورد. بدون رفعه تُرسم الصفحة بالخط المثبّت على جهازك إن وُجد.",
-      mergeFontLoaded: "تم تحميل الخط «{name}» وسيُضمَّن داخل PDF كنص متجهي.",
-      mergeFontCustomOn: "الخط «{name}» سيُضمَّن في PDF كنص متجهي مطابق للورد.",
-      mergeFontRockwellLocal: "Rockwell Condensed متاح على هذا الجهاز — سيُطابق PDF المعاينة والورد.",
-      mergeFontRockwellMissing: "لم يُعثر على Rockwell Condensed في المتصفح — سيُستخدم خط بديل. ارفع ملف الخط (.ttf/.otf) لضمان التطابق الكامل.",
-      mergeFontLocalOther: "سيُستخدم الخط المحدد كما هو مثبّت على الجهاز؛ ارفع ملف .ttf/.otf لتضمينه داخل PDF.",
+      mergeEmbedFontLabel: "تضمين خط الفاصل في PDF (تلقائي أو ملف مخصص)",
+      mergeFontChoose: "اختر ملف خط .ttf / .otf / .woff / .woff2",
+      mergeFontClear: "إزالة الخط المرفوع",
+      mergeFontNone: "لم يُرفع ملف خط مخصص",
+      mergeFontHint: "تُستخدم ملفات الخطوط الموجودة في المشروع تلقائيًا (مثل fonts/Rockwell-Condensed.ttf وCairo-Regular.ttf وtimes.ttf وAmiri.ttf) وتُضمَّن في PDF بنفس الشكل. يمكنك أيضًا رفع ملف .ttf/.otf/.woff/.woff2 مخصص ليحل محل خط المشروع.",
+      mergeFontLoaded: "تم تحميل الخط المرفوع «{name}» وسيُستخدم في المعاينة ويُضمَّن داخل PDF بنفس الشكل.",
+      mergeFontCustomOn: "الخط المرفوع «{name}» محمَّل وجاهز — يُستخدم في المعاينة ويُضمَّن في PDF بنفس الشكل.",
+      mergeFontProjectOn: "خط «{label}» محمَّل من ملف المشروع «{file}» — يُستخدم في المعاينة ويُضمَّن داخل PDF بنفس الشكل.",
+      mergeFontLoading: "جارٍ فحص وتحميل ملف خط «{label}» من المشروع…",
+      mergeFontFallback: "تعذّر تحميل ملف خط «{label}» من المشروع — سيُستخدم خط النظام الاحتياطي ولن يُضمَّن الخط في PDF. ارفع ملف .ttf/.otf لضمان التطابق.",
+      mergeFontEmbeddedOk: "تم تضمين الخط «{name}» داخل PDF بنجاح.",
+      mergeFontEmbedRaster: "تم تحميل الخط «{name}» واستُخدم لرسم عناوين PDF بدقة عالية بنفس ملف الخط (تعذّر تضمينه كنص متجهي).",
+      mergeFontRockwellLocal: "Rockwell Condensed متاح على هذا الجهاز — يُفضّل ملف المشروع لضمان التطابق.",
+      mergeFontRockwellMissing: "تعذّر تحميل ملف خط Rockwell Condensed — سيُستخدم خط النظام الاحتياطي. ارفع ملف الخط (.ttf/.otf) لضمان التطابق الكامل.",
+      mergeFontLocalOther: "لم يُحمَّل ملف خط المشروع لهذا الاختيار — سيُستخدم خط النظام الاحتياطي. ارفع ملف .ttf/.otf لتضمينه داخل PDF.",
       mergeToastFontBig: "ملف الخط كبير — الحد الأقصى 8 ميجابايت",
-      mergeToastFontType: "اختر ملف خط صالحًا بصيغة .ttf أو .otf",
-      mergeToastFontFail: "تعذّر قراءة ملف الخط — تأكد أنه ملف TTF/OTF سليم.",
-      mergeFontEmbedFail: "تعذّر تضمين ملف الخط داخل PDF — استُخدم الخط المرفوع لرسم الصفحة بدقة عالية بدلًا من النص المتجهي.",
+      mergeToastFontType: "اختر ملف خط صالحًا بصيغة .ttf أو .otf أو .woff أو .woff2",
+      mergeToastFontFail: "تعذّر قراءة ملف الخط — تأكد أنه ملف خط سليم.",
+      mergeFontEmbedFail: "تعذّر تضمين ملف الخط داخل PDF — استُخدم الخط المحمَّل لرسم الصفحة بدقة عالية بنفس الملف.",
       mergeCaptureHeader: "الهيدر",
       mergeCaptureCenter: "منتصف أعلى الصفحة",
       mergeCaptureHeading: "عنوان علوي",
@@ -601,20 +606,25 @@
       mergeAutoTocEmpty: "The main table of contents was found, but its titles could not be matched to thesis pages — try another source or edit the pages after detecting.",
       mergeAutoPagePrefix: "Page",
       mergeAutoPageAria: "Page number for {name}",
-      mergeEmbedFontLabel: "Embed the divider font in the PDF (optional)",
-      mergeFontChoose: "Choose a .ttf / .otf font file",
-      mergeFontClear: "Remove",
-      mergeFontNone: "No font file uploaded",
-      mergeFontHint: "Upload the Rockwell Condensed font file (or any .ttf/.otf) to embed it in the PDF as vector text matching Word exactly. Without it, the page is drawn with the font installed on your device when available.",
-      mergeFontLoaded: "Loaded “{name}”; it will be embedded in the PDF as vector text.",
-      mergeFontCustomOn: "“{name}” will be embedded in the PDF as vector text matching Word.",
-      mergeFontRockwellLocal: "Rockwell Condensed is available on this device — the PDF will match the preview and Word.",
-      mergeFontRockwellMissing: "Rockwell Condensed was not found in the browser — a fallback font will be used. Upload the font file (.ttf/.otf) for an exact match.",
-      mergeFontLocalOther: "The selected font will be used as installed on this device; upload a .ttf/.otf to embed it in the PDF.",
+      mergeEmbedFontLabel: "Embed the divider font in the PDF (project font or custom)",
+      mergeFontChoose: "Choose a .ttf / .otf / .woff / .woff2 font file",
+      mergeFontClear: "Remove uploaded font",
+      mergeFontNone: "No custom font uploaded",
+      mergeFontHint: "Project font files are used automatically (fonts/Rockwell-Condensed.ttf, Cairo-Regular.ttf, times.ttf, Amiri.ttf) and embedded in the PDF with the same shape. You can also upload a custom .ttf/.otf/.woff/.woff2 file to override the project font.",
+      mergeFontLoaded: "Loaded the uploaded font “{name}”; it will be used in the preview and embedded in the PDF with the same shape.",
+      mergeFontCustomOn: "Uploaded font “{name}” is loaded — used in the preview and embedded in the PDF with the same shape.",
+      mergeFontProjectOn: "“{label}” is loaded from project file “{file}” — used in the preview and embedded in the PDF with the same shape.",
+      mergeFontLoading: "Checking and loading project font “{label}”…",
+      mergeFontFallback: "Could not load project font “{label}” — a system fallback will be used and no font will be embedded in the PDF. Upload a .ttf/.otf file for an exact match.",
+      mergeFontEmbeddedOk: "Font “{name}” was embedded in the PDF successfully.",
+      mergeFontEmbedRaster: "Font “{name}” was loaded and used to render the PDF titles at high resolution with the same font file (vector embedding was not possible).",
+      mergeFontRockwellLocal: "Rockwell Condensed is available on this device — the project font file is preferred for an exact match.",
+      mergeFontRockwellMissing: "Could not load the Rockwell Condensed project font — a system fallback will be used. Upload the font file (.ttf/.otf) for an exact match.",
+      mergeFontLocalOther: "No project font file was loaded for this choice — a system fallback will be used. Upload a .ttf/.otf file to embed it in the PDF.",
       mergeToastFontBig: "The font file is too large — 8 MB maximum",
-      mergeToastFontType: "Choose a valid .ttf or .otf font file",
-      mergeToastFontFail: "Could not read the font file — make sure it is a valid TTF/OTF file.",
-      mergeFontEmbedFail: "Could not embed the font file in the PDF — the uploaded font was used to render the page at high resolution instead of vector text.",
+      mergeToastFontType: "Choose a valid .ttf, .otf, .woff or .woff2 font file",
+      mergeToastFontFail: "Could not read the font file — make sure it is a valid font file.",
+      mergeFontEmbedFail: "Could not embed the font file as vector text in the PDF — the loaded font was used to render the page at high resolution with the same file.",
       mergeCaptureHeader: "Page header",
       mergeCaptureCenter: "Top-centre heading",
       mergeCaptureHeading: "Top heading",
@@ -1302,10 +1312,20 @@
     autoCandidates: [],
     autoDismissed: {},
     autoOpen: false,
-    /* خط مخصص يُضمَّن داخل ملف PDF النهائي (نص متجهي مطابق للورد) */
+    /* الخط الفعلي المستخدم في المعاينة وPDF: خط من ملفات المشروع أو ملف مرفوع */
     fontBytes: null,
     fontName: "",
     customFamily: "",
+    fontOrigin: "",          /* "project" أو "upload" */
+    fontKey: "",             /* خط المشروع المحمَّل حاليًا */
+    fontPath: "",
+    fontLabel: "",
+    fontLoadingKey: "",
+    fontErrorKey: "",
+    fontErrorMsg: "",
+    fontToken: 0,
+    fontPromise: null,
+    embedMode: "",           /* "" قبل البناء، ثم "vector" أو "raster" أو "fallback" */
     loadToken: 0,
     scanToken: 0,
     mergeToken: 0,
@@ -2825,6 +2845,47 @@
     "https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js",
     "https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"
   ];
+  /* ملفات الخطوط المضافة داخل المستودع: تُفحص بهذا الترتيب (TTF/OTF/WOFF/WOFF2)
+     ويُستخدم أول ملف موجود فعليًا، ثم يُضمَّن في PDF بنفس الملف عبر fontkit أو رندر 300DPI. */
+  var PROJECT_FONT_SOURCES = {
+    rockwell: {
+      label: "Rockwell Condensed",
+      candidates: [
+        { path: "fonts/Rockwell-Condensed.ttf", file: "Rockwell-Condensed.ttf" },
+        { path: "fonts/Rockwell-Condensed.otf", file: "Rockwell-Condensed.otf" },
+        { path: "fonts/Rockwell-Condensed.woff2", file: "Rockwell-Condensed.woff2" },
+        { path: "fonts/Rockwell-Condensed.woff", file: "Rockwell-Condensed.woff" }
+      ]
+    },
+    cairo: {
+      label: "Cairo",
+      candidates: [
+        { path: "fonts/Cairo-Regular.ttf", file: "Cairo-Regular.ttf" },
+        { path: "fonts/Cairo-Regular.otf", file: "Cairo-Regular.otf" },
+        { path: "fonts/Cairo-Regular.woff2", file: "Cairo-Regular.woff2" },
+        { path: "fonts/Cairo-Regular.woff", file: "Cairo-Regular.woff" }
+      ]
+    },
+    times: {
+      label: "Times New Roman",
+      candidates: [
+        { path: "fonts/times.ttf", file: "times.ttf" },
+        { path: "fonts/times.otf", file: "times.otf" },
+        { path: "fonts/times.woff2", file: "times.woff2" },
+        { path: "fonts/times.woff", file: "times.woff" }
+      ]
+    },
+    amiri: {
+      label: "Amiri",
+      candidates: [
+        { path: "fonts/Amiri.ttf", file: "Amiri.ttf" },
+        { path: "fonts/Amiri.otf", file: "Amiri.otf" },
+        { path: "fonts/Amiri.woff2", file: "Amiri.woff2" },
+        { path: "fonts/Amiri.woff", file: "Amiri.woff" }
+      ]
+    }
+  };
+  var MERGE_FONT_EXT_RE = /\.(ttf|otf|woff2?)$/i;
   var MERGE_SCRIPT_TIMEOUT = 15000;
   var MERGE_FONT_MAX = 8 * 1024 * 1024;
 
@@ -3240,9 +3301,11 @@
     mergeState.pages = null;
     mergeState.autoCandidates = [];
     mergeState.autoDismissed = {};
+    mergeState.embedMode = "";
     mergeState.autoOpen = false;
     if (els.mergeFile) els.mergeFile.value = "";
     updateMergeFileUI();
+    updateMergeFontUI();
     renderMergeRows();
     renderMergeAutoPanel();
     updateMergeAutoButton();
@@ -3319,8 +3382,10 @@
       mergeState.autoCandidates = [];
       mergeState.autoDismissed = {};
       mergeState.autoOpen = false;
+      mergeState.embedMode = "";
 
       updateMergeFileUI();
+      updateMergeFontUI();
       renderMergeRows();
       renderMergeAutoPanel();
       updateMergeAutoButton();
@@ -3360,16 +3425,32 @@
     return true;
   }
 
+  function mergeProjectFontEntry(key) {
+    return PROJECT_FONT_SOURCES[fontKey(key)] || PROJECT_FONT_SOURCES.rockwell;
+  }
+
   function updateMergeFontUI() {
     var key = fontKey(els.mergeFontSelect ? els.mergeFontSelect.value : state.font);
-    var bold = els.mergeBold ? !!els.mergeBold.checked : true;
-    var custom = !!(mergeState.fontBytes && mergeState.fontBytes.length);
+    var entry = mergeProjectFontEntry(key);
+    var custom =
+      mergeState.fontOrigin === "upload" &&
+      !!(mergeState.fontBytes && mergeState.fontBytes.length) &&
+      !!mergeState.customFamily;
+    var project =
+      mergeState.fontOrigin === "project" &&
+      mergeState.fontKey === key &&
+      !!(mergeState.fontBytes && mergeState.fontBytes.length) &&
+      !!mergeState.customFamily;
+    var loading = mergeState.fontLoadingKey === key;
+    var error = mergeState.fontErrorKey === key;
+
+    var shown = t("mergeFontNone");
+    if (custom) shown = mergeState.fontName || t("mergeFontNone");
+    else if (project) shown = mergeState.fontPath || mergeState.fontName || t("mergeFontNone");
 
     if (els.mergeFontName) {
-      els.mergeFontName.textContent = custom
-        ? mergeState.fontName
-        : t("mergeFontNone");
-      els.mergeFontName.title = custom ? mergeState.fontName : "";
+      els.mergeFontName.textContent = shown;
+      els.mergeFontName.title = custom || project ? shown : "";
     }
     if (els.mergeFontClear) els.mergeFontClear.hidden = !custom;
     if (!els.mergeFontNotice) return;
@@ -3377,18 +3458,37 @@
     var text = "";
     var cls = "cb-merge-font-note";
     if (custom) {
-      text = t("mergeFontCustomOn").replace("{name}", mergeState.fontName);
-      cls += " is-ok";
-    } else if (key === "rockwell") {
-      if (mergeFontLocallyAvailable(key, bold)) {
-        text = t("mergeFontRockwellLocal");
-        cls += " is-ok";
+      if (mergeState.embedMode === "vector") {
+        text = t("mergeFontEmbeddedOk").replace("{name}", mergeState.fontName);
+      } else if (mergeState.embedMode === "raster") {
+        text = t("mergeFontEmbedRaster").replace("{name}", mergeState.fontName);
       } else {
-        text = t("mergeFontRockwellMissing");
-        cls += " is-warn";
+        text = t("mergeFontCustomOn").replace("{name}", mergeState.fontName);
       }
+      cls += " is-ok";
+    } else if (loading) {
+      text = t("mergeFontLoading").replace("{label}", entry.label);
+      cls += " is-loading";
+    } else if (project) {
+      if (mergeState.embedMode === "vector") {
+        text = t("mergeFontEmbeddedOk").replace("{name}", mergeState.fontName);
+      } else if (mergeState.embedMode === "raster") {
+        text = t("mergeFontEmbedRaster").replace("{name}", mergeState.fontName);
+      } else {
+        text = t("mergeFontProjectOn")
+          .replace("{label}", entry.label)
+          .replace("{file}", mergeState.fontPath || mergeState.fontName);
+      }
+      cls += " is-ok";
+    } else if (error) {
+      text = t("mergeFontFallback").replace("{label}", entry.label);
+      cls += " is-warn";
+    } else if (key === "rockwell" && mergeFontLocallyAvailable(key, els.mergeBold ? !!els.mergeBold.checked : true)) {
+      text = t("mergeFontRockwellLocal");
+      cls += " is-warn";
     } else {
       text = t("mergeFontLocalOther");
+      cls += " is-warn";
     }
     els.mergeFontNotice.textContent = text;
     els.mergeFontNotice.className = cls;
@@ -3397,7 +3497,8 @@
 
   var mergeFontFaceSeq = 0;
 
-  /* يسجّل الخط المرفوع في المتصفح لتعرض به المعاينة بنفس شكل PDF */
+  /* يسجّل نفس ملف الخط في المتصفح بوزنين 400/700 حتى لا يضيف المتصفح
+     تعريضًا صناعيًا مخالفًا لشكل الخط الذي سيُضمَّن في PDF. */
   function loadCustomFontFace(bytes) {
     if (typeof FontFace === "undefined" || !document.fonts || !document.fonts.add) {
       return Promise.resolve("");
@@ -3406,17 +3507,180 @@
     var family = "CBUserFont" + mergeFontFaceSeq;
     try {
       var source = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-      var face = new FontFace(family, source);
-      return face
-        .load()
+      var weights = ["400", "700"];
+      var faces = weights.map(function (weight) {
+        return new FontFace(family, source.slice(0), {
+          weight: weight,
+          style: "normal"
+        }).load();
+      });
+      return Promise.all(faces)
         .then(function (loaded) {
-          document.fonts.add(loaded);
+          loaded.forEach(function (face) {
+            document.fonts.add(face);
+          });
+          return Promise.all(
+            weights.map(function (weight) {
+              return document.fonts
+                .load(weight + ' 20px "' + family + '"')
+                .catch(function () { return []; });
+            })
+          );
+        })
+        .then(function () {
           return '"' + family + '"';
         })
         .catch(function () { return ""; });
     } catch (error) {
       return Promise.resolve("");
     }
+  }
+
+  function readProjectFontCandidate(candidate) {
+    if (!candidate || !candidate.path) return Promise.reject(new Error("font path missing"));
+    if (typeof window.fetch !== "function") return Promise.reject(new Error("fetch unavailable"));
+    return window
+      .fetch(candidate.path, { cache: "no-store" })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error("font not found");
+        return res.arrayBuffer();
+      })
+      .then(function (buffer) {
+        var bytes = new Uint8Array(buffer);
+        if (!bytes.length || bytes.length > MERGE_FONT_MAX) {
+          throw new Error("font size invalid");
+        }
+        return bytes;
+      });
+  }
+
+  async function fetchProjectFont(key) {
+    var entry = mergeProjectFontEntry(key);
+    for (var i = 0; i < entry.candidates.length; i += 1) {
+      var candidate = entry.candidates[i];
+      try {
+        var bytes = await readProjectFontCandidate(candidate);
+        var family = await loadCustomFontFace(bytes);
+        if (!family) continue;
+        return {
+          bytes: bytes,
+          family: family,
+          path: candidate.path,
+          file: candidate.file,
+          label: entry.label
+        };
+      } catch (error) {
+        /* نجرّب الامتداد/المسار التالي داخل المستودع */
+      }
+    }
+    return null;
+  }
+
+  function clearMergeFontState() {
+    mergeState.fontBytes = null;
+    mergeState.fontName = "";
+    mergeState.customFamily = "";
+    mergeState.fontOrigin = "";
+    mergeState.fontKey = "";
+    mergeState.fontPath = "";
+    mergeState.fontLabel = "";
+    mergeState.embedMode = "";
+  }
+
+  /* يضمن تحميل خط المشروع المطابق للاختيار الحالي قبل المعاينة أو البناء */
+  function ensureMergeActiveFont(fKey) {
+    var key = fontKey(fKey || (els.mergeFontSelect ? els.mergeFontSelect.value : state.font));
+
+    if (
+      mergeState.fontOrigin === "upload" &&
+      mergeState.fontBytes &&
+      mergeState.customFamily
+    ) {
+      updateMergeFontUI();
+      return Promise.resolve(true);
+    }
+    if (
+      mergeState.fontOrigin === "project" &&
+      mergeState.fontKey === key &&
+      mergeState.fontBytes &&
+      mergeState.customFamily
+    ) {
+      updateMergeFontUI();
+      return Promise.resolve(true);
+    }
+    if (mergeState.fontLoadingKey === key && mergeState.fontPromise) {
+      return mergeState.fontPromise;
+    }
+
+    var token = ++mergeState.fontToken;
+    mergeState.fontLoadingKey = key;
+    mergeState.fontErrorKey = "";
+    mergeState.fontErrorMsg = "";
+    updateMergeFontUI();
+
+    var promise = fetchProjectFont(key)
+      .then(function (loaded) {
+        if (token !== mergeState.fontToken) return false;
+        if (!loaded) {
+          mergeState.fontLoadingKey = "";
+          mergeState.fontErrorKey = key;
+          mergeState.fontErrorMsg = "font unavailable";
+          if (mergeState.fontOrigin === "project" && mergeState.fontKey === key) {
+            clearMergeFontState();
+          }
+          updateMergeFontUI();
+          scheduleMergePreview();
+          if (previewState.open) markPreviewStale();
+          return false;
+        }
+        mergeState.fontBytes = loaded.bytes;
+        mergeState.fontName = loaded.file;
+        mergeState.customFamily = loaded.family;
+        mergeState.fontOrigin = "project";
+        mergeState.fontKey = key;
+        mergeState.fontPath = loaded.path;
+        mergeState.fontLabel = loaded.label;
+        mergeState.fontLoadingKey = "";
+        mergeState.fontErrorKey = "";
+        mergeState.fontErrorMsg = "";
+        mergeState.embedMode = "";
+        updateMergeFontUI();
+        scheduleMergePreview();
+        if (previewState.open) markPreviewStale();
+        return true;
+      })
+      .catch(function () {
+        if (token !== mergeState.fontToken) return false;
+        mergeState.fontLoadingKey = "";
+        mergeState.fontErrorKey = key;
+        mergeState.fontErrorMsg = "font unavailable";
+        if (mergeState.fontOrigin === "project" && mergeState.fontKey === key) {
+          clearMergeFontState();
+        }
+        updateMergeFontUI();
+        scheduleMergePreview();
+        if (previewState.open) markPreviewStale();
+        return false;
+      });
+
+    mergeState.fontPromise = promise.then(function (result) {
+      if (mergeState.fontPromise === promise) mergeState.fontPromise = null;
+      return result;
+    });
+    return mergeState.fontPromise;
+  }
+
+  function syncMergeFontForSelection() {
+    if (
+      mergeState.fontOrigin === "upload" &&
+      mergeState.fontBytes &&
+      mergeState.customFamily
+    ) {
+      updateMergeFontUI();
+      return Promise.resolve(true);
+    }
+    var key = fontKey(els.mergeFontSelect ? els.mergeFontSelect.value : state.font);
+    return ensureMergeActiveFont(key);
   }
 
   function handleMergeFontFile(file) {
@@ -3427,8 +3691,8 @@
       return;
     }
     if (
-      !/\.(ttf|otf)$/i.test(file.name || "") &&
-      !/font\/(ttf|otf|sfnt)/i.test(file.type || "")
+      !MERGE_FONT_EXT_RE.test(file.name || "") &&
+      !/font\/(ttf|otf|woff2?|sfnt)/i.test(file.type || "")
     ) {
       showToast(t("mergeToastFontType"));
       if (els.mergeFontFile) els.mergeFontFile.value = "";
@@ -3451,9 +3715,20 @@
       .then(function (buffer) {
         var bytes = new Uint8Array(buffer);
         return loadCustomFontFace(bytes).then(function (family) {
+          if (!family) throw new Error("font face failed");
+          mergeState.fontToken += 1;
+          mergeState.fontPromise = null;
           mergeState.fontBytes = bytes;
           mergeState.fontName = file.name || "font.ttf";
           mergeState.customFamily = family;
+          mergeState.fontOrigin = "upload";
+          mergeState.fontKey = "";
+          mergeState.fontPath = "";
+          mergeState.fontLabel = "";
+          mergeState.fontLoadingKey = "";
+          mergeState.fontErrorKey = "";
+          mergeState.fontErrorMsg = "";
+          mergeState.embedMode = "";
           if (els.mergeFontFile) els.mergeFontFile.value = "";
           updateMergeFontUI();
           scheduleMergePreview();
@@ -3468,13 +3743,17 @@
   }
 
   function clearMergeFont() {
-    mergeState.fontBytes = null;
-    mergeState.fontName = "";
-    mergeState.customFamily = "";
+    mergeState.fontToken += 1;
+    mergeState.fontPromise = null;
+    clearMergeFontState();
+    mergeState.fontLoadingKey = "";
+    mergeState.fontErrorKey = "";
+    mergeState.fontErrorMsg = "";
     if (els.mergeFontFile) els.mergeFontFile.value = "";
     updateMergeFontUI();
     scheduleMergePreview();
     if (previewState.open) markPreviewStale();
+    syncMergeFontForSelection();
   }
 
   function buildMergeDesignOptions() {
@@ -3934,14 +4213,15 @@
 
   /* ------------------------- قراءة النصوص والمطابقة ------------------------- */
   function mergeNormalize(text) {
-    var value = String(text || "");
-    try { value = value.normalize("NFKC"); } catch (e) { /* متصفح قديم */ }
+    var value = mergeNfkc(text);
     return value
       .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
       .replace(/\u0640/g, "")
       .replace(/[\u0622\u0623\u0625\u0627\u0671]/g, "\u0627")
       .replace(/\u0649/g, "\u064A")
       .replace(/\u0629/g, "\u0647")
+      .replace(/\u0624/g, "\u0648")
+      .replace(/\u0626/g, "\u064A")
       .replace(/[\u0660-\u0669]/g, function (digit) {
         return String(digit.charCodeAt(0) - 0x0660);
       })
@@ -3971,17 +4251,18 @@
 
   /* ------------------- كشف أخطاء العناوين واقتراح تصحيح ------------------- */
   var MERGE_CANONICAL_AR = [
-    "المقدمة", "الملخص", "شكر وتقدير", "فهرس المحتويات", "قائمة الجداول",
+    "المقدمة", "الملخص", "الملخص العربي", "ملخص عربي", "شكر وتقدير",
+    "الشكر والتقدير", "الإهداء", "فهرس المحتويات", "قائمة الجداول",
     "قائمة الأشكال", "الإطار النظري", "الدراسات السابقة", "منهجية البحث",
-    "المواد والطرق", "النتائج", "المناقشة", "الخاتمة", "التوصيات",
-    "المراجع", "الملاحق"
+    "المواد والطرق", "أهداف البحث", "أهداف الدراسة", "النتائج", "المناقشة",
+    "الخاتمة", "الخلاصة", "التوصيات", "المراجع", "الملاحق"
   ];
 
   var MERGE_CANONICAL_EN = [
-    "Introduction", "Abstract", "Acknowledgements", "Table of Contents",
-    "List of Tables", "List of Figures", "Literature Review", "Methodology",
-    "Materials and Methods", "Results", "Discussion", "Conclusion",
-    "Recommendations", "References", "Appendices"
+    "Introduction", "Abstract", "Arabic Summary", "Acknowledgements",
+    "Table of Contents", "List of Tables", "List of Figures",
+    "Literature Review", "Methodology", "Materials and Methods", "Results",
+    "Discussion", "Conclusion", "Recommendations", "References", "Appendices"
   ];
 
   var MERGE_DIGIT_TOKEN = /^[\d\u0660-\u0669\u06F0-\u06F9]+$/;
@@ -4423,6 +4704,17 @@
     return box;
   }
 
+  /* ملفات PDF العربية قد تستخرج ترتيب «ال» التعريف مع ألف/همزة بعدها معكوسًا
+     (مثل «اإلهداء» أو «االستثمار» أو «األصول»)، فنعيده إلى ترتيبه الصحيح. */
+  function fixArabicArticleOrder(text) {
+    return mergeNfkc(text).replace(
+      /(^|[\s([{"'\u2013\u2014:،؛.\-])(\u0627)([\u0623\u0625\u0622\u0627])\u0644/g,
+      function (match, lead, alef, inner) {
+        return lead + alef + "\u0644" + inner;
+      }
+    );
+  }
+
   function buildMergeLine(items, baseline, width, height) {
     var asc = "";
     var minX = Infinity;
@@ -4430,15 +4722,29 @@
     var top = Infinity;
     var size = 0;
     var bold = false;
-    var sorted = items.slice().sort(function (a, b) { return a.x - b.x; });
+    var rtl =
+      items.some(function (item) { return item.dir === "rtl"; }) ||
+      items.some(function (item) { return hasArabic(item.str); });
+    /* في السطر العربي تأتي الكلمات من اليمين إلى اليسار: نرتّب العناصر
+       تنازليًا حسب x حتى تُقرأ العناوين بترتيبها المنطقي الصحيح. */
+    var sorted = items.slice().sort(function (a, b) {
+      return rtl ? (b.x - a.x) : (a.x - b.x);
+    });
 
     sorted.forEach(function (item, index) {
       if (index > 0) {
         var prev = sorted[index - 1];
-        var gap = item.x - (prev.x + prev.w);
         var joinSpace = Math.max(1.2, Math.min(prev.h, item.h) * 0.18);
+        var gap = rtl
+          ? prev.x - (item.x + item.w)
+          : item.x - (prev.x + prev.w);
+        var singleLetters =
+          rtl &&
+          Array.from(String(prev.str).trim()).length <= 1 &&
+          Array.from(String(item.str).trim()).length <= 1;
         if (
           gap > joinSpace &&
+          !singleLetters &&
           !/\s$/.test(asc) &&
           !/^\s/.test(item.str)
         ) {
@@ -4460,18 +4766,39 @@
       .join("");
 
     var compacts = [];
-    [asc, reverseText(asc), desc].forEach(function (raw) {
+    [asc, fixArabicArticleOrder(asc), reverseText(asc), desc].forEach(function (raw) {
       var compact = mergeNormalize(raw);
       if (compact && compacts.indexOf(compact) < 0) compacts.push(compact);
     });
 
-    var rtl = hasArabic(asc);
-    var display = asc;
-    if (rtl) {
-      /* الترتيب المنطقي العربي = عكس ترتيب الكلمات المرئية من اليسار لليمين */
-      display = asc.trim().split(/\s+/).reverse().join(" ");
+    var displayVariants = [];
+    var seenVariants = {};
+    function addDisplayVariant(raw) {
+      var value = mergeNfkc(raw).replace(/\s+/g, " ").trim();
+      if (!value) return;
+      value = value.slice(0, 120);
+      if (seenVariants[value]) return;
+      seenVariants[value] = 1;
+      displayVariants.push(value);
     }
-    display = display.replace(/\s+/g, " ").trim().slice(0, 90);
+    var ascFixed = rtl ? fixArabicArticleOrder(asc) : asc;
+    var wordReversed = asc.trim().split(/\s+/).reverse().join(" ");
+    var wordReversedFixed = rtl ? fixArabicArticleOrder(wordReversed) : wordReversed;
+    var charReversed = reverseText(asc);
+    var charWordsReversed = reverseText(wordReversed);
+    if (!rtl) {
+      addDisplayVariant(asc);
+    } else {
+      /* الترتيب المنطقي المتوقع (والمصحح) أولًا ثم البدائل؛ والاختيار النهائي
+         يتم بالتقييم في autoReadableDisplay / mergeTocDisplay. */
+      addDisplayVariant(ascFixed);
+      addDisplayVariant(asc);
+      addDisplayVariant(wordReversedFixed);
+      addDisplayVariant(wordReversed);
+      addDisplayVariant(charReversed);
+      addDisplayVariant(charWordsReversed);
+    }
+    var display = (displayVariants[0] || asc).slice(0, 90);
 
     var wordBag = {};
     [asc, reverseText(asc), desc].forEach(function (raw) {
@@ -4495,6 +4822,7 @@
       h: size,
       bold: bold,
       display: display,
+      displayVariants: displayVariants,
       items: sorted,
       pageW: width,
       pageH: height
@@ -4518,6 +4846,7 @@
         baseline: tr[5],
         h: size,
         top: tr[5] - size,
+        dir: item.dir || "",
         bold: /bold|black|heavy|semibold|demi/i.test(font)
       });
     });
@@ -4779,12 +5108,13 @@
 
   function mergeNfkc(text) {
     var value = String(text || "");
-    try { return value.normalize("NFKC"); } catch (error) { return value; }
+    try { value = value.normalize("NFKC"); } catch (error) { /* تجاهل */ }
+    /* إزالة علامات الاتجاه والمحارف الخفية التي تخرج أحيانًا من pdf.js */
+    return value.replace(/[\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "");
   }
 
-  function autoCleanDisplay(line) {
-    var text = mergeNfkc(line && line.display);
-    text = text.replace(/\s+/g, " ").trim();
+  function autoCleanText(raw) {
+    var text = mergeNfkc(raw).replace(/\s+/g, " ").trim();
     text = text.replace(/^[\s•·▪◦*\-–—]+/, "");
     var parts = text.split(" ");
     if (
@@ -4795,6 +5125,10 @@
       text = parts.join(" ");
     }
     return text.trim().slice(0, 80);
+  }
+
+  function autoCleanDisplay(line) {
+    return autoCleanText(line && line.display);
   }
 
   /* يرجّح الشكل المقروء من نص عربي قد يصل معكوسًا أو بصيغة العرض */
@@ -4808,37 +5142,63 @@
       score += 1.4;
     }
     if (hasArabic(text)) {
+      if (autoIsBackSummary(text)) score += 1.8;
       text.split(/\s+/).forEach(function (token) {
-        if (/^ال[\u0621-\u064A]{2,}/.test(token)) score += 0.12;
-        else if (/[\u0621-\u064A]لا$/.test(token)) score -= 0.12;
+        if (/^ال[\u0621-\u064A]{2,}/.test(token)) score += 0.16;
+        else if (/[\u0621-\u064A]لا$/.test(token)) score -= 0.16;
       });
     }
     return score;
   }
 
   function autoReadableDisplay(line) {
-    var text = autoCleanDisplay(line);
-    if (!hasArabic(text)) return text;
-    var flipped = reverseText(text);
-    return autoTextScore(flipped) > autoTextScore(text) + 0.25 ? flipped : text;
+    var sources =
+      line && line.displayVariants && line.displayVariants.length
+        ? line.displayVariants
+        : [line && line.display];
+    var best = "";
+    var bestScore = -Infinity;
+    sources.forEach(function (raw) {
+      var text = autoCleanText(raw);
+      if (!text) return;
+      var score = autoTextScore(text);
+      if (score > bestScore) {
+        bestScore = score;
+        best = text;
+      }
+    });
+    return best;
   }
 
   /* مفتاح نظيف للمقارنة: يحذف التشكيل ويوحّد الهمزات والأقواس */
   function autoFrontKey(name) {
     return mergeNfkc(name)
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
       .toLowerCase()
       .replace(/[’‘`´]/g, "'")
       .replace(/[أإآٱ]/g, "ا")
       .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
       .replace(/\s+/g, " ")
       .trim()
       .replace(/^[("'\[\-–—•\s]+/, "")
       .replace(/[)"'\]\-–—:.,\s]+$/, "");
   }
 
+  /* «الملخص العربي» في نهاية الرسالة قسم أصلي وليس صفحة تمهيدية */
+  function autoIsBackSummary(name) {
+    var key = autoFrontKey(name);
+    if (!key) return false;
+    return (
+      /^(الملخص العربي|ملخص عربي|الملخص باللغه العربيه|ملخص باللغه العربيه|ملخص الرساله باللغه العربيه|الملخص العربي للرساله)/.test(key) ||
+      /^(arabic summary|summary in arabic|arabic abstract)/.test(key)
+    );
+  }
+
   function autoIsFrontMatter(name) {
     var key = autoFrontKey(name);
     if (!key) return false;
+    if (autoIsBackSummary(name)) return false;
     return MERGE_AUTO_FRONT_RE.test(key) || MERGE_AUTO_FRONT_AR_RE.test(key);
   }
 
@@ -5054,12 +5414,30 @@
     ["arabicsummary", "summaryinarabic", "arabicabstract", "الملخصالعربي", "ملخصعربي", "الملخصباللغهالعربيه"]
   ];
 
+  function mergeTocCleanRaw(raw) {
+    return mergeNfkc(raw)
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/^[\s•·▪◦*\-–—]+/, "");
+  }
+
   function mergeTocDisplay(line) {
-    var text = mergeNfkc(line && line.display).replace(/\s+/g, " ").trim();
-    text = text.replace(/^[\s•·▪◦*\-–—]+/, "");
-    if (!text || !hasArabic(text)) return text;
-    var flipped = reverseText(text);
-    return autoTextScore(flipped) > autoTextScore(text) + 0.25 ? flipped : text;
+    var sources =
+      line && line.displayVariants && line.displayVariants.length
+        ? line.displayVariants
+        : [line && line.display];
+    var best = "";
+    var bestScore = -Infinity;
+    sources.forEach(function (raw) {
+      var text = mergeTocCleanRaw(raw);
+      if (!text) return;
+      var score = hasArabic(text) ? autoTextScore(text) : 0.5;
+      if (score > bestScore) {
+        bestScore = score;
+        best = text;
+      }
+    });
+    return best;
   }
 
   function mergeTocContentNorm(text) {
@@ -6421,6 +6799,9 @@
     var fKey = fontKey(
       els.mergeFontSelect ? els.mergeFontSelect.value : state.font
     );
+
+    /* نضمن وجود ملف خط المشروع (أو الملف المرفوع) قبل حساب المقاسات والبناء */
+    await ensureMergeActiveFont(fKey);
     var opts = mergeOptions();
 
     await Promise.all([ensureArtAsync(design.n), ensureFontsLoaded(fKey, opts.bold)]);
@@ -6441,19 +6822,24 @@
     var total = srcPages.length;
     var out = await PdfLib.PDFDocument.create();
 
-    /* خط مخصص مرفوع: يُضمَّن فعليًا داخل PDF عبر fontkit كنص متجهي مطابق للورد */
+    /* خط مخصص/خط مشروع محمَّل: يُضمَّن فعليًا داخل PDF عبر fontkit كنص متجهي مطابق */
     var usingCustomFont = !!(mergeState.fontBytes && mergeState.fontBytes.length);
-    if (
-      !usingCustomFont &&
-      fKey === "rockwell" &&
-      !mergeFontLocallyAvailable(fKey, opts.bold)
-    ) {
-      showToast(t("mergeFontRockwellMissing"));
+    if (!usingCustomFont) {
+      showToast(
+        t("mergeFontFallback").replace(
+          "{label}",
+          mergeProjectFontEntry(fKey).label
+        )
+      );
     }
     var embeddedTitleFont = await prepareMergeEmbeddedFont(out);
     if (usingCustomFont && !embeddedTitleFont) {
       showToast(t("mergeFontEmbedFail"));
     }
+    mergeState.embedMode = usingCustomFont
+      ? (embeddedTitleFont ? "vector" : (opts.customFamily ? "raster" : "fallback"))
+      : "fallback";
+    updateMergeFontUI();
 
     var byPage = {};
     items
@@ -6981,6 +7367,7 @@
     els.mergeDesign.addEventListener("change", scheduleMergePreview);
     els.mergeFontSelect.addEventListener("change", function () {
       updateMergeFontUI();
+      syncMergeFontForSelection();
       scheduleMergePreview();
     });
     if (els.mergeFontFile) {
@@ -7111,6 +7498,7 @@
     updateMergeAutoButton();
     updateMergeSummary();
     drawMergePreview();
+    syncMergeFontForSelection();
   }
 
   /* إعادة ترجمة نصوص قسم الدمج بعد تبديل اللغة */

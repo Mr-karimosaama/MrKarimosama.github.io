@@ -1783,6 +1783,11 @@ html[dir="rtl"] .cb-bold-input:checked + .cb-bold-track .cb-bold-dot {
   font-weight: 700;
 }
 
+.cb-merge-font-note.is-loading {
+  color: #2563eb;
+  font-weight: 700;
+}
+
 /* خيار السماح بتكرار العنوان */
 .cb-merge-repeat {
   display: inline-flex;

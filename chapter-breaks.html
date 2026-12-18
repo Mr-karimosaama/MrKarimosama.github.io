@@ -50,7 +50,7 @@
   />
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261216a" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261218a" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -67,7 +67,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261216a" defer></script>
+  <script src="chapter-breaks.js?v=20261218a" defer></script>
 </head>
 
 <body class="cb-page">
@@ -663,21 +663,22 @@
                         </select>
                       </div>
                       <div class="cb-field cb-field--wide">
-                        <span class="cb-label" data-i18n="mergeEmbedFontLabel">تضمين خط الفاصل في PDF (اختياري)</span>
+                        <span class="cb-label" data-i18n="mergeEmbedFontLabel">تضمين خط الفاصل في PDF (تلقائي أو ملف مخصص)</span>
                         <div class="cb-merge-font-row">
                           <label class="cb-merge-logo-btn" for="mergeFontFile">
                             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3" /><path d="M9 20h6" /><path d="M12 4v16" /></svg>
-                            <span data-i18n="mergeFontChoose">اختر ملف خط .ttf / .otf</span>
+                            <span data-i18n="mergeFontChoose">اختر ملف خط .ttf / .otf / .woff / .woff2</span>
                           </label>
-                          <input type="file" id="mergeFontFile" class="cb-merge-file" accept=".ttf,.otf,font/ttf,font/otf" />
-                          <span class="cb-merge-logo-name" id="mergeFontName">لم يُرفع ملف خط</span>
-                          <button type="button" class="cb-text-btn" id="mergeFontClear" hidden data-i18n="mergeFontClear">إزالة</button>
+                          <input type="file" id="mergeFontFile" class="cb-merge-file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" />
+                          <span class="cb-merge-logo-name" id="mergeFontName">لم يُرفع ملف خط مخصص</span>
+                          <button type="button" class="cb-text-btn" id="mergeFontClear" hidden data-i18n="mergeFontClear">إزالة الخط المرفوع</button>
                         </div>
                         <p class="cb-merge-font-note" id="mergeFontNotice" role="status" aria-live="polite" hidden></p>
                         <p class="cb-merge-hint" data-i18n="mergeFontHint">
-                          ارفع ملف خط Rockwell Condensed (أو أي خط .ttf/.otf) ليُضمَّن
-                          داخل PDF كنص متجهي مطابق تمامًا للورد. بدون رفعه تُرسم
-                          الصفحة بالخط المثبّت على جهازك إن وُجد.
+                          تُستخدم ملفات الخطوط الموجودة في المشروع تلقائيًا
+                          (fonts/Rockwell-Condensed.ttf وCairo-Regular.ttf وtimes.ttf
+                          وAmiri.ttf) وتُضمَّن في PDF بنفس الشكل. يمكنك أيضًا رفع ملف
+                          .ttf/.otf/.woff/.woff2 مخصص ليحل محل خط المشروع.
                         </p>
                       </div>
                       <div class="cb-field">
