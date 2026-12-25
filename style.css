@@ -265,15 +265,13 @@ section {
 
 .nav-link {
   position: relative;
-  z-index: var(--dock-z, 1);
+  z-index: 1;
   color: var(--slate-300);
   font-size: 0.94rem;
   font-weight: 700;
   padding: 8px 14px;
   border-radius: 999px;
   transform-origin: center center;
-  transform: translateY(var(--dock-lift, 0px)) scale(var(--dock-scale, 1));
-  will-change: transform;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.22s ease,
     background-color 0.22s ease,
@@ -283,9 +281,8 @@ section {
 
 .nav-link:hover,
 .nav-link:focus-visible {
-  --dock-scale: 1.24;
-  --dock-lift: -3px;
-  --dock-z: 10;
+  z-index: 2;
+  transform: translateY(-1px) scale(1.035);
   color: var(--white);
   background-color: rgba(56, 189, 248, 0.22);
   box-shadow: 0 10px 22px rgba(14, 165, 233, 0.28);
@@ -312,7 +309,7 @@ section {
 
 .nav-service-pill {
   position: relative;
-  z-index: var(--dock-z, 1);
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -326,21 +323,11 @@ section {
   line-height: 1.3;
   white-space: nowrap;
   transform-origin: center center;
-  transform: translateY(var(--dock-lift, 0px)) scale(var(--dock-scale, 1));
-  will-change: transform;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.22s ease,
     border-color 0.22s ease,
     box-shadow 0.22s ease,
-    color 0.22s ease,
-    opacity 0.2s ease;
-}
-
-.nav-service-pill.is-dock-near {
-  border-color: rgba(125, 211, 252, 0.45);
-  background: linear-gradient(180deg, rgba(37, 99, 235, 0.28) 0%, rgba(14, 165, 233, 0.16) 100%);
-  color: var(--white);
-  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.24);
+    color 0.22s ease;
 }
 
 .nav-pill-icon {
@@ -360,13 +347,12 @@ section {
 
 .nav-service-pill:hover,
 .nav-service-pill:focus-visible {
-  --dock-scale: 1.34;
-  --dock-lift: -6px;
-  --dock-z: 20;
+  z-index: 2;
+  transform: translateY(-1px) scale(1.04);
   color: var(--white);
   background: linear-gradient(135deg, var(--blue-500) 0%, var(--sky-500) 100%);
   border-color: rgba(186, 230, 253, 0.9);
-  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.55), 0 0 0 3px rgba(125, 211, 252, 0.3);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.38), 0 0 0 2px rgba(125, 211, 252, 0.22);
   outline: none;
 }
 
@@ -374,13 +360,7 @@ section {
 .nav-service-pill:focus-visible .nav-pill-icon {
   background-color: rgba(255, 255, 255, 0.26);
   color: var(--white);
-  transform: scale(1.16);
-}
-
-@media (hover: hover) and (min-width: 1181px) {
-  .nav-services-group:hover .nav-service-pill:not(:hover):not(.is-dock-near) {
-    opacity: 0.72;
-  }
+  transform: scale(1.08);
 }
 
 .nav-cta-mobile {
@@ -934,6 +914,39 @@ section {
 
 .service-card--clickable:hover .service-preview-hint {
   color: var(--navy-900);
+}
+
+/* زر «ورقة البيانات» داخل كارت الخدمة (بورتفوليو / إعلاني / بروشور / فليب شارت) */
+.service-form-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1.5px solid #bfdbfe;
+  border-radius: var(--radius-md);
+  background: var(--blue-50);
+  color: #1e3a8a;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition);
+}
+
+.service-form-link svg {
+  flex-shrink: 0;
+}
+
+.service-form-link:hover,
+.service-form-link:focus-visible {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.75);
+  outline: none;
 }
 
 .service-list {
@@ -3620,6 +3633,18 @@ body.cv-modal-open {
     0 4px 12px rgba(15, 41, 66, 0.06);
 }
 
+/* بطاقة عريضة تمتد على عمودي الشبكة (أداة Excel إلى PDF) */
+.po-card--wide {
+  grid-column: 1 / -1;
+}
+
+.po-card--wide .po-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 30px;
+  margin-bottom: 22px;
+}
+
 .po-card-top {
   display: flex;
   align-items: center;
@@ -3896,6 +3921,11 @@ body.cv-modal-open {
 
   .po-card {
     padding: 22px 18px 18px;
+  }
+
+  .po-card--wide .po-list {
+    grid-template-columns: 1fr;
+    gap: 9px;
   }
 
   .po-privacy-banner {

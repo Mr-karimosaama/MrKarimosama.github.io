@@ -189,7 +189,7 @@
 ### أول مرة فقط (لو الموقع مش مرفوع قبل كده)
 1. افتح [github.com](https://github.com) وسجّل الدخول.
 2. **New repository** → اكتب الاسم (مثلاً `academic-portfolio`) → اختَر **Public** → **Create repository**.
-3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` و`file-checker.html` و`file-checker.css` و`file-checker.js` و`ats-checker.html` و`ats-checker.css` و`ats-checker.js` و`chapter-breaks.html` و`chapter-breaks.css` و`chapter-breaks.js` و`image-pdf-to-word.html` و`image-pdf-to-word.css` و`image-pdf-to-word.js` ومجلد `break-art` ومجلد `break-templates` ومجلد `images` كامل) → **Commit changes**.
+3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` و`file-checker.html` و`file-checker.css` و`file-checker.js` و`ats-checker.html` و`ats-checker.css` و`ats-checker.js` و`chapter-breaks.html` و`chapter-breaks.css` و`chapter-breaks.js` و`image-pdf-to-word.html` و`image-pdf-to-word.css` و`image-pdf-to-word.js` و`cv-templates.html` و`cv-templates.css` و`cv-templates.js` و`cv-templates-data.js` ومجلد `cv-templates` (ملفات القوالب وصور المعاينة) ومجلد `break-art` ومجلد `break-templates` ومجلد `images` كامل) → **Commit changes**.
 4. من **Settings → Pages**: اختَر **Source: Deploy from a branch**، والفرع **main**، والمجلد **/ (root)** → **Save**.
 5. انتظر دقيقة، وسيظهر الرابط: `https://USERNAME.github.io/academic-portfolio/`.
 
@@ -206,6 +206,7 @@
    - `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` (استوديو فواصل الفصول العلمية)
    - `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` (محوّل الصور وPDF إلى Word)
    - `pdf-tools.html` + `pdf-tools.css` + `pdf-tools.js` (حزمة ضغط ودمج وتقسيم وطباعة PDF)
+   - `cv-templates.html` + `cv-templates.css` + `cv-templates.js` + `cv-templates-data.js` (معرض قوالب السيرة الذاتية Word وPowerPoint، ويشمل قوالب ATS الثلاثة الجديدة) + مجلد `cv-templates/` (يشمل الملفات الجديدة `ats-executive-resume-1.docx` و`ats-executive-resume-2.docx` و`ats-clean-one-page-resume.docx` وصورها المصغرة في `cv-templates/previews/ats-*.jpg`)
    - `whatsapp-profile.js` (بطاقة بروفايل واتساب عند المرور) + `images/whatsapp-profile.jpg`
    - `break-art/` (14 خلفية تصميم + 14 صورة مصغّرة) — مطلوبة لتصدير PDF
    - `break-templates/` (قالب Word أصلي لكل تصميم) — مطلوبة لتصدير Word القابل للتعديل
@@ -213,7 +214,7 @@
 3. تأكد أن أسماء الملفات مطابقة تمامًا، ثم **Commit changes**.
 4. GitHub Pages يحدّث الموقع تلقائيًا خلال دقيقة تقريبًا (اعمل Refresh مع `Ctrl + F5`).
 
-> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + `pdf-tools.html` + `pdf-tools.css` + `pdf-tools.js` + `whatsapp-profile.js` + `break-art/` + `break-templates/` + `images/` (+ `README.md` للتوثيق).
+> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + `pdf-tools.html` + `pdf-tools.css` + `pdf-tools.js` + `cv-templates.html` + `cv-templates.css` + `cv-templates.js` + `cv-templates-data.js` + `whatsapp-profile.js` + `cv-templates/` + `break-art/` + `break-templates/` + `images/` (+ `README.md` للتوثيق).
 
 ## التحليلات والأحداث (Umami)
 - **السكربت**: `https://cloud.umami.is/script.js` بمعرّف الموقع `13ddcbb4-361e-4507-b253-f2e53678ce14`، مضاف إلى **كل صفحات الموقع** (`index.html` و`cv-form.html` و`file-checker.html` و`ats-checker.html` و`chapter-breaks.html` و`image-pdf-to-word.html` و`pdf-tools.html`).

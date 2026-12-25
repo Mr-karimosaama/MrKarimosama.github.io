@@ -69,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFooterYear();
   initTestimonials();
   initCvModal();
+  initDesignSheetModal();
 });
 
 /* ============================================================================
@@ -287,128 +288,6 @@ function initNavbar() {
 
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  // تأثير التكبير المغناطيسي عند اقتراب الماوس من روابط وخدمات الشريط العلوي (كمبيوتر)
-  initNavbarDock(navbar);
-}
-
-function initNavbarDock(navbar) {
-  if (!navbar) return;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!finePointer.matches || reducedMotion.matches) return;
-
-  const pills = Array.from(navbar.querySelectorAll(".nav-service-pill"));
-  const mainLinks = Array.from(navbar.querySelectorAll(".nav-link"));
-  if (!pills.length && !mainLinks.length) return;
-
-  let rafId = 0;
-  let lastX = 0;
-  let lastY = 0;
-
-  function resetAll() {
-    pills.forEach((el) => {
-      el.style.removeProperty("--dock-scale");
-      el.style.removeProperty("--dock-lift");
-      el.style.removeProperty("--dock-z");
-      el.classList.remove("is-dock-near");
-    });
-    mainLinks.forEach((el) => {
-      el.style.removeProperty("--dock-scale");
-      el.style.removeProperty("--dock-lift");
-      el.style.removeProperty("--dock-z");
-    });
-  }
-
-  function applyDock() {
-    rafId = 0;
-    if (window.innerWidth <= 1180) {
-      resetAll();
-      return;
-    }
-
-    const pillRadius = 210;
-    pills.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = lastX - cx;
-      const dy = (lastY - cy) * 1.45;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist < pillRadius) {
-        const wave = Math.cos((dist / pillRadius) * (Math.PI / 2));
-        const ease = wave * wave;
-        const scale = 1 + 0.36 * ease;
-        const lift = -(6 * ease);
-        const z = Math.round(2 + 18 * ease);
-        el.style.setProperty("--dock-scale", scale.toFixed(3));
-        el.style.setProperty("--dock-lift", lift.toFixed(1) + "px");
-        el.style.setProperty("--dock-z", String(z));
-        el.classList.toggle("is-dock-near", ease > 0.22);
-      } else {
-        el.style.removeProperty("--dock-scale");
-        el.style.removeProperty("--dock-lift");
-        el.style.removeProperty("--dock-z");
-        el.classList.remove("is-dock-near");
-      }
-    });
-
-    const linkRadius = 165;
-    mainLinks.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = lastX - cx;
-      const dy = (lastY - cy) * 1.6;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist < linkRadius) {
-        const wave = Math.cos((dist / linkRadius) * (Math.PI / 2));
-        const ease = wave * wave;
-        const scale = 1 + 0.24 * ease;
-        const lift = -(3.5 * ease);
-        const z = Math.round(2 + 10 * ease);
-        el.style.setProperty("--dock-scale", scale.toFixed(3));
-        el.style.setProperty("--dock-lift", lift.toFixed(1) + "px");
-        el.style.setProperty("--dock-z", String(z));
-      } else {
-        el.style.removeProperty("--dock-scale");
-        el.style.removeProperty("--dock-lift");
-        el.style.removeProperty("--dock-z");
-      }
-    });
-  }
-
-  // استجابة حتى عندما يقترب الماوس من أسفل الشريط العلوي مباشرة
-  window.addEventListener(
-    "mousemove",
-    (event) => {
-      if (window.innerWidth <= 1180) return;
-      const navRect = navbar.getBoundingClientRect();
-      if (event.clientY > navRect.bottom + 90) {
-        if (navbar.dataset.dockActive === "1") {
-          navbar.dataset.dockActive = "0";
-          resetAll();
-        }
-        return;
-      }
-      navbar.dataset.dockActive = "1";
-      lastX = event.clientX;
-      lastY = event.clientY;
-      if (!rafId) rafId = window.requestAnimationFrame(applyDock);
-    },
-    { passive: true }
-  );
-
-  document.addEventListener("mouseleave", () => {
-    navbar.dataset.dockActive = "0";
-    resetAll();
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth <= 1180) resetAll();
-  });
 }
 
 /* ============================================================================
@@ -639,6 +518,10 @@ function initPortfolioAndLightbox() {
     if (lightboxCta && actionLink) {
       lightboxCta.setAttribute("href", actionLink.getAttribute("href") || `https://wa.me/${WHATSAPP_NUMBER}`);
       lightboxCta.textContent = actionLink.textContent.trim();
+      const evt = actionLink.getAttribute("data-umami-event");
+      if (evt) lightboxCta.setAttribute("data-umami-event", evt);
+      const loc = actionLink.getAttribute("data-umami-event-location");
+      if (loc) lightboxCta.setAttribute("data-umami-event-location", `lightbox_${loc}`);
     }
 
     updateLightboxNav();
@@ -718,13 +601,20 @@ function initPortfolioAndLightbox() {
     );
     if (!previewCard) return;
 
-    const openPreview = () => openLightbox(previewCard, { single: true });
+    // لا تفتح المعاينة عند النقر على رابط داخلي (مثل «املأ ورقة البيانات»)
+    const isInteractive = (target) =>
+      !!(target && target.closest && target.closest("a[href], button, input, select, textarea, label"));
+
+    const openPreview = (event) => {
+      if (isInteractive(event && event.target)) return;
+      openLightbox(previewCard, { single: true });
+    };
     trigger.addEventListener("click", openPreview);
     trigger.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openPreview();
-      }
+      if (event.key !== "Enter" && event.key !== " ") return;
+      if (isInteractive(event.target)) return;
+      event.preventDefault();
+      openPreview(event);
     });
   });
 
@@ -960,6 +850,125 @@ function initCvModal() {
 }
 
 /* ============================================================================
+   8.1 نافذة ورقة بيانات خدمات التصميم (Design Sheet Modal)
+   - تفتح أي رابط يشير إلى design-form.html داخل نافذة منبثقة في نفس الصفحة
+   - الورقة نفسها محمّلة داخل إطار (?embed=1) مع اختيار الخدمة المطلوبة
+   ============================================================================ */
+function initDesignSheetModal() {
+  const modal = document.getElementById("designSheetModal");
+  if (!modal) return;
+
+  const frame = document.getElementById("designSheetFrame");
+  const externalLink = document.getElementById("designSheetExternalLink");
+  const closers = Array.from(modal.querySelectorAll("[data-df-modal-close]"));
+  const background = Array.from(
+    document.querySelectorAll("body > header, body > main, body > footer, .floating-wa")
+  );
+  const services = ["all", "portfolio", "ads", "brochure", "flipchart"];
+
+  let lastFocus = null;
+
+  const normalize = (value) => (services.includes(value) ? value : "all");
+
+  const sheetHref = (service) =>
+    service === "all" ? "design-form.html" : `design-form.html?service=${service}`;
+
+  const openModal = (service, opener) => {
+    const svc = normalize(service);
+
+    if (frame) {
+      frame.src = `design-form.html?embed=1&service=${svc}`;
+    }
+    if (externalLink) externalLink.href = sheetHref(svc);
+
+    lastFocus = opener || document.activeElement;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("cv-modal-open");
+    document.body.classList.add("cv-modal-open");
+    background.forEach((element) => element.setAttribute("inert", ""));
+
+    const closeButton = modal.querySelector(".cv-modal-close");
+    const focusClose = () => {
+      if (closeButton && !modal.contains(document.activeElement)) {
+        closeButton.focus({ preventScroll: true });
+      }
+    };
+
+    if (closeButton) {
+      window.setTimeout(focusClose, 40);
+      window.setTimeout(focusClose, 420);
+    }
+  };
+
+  const closeModal = () => {
+    if (!modal.classList.contains("is-open")) return;
+
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("cv-modal-open");
+    document.body.classList.remove("cv-modal-open");
+    background.forEach((element) => element.removeAttribute("inert"));
+
+    if (lastFocus && document.contains(lastFocus)) {
+      lastFocus.focus();
+    }
+  };
+
+  closers.forEach((closer) => closer.addEventListener("click", closeModal));
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal || event.target.classList.contains("cv-modal-backdrop")) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+
+  // أي رابط إلى ورقة البيانات يفتح النافذة (مع احترام الفتح في تبويب جديد)
+  document.addEventListener("click", (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    const target = event.target;
+    const link = target && target.closest ? target.closest("a[href]") : null;
+    if (!link || modal.contains(link)) return;
+
+    let url;
+    try {
+      url = new URL(link.getAttribute("href"), window.location.href);
+    } catch (error) {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (!/(^|\/)design-form\.html$/.test(url.pathname)) return;
+
+    event.preventDefault();
+
+    // إذا كانت الورقة تُفتح من داخل نافذة معاينة الأعمال، نغلق المعاينة أولاً
+    const lightbox = document.getElementById("lightbox");
+    if (lightbox && lightbox.classList.contains("open")) {
+      const lightboxClose = document.getElementById("lightboxClose");
+      if (lightboxClose) lightboxClose.click();
+    }
+
+    openModal(url.searchParams.get("service") || "all", link);
+  });
+}
+
+/* ============================================================================
    قسم التعريف الشامل بميزات الموقع (ثنائي اللغة: عربي RTL / إنجليزي LTR)
    ============================================================================ */
 function initPlatformOverview() {
@@ -984,7 +993,7 @@ function initPlatformOverview() {
       pillar1: "أدوات مجانية 100% داخل المتصفح (Client-Side)",
       pillar2: "خدمات تنفيذ وتصميم احترافية عبر واتساب",
       badgeLocal: "مجاني • داخل المتصفح",
-      badgeTemplates: "35 قالباً • تحميل مباشر",
+      badgeTemplates: "38 قالباً • تحميل مباشر",
       badgeService: "تنفيذ احترافي حسب الطلب",
       card1Title: "أدوات PDF التفاعلية",
       card1Desc:
@@ -1012,11 +1021,11 @@ function initPlatformOverview() {
       card3Title: "معرض قوالب السيرة الذاتية",
       card3Desc:
         "قوالب احترافية جاهزة للتحميل الفوري والتعديل السهل لتبدأ سيرتك الذاتية خلال دقائق.",
-      card3Item1: "قوالب جاهزة بصيغة Word (.docx) قابلة للتعديل (31 قالباً)",
+      card3Item1: "قوالب جاهزة بصيغة Word (.docx) قابلة للتعديل (34 قالباً)",
       card3Item2:
         "قوالب جاهزة بصيغة PowerPoint (.pptx) بتصاميم عصرية (4 قوالب)",
       card3Item3:
-        "معاينة مكبّرة وتصفية سريعة حسب النمط (عربي، حديث، كلاسيكي، أكاديمي)",
+        "معاينة مكبّرة وتصفية سريعة حسب النمط (ATS، عربي، حديث، كلاسيكي، أكاديمي)",
       card3Item4: "نموذج إلكتروني لطلب كتابة وتنسيق سيرة ذاتية مخصصة ATS",
       card3Btn1: "تصفح وحمّل قوالب CV",
       card3Btn2: "نموذج طلب CV مخصص",
@@ -1034,6 +1043,19 @@ function initPlatformOverview() {
       card4Chip2: "تصميم الشهادات",
       card4Chip3: "كل الخدمات",
       card4Chip4: "معرض الأعمال",
+      card5Title: "محوّل Excel إلى PDF منسّق",
+      card5Desc:
+        "ارفع جدول Excel أو CSV واحصل على PDF منسّق وجاهز للطباعة داخل متصفحك — باقتراح ذكي لمقاس الورقة واتجاهها.",
+      card5Item1:
+        "قراءة xlsx وxls وcsv بالعربية والإنجليزية مع اختيار ورقة عمل أو تحويل كل الأوراق",
+      card5Item2:
+        "مستشار تخطيط ذكي: A4 طولي للأعمدة القليلة، A4 عرضي للمتوسطة، A3 عرضي للجداول العريضة",
+      card5Item3:
+        "تكرار صف العناوين، ملاءمة الأعمدة في صفحة واحدة، تلوين الصفوف، وتحكم في الهوامش وحجم الخط",
+      card5Item4:
+        "معاينة مباشرة للصفحات وتحميل PDF حقيقي بدقة طباعة عالية دون رفع أي ملف",
+      card5Btn: "افتح محوّل Excel إلى PDF",
+      card5Chip: "اطلب تنسيق جدول أو ملحق",
       privacyTitle:
         "خصوصية كاملة وسرعة فورية — كل الأدوات تعمل محلياً على جهازك",
       privacyText:
@@ -1058,7 +1080,7 @@ function initPlatformOverview() {
       pillar1: "100% Free Client-Side Browser Tools",
       pillar2: "Custom Execution & Design via WhatsApp",
       badgeLocal: "Free • Client-Side",
-      badgeTemplates: "35 Templates • Direct Download",
+      badgeTemplates: "38 Templates • Direct Download",
       badgeService: "Custom Service on Demand",
       card1Title: "Interactive PDF Tools",
       card1Desc:
@@ -1089,10 +1111,10 @@ function initPlatformOverview() {
       card3Title: "CV Templates Gallery",
       card3Desc:
         "Ready-to-download, editable resume templates in Word and PowerPoint to get started fast.",
-      card3Item1: "31 ready-to-edit Word (.docx) templates in Arabic & English",
+      card3Item1: "34 ready-to-edit Word (.docx) templates including ATS, Arabic & English layouts",
       card3Item2: "4 modern PowerPoint (.pptx) visual resume templates",
       card3Item3:
-        "Instant zoom preview & style filters (Arabic, Modern, Classic, Academic)",
+        "Instant zoom preview & style filters (ATS, Arabic, Modern, Classic, Academic)",
       card3Item4:
         "Structured CV intake form to order a custom ATS-optimized resume",
       card3Btn1: "Browse & Download CV Templates",
@@ -1112,6 +1134,19 @@ function initPlatformOverview() {
       card4Chip2: "Certificate Design",
       card4Chip3: "All Services",
       card4Chip4: "Portfolio",
+      card5Title: "Smart Excel to PDF Formatter",
+      card5Desc:
+        "Upload an Excel or CSV table and get a formatted, print-ready PDF in your browser — with smart advice on paper size and orientation.",
+      card5Item1:
+        "Read xlsx, xls, and csv in Arabic and English, converting one worksheet or all sheets",
+      card5Item2:
+        "Smart layout advisor: A4 portrait for few columns, A4 landscape for medium tables, A3 landscape for wide ones",
+      card5Item3:
+        "Repeat header rows, fit all columns on one page, zebra striping, plus margin and font-size controls",
+      card5Item4:
+        "Live page preview and a real high-resolution PDF download with zero file uploads",
+      card5Btn: "Open the Excel to PDF tool",
+      card5Chip: "Request table or appendix formatting",
       privacyTitle:
         "Complete Privacy & Instant Speed — Every Tool Runs Locally on Your Device",
       privacyText:

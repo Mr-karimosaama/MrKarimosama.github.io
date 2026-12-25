@@ -1,8 +1,69 @@
 /* ==========================================================================
-   بيانات معرض قوالب السيرة الذاتية (35 قالباً: 31 Word + 4 PowerPoint)
+   بيانات معرض قوالب السيرة الذاتية (38 قالباً: 34 Word + 4 PowerPoint)
    ملف مشترك يغذّي كلاً من خانة السيرة الذاتية في index.html والصفحة المستقلة cv-templates.html
    ========================================================================== */
 window.CV_TEMPLATES_DATA = [
+  /* ------------------------------------------------------------------------
+     قوالب ATS جديدة جاهزة للتعديل بصيغة Word (.docx)
+     ------------------------------------------------------------------------ */
+  {
+    id: "cv-ats-exec-1",
+    file: "cv-templates/ats-executive-resume-1.docx",
+    fileName: "ats-executive-resume-1.docx",
+    preview: "cv-templates/previews/ats-executive-resume-1.jpg",
+    format: "word",
+    ext: "DOCX",
+    sizeKB: 23,
+    lang: "intl",
+    style: "ats",
+    titleAr: "قالب سيرة ذاتية تنفيذي ATS — كلاسيكي (Word)",
+    titleEn: "ATS Executive Resume Template — Classic (Word)",
+    descAr: "قالب Word تنفيذي جاهز للتعبئة بتنسيق ATS بسيط بعمود واحد: عنوان مهني، خبرات بإنجازات رقمية، وتعليم — مناسب للمديرين والقيادات.",
+    descEn: "Editable two-page executive Word template with a clean single-column ATS layout: professional summary, achievement-driven experience, and education.",
+    langAr: "إنجليزي / ATS",
+    langEn: "English / ATS",
+    styleAr: "متوافق ATS",
+    styleEn: "ATS-ready"
+  },
+  {
+    id: "cv-ats-exec-2",
+    file: "cv-templates/ats-executive-resume-2.docx",
+    fileName: "ats-executive-resume-2.docx",
+    preview: "cv-templates/previews/ats-executive-resume-2.jpg",
+    format: "word",
+    ext: "DOCX",
+    sizeKB: 32,
+    lang: "intl",
+    style: "ats",
+    titleAr: "قالب سيرة ذاتية تنفيذي ATS — عصري (Word)",
+    titleEn: "ATS Executive Resume Template — Modern (Word)",
+    descAr: "قالب Word تنفيذي بصيغة ATS وتنسيق عصري بلمسات كحلية: عنوان قيادي، ملخص إنجازات، وخبرات عملية مؤثرة — جاهز للتعديل والطباعة.",
+    descEn: "Modern two-page executive Word template with subtle navy accents, a strong leadership headline, achievements summary, and ATS-friendly single-column experience.",
+    langAr: "إنجليزي / ATS",
+    langEn: "English / ATS",
+    styleAr: "متوافق ATS",
+    styleEn: "ATS-ready"
+  },
+  {
+    id: "cv-ats-clean-1",
+    file: "cv-templates/ats-clean-one-page-resume.docx",
+    fileName: "ats-clean-one-page-resume.docx",
+    preview: "cv-templates/previews/ats-clean-one-page-resume.jpg",
+    format: "word",
+    ext: "DOCX",
+    sizeKB: 69,
+    lang: "intl",
+    style: "ats",
+    titleAr: "قالب سيرة ذاتية ATS نظيف — صفحة واحدة (Word)",
+    titleEn: "Clean One-Page ATS Resume Template (Word)",
+    descAr: "قالب Word من صفحة واحدة بتصميم نظيف ومقروء آلياً: هدف وظيفي، خبرات نقطية، تعليم، ومهارات — مناسب لحديثي التخرج وأول فرصة عملية.",
+    descEn: "Clean one-page ATS Word template with an objective, bullet-point experience, education, and skills sections — ideal for graduates and early-career applicants.",
+    langAr: "إنجليزي / ATS",
+    langEn: "English / ATS",
+    styleAr: "متوافق ATS",
+    styleEn: "ATS-ready"
+  },
+
   /* ------------------------------------------------------------------------
      قوالب عربية جاهزة (Word & PowerPoint)
      ------------------------------------------------------------------------ */

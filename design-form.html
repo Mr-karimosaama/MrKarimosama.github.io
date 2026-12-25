@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is; connect-src 'self' https://gateway.umami.is https://cloud.umami.is; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0f2942" />
+
+  <meta
+    name="description"
+    content="ورقة بيانات موحّدة لخدمات التصميم: تصميم البورتفوليو، المحتوى الإعلاني، البروشورات الطبية، والفليب شارت الطبي — جميع الحقول اختيارية، ويمكن إرسالها عبر واتساب أو طباعتها أو نسخها."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="Mr/ Karim Osama" />
+  <meta property="og:title" content="ورقة بيانات خدمات التصميم | Mr/ Karim Osama" />
+  <meta
+    property="og:description"
+    content="اجمع بيانات التصميم المطلوبة في ورقة واحدة — بدون أي حقل إجباري — ثم أرسلها مباشرة عبر واتساب."
+  />
+  <meta
+    property="og:url"
+    content="https://mr-karimosaama.github.io/MrKarimosama.github.io/design-form.html"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>ورقة بيانات خدمات التصميم | Mr/ Karim Osama</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css?v=20261225a" />
+  <link rel="stylesheet" href="design-form.css" />
+
+  <!-- Umami Analytics -->
+  <script
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
+  ></script>
+
+  <script src="design-form.js" defer></script>
+</head>
+
+<body class="cd-page df-page">
+  <!-- الشريط العلوي -->
+  <header class="cd-topbar">
+    <div class="container cd-topbar-inner">
+      <a href="index.html" class="brand" aria-label="Mr/ Karim Osama">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+      </a>
+
+      <div class="cd-topbar-actions">
+        <a href="index.html" class="cd-back-link" data-df-i18n="backHome">العودة للموقع</a>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="dfLangToggle"
+          aria-label="Switch to English"
+          data-umami-event="Design_Sheet_Lang_Toggle"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="dfLangToggleLabel" dir="ltr">English</span>
+        </button>
+
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary cd-top-wa"
+          id="dfTopWa"
+          data-umami-event="Design_Sheet_WhatsApp_Topbar"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span data-df-i18n="waShort">واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- المقدمة -->
+    <section class="cd-hero">
+      <div class="container cd-hero-inner">
+        <div>
+          <span class="cd-eyebrow">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span data-df-i18n="heroBadge">ورقة بيانات موحّدة • بدون أي حقل إجباري</span>
+          </span>
+
+          <h1>
+            <span data-df-i18n="heroTitle1">ورقة بيانات</span>
+            <span class="cd-accent" data-df-i18n="heroTitle2">خدمات التصميم</span>
+          </h1>
+
+          <p class="cd-hero-lead" data-df-i18n="heroLead">
+            ورقة واحدة تجمع كل ما أحتاجه لتنفيذ تصميم البورتفوليو، المحتوى الإعلاني، البروشور الطبي، أو الفليب شارت الطبي. اكتب البيانات المتاحة لديك فقط — لا يوجد أي حقل إجباري — ثم أرسل الورقة عبر واتساب أو اطبعها أو انسخها.
+          </p>
+
+          <ul class="cd-hero-points">
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              <span data-df-i18n="heroPoint1">حقول مخصّصة لكل خدمة مع إمكانية عرض حقول خدمة واحدة فقط</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              <span data-df-i18n="heroPoint2">كل الحقول اختيارية تماماً، ولا يمنع أي حقل إرسال الورقة</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              <span data-df-i18n="heroPoint3">إرسال مباشر عبر واتساب، نسخ الرابط للعميل، نسخ النص، أو طباعة / حفظ PDF</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="cd-hero-card">
+          <h2 data-df-i18n="heroCardTitle">الخدمات التي تغطيها الورقة</h2>
+          <div class="df-hero-pills">
+            <button type="button" class="cd-type-pill df-jump" data-umami-event="Design_Sheet_Jump" data-umami-event-location="hero" data-service-jump="portfolio" data-df-i18n="svcPortfolio">تصميم البورتفوليو</button>
+            <button type="button" class="cd-type-pill df-jump" data-umami-event="Design_Sheet_Jump" data-umami-event-location="hero" data-service-jump="ads" data-df-i18n="svcAds">المحتوى الإعلاني</button>
+            <button type="button" class="cd-type-pill df-jump" data-umami-event="Design_Sheet_Jump" data-umami-event-location="hero" data-service-jump="brochure" data-df-i18n="svcBrochure">البروشور الطبي</button>
+            <button type="button" class="cd-type-pill df-jump" data-umami-event="Design_Sheet_Jump" data-umami-event-location="hero" data-service-jump="flipchart" data-df-i18n="svcFlipchart">الفليب شارت الطبي</button>
+          </div>
+          <p class="cd-hero-note" data-df-i18n="heroCardNote">
+            اضغط على أي خدمة للانتقال إلى حقولها مباشرة، أو املأ «كل الخدمات» كما يناسبك. يمكنك إرسال رابط الورقة للعميل ليملأ بياناته بنفسه.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- الورقة + المعاينة الحية -->
+    <section class="cd-main-section" id="design-sheet">
+      <div class="container">
+        <div class="cd-layout">
+          <form class="cd-form-card" id="dfForm" novalidate>
+            <div class="df-print-head">
+              <strong dir="ltr">Mr/ Karim Osama</strong>
+              <span data-df-i18n="printTitle">ورقة بيانات خدمات التصميم</span>
+            </div>
+
+            <div class="cd-form-head">
+              <span class="cd-kicker" data-df-i18n="formKicker">ورقة بيانات خدمات التصميم</span>
+              <h2 data-df-i18n="formTitle">اكتب البيانات المتاحة لديك فقط</h2>
+              <p data-df-i18n="formSubtitle">
+                كل الحقول اختيارية — لا يوجد حقل واحد إجباري. اكتب ما تعرفه فقط، واترك الباقي فارغاً، ثم أرسل الورقة عبر واتساب.
+              </p>
+              <p class="df-optional-note">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4" />
+                  <path d="M12 8h.01" />
+                </svg>
+                <span data-df-i18n="allOptionalNote">لا يوجد أي حقل إجباري: يمكنك إرسال الورقة حتى لو كانت فارغة، وسأتابع معك للاستكمال على واتساب.</span>
+              </p>
+            </div>
+
+            <!-- اختيار الخدمة -->
+            <div class="df-service-picker">
+              <span class="df-picker-label" id="dfPickerLabel" data-df-i18n="pickerLabel">الخدمة المطلوبة (اختياري)</span>
+              <div class="df-service-grid" role="radiogroup" aria-labelledby="dfPickerLabel">
+                <label class="cd-radio df-service-chip">
+                  <input type="radio" name="dfService" value="all" checked />
+                  <span data-df-i18n="svcAll">كل الخدمات</span>
+                </label>
+                <label class="cd-radio df-service-chip">
+                  <input type="radio" name="dfService" value="portfolio" />
+                  <span data-df-i18n="svcPortfolio">تصميم البورتفوليو</span>
+                </label>
+                <label class="cd-radio df-service-chip">
+                  <input type="radio" name="dfService" value="ads" />
+                  <span data-df-i18n="svcAds">المحتوى الإعلاني</span>
+                </label>
+                <label class="cd-radio df-service-chip">
+                  <input type="radio" name="dfService" value="brochure" />
+                  <span data-df-i18n="svcBrochure">البروشور الطبي</span>
+                </label>
+                <label class="cd-radio df-service-chip">
+                  <input type="radio" name="dfService" value="flipchart" />
+                  <span data-df-i18n="svcFlipchart">الفليب شارت الطبي</span>
+                </label>
+              </div>
+              <p class="df-picker-hint" data-df-i18n="pickerHint">اختر خدمة لعرض حقولها فقط، أو اترك «كل الخدمات» لعرض جميع الحقول.</p>
+            </div>
+
+            <!-- سطر يظهر في الطباعة فقط لتوضيح الخدمة المختارة -->
+            <p class="df-print-service" id="dfPrintService"></p>
+
+            <!-- 1) بيانات العميل -->
+            <fieldset class="cd-section">
+              <legend class="cd-section-title">
+                <span class="cd-sec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                </span>
+                <span data-df-i18n="secClientTitle">بيانات العميل والتواصل</span>
+              </legend>
+
+              <div class="cd-grid">
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfName"><span data-df-i18n="lblName">الاسم</span></label>
+                  <input type="text" id="dfName" class="cd-input" autocomplete="name" placeholder="مثال: أ/ محمود حسن" data-df-placeholder="phName" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfPhone"><span data-df-i18n="lblPhone">رقم التواصل / واتساب</span></label>
+                  <input type="tel" id="dfPhone" class="cd-input" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" data-df-placeholder="phPhone" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfEmail"><span data-df-i18n="lblEmail">البريد الإلكتروني أو حساب التواصل</span></label>
+                  <input type="text" id="dfEmail" class="cd-input" dir="ltr" autocomplete="email" placeholder="name@example.com أو @username" data-df-placeholder="phEmail" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfEntity"><span data-df-i18n="lblEntity">الصفة أو الجهة</span></label>
+                  <select id="dfEntity" class="cd-select">
+                    <option value="" data-df-i18n="optEntityChoose">اختر الصفة أو الجهة…</option>
+                    <option value="individual" data-df-i18n="entIndividual">فرد</option>
+                    <option value="clinic" data-df-i18n="entClinic">عيادة / مركز طبي</option>
+                    <option value="company" data-df-i18n="entCompany">شركة / مؤسسة</option>
+                    <option value="academy" data-df-i18n="entAcademy">أكاديمية / مركز تدريب</option>
+                    <option value="education" data-df-i18n="entEducation">جهة تعليمية</option>
+                    <option value="other" data-df-i18n="entOther">أخرى</option>
+                  </select>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfOrg"><span data-df-i18n="lblOrg">اسم الجهة / النشاط التجاري</span></label>
+                  <input type="text" id="dfOrg" class="cd-input" placeholder="مثال: عيادة النور لطب الأسنان" data-df-placeholder="phOrg" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfRole"><span data-df-i18n="lblRole">الصفة الوظيفية أو التخصص</span></label>
+                  <input type="text" id="dfRole" class="cd-input" placeholder="مثال: طبيب أسنان / أخصائي تسويق / طالب" data-df-placeholder="phRole" />
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <span class="cd-label" id="dfLangLabel"><span data-df-i18n="lblLang">لغة التصميم المطلوبة</span></span>
+                  <div class="cd-radio-row cd-radio-row--3" role="radiogroup" aria-labelledby="dfLangLabel">
+                    <label class="cd-radio">
+                      <input type="radio" name="dfLang" value="ar" checked />
+                      <span data-df-i18n="langAr">عربي</span>
+                    </label>
+                    <label class="cd-radio">
+                      <input type="radio" name="dfLang" value="en" />
+                      <span data-df-i18n="langEn">إنجليزي</span>
+                    </label>
+                    <label class="cd-radio">
+                      <input type="radio" name="dfLang" value="both" />
+                      <span data-df-i18n="langBoth">مزدوج (عربي + إنجليزي)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfDeadline"><span data-df-i18n="lblDeadline">الموعد النهائي المطلوب (إن وجد)</span></label>
+                  <input type="date" id="dfDeadline" class="cd-input" dir="ltr" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2) تصميم البورتفوليو -->
+            <fieldset class="cd-section df-service-block" data-service-block="portfolio">
+              <legend class="cd-section-title">
+                <span class="cd-sec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+                </span>
+                <span data-df-i18n="secPfTitle">بيانات تصميم البورتفوليو</span>
+              </legend>
+
+              <div class="cd-grid">
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfPfName"><span data-df-i18n="pfName">الاسم المهني كما سيظهر في البورتفوليو</span></label>
+                  <input type="text" id="dfPfName" class="cd-input" placeholder="الاسم أو اسم العلامة الشخصية" data-df-placeholder="phPfName" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfPfRole"><span data-df-i18n="pfRole">المسمى الوظيفي / التخصص</span></label>
+                  <input type="text" id="dfPfRole" class="cd-input" placeholder="مثال: مصمم جرافيك / طبيب أسنان" data-df-placeholder="phPfRole" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfPfPages"><span data-df-i18n="pfPages">عدد الصفحات أو الأقسام المطلوبة</span></label>
+                  <input type="text" id="dfPfPages" class="cd-input" placeholder="مثال: 6 صفحات، أو نسخة من صفحة واحدة" data-df-placeholder="phPfPages" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfPfFormat"><span data-df-i18n="pfFormat">صيغة التسليم المفضلة</span></label>
+                  <select id="dfPfFormat" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="pdf" data-df-i18n="pfFmtPdf">PDF جاهز للمشاركة</option>
+                    <option value="print" data-df-i18n="pfFmtPrint">PDF جاهز للطباعة</option>
+                    <option value="ppt" data-df-i18n="pfFmtPpt">PowerPoint قابل للتعديل</option>
+                    <option value="web" data-df-i18n="pfFmtWeb">رابط ويب / نسخة رقمية</option>
+                  </select>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfPfBio"><span data-df-i18n="pfBio">نبذة تعريفية قصيرة</span></label>
+                  <textarea id="dfPfBio" class="cd-textarea" placeholder="اكتب نبذة عنك أو الصق النص الجاهز…" data-df-placeholder="phPfBio"></textarea>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfPfHighlights"><span data-df-i18n="pfHighlights">أهم الإنجازات والخبرات</span></label>
+                  <textarea id="dfPfHighlights" class="cd-textarea" placeholder="مثال: 5 سنوات خبرة، مشاريع بارزة، جوائز، أرقام…" data-df-placeholder="phPfHighlights"></textarea>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfPfSkills"><span data-df-i18n="pfSkills">المهارات والخدمات</span></label>
+                  <textarea id="dfPfSkills" class="cd-textarea" placeholder="مثال: الهوية البصرية، السوشيال ميديا، تصميم العروض…" data-df-placeholder="phPfSkills"></textarea>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfPfEducation"><span data-df-i18n="pfEducation">التعليم والشهادات والدورات</span></label>
+                  <textarea id="dfPfEducation" class="cd-textarea" placeholder="الشهادات أو الدورات التي تريد إبرازها…" data-df-placeholder="phPfEducation"></textarea>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfPfLinks"><span data-df-i18n="pfLinks">روابط الأعمال أو الملفات</span></label>
+                  <textarea id="dfPfLinks" class="cd-textarea" placeholder="LinkedIn / Behance / Drive / موقع شخصي…" data-df-placeholder="phPfLinks"></textarea>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfPfColors"><span data-df-i18n="pfColors">الألوان أو الطابع المفضل</span></label>
+                  <input type="text" id="dfPfColors" class="cd-input" placeholder="مثال: كحلي وأزرق، طابع رسمي هادئ" data-df-placeholder="phPfColors" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <span class="cd-label" id="dfPfMediaLabel"><span data-df-i18n="pfMedia">صور شخصية أو صور أعمال متاحة؟</span></span>
+                  <div class="cd-radio-row cd-radio-row--3" role="radiogroup" aria-labelledby="dfPfMediaLabel">
+                    <label class="cd-radio">
+                      <input type="radio" name="dfPfMedia" value="yes" />
+                      <span data-df-i18n="pfMediaYes">نعم، سأرسلها</span>
+                    </label>
+                    <label class="cd-radio">
+                      <input type="radio" name="dfPfMedia" value="no" />
+                      <span data-df-i18n="pfMediaNo">لا توجد حالياً</span>
+                    </label>
+                    <label class="cd-radio">
+                      <input type="radio" name="dfPfMedia" value="later" />
+                      <span data-df-i18n="pfMediaLater">سأرسلها لاحقاً</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3) تصميم المحتوى الإعلاني -->
+            <fieldset class="cd-section df-service-block" data-service-block="ads">
+              <legend class="cd-section-title">
+                <span class="cd-sec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" /><path d="M15 8a5 5 0 0 1 0 8" /><path d="M18 5a9 9 0 0 1 0 14" /></svg>
+                </span>
+                <span data-df-i18n="secAdTitle">بيانات تصميم المحتوى الإعلاني</span>
+              </legend>
+
+              <div class="cd-grid">
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfAdBrand"><span data-df-i18n="adBrand">اسم النشاط أو البراند</span></label>
+                  <input type="text" id="dfAdBrand" class="cd-input" placeholder="مثال: عيادة النور / أكاديمية المستقبل" data-df-placeholder="phAdBrand" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfAdField"><span data-df-i18n="adField">مجال النشاط</span></label>
+                  <input type="text" id="dfAdField" class="cd-input" placeholder="مثال: طب أسنان، تدريب، تجارة إلكترونية…" data-df-placeholder="phAdField" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfAdAudience"><span data-df-i18n="adAudience">الجمهور المستهدف</span></label>
+                  <input type="text" id="dfAdAudience" class="cd-input" placeholder="مثال: أهالي مدينة المنصورة، طلاب الجامعة…" data-df-placeholder="phAdAudience" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfAdGoal"><span data-df-i18n="adGoal">هدف الإعلان</span></label>
+                  <select id="dfAdGoal" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="awareness" data-df-i18n="adGoalAwareness">وعي بالعلامة</option>
+                    <option value="engage" data-df-i18n="adGoalEngage">تفاعل ومتابعات</option>
+                    <option value="sales" data-df-i18n="adGoalSales">مبيعات أو حجوزات</option>
+                    <option value="launch" data-df-i18n="adGoalLaunch">إطلاق خدمة أو منتج</option>
+                    <option value="other" data-df-i18n="adGoalOther">هدف آخر</option>
+                  </select>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfAdOffer"><span data-df-i18n="adOffer">الرسالة الأساسية أو العرض المطلوب</span></label>
+                  <textarea id="dfAdOffer" class="cd-textarea" placeholder="مثال: خصم 20% على الكشف الأول خلال الشهر…" data-df-placeholder="phAdOffer"></textarea>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfAdText"><span data-df-i18n="adText">النص الجاهز إن وُجد</span></label>
+                  <textarea id="dfAdText" class="cd-textarea" placeholder="الصق نص الإعلان الجاهز هنا، أو اتركه فارغاً لصياغته…" data-df-placeholder="phAdText"></textarea>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfAdContact"><span data-df-i18n="adContact">بيانات تظهر في الإعلان</span></label>
+                  <textarea id="dfAdContact" class="cd-textarea" placeholder="أرقام الهاتف، العنوان، الموقع، حسابات التواصل…" data-df-placeholder="phAdContact"></textarea>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <span class="cd-label" id="dfAdPlatLabel"><span data-df-i18n="adPlatforms">المنصات أو المقاسات المطلوبة</span></span>
+                  <div class="cd-checks-grid" role="group" aria-labelledby="dfAdPlatLabel">
+                    <label class="cd-check"><input type="checkbox" name="dfAdPlatform" value="fb" /><span data-df-i18n="adPlatFb">بوست فيسبوك</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfAdPlatform" value="ig" /><span data-df-i18n="adPlatIg">بوست إنستجرام</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfAdPlatform" value="story" /><span data-df-i18n="adPlatStory">ستوري</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfAdPlatform" value="reels" /><span data-df-i18n="adPlatReels">غلاف ريلز</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfAdPlatform" value="linkedin" /><span data-df-i18n="adPlatLinkedin">لينكدإن</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfAdPlatform" value="x" /><span data-df-i18n="adPlatX">منصة X</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfAdPlatform" value="wa" /><span data-df-i18n="adPlatWa">حالة واتساب</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfAdPlatform" value="print" /><span data-df-i18n="adPlatPrint">مطبوعات</span></label>
+                  </div>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfAdSizes"><span data-df-i18n="adSizes">مقاسات خاصة (إن وجدت)</span></label>
+                  <input type="text" id="dfAdSizes" class="cd-input" placeholder="مثال: 1080×1080 أو 1080×1920" data-df-placeholder="phAdSizes" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfAdCount"><span data-df-i18n="adCount">عدد التصميمات المطلوبة</span></label>
+                  <input type="text" id="dfAdCount" class="cd-input" placeholder="مثال: 3 بوستات + ستوري" data-df-placeholder="phAdCount" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfAdIdentity"><span data-df-i18n="adIdentity">حالة الشعار والهوية البصرية</span></label>
+                  <select id="dfAdIdentity" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="full" data-df-i18n="adIdFull">لدي هوية بصرية كاملة</option>
+                    <option value="logo" data-df-i18n="adIdLogo">لدي شعار فقط</option>
+                    <option value="design" data-df-i18n="adIdDesign">أحتاج تصميم الهوية</option>
+                  </select>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfAdColors"><span data-df-i18n="adColors">الألوان المفضلة</span></label>
+                  <input type="text" id="dfAdColors" class="cd-input" placeholder="مثال: أزرق وأبيض / ذهبي وأسود" data-df-placeholder="phAdColors" />
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfAdDates"><span data-df-i18n="adDates">تاريخ الحملة أو المناسبة</span></label>
+                  <input type="text" id="dfAdDates" class="cd-input" placeholder="مثال: حملة رمضان أو إطلاق يوم 1 يناير" data-df-placeholder="phAdDates" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 4) تصميم البروشور الطبي -->
+            <fieldset class="cd-section df-service-block" data-service-block="brochure">
+              <legend class="cd-section-title">
+                <span class="cd-sec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" /><path d="M15 3v18" /></svg>
+                </span>
+                <span data-df-i18n="secBrTitle">بيانات تصميم البروشور الطبي</span>
+              </legend>
+
+              <div class="cd-grid">
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrClinic"><span data-df-i18n="brClinic">اسم العيادة أو المركز</span></label>
+                  <input type="text" id="dfBrClinic" class="cd-input" placeholder="مثال: مركز النور الطبي" data-df-placeholder="phBrClinic" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrSpecialty"><span data-df-i18n="brSpecialty">التخصص أو الموضوع الطبي</span></label>
+                  <input type="text" id="dfBrSpecialty" class="cd-input" placeholder="مثال: طب أسنان تجميلي / كسور العظام" data-df-placeholder="phBrSpecialty" />
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfBrContact"><span data-df-i18n="brContact">بيانات التواصل والعنوان والمواعيد</span></label>
+                  <textarea id="dfBrContact" class="cd-textarea" placeholder="العنوان، الهواتف، الموقع، ساعات العمل…" data-df-placeholder="phBrContact"></textarea>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrFold"><span data-df-i18n="brFold">نوع الطية المطلوبة</span></label>
+                  <select id="dfBrFold" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="tri" data-df-i18n="brFoldTri">ثلاثية الطي</option>
+                    <option value="bi" data-df-i18n="brFoldBi">ثنائية الطي</option>
+                    <option value="quad" data-df-i18n="brFoldQuad">رباعية الطي</option>
+                    <option value="other" data-df-i18n="brFoldOther">أخرى / غير محدد</option>
+                  </select>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrSize"><span data-df-i18n="brSize">المقاس</span></label>
+                  <select id="dfBrSize" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="a4" data-df-i18n="brSizeA4">A4</option>
+                    <option value="a5" data-df-i18n="brSizeA5">A5</option>
+                    <option value="dl" data-df-i18n="brSizeDl">DL (ثلث A4)</option>
+                    <option value="custom" data-df-i18n="brSizeCustom">مقاس مخصص</option>
+                  </select>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrSides"><span data-df-i18n="brSides">عدد الأوجه</span></label>
+                  <select id="dfBrSides" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="2" data-df-i18n="brSides2">وجهان (داخل وخارج)</option>
+                    <option value="4" data-df-i18n="brSides4">أربعة أوجه</option>
+                    <option value="more" data-df-i18n="brSidesMore">أكثر من ذلك</option>
+                  </select>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrReady"><span data-df-i18n="brReady">حالة المحتوى</span></label>
+                  <select id="dfBrReady" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="ready" data-df-i18n="brReadyFull">المحتوى جاهز بالكامل</option>
+                    <option value="partial" data-df-i18n="brReadyPartial">جزئي ويحتاج ترتيب</option>
+                    <option value="draft" data-df-i18n="brReadyDraft">أحتاج صياغة المحتوى</option>
+                  </select>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfBrContent"><span data-df-i18n="brContent">الأقسام والمحتوى الطبي المطلوب</span></label>
+                  <textarea id="dfBrContent" class="cd-textarea" placeholder="مثال: التعريف بالخدمات، الأعراض، طرق الوقاية، الأسئلة الشائعة…" data-df-placeholder="phBrContent"></textarea>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrImages"><span data-df-i18n="brImages">صور أو رسومات متاحة؟</span></label>
+                  <select id="dfBrImages" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="yes" data-df-i18n="brImagesYes">نعم، سأرسل الصور</option>
+                    <option value="no" data-df-i18n="brImagesNo">لا، استخدم رسومات مناسبة</option>
+                  </select>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrIdentity"><span data-df-i18n="brIdentity">حالة الشعار والهوية</span></label>
+                  <select id="dfBrIdentity" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="full" data-df-i18n="brIdFull">لدي شعار وهوية كاملة</option>
+                    <option value="logo" data-df-i18n="brIdLogo">لدي شعار فقط</option>
+                    <option value="design" data-df-i18n="brIdDesign">أحتاج تصميم الشعار/الهوية</option>
+                  </select>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrColors"><span data-df-i18n="brColors">الألوان المفضلة</span></label>
+                  <input type="text" id="dfBrColors" class="cd-input" placeholder="مثال: أزرق طبي وأبيض" data-df-placeholder="phBrColors" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBrPrint"><span data-df-i18n="brPrint">عدد النسخ أو تفاصيل الطباعة</span></label>
+                  <input type="text" id="dfBrPrint" class="cd-input" placeholder="مثال: 500 نسخة على ورق كوشيه" data-df-placeholder="phBrPrint" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 5) تصميم الفليب شارت الطبي -->
+            <fieldset class="cd-section df-service-block" data-service-block="flipchart">
+              <legend class="cd-section-title">
+                <span class="cd-sec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M12 16v4" /><path d="M8 22l4-2 4 2" /></svg>
+                </span>
+                <span data-df-i18n="secFcTitle">بيانات تصميم الفليب شارت الطبي</span>
+              </legend>
+
+              <div class="cd-grid">
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfFcTopic"><span data-df-i18n="fcTopic">الموضوع الطبي أو العلمي</span></label>
+                  <input type="text" id="dfFcTopic" class="cd-input" placeholder="مثال: التشريح الأساسي للقلب / بروتوكولات الأدوية" data-df-placeholder="phFcTopic" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfFcEntity"><span data-df-i18n="fcEntity">الجهة أو المتحدث</span></label>
+                  <input type="text" id="dfFcEntity" class="cd-input" placeholder="اسم الجهة أو المحاضر" data-df-placeholder="phFcEntity" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfFcAudience"><span data-df-i18n="fcAudience">الجمهور المستهدف</span></label>
+                  <input type="text" id="dfFcAudience" class="cd-input" placeholder="مثال: طلاب تمريض / أطباء امتياز" data-df-placeholder="phFcAudience" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfFcUse"><span data-df-i18n="fcUse">طريقة الاستخدام</span></label>
+                  <select id="dfFcUse" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="training" data-df-i18n="fcUseTraining">تدريب أو محاضرة</option>
+                    <option value="clinic" data-df-i18n="fcUseClinic">داخل العيادة</option>
+                    <option value="expo" data-df-i18n="fcUseExpo">معرض أو مؤتمر</option>
+                    <option value="lecture" data-df-i18n="fcUseLecture">شرح أكاديمي</option>
+                  </select>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfFcBoards"><span data-df-i18n="fcBoards">عدد اللوحات أو الصفحات</span></label>
+                  <input type="text" id="dfFcBoards" class="cd-input" placeholder="مثال: 10 لوحات" data-df-placeholder="phFcBoards" />
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfFcSize"><span data-df-i18n="fcSize">المقاس</span></label>
+                  <select id="dfFcSize" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="a1" data-df-i18n="fcSizeA1">A1</option>
+                    <option value="a2" data-df-i18n="fcSizeA2">A2</option>
+                    <option value="a3" data-df-i18n="fcSizeA3">A3</option>
+                    <option value="custom" data-df-i18n="fcSizeCustom">مقاس مخصص</option>
+                  </select>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfFcContent"><span data-df-i18n="fcContent">محتوى اللوحات أو الأقسام</span></label>
+                  <textarea id="dfFcContent" class="cd-textarea" placeholder="اكتب ترتيب اللوحات أو الأقسام المطلوبة…" data-df-placeholder="phFcContent"></textarea>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfFcVisuals"><span data-df-i18n="fcVisuals">رسومات أو صور توضيحية مطلوبة</span></label>
+                  <textarea id="dfFcVisuals" class="cd-textarea" placeholder="مثال: رسم توضيحي للقلب، جدول جرعات، أيقونات…" data-df-placeholder="phFcVisuals"></textarea>
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfFcSources"><span data-df-i18n="fcSources">المصادر أو المراجع العلمية</span></label>
+                  <textarea id="dfFcSources" class="cd-textarea" placeholder="اسم المرجع أو رابط المحتوى العلمي إن وُجد…" data-df-placeholder="phFcSources"></textarea>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfFcFormat"><span data-df-i18n="fcFormat">صيغة التسليم</span></label>
+                  <select id="dfFcFormat" class="cd-select">
+                    <option value="" data-df-i18n="optChoose">اختر…</option>
+                    <option value="print" data-df-i18n="fcFmtPrint">نسخة مطبوعة جاهزة</option>
+                    <option value="digital" data-df-i18n="fcFmtDigital">نسخة إلكترونية</option>
+                    <option value="both" data-df-i18n="fcFmtBoth">الاثنان معاً</option>
+                  </select>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfFcColors"><span data-df-i18n="fcColors">الألوان المفضلة</span></label>
+                  <input type="text" id="dfFcColors" class="cd-input" placeholder="مثال: ألوان طبية هادئة" data-df-placeholder="phFcColors" />
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfFcLogo"><span data-df-i18n="fcLogo">الشعار أو الهوية المطلوب إظهارها</span></label>
+                  <input type="text" id="dfFcLogo" class="cd-input" placeholder="مثال: شعار الكلية أعلى كل لوحة" data-df-placeholder="phFcLogo" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 6) التسليم والملاحظات -->
+            <fieldset class="cd-section">
+              <legend class="cd-section-title">
+                <span class="cd-sec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+                </span>
+                <span data-df-i18n="secDeliveryTitle">التسليم والملاحظات</span>
+              </legend>
+
+              <div class="cd-grid">
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <span class="cd-label" id="dfFormatsLabel"><span data-df-i18n="lblFormats">صيغ التسليم المطلوبة</span></span>
+                  <div class="cd-checks-grid" role="group" aria-labelledby="dfFormatsLabel">
+                    <label class="cd-check"><input type="checkbox" name="dfFormat" value="pdf" /><span data-df-i18n="fmtPdf">PDF جاهز للطباعة</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfFormat" value="img" /><span data-df-i18n="fmtImg">صور عالية الجودة</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfFormat" value="editable" /><span data-df-i18n="fmtEditable">ملف قابل للتعديل</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfFormat" value="source" /><span data-df-i18n="fmtSource">ملفات المصدر</span></label>
+                    <label class="cd-check"><input type="checkbox" name="dfFormat" value="web" /><span data-df-i18n="fmtWeb">نسخة ويب / رابط</span></label>
+                  </div>
+                </div>
+
+                <div class="cd-field" data-msg-field>
+                  <label class="cd-label" for="dfBudget"><span data-df-i18n="lblBudget">الميزانية التقديرية (إن وُجدت)</span></label>
+                  <input type="text" id="dfBudget" class="cd-input" placeholder="اختياري تماماً" data-df-placeholder="phBudget" />
+                </div>
+
+                <div class="cd-field cd-field--full" data-msg-field>
+                  <label class="cd-label" for="dfNotes"><span data-df-i18n="lblNotes">أي ملاحظات إضافية</span></label>
+                  <textarea id="dfNotes" class="cd-textarea" placeholder="أي تفاصيل تحب إضافتها عن التصميم أو الأسلوب…" data-df-placeholder="phNotes"></textarea>
+                </div>
+
+                <p class="cd-hint cd-field--full" data-df-i18n="filesNote">
+                  يمكنك إرسال الشعار والصور والملفات المرجعية على واتساب بعد إرسال الورقة — لا حاجة لرفع أي ملف هنا.
+                </p>
+              </div>
+            </fieldset>
+
+            <div class="cd-actions">
+              <button
+                type="submit"
+                class="btn btn-primary cd-submit-btn"
+                id="dfSubmit"
+                data-umami-event="Design_Sheet_WhatsApp_Send"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                <span data-df-i18n="btnSubmit">إرسال الورقة عبر واتساب</span>
+              </button>
+
+              <button type="button" class="btn btn-outline cd-copy-btn" id="dfCopy" data-umami-event="Design_Sheet_Copy">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-df-i18n="btnCopy">نسخ نص الورقة</span>
+              </button>
+
+              <button type="button" class="btn btn-outline" id="dfCopyLink" data-umami-event="Design_Sheet_Copy_Link">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 5" />
+                  <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19" />
+                </svg>
+                <span data-df-i18n="btnCopyLink">نسخ رابط الورقة</span>
+              </button>
+
+              <button type="button" class="btn btn-outline" id="dfPrint" data-umami-event="Design_Sheet_Print">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                <span data-df-i18n="btnPrint">طباعة / حفظ PDF</span>
+              </button>
+
+              <button type="button" class="btn btn-outline" id="dfReset" data-df-i18n="btnReset">إعادة الضبط</button>
+            </div>
+
+            <div class="df-print-foot">
+              <span dir="ltr">wa.me/201158430402</span>
+              <span>01158430402</span>
+            </div>
+          </form>
+
+          <!-- معاينة حية لرسالة واتساب -->
+          <aside class="cd-preview-card" aria-labelledby="dfPreviewTitle">
+            <div class="cd-preview-head">
+              <h3 id="dfPreviewTitle" data-df-i18n="previewTitle">معاينة رسالة واتساب</h3>
+              <span class="cd-live-pill" data-df-i18n="previewLive">تحديث تلقائي</span>
+            </div>
+            <pre class="cd-preview-box" id="dfPreview"></pre>
+            <p class="cd-preview-tip" data-df-i18n="previewTip">
+              تُرسل الحقول التي كتبتها فقط؛ الحقول الفارغة لا تظهر في الرسالة. بعد فتح واتساب يمكنك إرفاق الشعار والصور والملفات.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="cd-footer">
+    <div class="container cd-footer-inner">
+      <div class="cd-footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+        </a>
+        <p data-df-i18n="footerAbout">
+          ورقة بيانات موحّدة لخدمات التصميم: البورتفوليو والمحتوى الإعلاني والبروشور والفليب شارت — بلا أي حقل إجباري.
+        </p>
+      </div>
+
+      <div class="cd-footer-links">
+        <h3 data-df-i18n="footerLinksTitle">روابط سريعة</h3>
+        <ul>
+          <li><a href="index.html" data-df-i18n="footerLinkHome">الموقع الرئيسي</a></li>
+          <li><a href="cv-templates.html" data-df-i18n="footerLinkCv" data-umami-event="CV_Gallery_Open" data-umami-event-location="footer_design_sheet">معرض قوالب السيرة الذاتية</a></li>
+          <li><a href="pdf-tools.html" data-df-i18n="footerLinkPdf" data-umami-event="PDFT_Tool_Use" data-umami-event-location="footer_design_sheet">أدوات PDF الجاهزة للطباعة</a></li>
+          <li><a href="certificate-design.html" data-df-i18n="footerLinkCert" data-umami-event="Cert_Design_Form_Open" data-umami-event-location="footer_design_sheet">نموذج طلب تصميم الشهادات</a></li>
+        </ul>
+      </div>
+
+      <div class="cd-footer-contact">
+        <h3 data-df-i18n="footerContactTitle">تواصل مباشر</h3>
+        <p data-df-i18n="footerContactText">عندك مشروع تصميم أو تحتاج استكمال أي بيانات؟ تواصل معنا مباشرة على واتساب.</p>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+          id="dfFooterWa"
+          data-umami-event="Design_Sheet_WhatsApp_Footer"
+        >
+          <span data-df-i18n="footerWa">تواصل عبر واتساب</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="cd-footer-bottom">
+      <div class="container">
+        <p>© <span id="dfFootYear">2026</span> Mr/ Karim Osama — <span data-df-i18n="footerRights">جميع الحقوق محفوظة.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cd-toast" id="dfToast" role="status" aria-live="polite"></div>
+  <script src="whatsapp-profile.js" defer></script>
+</body>
+</html>
