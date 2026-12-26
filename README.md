@@ -42,29 +42,12 @@
 - **الخصوصية**: لا يوجد سيرفر ولا قاعدة بيانات؛ الرسالة تُبنى داخل المتصفح فقط. توجد أزرار احتياطية لنسخ البيانات أو تحميلها كملف نصي.
 - **للتعديل**: حقول النموذج في `cv-form.html`، وبناء الرسالة في `cv-form.js`، والتصميم في `cv-form.css`.
 
-## أداة الفحص المبدئي لملفات Word و PDF (`file-checker.html`)
-- **الرابط**:
-  `https://mr-karimosaama.github.io/MrKarimosama.github.io/file-checker.html`
-- **الفكرة**: أداة مستقلة تماماً عن فحص السيرة الذاتية ATS. تفحص ملف `.docx` أو `.pdf` فحصاً مبدئياً خفيفاً داخل المتصفح فقط، وتعرض نسبة استرشادية من 100 مع نقاط القوة والملاحظات.
-- **الملفات**: `file-checker.html` + `file-checker.css` + `file-checker.js`.
-- **الوصول إليها**: رابط «فحص الملفات» في شريط التنقل العلوي، ورابط «أداة فحص ملفات Word وPDF» في الفوتر.
-- **الرفع**: سحب وإفلات أو اختيار ملف واحد فقط، بحد أقصى **25 ميجابايت**، ويقبل `.docx` و`.pdf` فقط.
-- **فحص Word**: عدد الكلمات والحروف، العناوين المكتشفة، الفقرات، الفقرات الفارغة المتكررة (بقراءة XML الملف مباشرة عبر `JSZip`)، المسافات الزائدة/المزدوجة، والرموز غير المعتادة.
-- **فحص PDF**: عدد الصفحات، الصفحات المفحوصة، وجود طبقة نص قابلة للتحديد، وعدد الحروف والكلمات. لو كان الملف ممسوحاً ضوئياً (صور فقط) تظهر **تحذير واضح** بأنه يحتاج OCR أو مراجعة يدوية.
-- **المكتبات**: `mammoth.js` لقراءة Word و`JSZip` لفحص فقرات Word الفارغة بدقة و`pdf.js` لقراءة PDF من **cdnjs** (مفتوحة المصدر ومجانية). لا يتم رفع أي ملف لأي سيرفر.
-- **النتيجة**: نسبة تقريبية + شريط تقدم + نقاط قوة + ملاحظات تحتاج ضبطاً + تنويه صريح بأنها ليست بديلاً عن المراجعة اليدوية للتنسيق أو الفهارس أو الجداول أو المراجع (`EndNote` / `Zotero`).
-- **طلب الخدمة**: زر «طلب خدمة التنسيق / المراجعة» ظاهر في النتائج وفي أعلى الصفحة، يفتح واتساب برسالة جاهزة تتضمن اسم الملف ونوعه والنسبة.
-- **نسخ الملخص**: زر «نسخ ملخص الفحص» مع إشعار Toast، وزر «فحص ملف آخر» لإعادة البدء.
-- **الأخطاء المعالجة**: صيغة غير مدعومة، ملف فارغ، حجم أكبر من 25 ميجابايت، ملف تالف، PDF محمي بكلمة مرور، أو تعذر تحميل مكتبة الفحص — كلها رسائل واضحة دون تعطل الصفحة.
-- **ثنائي اللغة**: عربي RTL / English LTR مع أرقام عربية وإنجليزية، ويُحفظ اختيار اللغة محلياً في المتصفح.
-- **CSP الخاصة بالصفحة**: تسمح فقط بسكربتات `cdnjs.cloudflare.com` و`worker-src` لعامل pdf.js، إضافة إلى سكربت Umami (`cloud.umami.is`) واتصاله (`gateway.umami.is`)، مع `object-src 'none'` و`form-action 'none'` و`upgrade-insecure-requests`.
-
 ## أداة فحص جاهزية السيرة الذاتية لأنظمة ATS (`ats-checker.html`)
 - **الرابط**:
   `https://mr-karimosaama.github.io/MrKarimosama.github.io/ats-checker.html`
 - **الفكرة**: أداة مستقلة تعمل بالكامل داخل المتصفح، ترفع **ملف** السيرة الذاتية بصيغة Word (`.docx`) أو PDF (`.pdf`)، وتستخرج نصه داخل المتصفح ثم تحلله (عربي أو إنجليزي) في 6 محاور وتعطي نسبة جاهزية من 100 مع نصائح قابلة للتنفيذ. لا سيرفر ولا رفع ملفات ولا تسجيل.
 - **الملفات**: `ats-checker.html` + `ats-checker.css` + `ats-checker.js` (مع مكتبتي `mammoth.js` و`pdf.js` من cdnjs لقراءة الملفات فقط).
-- **الوصول إليها**: رابط «فحص ATS» في شريط التنقل العلوي، وزر «افحص جاهزية سيرتك لأنظمة ATS مجانًا» داخل كارت خدمة السير الذاتية، ورابط «أداة فحص جاهزية السيرة ATS» في الفوتر، ورابط متبادل في فوتر `file-checker.html`.
+- **الوصول إليها**: رابط «فحص ATS» في شريط التنقل العلوي، وزر «افحص جاهزية سيرتك لأنظمة ATS مجانًا» داخل كارت خدمة السير الذاتية، ورابط «أداة فحص جاهزية السيرة ATS» في الفوتر.
 - **المدخلات**: منطقة رفع/سحب لملف السيرة (Word `.docx` أو PDF `.pdf`، حتى **15 ميجابايت**، والحد الأدنى **15 كلمة** بعد الاستخراج)، مع بطاقة للملف المختار وزر إزالة، وحقل اختياري للوصف الوظيفي (حتى 12,000 حرف) مع «تجربة وصف» و«مسح». الاختصار `Ctrl + Enter` يبدأ الفحص بعد اكتمال قراءة الملف.
 - **المحاور والأوزان**:
   1. بيانات التواصل (15): بريد إلكتروني + رقم هاتف (9–15 رقمًا) + LinkedIn أو معرض أعمال/موقع.
@@ -189,7 +172,7 @@
 ### أول مرة فقط (لو الموقع مش مرفوع قبل كده)
 1. افتح [github.com](https://github.com) وسجّل الدخول.
 2. **New repository** → اكتب الاسم (مثلاً `academic-portfolio`) → اختَر **Public** → **Create repository**.
-3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` و`file-checker.html` و`file-checker.css` و`file-checker.js` و`ats-checker.html` و`ats-checker.css` و`ats-checker.js` و`chapter-breaks.html` و`chapter-breaks.css` و`chapter-breaks.js` و`image-pdf-to-word.html` و`image-pdf-to-word.css` و`image-pdf-to-word.js` و`cv-templates.html` و`cv-templates.css` و`cv-templates.js` و`cv-templates-data.js` ومجلد `cv-templates` (ملفات القوالب وصور المعاينة) ومجلد `break-art` ومجلد `break-templates` ومجلد `images` كامل) → **Commit changes**.
+3. من صفحة المستودع: **Add file → Upload files**، ثم اسحب **كل محتويات** مجلد `D:\academic-portfolio` (ملفات `index.html` و`style.css` و`script.js` و`README.md` و`cv-form.html` و`cv-form.css` و`cv-form.js` و`ats-checker.html` و`ats-checker.css` و`ats-checker.js` و`chapter-breaks.html` و`chapter-breaks.css` و`chapter-breaks.js` و`image-pdf-to-word.html` و`image-pdf-to-word.css` و`image-pdf-to-word.js` و`cv-templates.html` و`cv-templates.css` و`cv-templates.js` و`cv-templates-data.js` ومجلد `cv-templates` (ملفات القوالب وصور المعاينة) ومجلد `break-art` ومجلد `break-templates` ومجلد `images` كامل) → **Commit changes**.
 4. من **Settings → Pages**: اختَر **Source: Deploy from a branch**، والفرع **main**، والمجلد **/ (root)** → **Save**.
 5. انتظر دقيقة، وسيظهر الرابط: `https://USERNAME.github.io/academic-portfolio/`.
 
@@ -201,7 +184,6 @@
    - `script.js`
    - `README.md`
    - `cv-form.html` + `cv-form.css` + `cv-form.js` (صفحة نموذج السيرة الذاتية)
-   - `file-checker.html` + `file-checker.css` + `file-checker.js` (أداة فحص Word وPDF)
    - `ats-checker.html` + `ats-checker.css` + `ats-checker.js` (أداة فحص جاهزية السيرة ATS)
    - `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` (استوديو فواصل الفصول العلمية)
    - `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` (محوّل الصور وPDF إلى Word)
@@ -214,16 +196,15 @@
 3. تأكد أن أسماء الملفات مطابقة تمامًا، ثم **Commit changes**.
 4. GitHub Pages يحدّث الموقع تلقائيًا خلال دقيقة تقريبًا (اعمل Refresh مع `Ctrl + F5`).
 
-> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `file-checker.html` + `file-checker.css` + `file-checker.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + `pdf-tools.html` + `pdf-tools.css` + `pdf-tools.js` + `cv-templates.html` + `cv-templates.css` + `cv-templates.js` + `cv-templates-data.js` + `whatsapp-profile.js` + `cv-templates/` + `break-art/` + `break-templates/` + `images/` (+ `README.md` للتوثيق).
+> **مهم:** لا ترفع مجلد `portfolio-preview` أو أي ملفات تجريبية؛ الموقع يحتاج فقط: `index.html` + `style.css` + `script.js` + `cv-form.html` + `cv-form.css` + `cv-form.js` + `ats-checker.html` + `ats-checker.css` + `ats-checker.js` + `chapter-breaks.html` + `chapter-breaks.css` + `chapter-breaks.js` + `image-pdf-to-word.html` + `image-pdf-to-word.css` + `image-pdf-to-word.js` + `pdf-tools.html` + `pdf-tools.css` + `pdf-tools.js` + `cv-templates.html` + `cv-templates.css` + `cv-templates.js` + `cv-templates-data.js` + `whatsapp-profile.js` + `cv-templates/` + `break-art/` + `break-templates/` + `images/` (+ `README.md` للتوثيق).
 
 ## التحليلات والأحداث (Umami)
-- **السكربت**: `https://cloud.umami.is/script.js` بمعرّف الموقع `13ddcbb4-361e-4507-b253-f2e53678ce14`، مضاف إلى **كل صفحات الموقع** (`index.html` و`cv-form.html` و`file-checker.html` و`ats-checker.html` و`chapter-breaks.html` و`image-pdf-to-word.html` و`pdf-tools.html`).
+- **السكربت**: `https://cloud.umami.is/script.js` بمعرّف الموقع `13ddcbb4-361e-4507-b253-f2e53678ce14`، مضاف إلى **كل صفحات الموقع** (`index.html` و`cv-form.html` و`ats-checker.html` و`chapter-breaks.html` و`image-pdf-to-word.html` و`pdf-tools.html`).
 - **الخصوصية**: Umami Cloud بلا كوكيز ولا تتبع شخصي، ويُستخدم لقياس الزيارات والأحداث فقط. لا تُرسل بيانات النماذج أو نصوص السير أو الملفات إطلاقًا.
 - **CSP**: يُسمح للسكربت من `https://cloud.umami.is` وللاتصال بـ`https://gateway.umami.is` و`https://cloud.umami.is` فقط.
 - **أسماء الأحداث الرئيسية** (`data-umami-event`):
   - `WhatsApp_Click` — كل أزرار وروابط واتساب في الموقع (27 رابطًا في الرئيسية + الأزرار داخل الأدوات).
   - `ATS_Checker_Use` — الدخول إلى أداة فحص ATS أو تشغيل الفحص.
-  - `Doc_Checker_Use` — الدخول إلى أداة فحص Word/PDF أو اختيار ملف/بدء الفحص.
   - `CV_Form_Use` — الدخول إلى نموذج السيرة أو إرساله.
   - `Chapter_Breaks_Use` — الدخول إلى استوديو فواصل الفصول.
   - `Chapter_Breaks_Download` — تحميل كل الفواصل بصيغة PDF (`data-umami-event-format="pdf"`) أو Word (`data-umami-event-format="word"`).
@@ -247,7 +228,6 @@
 
 ## الأمان والخصوصية
 - **سياسة أمان المحتوى (CSP)** داخل `index.html` و`cv-form.html`: تمنع تحميل أي سكربت من خارج الموقع باستثناء سكربت Umami (`cloud.umami.is`) واتصاله (`gateway.umami.is`)، وتقفل `object`، وتسمح فقط بإطار داخلي من نفس الموقع (`frame-src 'self'`) لعرض نموذج السيرة، وتفرض HTTPS عبر `upgrade-insecure-requests`.
-- **CSP صفحة فحص الملفات** (`file-checker.html`): تسمح بالسكربتات من `cdnjs.cloudflare.com` فقط (mammoth.js وpdf.js) وبسكربت Umami، وبـ`worker-src 'self' blob: https://cdnjs.cloudflare.com` لعامل PDF، مع منع `object` و`frame` و`form-action`، ولا توجد أي اتصالات أو رفع للملفات لسيرفر.
 - **CSP أداة فحص السيرة ATS** (`ats-checker.html`): `script-src 'self'` مع سكربت Umami ومكتبتي `mammoth.js` و`pdf.js` من `https://cdnjs.cloudflare.com`، و`connect-src` لـ`https://cdnjs.cloudflare.com` و`https://gateway.umami.is` و`https://cloud.umami.is`، و`worker-src 'self' blob: https://cdnjs.cloudflare.com` لعامل pdf.js، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'`، ولا يتم إرسال ملف السيرة أو نصه إلى أي سيرفر — القراءة والتحليل داخل المتصفح فقط.
 - **CSP استوديو فواصل الفصول** (`chapter-breaks.html`): `script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com` (Umami + jsPDF)، مع السماح بـ`data:` و`blob:` للصور فقط لأن التصدير يتم داخل المتصفح، و`object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`. لا يُرسل العنوان أو التصميم لأي سيرفر.
 - **CSP محوّل الصور وPDF إلى Word** (`image-pdf-to-word.html`): `script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'wasm-unsafe-eval'` (Umami + pdf.js + Tesseract WASM)، و`connect-src 'self' data: blob:` مع نطاقات المكتبات وبيانات اللغة وUmami، و`worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net`، و`img-src 'self' data: blob:`، مع `object-src 'none'` و`frame-src 'none'` و`form-action 'none'` و`base-uri 'self'` و`upgrade-insecure-requests`. لا يُرسل أي ملف أو نص مستخرج إلى أي سيرفر.
