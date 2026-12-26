@@ -300,7 +300,7 @@
       mergeFontHint: "تُستخدم ملفات الخطوط الموجودة في المشروع تلقائيًا (مثل fonts/Rockwell-Condensed.ttf وCairo-Regular.ttf وtimes.ttf وAmiri.ttf) وتُضمَّن في PDF بنفس الشكل. يمكنك أيضًا رفع ملف .ttf/.otf/.woff/.woff2 مخصص ليحل محل خط المشروع.",
       mergeFontLoaded: "تم تحميل الخط المرفوع «{name}» وسيُستخدم في المعاينة ويُضمَّن داخل PDF بنفس الشكل.",
       mergeFontCustomOn: "الخط المرفوع «{name}» محمَّل وجاهز — يُستخدم في المعاينة ويُضمَّن في PDF بنفس الشكل.",
-      mergeFontProjectOn: "خط «{label}» محمَّل من ملف المشروع «{file}» — يُستخدم في المعاينة ويُضمَّن داخل PDF بنفس الشكل.",
+      mergeFontProjectOn: "خط «{label}» مفعّل تلقائيًا بنفس خط وتأثير تصدير {file} المستقل.",
       mergeFontLoading: "جارٍ فحص وتحميل ملف خط «{label}» من المشروع…",
       mergeFontFallback: "تعذّر تحميل ملف خط «{label}» من المشروع — سيُستخدم خط النظام الاحتياطي ولن يُضمَّن الخط في PDF. ارفع ملف .ttf/.otf لضمان التطابق.",
       mergeFontEmbeddedOk: "تم تضمين الخط «{name}» داخل PDF بنجاح.",
@@ -410,6 +410,41 @@
       mergeRowScaleUp: "تكبير خط الفاصل",
       mergeRowScaleReset: "إعادة حجم خط الفاصل إلى 100%",
       mergePreviewCanvasAria: "صفحة {n} من الملف النهائي",
+      mergePreviewModeGrid: "عرض الشبكة",
+      mergePreviewModeReader: "قراءة الرسالة",
+      mergePreviewJumpDividerLabel: "انتقال لفاصل",
+      mergePreviewJumpDividerPlaceholder: "اختر فاصلًا…",
+      mergePreviewJumpPageLabel: "صفحة أصلية",
+      mergePreviewJumpGo: "اذهب",
+      mergePreviewFilterAll: "كل الصفحات",
+      mergePreviewFilterAround: "الفواصل وما حولها",
+      mergePreviewFilterDividers: "الفواصل فقط",
+      mergePreviewSizeSm: "صغير",
+      mergePreviewSizeMd: "متوسط",
+      mergePreviewSizeLg: "كبير",
+      mergePreviewAddTitle: "إضافة فاصل زيادة داخل الرسالة:",
+      mergePreviewAddNamePlaceholder: "اكتب اسم الفاصل الجديد…",
+      mergePreviewBeforePage: "قبل صفحة",
+      mergePreviewAddSubmit: "+ إضافة فاصل",
+      mergePreviewReaderPrev: "السابقة",
+      mergePreviewReaderNext: "التالية",
+      mergePreviewOpenReader: "قراءة الصفحة",
+      mergePreviewMoveBack2: "تقديم الفاصل صفحتين للخلف",
+      mergePreviewMoveBack1: "تقديم الفاصل صفحة للخلف",
+      mergePreviewMoveFwd1: "تأخير الفاصل صفحة للأمام",
+      mergePreviewMoveFwd2: "تأخير الفاصل صفحتين للأمام",
+      mergePreviewSwapUp: "تقديم الترتيب",
+      mergePreviewSwapDown: "تأخير الترتيب",
+      mergePreviewAddAfter: "+ فاصل بعده",
+      mergePreviewAddBeforeHere: "+ فاصل قبل هذه الصفحة",
+      mergePreviewAddConfirm: "إضافة",
+      mergePreviewAddCancel: "إلغاء",
+      mergePreviewDividerAdded: "تمت إضافة الفاصل «{name}» قبل الصفحة {n}.",
+      mergePreviewDividerMoved: "تم نقل الفاصل «{name}» ليُدرج قبل الصفحة {n}.",
+      mergePreviewMovedOrder: "تم تبديل ترتيب الفواصل المتتالية على الصفحة {n}.",
+      mergePreviewReaderOrigHint: "يمكنك قراءة الصفحة بوضوح أو إضافة فاصل جديد قبلها مباشرة.",
+      mergePreviewReaderDivHint: "عدّل اسم الفاصل أو حرّكه للخلف أو للأمام بحرية — التغيير يظهر فورًا.",
+      mergePreviewDividersHere: "الفواصل المدرجة قبل هذه الصفحة:",
       mergeSuggestTitle: "تصحيح مقترح",
       mergeSuggestApply: "تطبيق التصحيح",
       mergeSuggestDismiss: "تجاهل",
@@ -613,7 +648,7 @@
       mergeFontHint: "Project font files are used automatically (fonts/Rockwell-Condensed.ttf, Cairo-Regular.ttf, times.ttf, Amiri.ttf) and embedded in the PDF with the same shape. You can also upload a custom .ttf/.otf/.woff/.woff2 file to override the project font.",
       mergeFontLoaded: "Loaded the uploaded font “{name}”; it will be used in the preview and embedded in the PDF with the same shape.",
       mergeFontCustomOn: "Uploaded font “{name}” is loaded — used in the preview and embedded in the PDF with the same shape.",
-      mergeFontProjectOn: "“{label}” is loaded from project file “{file}” — used in the preview and embedded in the PDF with the same shape.",
+      mergeFontProjectOn: "“{label}” is active automatically with the exact same font and style as standalone {file} export.",
       mergeFontLoading: "Checking and loading project font “{label}”…",
       mergeFontFallback: "Could not load project font “{label}” — a system fallback will be used and no font will be embedded in the PDF. Upload a .ttf/.otf file for an exact match.",
       mergeFontEmbeddedOk: "Font “{name}” was embedded in the PDF successfully.",
@@ -723,6 +758,41 @@
       mergeRowScaleUp: "Increase divider font size",
       mergeRowScaleReset: "Reset divider font size to 100%",
       mergePreviewCanvasAria: "Page {n} of the final file",
+      mergePreviewModeGrid: "Grid view",
+      mergePreviewModeReader: "Read thesis",
+      mergePreviewJumpDividerLabel: "Jump to divider",
+      mergePreviewJumpDividerPlaceholder: "Choose a divider…",
+      mergePreviewJumpPageLabel: "Original page",
+      mergePreviewJumpGo: "Go",
+      mergePreviewFilterAll: "All pages",
+      mergePreviewFilterAround: "Dividers & nearby",
+      mergePreviewFilterDividers: "Dividers only",
+      mergePreviewSizeSm: "Small",
+      mergePreviewSizeMd: "Medium",
+      mergePreviewSizeLg: "Large",
+      mergePreviewAddTitle: "Add an extra divider inside the thesis:",
+      mergePreviewAddNamePlaceholder: "Type the new divider name…",
+      mergePreviewBeforePage: "Before page",
+      mergePreviewAddSubmit: "+ Add divider",
+      mergePreviewReaderPrev: "Previous",
+      mergePreviewReaderNext: "Next",
+      mergePreviewOpenReader: "Read page",
+      mergePreviewMoveBack2: "Move divider 2 pages earlier",
+      mergePreviewMoveBack1: "Move divider 1 page earlier",
+      mergePreviewMoveFwd1: "Move divider 1 page later",
+      mergePreviewMoveFwd2: "Move divider 2 pages later",
+      mergePreviewSwapUp: "Move earlier",
+      mergePreviewSwapDown: "Move later",
+      mergePreviewAddAfter: "+ Divider after",
+      mergePreviewAddBeforeHere: "+ Add divider before this page",
+      mergePreviewAddConfirm: "Add",
+      mergePreviewAddCancel: "Cancel",
+      mergePreviewDividerAdded: "Added divider “{name}” before page {n}.",
+      mergePreviewDividerMoved: "Moved divider “{name}” before page {n}.",
+      mergePreviewMovedOrder: "Swapped consecutive divider order on page {n}.",
+      mergePreviewReaderOrigHint: "Read this page clearly or insert a new divider right before it.",
+      mergePreviewReaderDivHint: "Edit the divider name or move it backward/forward freely — changes apply immediately.",
+      mergePreviewDividersHere: "Dividers inserted before this page:",
       mergeSuggestTitle: "Suggested fix",
       mergeSuggestApply: "Apply fix",
       mergeSuggestDismiss: "Dismiss",
@@ -1333,7 +1403,16 @@
     bytes: null,
     stale: false,
     doc: null,
+    outline: [],
+    visibleIndices: [],
+    mode: "grid",
+    filter: "all",
+    size: "md",
+    readerIndex: 0,
+    readerZoom: 1,
+    highlightItem: null,
     token: 0,
+    renderToken: 0,
     observer: null,
     lastFocus: null,
     count: 0
@@ -1465,7 +1544,28 @@
     els.mergeSummary = document.getElementById("mergeSummary");
     els.mergePreviewBtn = document.getElementById("mergePreviewBtn");
     els.mergePreviewModal = document.getElementById("mergePreviewModal");
+    els.mergePreviewBody = document.getElementById("mergePreviewBody");
     els.mergePreviewPages = document.getElementById("mergePreviewPages");
+    els.mergePreviewReader = document.getElementById("mergePreviewReader");
+    els.mergePreviewReaderCanvas = document.getElementById("mergePreviewReaderCanvas");
+    els.mergePreviewReaderCanvasWrap = document.getElementById("mergePreviewReaderCanvasWrap");
+    els.mergePreviewReaderSide = document.getElementById("mergePreviewReaderSide");
+    els.mergePreviewReaderPrev = document.getElementById("mergePreviewReaderPrev");
+    els.mergePreviewReaderNext = document.getElementById("mergePreviewReaderNext");
+    els.mergePreviewReaderCounter = document.getElementById("mergePreviewReaderCounter");
+    els.mergePreviewZoomOut = document.getElementById("mergePreviewZoomOut");
+    els.mergePreviewZoomIn = document.getElementById("mergePreviewZoomIn");
+    els.mergePreviewZoomVal = document.getElementById("mergePreviewZoomVal");
+    els.mergePreviewModeGrid = document.getElementById("mergePreviewModeGrid");
+    els.mergePreviewModeReader = document.getElementById("mergePreviewModeReader");
+    els.mergePreviewJumpDivider = document.getElementById("mergePreviewJumpDivider");
+    els.mergePreviewJumpForm = document.getElementById("mergePreviewJumpForm");
+    els.mergePreviewJumpPage = document.getElementById("mergePreviewJumpPage");
+    els.mergePreviewFilterGroup = document.getElementById("mergePreviewFilterGroup");
+    els.mergePreviewSizeGroup = document.getElementById("mergePreviewSizeGroup");
+    els.mergePreviewAddForm = document.getElementById("mergePreviewAddForm");
+    els.mergePreviewAddName = document.getElementById("mergePreviewAddName");
+    els.mergePreviewAddPage = document.getElementById("mergePreviewAddPage");
     els.mergePreviewEmpty = document.getElementById("mergePreviewEmpty");
     els.mergePreviewStatus = document.getElementById("mergePreviewStatus");
     els.mergePreviewClose = document.getElementById("mergePreviewClose");
@@ -3402,6 +3502,10 @@
 
   /* ------------------------- خيارات التصميم ------------------------- */
   function mergeOptions() {
+    var uploadedFamily =
+      mergeState.fontOrigin === "upload" && mergeState.customFamily
+        ? mergeState.customFamily
+        : "";
     return {
       bold: els.mergeBold ? !!els.mergeBold.checked : true,
       color:
@@ -3409,7 +3513,7 @@
       logo: mergeState.logo,
       wrap: els.mergeWrap ? els.mergeWrap.value : "auto",
       allowRepeat: els.mergeAllowRepeat ? !!els.mergeAllowRepeat.checked : false,
-      customFamily: mergeState.customFamily || ""
+      customFamily: uploadedFamily
     };
   }
 
@@ -3430,21 +3534,12 @@
       mergeState.fontOrigin === "upload" &&
       !!(mergeState.fontBytes && mergeState.fontBytes.length) &&
       !!mergeState.customFamily;
-    var project =
-      mergeState.fontOrigin === "project" &&
-      mergeState.fontKey === key &&
-      !!(mergeState.fontBytes && mergeState.fontBytes.length) &&
-      !!mergeState.customFamily;
-    var loading = mergeState.fontLoadingKey === key;
-    var error = mergeState.fontErrorKey === key;
 
-    var shown = t("mergeFontNone");
-    if (custom) shown = mergeState.fontName || t("mergeFontNone");
-    else if (project) shown = mergeState.fontPath || mergeState.fontName || t("mergeFontNone");
+    var shown = custom ? (mergeState.fontName || t("mergeFontNone")) : t("mergeFontNone");
 
     if (els.mergeFontName) {
       els.mergeFontName.textContent = shown;
-      els.mergeFontName.title = custom || project ? shown : "";
+      els.mergeFontName.title = custom ? shown : "";
     }
     if (els.mergeFontClear) els.mergeFontClear.hidden = !custom;
     if (!els.mergeFontNotice) return;
@@ -3452,37 +3547,13 @@
     var text = "";
     var cls = "cb-merge-font-note";
     if (custom) {
-      if (mergeState.embedMode === "vector") {
-        text = t("mergeFontEmbeddedOk").replace("{name}", mergeState.fontName);
-      } else if (mergeState.embedMode === "raster") {
-        text = t("mergeFontEmbedRaster").replace("{name}", mergeState.fontName);
-      } else {
-        text = t("mergeFontCustomOn").replace("{name}", mergeState.fontName);
-      }
+      text = t("mergeFontCustomOn").replace("{name}", mergeState.fontName);
       cls += " is-ok";
-    } else if (loading) {
-      text = t("mergeFontLoading").replace("{label}", entry.label);
-      cls += " is-loading";
-    } else if (project) {
-      if (mergeState.embedMode === "vector") {
-        text = t("mergeFontEmbeddedOk").replace("{name}", mergeState.fontName);
-      } else if (mergeState.embedMode === "raster") {
-        text = t("mergeFontEmbedRaster").replace("{name}", mergeState.fontName);
-      } else {
-        text = t("mergeFontProjectOn")
-          .replace("{label}", entry.label)
-          .replace("{file}", mergeState.fontPath || mergeState.fontName);
-      }
-      cls += " is-ok";
-    } else if (error) {
-      text = t("mergeFontFallback").replace("{label}", entry.label);
-      cls += " is-warn";
-    } else if (key === "rockwell" && mergeFontLocallyAvailable(key, els.mergeBold ? !!els.mergeBold.checked : true)) {
-      text = t("mergeFontRockwellLocal");
-      cls += " is-warn";
     } else {
-      text = t("mergeFontLocalOther");
-      cls += " is-warn";
+      text = t("mergeFontProjectOn")
+        .replace("{label}", entry.label)
+        .replace("{file}", "PDF / Word");
+      cls += " is-ok";
     }
     els.mergeFontNotice.textContent = text;
     els.mergeFontNotice.className = cls;
@@ -3491,8 +3562,7 @@
 
   var mergeFontFaceSeq = 0;
 
-  /* يسجّل نفس ملف الخط في المتصفح بوزنين 400/700 حتى لا يضيف المتصفح
-     تعريضًا صناعيًا مخالفًا لشكل الخط الذي سيُضمَّن في PDF. */
+  /* يسجّل ملف الخط المرفوع بوزن 400 فقط حتى يعمل خيار «خط عريض» بشكل طبيعي */
   function loadCustomFontFace(bytes) {
     if (typeof FontFace === "undefined" || !document.fonts || !document.fonts.add) {
       return Promise.resolve("");
@@ -3501,25 +3571,16 @@
     var family = "CBUserFont" + mergeFontFaceSeq;
     try {
       var source = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-      var weights = ["400", "700"];
-      var faces = weights.map(function (weight) {
-        return new FontFace(family, source.slice(0), {
-          weight: weight,
-          style: "normal"
-        }).load();
-      });
-      return Promise.all(faces)
-        .then(function (loaded) {
-          loaded.forEach(function (face) {
-            document.fonts.add(face);
-          });
-          return Promise.all(
-            weights.map(function (weight) {
-              return document.fonts
-                .load(weight + ' 20px "' + family + '"')
-                .catch(function () { return []; });
-            })
-          );
+      return new FontFace(family, source, {
+        weight: "400",
+        style: "normal"
+      })
+        .load()
+        .then(function (face) {
+          document.fonts.add(face);
+          return document.fonts
+            .load('400 20px "' + family + '"')
+            .catch(function () { return []; });
         })
         .then(function () {
           return '"' + family + '"';
@@ -3581,9 +3642,10 @@
     mergeState.embedMode = "";
   }
 
-  /* يضمن تحميل خط المشروع المطابق للاختيار الحالي قبل المعاينة أو البناء */
+  /* يضمن تحميل نفس خط الاستوديو (المطابق لتصدير PDF وWord) قبل المعاينة أو البناء */
   function ensureMergeActiveFont(fKey) {
     var key = fontKey(fKey || (els.mergeFontSelect ? els.mergeFontSelect.value : state.font));
+    var bold = els.mergeBold ? !!els.mergeBold.checked : true;
 
     if (
       mergeState.fontOrigin === "upload" &&
@@ -3593,75 +3655,14 @@
       updateMergeFontUI();
       return Promise.resolve(true);
     }
-    if (
-      mergeState.fontOrigin === "project" &&
-      mergeState.fontKey === key &&
-      mergeState.fontBytes &&
-      mergeState.customFamily
-    ) {
-      updateMergeFontUI();
-      return Promise.resolve(true);
-    }
-    if (mergeState.fontLoadingKey === key && mergeState.fontPromise) {
-      return mergeState.fontPromise;
-    }
 
-    var token = ++mergeState.fontToken;
-    mergeState.fontLoadingKey = key;
-    mergeState.fontErrorKey = "";
-    mergeState.fontErrorMsg = "";
+    clearMergeFontState();
     updateMergeFontUI();
-
-    var promise = fetchProjectFont(key)
-      .then(function (loaded) {
-        if (token !== mergeState.fontToken) return false;
-        if (!loaded) {
-          mergeState.fontLoadingKey = "";
-          mergeState.fontErrorKey = key;
-          mergeState.fontErrorMsg = "font unavailable";
-          if (mergeState.fontOrigin === "project" && mergeState.fontKey === key) {
-            clearMergeFontState();
-          }
-          updateMergeFontUI();
-          scheduleMergePreview();
-          if (previewState.open) markPreviewStale();
-          return false;
-        }
-        mergeState.fontBytes = loaded.bytes;
-        mergeState.fontName = loaded.file;
-        mergeState.customFamily = loaded.family;
-        mergeState.fontOrigin = "project";
-        mergeState.fontKey = key;
-        mergeState.fontPath = loaded.path;
-        mergeState.fontLabel = loaded.label;
-        mergeState.fontLoadingKey = "";
-        mergeState.fontErrorKey = "";
-        mergeState.fontErrorMsg = "";
-        mergeState.embedMode = "";
-        updateMergeFontUI();
-        scheduleMergePreview();
-        if (previewState.open) markPreviewStale();
-        return true;
-      })
-      .catch(function () {
-        if (token !== mergeState.fontToken) return false;
-        mergeState.fontLoadingKey = "";
-        mergeState.fontErrorKey = key;
-        mergeState.fontErrorMsg = "font unavailable";
-        if (mergeState.fontOrigin === "project" && mergeState.fontKey === key) {
-          clearMergeFontState();
-        }
-        updateMergeFontUI();
-        scheduleMergePreview();
-        if (previewState.open) markPreviewStale();
-        return false;
-      });
-
-    mergeState.fontPromise = promise.then(function (result) {
-      if (mergeState.fontPromise === promise) mergeState.fontPromise = null;
-      return result;
+    return ensureFontsLoaded(key, bold).then(function () {
+      updateMergeFontUI();
+      scheduleMergePreview();
+      return true;
     });
-    return mergeState.fontPromise;
   }
 
   function syncMergeFontForSelection() {
@@ -3823,8 +3824,9 @@
     var titles = mergeTitleValues();
     var title = titles[0] || t("mergePreviewSample");
     var fKey = fontKey(els.mergeFontSelect ? els.mergeFontSelect.value : state.font);
-    ensureArtAsync(design.n).then(function () {
-      paint(canvas, design, title, false, fKey, 1, mergeOptions());
+    var opts = mergeOptions();
+    Promise.all([ensureArtAsync(design.n), ensureFontsLoaded(fKey, opts.bold)]).then(function () {
+      paint(canvas, design, title, false, fKey, 1, opts);
     });
   }
 
@@ -4085,7 +4087,7 @@
     els.mergeDownload.disabled =
       mergeState.busy || !mergeState.bytes || valid === 0 || missing > 0;
     if (els.mergePreviewBtn) {
-      els.mergePreviewBtn.disabled = els.mergeDownload.disabled;
+      els.mergePreviewBtn.disabled = mergeState.busy || !mergeState.bytes;
     }
 
     if (!items.length) {
@@ -5073,12 +5075,16 @@
     };
 
     titles.forEach(function (name, index) {
-      /* البحث بالترتيب من موضع الفاصل السابق أولًا */
-      var found = searchFrom(name, index, cursor, false);
+      var prevItem = index > 0 ? items[index - 1] : null;
+      var allowSameAsPrev =
+        !!(prevItem && prevItem.page != null && isAppendicesGroupHeading(prevItem.name));
+      var startFrom = allowSameAsPrev ? Math.max(0, prevItem.page - 1) : cursor;
+      /* البحث بالترتيب من موضع الفاصل السابق أولًا (مع السماح بفاصل ثانٍ على نفس صفحة Appendices) */
+      var found = searchFrom(name, index, startFrom, false);
       /* إن لم يوجد (أسماء مكتوبة بترتيب مختلف) نعيد البحث من البداية بصفحات غير مستخدمة */
       if (!found) found = searchFrom(name, index, 0, true);
       /* محاولة أخيرة: أقرب عنوان ولو فيه خطأ إملائي بسيط، مع احترام الترتيب */
-      if (!found) found = closestHeading(index, cursor || 1, 0.86, true);
+      if (!found) found = closestHeading(index, allowSameAsPrev ? prevItem.page : (cursor || 1), 0.86, !allowSameAsPrev);
       if (!found) found = closestHeading(index, 1, 0.94, true);
       if (found) {
         cursor = found.page;
@@ -5773,7 +5779,7 @@
     return true;
   }
 
-  function mergeTocPageEntries(page, pageIndex) {
+  function mergeTocPageEntries(page, pageIndex, rawCollector) {
     var raw = (page.lines || []).filter(function (line) {
       if (line.top <= page.height * 0.03 || line.top > page.height * 0.94) return false;
       return !mergeTocIsNoise(line, page);
@@ -5951,7 +5957,12 @@
       parsed = mergedParsed;
     }
 
-    /* عناوين المستوى الرئيسي فقط: الأقل إزاحة عن حافة الفهرس */
+    if (rawCollector) {
+      parsed.forEach(function (entry) { rawCollector.push(entry); });
+    }
+
+    /* عناوين المستوى الرئيسي فقط: الأقل إزاحة عن حافة الفهرس
+       مع الإبقاء على الملاحق الفرعية (Appendix I / الملحق الأول) وأول عنصر يلي Appendices مباشرة */
     if (parsed.length <= 1) return parsed;
     var baseLeft = Math.min.apply(null, parsed.map(function (entry) { return entry.left; }));
     /* حد يمين الفهرس يُحسب من عمود العناوين الرئيسي فقط حتى لا ترفعه سطور
@@ -5966,10 +5977,28 @@
       });
     }
     var baseRight = Math.max.apply(null, mainCol.map(function (entry) { return entry.right; }));
+    var afterAppendices = false;
     return parsed.filter(function (entry) {
+      if (isAppendicesGroupHeading(entry.name)) {
+        afterAppendices = true;
+        return true;
+      }
       var entryRtl = isRtl || hasArabic(entry.name);
       var indent = entryRtl ? baseRight - entry.right : entry.left - baseLeft;
-      return indent <= Math.max(18, entry.h * 1.4);
+      var topLevel = indent <= Math.max(18, entry.h * 1.4);
+      if (topLevel) {
+        afterAppendices = false;
+        return true;
+      }
+      if (isSpecificAppendixHeading(entry.name)) {
+        return true;
+      }
+      if (afterAppendices && !isMajorUnrelatedSection(entry.name)) {
+        afterAppendices = false;
+        entry.afterAppendices = true;
+        return true;
+      }
+      return false;
     });
   }
 
@@ -6276,7 +6305,287 @@
     return best;
   }
 
-  function detectTocDividerCandidates(pages) {
+  /* هل العنوان هو الفاصل الجماعي للملاحق (Appendices / الملاحق) الذي يتلوه فاصل ثانٍ؟ */
+  function isAppendicesGroupHeading(name) {
+    var clean = String(name || "")
+      .replace(/^\s*(?:[\d\u0660-\u0669\u06F0-\u06F9]+|[ivxlcdm]+)\s*[.)\-–—:]+\s*/i, "")
+      .replace(/[\s:：.\-–—()[\]]+$/g, "")
+      .trim();
+    var norm = mergeNormalize(clean);
+    return norm === "appendices" || norm === "الملاحق" || norm === "ملاحق";
+  }
+
+  /* هل العنوان يمثل ملحقًا محددًا (Appendix I / Appendix A / الملحق الأول / ملحق 1)؟ */
+  function isSpecificAppendixHeading(name) {
+    var raw = String(name || "").trim();
+    if (!raw || isAppendicesGroupHeading(raw)) return false;
+    if (mergeTocAppendixMarker(raw) > 0) return true;
+    if (/^(?:appendix|appndx)\s*(?:[\(\[]?\s*(?:[a-z]\b|[ivx]+\b|\d+)\s*[\)\]]?|:|\-|\u2013|\u2014)/i.test(raw)) {
+      return true;
+    }
+    if (/^(?:ال)?ملحق\s*(?:(?:ال)?(?:اول|أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)|[\(\[]?\s*(?:[\d\u0660-\u0669\u06F0-\u06F9]+|[أابجدهوزحطي])\s*[\)\]]?|:|\-|\u2013|\u2014)/i.test(raw)) {
+      return true;
+    }
+    return false;
+  }
+
+  /* عناوين أقسام رئيسية أخرى لا يمكن اعتبارها عنوانًا فرعيًا لملحق بعد Appendices */
+  function isMajorUnrelatedSection(name) {
+    var norm = mergeNormalize(name);
+    if (!norm) return true;
+    return /^(?:references?|bibliography|summary|arabicsummary|summaryinarabic|arabicabstract|englishsummary|abstract|conclusion|conclusions|recommendations?|acknowledg(?:e)?ments?|المراجع|المصادر|الملخص|الملخصالعربي|ملخصعربي|الملخصباللغهالعربيه|الخاتمه|التوصيات)$/.test(norm);
+  }
+
+  /* البحث عن اسم الفاصل الثاني في منتصف أعلى الصفحة (بعد فاصل Appendices) */
+  function findTopCenterSecondDividerOnPage(page, appendicesNorm, docBase, headerKeys) {
+    if (!page || !page.lines || !page.lines.length) return null;
+    var headingBase = Math.max(page.median || 0, docBase || 0) || 10;
+    var lines = page.lines
+      .filter(function (line) {
+        return line.top >= page.height * 0.03 && line.top <= page.height * 0.45;
+      })
+      .slice()
+      .sort(function (a, b) { return (a.top - b.top) || (a.left - b.left); });
+
+    var candidates = [];
+    for (var i = 0; i < lines.length; i += 1) {
+      var line = lines[i];
+      var text = autoReadableDisplay(line) || mergeTocDisplay(line);
+      if (!text) continue;
+      if (mergeTocIsNoise(line, page) || mergeTocIsTableCaption(text)) continue;
+      if (MERGE_AUTO_SKIP_RE.test(text)) continue;
+      if (autoIsFrontMatter(text)) continue;
+      var norm = mergeNormalize(text);
+      if (!norm || norm.length < 3 || norm.length > 100) continue;
+      if (norm === appendicesNorm || isAppendicesGroupHeading(text)) continue;
+      if (mergeTocIsHeaderLine(norm, headerKeys)) continue;
+      if (isMajorUnrelatedSection(text)) continue;
+
+      var words = text.split(/\s+/).filter(Boolean);
+      if (!words.length || words.length > 18) continue;
+      if (/[.!?؟]\s*$/.test(text) && words.length > 10) continue;
+
+      var centerRatio = (line.center || 0) / Math.max(1, page.width);
+      var widthRatio = (line.width || 0) / Math.max(1, page.width);
+      var centered = centerRatio >= 0.24 && centerRatio <= 0.76 && widthRatio <= 0.85;
+      var big = (line.h || 0) >= headingBase * 1.08;
+      var explicitApp = isSpecificAppendixHeading(text);
+
+      if (!centered && !explicitApp && !(line.bold && big && line.top <= page.height * 0.28)) {
+        continue;
+      }
+
+      var score = 0;
+      if (explicitApp) score += 3.5;
+      if (centered) score += 2.2;
+      if (line.bold) score += 1.0;
+      if (big) score += 0.9;
+      if (line.top >= page.height * 0.06 && line.top <= page.height * 0.34) score += 0.8;
+      /* تقليل الترجيح للنصوص الطويلة جدًا التي قد تكون سطر فقرة */
+      if (words.length > 12) score -= 0.7;
+
+      candidates.push({ index: i, line: line, text: text, norm: norm, score: score, explicitApp: explicitApp });
+    }
+
+    if (!candidates.length) return null;
+    candidates.sort(function (a, b) {
+      if (Math.abs(b.score - a.score) > 0.35) return b.score - a.score;
+      return a.line.top - b.line.top;
+    });
+
+    var best = candidates[0];
+    var finalName = best.text;
+    /* لو العنوان الرئيسي مجرد «Appendix (I)» ويتبعه مباشرة في منتصف الصفحة سطر عنوان الملحق ندمجهما */
+    var bareAppendix = /^(?:appendix|appndx)\s*[\(\[]?\s*(?:[a-z]|[ivx]{1,5}|\d{1,2})\s*[\)\]]?\s*[:：\-–—]?\s*$/i.test(finalName) ||
+      /^(?:ال)?ملحق\s*(?:(?:ال)?(?:اول|أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)|[\(\[]?\s*(?:[\d\u0660-\u0669]+|[أابجدهوزحطي])\s*[\)\]]?)\s*[:：\-–—]?\s*$/i.test(finalName);
+
+    var nextIdx = best.index + 1;
+    if (nextIdx < lines.length) {
+      var nextLine = lines[nextIdx];
+      var gap = nextLine.top - best.line.top;
+      if (gap > 1 && gap <= Math.max((best.line.h || 12) * 2.5, 34)) {
+        var nextText = autoReadableDisplay(nextLine) || mergeTocDisplay(nextLine);
+        var nextNorm = mergeNormalize(nextText);
+        var nextCenter = (nextLine.center || 0) / Math.max(1, page.width);
+        var nextCentered = nextCenter >= 0.24 && nextCenter <= 0.76 && (nextLine.width || 0) <= page.width * 0.85;
+        var nextWords = nextText ? nextText.split(/\s+/).filter(Boolean).length : 0;
+        if (
+          nextText &&
+          nextNorm &&
+          nextNorm.length >= 3 &&
+          nextNorm !== best.norm &&
+          nextNorm !== appendicesNorm &&
+          !isAppendicesGroupHeading(nextText) &&
+          !mergeTocIsNoise(nextLine, page) &&
+          !mergeTocIsTableCaption(nextText) &&
+          !mergeTocIsHeaderLine(nextNorm, headerKeys) &&
+          nextWords <= 14 &&
+          (nextCentered || nextLine.bold) &&
+          (bareAppendix || (!/[.!?؟]\s*$/.test(finalName) && Math.abs((nextLine.h || 0) - (best.line.h || 0)) <= 2.5 && nextWords <= 8))
+        ) {
+          var cleanHead = finalName.replace(/\s*[:：\-–—]\s*$/, "").trim();
+          finalName = bareAppendix ? (cleanHead + ": " + nextText) : (finalName + " " + nextText);
+        }
+      }
+    }
+
+    finalName = finalName.replace(/\s+/g, " ").trim();
+    var finalNorm = mergeNormalize(finalName);
+    if (!finalNorm || finalNorm === appendicesNorm) return null;
+    return {
+      key: "app2:" + finalNorm,
+      norm: finalNorm,
+      name: finalName,
+      source: "center",
+      autoSource: "heading",
+      score: Math.max(0.9, best.score),
+      lineTop: best.line.top || 0,
+      hasAnchor: true,
+      snippet: String(best.line.display || finalName).replace(/\s+/g, " ").slice(0, 90),
+      visual: true
+    };
+  }
+
+  /* ضمان وجود فاصل ثانٍ مباشر بعد فاصل «Appendices / الملاحق» من الفهرس أو من منتصف أعلى الصفحة */
+  function ensureAppendicesPairedDividers(list, pages, rawTocEntries) {
+    if (!list || !list.length || !pages || !pages.length) return list;
+    var out = list.slice();
+    var docBase = null;
+    var headerKeys = null;
+    var getDocBase = function () {
+      if (docBase == null) docBase = autoDocBaseSize(pages);
+      return docBase;
+    };
+    var getHeaderKeys = function () {
+      if (!headerKeys) headerKeys = mergeTocHeaderKeys(pages);
+      return headerKeys;
+    };
+
+    /* 1) فحص عكسي: إن وُجد ملحق محدد (مثل Appendix I) ولم يسبقه فاصل Appendices،
+          لكن كلمة Appendices موجودة في الفهرس قبله مباشرة أو في أعلى نفس الصفحة → ندرج Appendices قبله */
+    var hasAppendicesDivider = out.some(function (e) { return isAppendicesGroupHeading(e.name); });
+    if (!hasAppendicesDivider) {
+      var firstSpecIdx = -1;
+      for (var s = 0; s < out.length; s += 1) {
+        if (isSpecificAppendixHeading(out[s].name)) {
+          firstSpecIdx = s;
+          break;
+        }
+      }
+      if (firstSpecIdx >= 0) {
+        var firstSpec = out[firstSpecIdx];
+        var foundGroupName = "";
+        if (rawTocEntries && rawTocEntries.length) {
+          for (var r = 0; r < rawTocEntries.length; r += 1) {
+            if (isAppendicesGroupHeading(rawTocEntries[r].name)) {
+              foundGroupName = rawTocEntries[r].name;
+              break;
+            }
+          }
+        }
+        if (!foundGroupName && firstSpec.page >= 1 && firstSpec.page <= pages.length) {
+          var specPage = pages[firstSpec.page - 1];
+          var topLines = (specPage && specPage.lines) || [];
+          for (var tl = 0; tl < topLines.length; tl += 1) {
+            if (topLines[tl].top > specPage.height * 0.28) continue;
+            var txt = autoReadableDisplay(topLines[tl]) || mergeTocDisplay(topLines[tl]);
+            if (txt && isAppendicesGroupHeading(txt)) {
+              foundGroupName = txt;
+              break;
+            }
+          }
+        }
+        if (foundGroupName) {
+          var groupNorm = mergeNormalize(foundGroupName);
+          out.splice(firstSpecIdx, 0, {
+            key: "appgrp:" + groupNorm,
+            norm: groupNorm,
+            name: foundGroupName,
+            page: firstSpec.page,
+            source: "header",
+            autoSource: "canonical",
+            score: 0.96,
+            lineTop: 0,
+            hasAnchor: true,
+            snippet: foundGroupName
+          });
+        }
+      }
+    }
+
+    /* 2) فحص أمامي: كل فاصل Appendices / الملاحق يجب أن يليه فاصل ثانٍ مباشرة على نفس الصفحة
+          باسم الملحق الأول من الفهرس أو من منتصف أعلى الصفحة */
+    var usedNorms = {};
+    out.forEach(function (e) {
+      if (e && e.norm) usedNorms[e.norm] = e.page;
+    });
+
+    for (var i = 0; i < out.length; i += 1) {
+      var entry = out[i];
+      if (!entry || entry.page == null || !isAppendicesGroupHeading(entry.name)) continue;
+
+      /* هل يوجد بالفعل فاصل ثانٍ مباشر على نفس الصفحة بعد Appendices؟ */
+      var next = out[i + 1];
+      if (next && next.page === entry.page) continue;
+
+      var second = null;
+
+      /* أولًا: نبحث في الفهرس عن أول عنوان يلي Appendices مباشرة */
+      if (rawTocEntries && rawTocEntries.length) {
+        for (var tIdx = 0; tIdx < rawTocEntries.length; tIdx += 1) {
+          if (!isAppendicesGroupHeading(rawTocEntries[tIdx].name)) continue;
+          var tocNext = rawTocEntries[tIdx + 1];
+          if (
+            tocNext &&
+            tocNext.name &&
+            tocNext.norm &&
+            tocNext.norm !== entry.norm &&
+            !isAppendicesGroupHeading(tocNext.name) &&
+            !isMajorUnrelatedSection(tocNext.name) &&
+            !(usedNorms[tocNext.norm] && usedNorms[tocNext.norm] !== entry.page)
+          ) {
+            second = {
+              key: "toc-app2:" + tocNext.norm,
+              norm: tocNext.norm,
+              name: tocNext.name,
+              page: entry.page,
+              source: "center",
+              autoSource: "toc",
+              score: 0.94,
+              lineTop: (entry.lineTop || 0) + 1,
+              hasAnchor: true,
+              snippet: tocNext.name
+            };
+          }
+          break;
+        }
+      }
+
+      /* ثانيًا: إن لم يُوجد في الفهرس، نقرأ العنوان الظاهر في منتصف أعلى الصفحة */
+      if (!second && entry.page >= 1 && entry.page <= pages.length) {
+        var topPick = findTopCenterSecondDividerOnPage(
+          pages[entry.page - 1],
+          entry.norm,
+          getDocBase(),
+          getHeaderKeys()
+        );
+        if (topPick && !(usedNorms[topPick.norm] && usedNorms[topPick.norm] !== entry.page)) {
+          topPick.page = entry.page;
+          second = topPick;
+        }
+      }
+
+      if (second && !usedNorms[second.norm]) {
+        out.splice(i + 1, 0, second);
+        usedNorms[second.norm] = second.page;
+        i += 1;
+      }
+    }
+
+    return out.slice(0, MAX_AUTO_TITLES);
+  }
+
+  function detectTocDividerCandidates(pages, outRawEntries) {
     if (!pages || !pages.length) {
       var missing = [];
       missing.autoIssue = "noToc";
@@ -6294,12 +6603,16 @@
     }
 
     var entries = [];
+    var rawToc = [];
     for (var p = start; p <= tocEnd; p += 1) {
-      var pageEntries = mergeTocPageEntries(pages[p], p);
+      var pageEntries = mergeTocPageEntries(pages[p], p, rawToc);
       pageEntries.forEach(function (entry) {
         entry.tocOrder = entries.length;
         entries.push(entry);
       });
+    }
+    if (outRawEntries) {
+      rawToc.forEach(function (item) { outRawEntries.push(item); });
     }
     if (!entries.length) {
       var empty = [];
@@ -6390,6 +6703,25 @@
       }
     });
 
+    /* ربط فاصل Appendices بالعنوان الذي يليه مباشرة في الفهرس إذا افتقد أحدهما رقم صفحة */
+    for (var ai = 0; ai < entries.length - 1; ai += 1) {
+      var curE = entries[ai];
+      var nextE = entries[ai + 1];
+      if (!isAppendicesGroupHeading(curE.name)) continue;
+      if (isMajorUnrelatedSection(nextE.name)) continue;
+      if (curE.page == null && nextE.page != null) {
+        curE.page = nextE.page;
+        curE.score = Math.max(curE.score || 0, 0.88);
+        curE.source = nextE.source || "heading";
+        curE.lineTop = 0;
+      } else if (curE.page != null && nextE.page == null) {
+        nextE.page = curE.page;
+        nextE.score = Math.max(nextE.score || 0, 0.88);
+        nextE.source = "center";
+        nextE.lineTop = (curE.lineTop || 0) + 1;
+      }
+    }
+
     entries = entries.filter(function (entry) { return entry.page != null; });
     entries.sort(function (a, b) {
       return a.page - b.page || a.tocOrder - b.tocOrder;
@@ -6400,8 +6732,7 @@
       return noMatch;
     }
 
-    /* فاصل واحد لكل صفحة: لو أشارت عدة عناوين في الفهرس لنفس الصفحة (عنوان رئيسي
-       وفرعي تحته) نُبقي الأرفع مكانةً (فصل/ملحق ثم عنوان قياسي ثم بقية العناوين) */
+    /* فاصل واحد لكل صفحة — مع استثناء فاصل Appendices والفاصل التالي له على نفس الصفحة */
     function mergeTocEntryTier(entry) {
       var name = String(entry.name || "").trim();
       if (/^(chapter|section|part|unit|book|appendix|appendices|فصل|الفصل|باب|الباب|قسم|القسم|ملحق|الملحق|الملاحق)(?=\s|$|[:：.\-–—\d])/i.test(name)) {
@@ -6413,8 +6744,13 @@
       return 1;
     }
     entries.forEach(function (entry) { entry.tier = mergeTocEntryTier(entry); });
+    var appGroupByPage = {};
     var bestByPage = {};
     entries.forEach(function (entry) {
+      if (isAppendicesGroupHeading(entry.name)) {
+        if (!appGroupByPage[entry.page]) appGroupByPage[entry.page] = entry;
+        return;
+      }
       var prev = bestByPage[entry.page];
       if (!prev) {
         bestByPage[entry.page] = entry;
@@ -6427,7 +6763,16 @@
         bestByPage[entry.page] = entry;
       }
     });
-    entries = entries.filter(function (entry) { return bestByPage[entry.page] === entry; });
+    entries = entries.filter(function (entry) {
+      return appGroupByPage[entry.page] === entry || bestByPage[entry.page] === entry;
+    });
+    entries.sort(function (a, b) {
+      if (a.page !== b.page) return a.page - b.page;
+      var aApp = isAppendicesGroupHeading(a.name) ? 0 : 1;
+      var bApp = isAppendicesGroupHeading(b.name) ? 0 : 1;
+      if (aApp !== bApp) return aApp - bApp;
+      return a.tocOrder - b.tocOrder;
+    });
 
     var usedKeys = {};
     var candidates = entries.map(function (entry) {
@@ -6452,7 +6797,7 @@
         snippet: ""
       };
     });
-    return candidates.slice(0, MAX_AUTO_TITLES);
+    return ensureAppendicesPairedDividers(candidates, pages, rawToc);
   }
 
   function detectVisualDividerCandidates(pages, sourceMode) {
@@ -6599,14 +6944,29 @@
       return true;
     });
 
-    /* أكثر من عنوان في نفس الصفحة = فاصل واحد فقط (الأعلى ترجيحًا) */
+    /* أكثر من عنوان في نفس الصفحة = فاصل واحد فقط (الأعلى ترجيحًا)،
+       مع الإبقاء على زوج Appendices + الفاصل الثاني على نفس الصفحة */
+    var appByPage = {};
     var bestByPage = {};
     list.forEach(function (entry) {
+      if (isAppendicesGroupHeading(entry.name)) {
+        if (!appByPage[entry.page] || entry.score > appByPage[entry.page].score) {
+          appByPage[entry.page] = entry;
+        }
+        return;
+      }
       var prev = bestByPage[entry.page];
       if (!prev || entry.score > prev.score) bestByPage[entry.page] = entry;
     });
     list = list.filter(function (entry) {
-      return bestByPage[entry.page] === entry;
+      return appByPage[entry.page] === entry || bestByPage[entry.page] === entry;
+    });
+    list.sort(function (a, b) {
+      if (a.page !== b.page) return a.page - b.page;
+      var aApp = isAppendicesGroupHeading(a.name) ? 0 : 1;
+      var bApp = isAppendicesGroupHeading(b.name) ? 0 : 1;
+      if (aApp !== bApp) return aApp - bApp;
+      return (a.lineTop || 0) - (b.lineTop || 0);
     });
 
     list.forEach(function (entry) { delete entry.pagesSeen; });
@@ -6646,30 +7006,58 @@
   function detectDividerCandidates(pages, sourceMode) {
     if (sourceMode === "toc") return detectTocDividerCandidates(pages);
     var visual = detectVisualDividerCandidates(pages, sourceMode);
-    if (sourceMode !== "both") return visual;
+    if (sourceMode !== "both") {
+      return ensureAppendicesPairedDividers(visual, pages, null);
+    }
 
-    var toc = detectTocDividerCandidates(pages);
-    if (!toc.length) return visual;
+    var rawTocEntries = [];
+    var toc = detectTocDividerCandidates(pages, rawTocEntries);
+    if (!toc.length) {
+      return ensureAppendicesPairedDividers(visual, pages, rawTocEntries);
+    }
 
     var byPage = {};
     var byName = {};
     var merged = [];
     toc.forEach(function (entry) {
       if (!entry || entry.page == null) return;
-      if (!byPage[entry.page]) byPage[entry.page] = entry;
+      if (!byPage[entry.page]) byPage[entry.page] = [];
+      byPage[entry.page].push(entry);
       if (entry.norm) byName[entry.norm] = 1;
     });
     visual.forEach(function (entry) {
       if (!entry || entry.page == null) return;
       if (entry.norm && byName[entry.norm]) return;
-      var existing = byPage[entry.page];
-      if (existing) {
+      var group = byPage[entry.page];
+      if (group && group.length) {
+        /* لو على الصفحة فاصل Appendices فقط من الفهرس والعنوان المرئي هو عنوان الملحق الثاني نُبقيهما معًا */
+        if (
+          group.length === 1 &&
+          isAppendicesGroupHeading(group[0].name) &&
+          !isAppendicesGroupHeading(entry.name) &&
+          !isMajorUnrelatedSection(entry.name)
+        ) {
+          group.push(entry);
+          if (entry.norm) byName[entry.norm] = 1;
+          return;
+        }
+        /* والعكس: لو على الصفحة ملحق محدد من الفهرس والعنوان المرئي هو Appendices نضعه قبله */
+        if (
+          group.length === 1 &&
+          !isAppendicesGroupHeading(group[0].name) &&
+          isAppendicesGroupHeading(entry.name)
+        ) {
+          group.unshift(entry);
+          if (entry.norm) byName[entry.norm] = 1;
+          return;
+        }
+        var existing = group[0];
         /* تقدير صفحة من أرقام الفهرس المطبوعة (ثقة منخفضة) لا يحجب عنوانًا مرئيًا مؤكدًا */
         if (existing.score >= 0.8 || entry.score <= existing.score) return;
         if (mergeTocTitlesOverlap(existing.name, entry.name) >= 0.6) {
           /* العنوان المرئي يؤكد أن تخمين صفحة الفهرس صحيح: نأخذ الاسم النظيف من الفهرس
              ونُبقي بيانات الالتقاط المرئي (المصدر وموضع السطر) */
-          byPage[entry.page] = {
+          group[0] = {
             key: existing.key,
             norm: existing.norm,
             name: existing.name,
@@ -6684,18 +7072,23 @@
           };
           return;
         }
-        byPage[entry.page] = entry;
+        group[0] = entry;
         return;
       }
-      byPage[entry.page] = entry;
+      byPage[entry.page] = [entry];
+      if (entry.norm) byName[entry.norm] = 1;
     });
     Object.keys(byPage).forEach(function (page) {
-      merged.push(byPage[page]);
+      byPage[page].forEach(function (item) { merged.push(item); });
     });
     merged.sort(function (a, b) {
-      return a.page - b.page || (a.lineTop || 0) - (b.lineTop || 0);
+      if (a.page !== b.page) return a.page - b.page;
+      var aApp = isAppendicesGroupHeading(a.name) ? 0 : 1;
+      var bApp = isAppendicesGroupHeading(b.name) ? 0 : 1;
+      if (aApp !== bApp) return aApp - bApp;
+      return (a.lineTop || 0) - (b.lineTop || 0);
     });
-    return merged.slice(0, MAX_AUTO_TITLES);
+    return ensureAppendicesPairedDividers(merged, pages, rawTocEntries);
   }
 
   async function loadMergePages(token) {
@@ -7410,30 +7803,17 @@
     var total = srcPages.length;
     var out = await PdfLib.PDFDocument.create();
 
-    /* خط مخصص/خط مشروع محمَّل: يُضمَّن فعليًا داخل PDF عبر fontkit كنص متجهي مطابق */
-    var usingCustomFont = !!(mergeState.fontBytes && mergeState.fontBytes.length);
-    if (!usingCustomFont) {
-      showToast(
-        t("mergeFontFallback").replace(
-          "{label}",
-          mergeProjectFontEntry(fKey).label
-        )
-      );
-    }
-    var embeddedTitleFont = await prepareMergeEmbeddedFont(out);
-    if (usingCustomFont && !embeddedTitleFont) {
-      showToast(t("mergeFontEmbedFail"));
-    }
-    mergeState.embedMode = usingCustomFont
-      ? (embeddedTitleFont ? "vector" : (opts.customFamily ? "raster" : "fallback"))
-      : "fallback";
+    /* رسم الفواصل بنفس محرك الاستوديو بدقة 300DPI (طبقة خلفية JPEG + طبقة نص PNG نقية)
+       لضمان تطابق تام في الخط والسماكة والظل مع ملفات Word وPDF المستقلة */
+    mergeState.embedMode = "raster";
     updateMergeFontUI();
 
     var byPage = {};
     items
-      .slice()
-      .sort(function (a, b) { return (a.page - b.page) || 0; })
-      .forEach(function (item) {
+      .map(function (item, idx) { return { item: item, idx: idx }; })
+      .sort(function (a, b) { return (a.item.page - b.item.page) || (a.idx - b.idx); })
+      .forEach(function (entry) {
+        var item = entry.item;
         if (!byPage[item.page]) byPage[item.page] = [];
         byPage[item.page].push(item);
       });
@@ -7465,7 +7845,7 @@
             .replace("{n}", fmtNum(items.length))
         );
 
-        /* طبقتان: الخلفية كـ JPEG وعنوان النص كـ PNG نقية، فيصبح الخط مطابقًا لخلفية Word */
+        /* طبقتان: الخلفية كـ JPEG وعنوان النص كـ PNG نقية بدقة 300DPI بنفس خط وتأثير الاستوديو */
         var dividerItem = group[g];
         var dividerName = dividerItem.name || t("mergeDividerFallback");
         var itemOpts = {
@@ -7492,49 +7872,25 @@
           height: pageBox.height
         });
 
-        var vectorDrawn = false;
-        if (embeddedTitleFont) {
-          try {
-            vectorDrawn = paintMergeVectorTitle(
-              dividerPage,
-              design,
-              dividerName,
-              fKey,
-              itemOpts,
-              itemScale,
-              pageBox,
-              embeddedTitleFont,
-              PdfLib
-            );
-          } catch (vectorError) {
-            if (window.console && console.warn) {
-              console.warn("vector divider fallback", vectorError);
-            }
-            vectorDrawn = false;
-          }
-        }
-
-        if (!vectorDrawn) {
-          var titleCanvas = document.createElement("canvas");
-          titleCanvas.width = artSize.width;
-          titleCanvas.height = artSize.height;
-          paintMergeTitleLayer(
-            titleCanvas,
-            design,
-            dividerName,
-            fKey,
-            itemOpts,
-            itemScale
-          );
-          var titlePng = await canvasPngBytes(titleCanvas);
-          var titleImage = await out.embedPng(titlePng);
-          dividerPage.drawImage(titleImage, {
-            x: 0,
-            y: 0,
-            width: pageBox.width,
-            height: pageBox.height
-          });
-        }
+        var titleCanvas = document.createElement("canvas");
+        titleCanvas.width = artSize.width;
+        titleCanvas.height = artSize.height;
+        paintMergeTitleLayer(
+          titleCanvas,
+          design,
+          dividerName,
+          fKey,
+          itemOpts,
+          itemScale
+        );
+        var titlePng = await canvasPngBytes(titleCanvas);
+        var titleImage = await out.embedPng(titlePng);
+        dividerPage.drawImage(titleImage, {
+          x: 0,
+          y: 0,
+          width: pageBox.width,
+          height: pageBox.height
+        });
 
         outline.push({
           kind: "divider",
@@ -7596,7 +7952,7 @@
     }
   }
 
-  /* ------------------------- معاينة الملف النهائي ------------------------- */
+  /* ------------------------- معاينة الملف النهائي التفاعلية ------------------------- */
   function setPreviewStatus(text, tone) {
     if (!els.mergePreviewStatus) return;
     els.mergePreviewStatus.textContent = text || "";
@@ -7610,67 +7966,573 @@
     });
   }
 
-  function openMergePreview() {
-    if (!els.mergePreviewModal) return;
-    var items = mergeItemsOrToast();
-    if (!items) return;
+  function clampPreviewPage(page) {
+    var max = Math.max(1, mergeState.pageCount || 1);
+    var num = Math.round(Number(page) || 1);
+    if (!isFinite(num) || num < 1) return 1;
+    if (num > max) return max;
+    return num;
+  }
 
-    previewState.lastFocus = document.activeElement;
-    previewState.open = true;
-    previewState.stale = false;
+  function buildPreviewOutline() {
+    var total = mergeState.pageCount || (previewState.doc ? previewState.doc.numPages : 0);
+    var byPage = {};
+    mergeState.items.forEach(function (item) {
+      if (!item || item.page == null || item.page < 1 || item.page > total) return;
+      if (!byPage[item.page]) byPage[item.page] = [];
+      byPage[item.page].push(item);
+    });
+
+    var outline = [];
+    for (var pageNo = 1; pageNo <= total; pageNo += 1) {
+      var group = byPage[pageNo] || [];
+      for (var g = 0; g < group.length; g += 1) {
+        outline.push({
+          kind: "divider",
+          item: group[g],
+          name: group[g].name || t("mergeDividerFallback"),
+          page: group[g].page,
+          groupSize: group.length,
+          groupPos: g
+        });
+      }
+      outline.push({ kind: "original", source: pageNo });
+    }
+    return outline;
+  }
+
+  function computeVisibleOutlineIndices(outline) {
+    var out = [];
+    if (!outline.length) return out;
+    if (previewState.filter === "dividers") {
+      outline.forEach(function (entry, idx) {
+        if (entry.kind === "divider") out.push(idx);
+      });
+      return out;
+    }
+    if (previewState.filter === "around") {
+      var keep = {};
+      var hasAny = false;
+      outline.forEach(function (entry, idx) {
+        if (entry.kind !== "divider") return;
+        hasAny = true;
+        for (var k = Math.max(0, idx - 2); k <= Math.min(outline.length - 1, idx + 2); k += 1) {
+          keep[k] = 1;
+        }
+      });
+      if (!hasAny) {
+        for (var a = 0; a < outline.length; a += 1) out.push(a);
+        return out;
+      }
+      for (var i = 0; i < outline.length; i += 1) {
+        if (keep[i]) out.push(i);
+      }
+      return out;
+    }
+    for (var j = 0; j < outline.length; j += 1) out.push(j);
+    return out;
+  }
+
+  function findOutlineIndexForItem(outline, item) {
+    if (!item || !outline) return -1;
+    for (var i = 0; i < outline.length; i += 1) {
+      if (outline[i].kind === "divider" && outline[i].item === item) return i;
+    }
+    return -1;
+  }
+
+  function findOutlineIndexForOriginalPage(outline, pageNo) {
+    if (!outline) return -1;
+    for (var i = 0; i < outline.length; i += 1) {
+      if (outline[i].kind === "original" && outline[i].source === pageNo) return i;
+    }
+    return -1;
+  }
+
+  function paintDividerHighRes(canvas, item, targetWidth) {
+    if (!canvas || !item) return;
+    var design = getDesign(els.mergeDesign ? els.mergeDesign.value : state.tpl);
+    var fKey = fontKey(els.mergeFontSelect ? els.mergeFontSelect.value : state.font);
+    var opts = mergeOptions();
+    var itemOpts = {
+      bold: opts.bold,
+      color: opts.color,
+      logo: opts.logo,
+      wrap: item.wrap || opts.wrap,
+      customFamily: opts.customFamily
+    };
+    var itemScale = itemDividerScale(item);
+    var title = item.name || t("mergeDividerFallback");
+    var base = mergeState.pageSize || { width: 595, height: 842 };
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssW = Math.max(240, targetWidth || 380);
+    var pxW = Math.min(1800, Math.round(cssW * dpr));
+    var pxH = Math.max(1, Math.round(pxW * (base.height / Math.max(1, base.width))));
+
+    Promise.all([ensureArtAsync(design.n), ensureFontsLoaded(fKey, opts.bold)]).then(function () {
+      canvas.width = pxW;
+      canvas.height = pxH;
+      paintMergeArtLayer(canvas, design);
+      var layerCtx = mergeLayerContext(canvas);
+      paintTitle(layerCtx, design, title, fKey, itemScale, itemOpts);
+      layerCtx.restore();
+    });
+  }
+
+  function renderOriginalPageCanvas(pageNo, canvas, targetCssWidth, setCssSize) {
+    var doc = previewState.doc;
+    if (!doc || !canvas) return Promise.resolve();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    return doc
+      .getPage(pageNo)
+      .then(function (page) {
+        var base = page.getViewport({ scale: 1 });
+        var cssW = Math.max(160, targetCssWidth || 320);
+        var scale = Math.min(3, (cssW * dpr) / Math.max(1, base.width));
+        var viewport = page.getViewport({ scale: scale });
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        if (setCssSize) {
+          canvas.style.width = Math.round(viewport.width / dpr) + "px";
+          canvas.style.height = Math.round(viewport.height / dpr) + "px";
+        } else {
+          canvas.style.width = "";
+          canvas.style.height = "";
+        }
+        return page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise;
+      })
+      .catch(function () { /* تجاهل */ });
+  }
+
+  function syncPreviewToolbar() {
+    var outline = previewState.outline || [];
+    if (els.mergePreviewModeGrid) {
+      els.mergePreviewModeGrid.classList.toggle("is-active", previewState.mode === "grid");
+    }
+    if (els.mergePreviewModeReader) {
+      els.mergePreviewModeReader.classList.toggle("is-active", previewState.mode === "reader");
+    }
+    if (els.mergePreviewPages) {
+      els.mergePreviewPages.hidden = previewState.mode !== "grid";
+      els.mergePreviewPages.className = "cb-merge-pages cb-merge-pages--" + previewState.size;
+    }
+    if (els.mergePreviewReader) {
+      els.mergePreviewReader.hidden = previewState.mode !== "reader";
+    }
+    if (els.mergePreviewSizeGroup) {
+      els.mergePreviewSizeGroup.hidden = previewState.mode !== "grid";
+      Array.prototype.forEach.call(
+        els.mergePreviewSizeGroup.querySelectorAll("[data-size]"),
+        function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-size") === previewState.size);
+        }
+      );
+    }
+    if (els.mergePreviewFilterGroup) {
+      els.mergePreviewFilterGroup.hidden = previewState.mode !== "grid";
+      Array.prototype.forEach.call(
+        els.mergePreviewFilterGroup.querySelectorAll("[data-filter]"),
+        function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-filter") === previewState.filter);
+        }
+      );
+    }
+    if (els.mergePreviewJumpPage) {
+      els.mergePreviewJumpPage.max = String(Math.max(1, mergeState.pageCount || 1));
+    }
+    if (els.mergePreviewAddPage) {
+      els.mergePreviewAddPage.max = String(Math.max(1, mergeState.pageCount || 1));
+    }
+
+    if (els.mergePreviewJumpDivider) {
+      els.mergePreviewJumpDivider.innerHTML = "";
+      var placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = t("mergePreviewJumpDividerPlaceholder");
+      els.mergePreviewJumpDivider.appendChild(placeholder);
+
+      var divCount = 0;
+      outline.forEach(function (entry, idx) {
+        if (entry.kind !== "divider") return;
+        divCount += 1;
+        var opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent =
+          fmtNum(divCount) +
+          ". " +
+          (entry.name || t("mergeDividerFallback")) +
+          " (" +
+          t("mergePreviewPageTag").replace("{n}", fmtNum(entry.page)) +
+          ")";
+        els.mergePreviewJumpDivider.appendChild(opt);
+      });
+      els.mergePreviewJumpDivider.disabled = divCount === 0;
+    }
+  }
+
+  function invalidateMergedCache() {
     previewState.bytes = null;
-    previewState.outline = null;
-    els.mergePreviewModal.hidden = false;
-    document.body.classList.add("cb-modal-open");
-    if (els.mergePreviewClose) els.mergePreviewClose.focus();
-    renderMergePreview(true);
+    previewState.stale = true;
   }
 
-  function closeMergePreview() {
-    if (!els.mergePreviewModal) return;
-    previewState.open = false;
-    previewState.token += 1;
-    previewState.stale = false;
-    if (previewState.observer) {
-      previewState.observer.disconnect();
-      previewState.observer = null;
-    }
-    if (previewState.doc) {
-      try { previewState.doc.destroy(); } catch (error) { /* تجاهل */ }
-      previewState.doc = null;
-    }
-    els.mergePreviewModal.hidden = true;
-    if (els.mergePreviewPages) els.mergePreviewPages.innerHTML = "";
-    document.body.classList.remove("cb-modal-open");
-
-    var target = previewState.lastFocus;
-    if (!target || target === document.body) target = els.mergePreviewBtn;
-    if (target && target.focus) {
-      try { target.focus(); } catch (error) { /* تجاهل */ }
-    }
+  function moveDividerInPreview(item, nextPage) {
+    if (!item) return;
+    var clamped = clampPreviewPage(nextPage);
+    if (clamped === item.page) return;
+    item.page = clamped;
+    if (!item.manual && item.source !== "missing") item.edited = true;
+    invalidateMergedCache();
+    renderMergeRows();
+    updateMergeSummary();
+    previewState.highlightItem = item;
+    refreshLivePreview({ focusItem: item });
+    setPreviewStatus(
+      t("mergePreviewDividerMoved")
+        .replace("{name}", item.name || t("mergeDividerFallback"))
+        .replace("{n}", fmtNum(clamped)),
+      "ok"
+    );
   }
 
-  function buildPreviewCard(entry, index) {
+  function swapConsecutiveDivider(item, dir) {
+    if (!item || item.page == null) return;
+    var siblings = [];
+    for (var i = 0; i < mergeState.items.length; i += 1) {
+      if (mergeState.items[i].page === item.page) {
+        siblings.push({ item: mergeState.items[i], idx: i });
+      }
+    }
+    var pos = -1;
+    for (var j = 0; j < siblings.length; j += 1) {
+      if (siblings[j].item === item) { pos = j; break; }
+    }
+    var targetPos = pos + dir;
+    if (pos < 0 || targetPos < 0 || targetPos >= siblings.length) return;
+    var idxA = siblings[pos].idx;
+    var idxB = siblings[targetPos].idx;
+    var tmp = mergeState.items[idxA];
+    mergeState.items[idxA] = mergeState.items[idxB];
+    mergeState.items[idxB] = tmp;
+
+    invalidateMergedCache();
+    renderMergeRows();
+    updateMergeSummary();
+    previewState.highlightItem = item;
+    refreshLivePreview({ focusItem: item });
+    setPreviewStatus(
+      t("mergePreviewMovedOrder").replace("{n}", fmtNum(item.page)),
+      "ok"
+    );
+  }
+
+  function addDividerInPreview(rawName, rawPage, afterItem) {
+    var name = String(rawName || "").replace(/\s+/g, " ").trim();
+    if (!name) {
+      showToast(t("mergeToastAddName"));
+      return null;
+    }
+    var page = Number(rawPage);
+    if (!isFinite(page) || page < 1 || page > mergeState.pageCount) {
+      showToast(t("mergeToastPageInvalid"));
+      return null;
+    }
+    page = Math.round(page);
+
+    if (!mergeOptions().allowRepeat && mergeHasDuplicateName(name, null)) {
+      showToast(t("mergeToastDuplicate"));
+      return null;
+    }
+
+    var newItem = {
+      name: name,
+      page: page,
+      source: "manual",
+      snippet: "",
+      edited: false,
+      manual: true,
+      titleIndex: null
+    };
+
+    if (afterItem) {
+      var afterIdx = mergeState.items.indexOf(afterItem);
+      if (afterIdx >= 0) {
+        mergeState.items.splice(afterIdx + 1, 0, newItem);
+      } else {
+        mergeState.items.push(newItem);
+      }
+    } else {
+      mergeState.items.push(newItem);
+    }
+
+    invalidateMergedCache();
+    renderMergeRows();
+    updateMergeSummary();
+    previewState.highlightItem = newItem;
+    refreshLivePreview({ focusItem: newItem });
+    setPreviewStatus(
+      t("mergePreviewDividerAdded")
+        .replace("{name}", name)
+        .replace("{n}", fmtNum(page)),
+      "ok"
+    );
+    return newItem;
+  }
+
+  function removeDividerInPreview(item) {
+    if (!item) return;
+    var idx = mergeState.items.indexOf(item);
+    if (idx >= 0) mergeState.items.splice(idx, 1);
+    invalidateMergedCache();
+    renderMergeRows();
+    updateMergeSummary();
+    refreshLivePreview({ keepPosition: true });
+  }
+
+  /* بناء عناصر التحكم الكاملة للفاصل (تُستخدم في بطاقة الشبكة وفي لوحة وضع القراءة) */
+  function buildDividerControls(entry, onVisualRepaint) {
+    var item = entry.item;
+    var wrap = document.createElement("div");
+    wrap.className = "cb-merge-page-fields";
+
+    var nameLabel = document.createElement("label");
+    nameLabel.appendChild(document.createTextNode(t("mergePreviewNameLabel")));
+    var nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.className = "cb-input";
+    nameInput.value = item.name || entry.name || "";
+    nameInput.setAttribute("dir", "auto");
+    nameLabel.appendChild(nameInput);
+
+    /* أزرار تحريك الفاصل بسرعة: -2 / -1 / رقم الصفحة / +1 / +2 */
+    var moveLabel = document.createElement("label");
+    moveLabel.appendChild(document.createTextNode(t("mergePreviewPageLabel")));
+    var moveRow = document.createElement("div");
+    moveRow.className = "cb-pv-move-row";
+
+    var makeStepBtn = function (label, delta, titleKey) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cb-pv-move-btn";
+      btn.textContent = label;
+      btn.title = t(titleKey);
+      btn.setAttribute("aria-label", t(titleKey));
+      if (delta < 0 && item.page <= 1) btn.disabled = true;
+      if (delta > 0 && item.page >= mergeState.pageCount) btn.disabled = true;
+      btn.addEventListener("click", function () {
+        moveDividerInPreview(item, item.page + delta);
+      });
+      return btn;
+    };
+
+    var pageInput = document.createElement("input");
+    pageInput.type = "number";
+    pageInput.className = "cb-input cb-pv-move-input";
+    pageInput.min = "1";
+    pageInput.max = String(mergeState.pageCount);
+    pageInput.step = "1";
+    pageInput.value = String(item.page || "");
+    pageInput.setAttribute(
+      "aria-label",
+      t("mergePageAria").replace("{name}", item.name || t("mergeDividerFallback"))
+    );
+
+    moveRow.appendChild(makeStepBtn("−2", -2, "mergePreviewMoveBack2"));
+    moveRow.appendChild(makeStepBtn("−1", -1, "mergePreviewMoveBack1"));
+    moveRow.appendChild(pageInput);
+    moveRow.appendChild(makeStepBtn("+1", 1, "mergePreviewMoveFwd1"));
+    moveRow.appendChild(makeStepBtn("+2", 2, "mergePreviewMoveFwd2"));
+    moveLabel.appendChild(moveRow);
+
+    /* أزرار الفواصل المتتالية (تبديل ترتيب على نفس الصفحة + إضافة فاصل بعده مباشرة) */
+    var divActions = document.createElement("div");
+    divActions.className = "cb-pv-div-actions";
+
+    if (entry.groupSize > 1) {
+      var upBtn = document.createElement("button");
+      upBtn.type = "button";
+      upBtn.className = "cb-pv-mini-btn";
+      upBtn.textContent = "↑ " + t("mergePreviewSwapUp");
+      upBtn.disabled = entry.groupPos === 0;
+      upBtn.addEventListener("click", function () {
+        swapConsecutiveDivider(item, -1);
+      });
+
+      var downBtn = document.createElement("button");
+      downBtn.type = "button";
+      downBtn.className = "cb-pv-mini-btn";
+      downBtn.textContent = "↓ " + t("mergePreviewSwapDown");
+      downBtn.disabled = entry.groupPos >= entry.groupSize - 1;
+      downBtn.addEventListener("click", function () {
+        swapConsecutiveDivider(item, 1);
+      });
+
+      divActions.appendChild(upBtn);
+      divActions.appendChild(downBtn);
+    }
+
+    var addAfterBtn = document.createElement("button");
+    addAfterBtn.type = "button";
+    addAfterBtn.className = "cb-pv-mini-btn cb-pv-mini-btn--accent";
+    addAfterBtn.textContent = t("mergePreviewAddAfter");
+    divActions.appendChild(addAfterBtn);
+
+    /* نموذج سريع لإضافة فاصل متتالٍ مباشرة بعد هذا الفاصل (مثل فاصل ثانٍ بعد Appendices) */
+    var inlineAfterForm = document.createElement("form");
+    inlineAfterForm.className = "cb-pv-inline-add";
+    inlineAfterForm.hidden = true;
+    inlineAfterForm.noValidate = true;
+    var afterInput = document.createElement("input");
+    afterInput.type = "text";
+    afterInput.className = "cb-input";
+    afterInput.placeholder = t("mergePreviewAddNamePlaceholder");
+    afterInput.setAttribute("dir", "auto");
+    var afterBtns = document.createElement("div");
+    afterBtns.className = "cb-pv-inline-add-btns";
+    var afterConfirm = document.createElement("button");
+    afterConfirm.type = "submit";
+    afterConfirm.className = "cb-pv-mini-btn cb-pv-mini-btn--accent";
+    afterConfirm.textContent = t("mergePreviewAddConfirm");
+    var afterCancel = document.createElement("button");
+    afterCancel.type = "button";
+    afterCancel.className = "cb-pv-mini-btn";
+    afterCancel.textContent = t("mergePreviewAddCancel");
+    afterBtns.appendChild(afterConfirm);
+    afterBtns.appendChild(afterCancel);
+    inlineAfterForm.appendChild(afterInput);
+    inlineAfterForm.appendChild(afterBtns);
+
+    addAfterBtn.addEventListener("click", function () {
+      inlineAfterForm.hidden = !inlineAfterForm.hidden;
+      if (!inlineAfterForm.hidden) afterInput.focus();
+    });
+    afterCancel.addEventListener("click", function () {
+      inlineAfterForm.hidden = true;
+      afterInput.value = "";
+    });
+    inlineAfterForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var added = addDividerInPreview(afterInput.value, item.page, item);
+      if (added) {
+        afterInput.value = "";
+        inlineAfterForm.hidden = true;
+      }
+    });
+
+    var wrapLabel = document.createElement("label");
+    wrapLabel.appendChild(document.createTextNode(t("mergePreviewWrapLabel")));
+    var repaint = function () {
+      invalidateMergedCache();
+      if (onVisualRepaint) onVisualRepaint();
+      renderMergeRows();
+      updateMergeSummary();
+    };
+    wrapLabel.appendChild(buildDividerWrapSelect(item, repaint, "cb-input cb-select"));
+
+    var optsBar = document.createElement("div");
+    optsBar.className = "cb-merge-page-opts";
+    var scaleLabel = document.createElement("span");
+    scaleLabel.className = "cb-merge-row-scale-lbl";
+    scaleLabel.textContent = t("mergePreviewScaleLabel");
+    optsBar.appendChild(scaleLabel);
+    optsBar.appendChild(buildDividerScaleStepper(item, repaint));
+
+    wrap.appendChild(nameLabel);
+    wrap.appendChild(moveLabel);
+    wrap.appendChild(divActions);
+    wrap.appendChild(inlineAfterForm);
+    wrap.appendChild(wrapLabel);
+    wrap.appendChild(optsBar);
+
+    var onNameChange = function () {
+      var clean = nameInput.value.replace(/\s+/g, " ").trim();
+      if (clean) {
+        item.name = clean;
+        if (!item.manual && item.source !== "missing") item.edited = true;
+        syncMergeTitleLine(item, item.name);
+      }
+      invalidateMergedCache();
+      if (onVisualRepaint) onVisualRepaint();
+      renderMergeRows();
+      updateMergeSummary();
+      syncPreviewToolbar();
+    };
+    var onPageChange = function () {
+      var raw = pageInput.value.trim();
+      var next = raw ? Number(raw) : NaN;
+      if (!isFinite(next) || next < 1) {
+        pageInput.value = String(item.page || 1);
+        return;
+      }
+      moveDividerInPreview(item, next);
+    };
+    nameInput.addEventListener("input", onNameChange);
+    nameInput.addEventListener("change", onNameChange);
+    pageInput.addEventListener("change", onPageChange);
+    pageInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        onPageChange();
+      }
+    });
+
+    var suggestBox = buildMergeSuggestionBox(item, function () {
+      nameInput.value = item.name;
+      invalidateMergedCache();
+      if (onVisualRepaint) onVisualRepaint();
+      syncPreviewToolbar();
+    });
+    if (suggestBox) {
+      suggestBox.classList.add("cb-merge-suggest--compact");
+      wrap.appendChild(suggestBox);
+    }
+
+    return wrap;
+  }
+
+  function openReaderAt(outlineIndex) {
+    var outline = previewState.outline || [];
+    if (!outline.length) return;
+    var clamped = Math.max(0, Math.min(outline.length - 1, outlineIndex));
+    previewState.mode = "reader";
+    previewState.readerIndex = clamped;
+    syncPreviewToolbar();
+    renderReaderCurrent();
+  }
+
+  function buildPreviewCard(entry, outlineIndex) {
     var card = document.createElement("article");
     card.className = "cb-merge-page";
     card.setAttribute("data-kind", entry.kind);
+    card.setAttribute("data-outline-index", String(outlineIndex));
+    if (entry.kind === "divider" && entry.item === previewState.highlightItem) {
+      card.classList.add("is-highlight");
+    }
 
     var thumb = document.createElement("div");
     thumb.className = "cb-merge-page-thumb";
+    thumb.title = t("mergePreviewOpenReader");
 
     var canvas = document.createElement("canvas");
     canvas.setAttribute(
       "aria-label",
-      t("mergePreviewCanvasAria").replace("{n}", fmtNum(index + 1))
+      t("mergePreviewCanvasAria").replace("{n}", fmtNum(outlineIndex + 1))
     );
     canvas.setAttribute("role", "img");
 
     var num = document.createElement("span");
     num.className = "cb-merge-page-num";
-    num.textContent = fmtNum(index + 1);
+    num.textContent = fmtNum(outlineIndex + 1);
+
+    var openBadge = document.createElement("span");
+    openBadge.className = "cb-pv-open-badge";
+    openBadge.textContent = t("mergePreviewOpenReader");
 
     thumb.appendChild(canvas);
     thumb.appendChild(num);
+    thumb.appendChild(openBadge);
+    thumb.addEventListener("click", function () {
+      openReaderAt(outlineIndex);
+    });
     card.appendChild(thumb);
 
     var tag = document.createElement("span");
@@ -7696,207 +8558,414 @@
       removeBtn.innerHTML =
         '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10L18 6"/></svg>';
       removeBtn.addEventListener("click", function () {
-        var idx = mergeState.items.indexOf(item);
-        if (idx >= 0) mergeState.items.splice(idx, 1);
-        card.remove();
-        renderMergeRows();
-        updateMergeSummary();
-        markPreviewStale();
+        removeDividerInPreview(item);
       });
       head.appendChild(removeBtn);
       card.appendChild(head);
 
-      var fields = document.createElement("div");
-      fields.className = "cb-merge-page-fields";
-
-      var nameLabel = document.createElement("label");
-      nameLabel.appendChild(document.createTextNode(t("mergePreviewNameLabel")));
-      var nameInput = document.createElement("input");
-      nameInput.type = "text";
-      nameInput.className = "cb-input";
-      nameInput.value = entry.name;
-      nameInput.setAttribute("dir", "auto");
-      nameLabel.appendChild(nameInput);
-
-      var pageLabel = document.createElement("label");
-      pageLabel.appendChild(document.createTextNode(t("mergePreviewPageLabel")));
-      var pageInput = document.createElement("input");
-      pageInput.type = "number";
-      pageInput.className = "cb-input";
-      pageInput.min = "1";
-      pageInput.max = String(mergeState.pageCount);
-      pageInput.step = "1";
-      pageInput.value = String(entry.page || "");
-      pageLabel.appendChild(pageInput);
-
-      var wrapLabel = document.createElement("label");
-      wrapLabel.appendChild(document.createTextNode(t("mergePreviewWrapLabel")));
-      var repaintCard = function () {
-        paintDividerCardPreview(canvas, item);
-        renderMergeRows();
-        updateMergeSummary();
-        markPreviewStale();
-      };
-      wrapLabel.appendChild(buildDividerWrapSelect(item, repaintCard, "cb-input cb-select"));
-
-      var optsBar = document.createElement("div");
-      optsBar.className = "cb-merge-page-opts";
-      var scaleLabel = document.createElement("span");
-      scaleLabel.className = "cb-merge-row-scale-lbl";
-      scaleLabel.textContent = t("mergePreviewScaleLabel");
-      optsBar.appendChild(scaleLabel);
-      optsBar.appendChild(buildDividerScaleStepper(item, repaintCard));
-
-      fields.appendChild(nameLabel);
-      fields.appendChild(pageLabel);
-      fields.appendChild(wrapLabel);
-      fields.appendChild(optsBar);
-      card.appendChild(fields);
-
-      var onNameChange = function () {
-        if (!item) return;
-        var clean = nameInput.value.replace(/\s+/g, " ").trim();
-        if (clean) {
-          item.name = clean;
-          if (!item.manual && item.source !== "missing") item.edited = true;
-          syncMergeTitleLine(item, item.name);
-        }
-        paintDividerCardPreview(canvas, item);
-        renderMergeRows();
-        updateMergeSummary();
-        markPreviewStale();
-      };
-      var onPageChange = function () {
-        if (!item) return;
-        var raw = pageInput.value.trim();
-        var page = raw ? Number(raw) : NaN;
-        item.page = isFinite(page) && page >= 1 ? Math.round(page) : null;
-        if (!item.manual && item.source !== "missing") item.edited = true;
-        renderMergeRows();
-        updateMergeSummary();
-        markPreviewStale();
-      };
-      nameInput.addEventListener("input", onNameChange);
-      nameInput.addEventListener("change", onNameChange);
-      pageInput.addEventListener("change", onPageChange);
-
-      var suggestBox = buildMergeSuggestionBox(item, function () {
-        nameInput.value = item.name;
-        paintDividerCardPreview(canvas, item);
-        markPreviewStale();
-      });
-      if (suggestBox) {
-        suggestBox.classList.add("cb-merge-suggest--compact");
-        card.appendChild(suggestBox);
-      }
+      var gridW = previewState.size === "lg" ? 480 : (previewState.size === "sm" ? 240 : 340);
+      card.appendChild(
+        buildDividerControls(entry, function () {
+          paintDividerHighRes(canvas, item, gridW);
+        })
+      );
     } else {
-      card.appendChild(tag);
-      var meta = document.createElement("p");
+      var origFoot = document.createElement("div");
+      origFoot.className = "cb-pv-orig-foot";
+      origFoot.appendChild(tag);
+      var meta = document.createElement("span");
       meta.className = "cb-merge-page-count";
       meta.textContent = t("mergePreviewPageTag").replace("{n}", fmtNum(entry.source));
-      card.appendChild(meta);
+      origFoot.appendChild(meta);
+      card.appendChild(origFoot);
+
+      /* زر سريع لإضافة فاصل زيادة قبل هذه الصفحة مباشرة وقت المعاينة */
+      var addHereBtn = document.createElement("button");
+      addHereBtn.type = "button";
+      addHereBtn.className = "cb-pv-mini-btn cb-pv-mini-btn--accent";
+      addHereBtn.textContent = t("mergePreviewAddBeforeHere");
+      card.appendChild(addHereBtn);
+
+      var inlineForm = document.createElement("form");
+      inlineForm.className = "cb-pv-inline-add";
+      inlineForm.hidden = true;
+      inlineForm.noValidate = true;
+
+      var inlineInput = document.createElement("input");
+      inlineInput.type = "text";
+      inlineInput.className = "cb-input";
+      inlineInput.placeholder = t("mergePreviewAddNamePlaceholder");
+      inlineInput.setAttribute("dir", "auto");
+
+      var inlineBtns = document.createElement("div");
+      inlineBtns.className = "cb-pv-inline-add-btns";
+      var okBtn = document.createElement("button");
+      okBtn.type = "submit";
+      okBtn.className = "cb-pv-mini-btn cb-pv-mini-btn--accent";
+      okBtn.textContent = t("mergePreviewAddConfirm");
+      var cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "cb-pv-mini-btn";
+      cancelBtn.textContent = t("mergePreviewAddCancel");
+      inlineBtns.appendChild(okBtn);
+      inlineBtns.appendChild(cancelBtn);
+
+      inlineForm.appendChild(inlineInput);
+      inlineForm.appendChild(inlineBtns);
+      card.appendChild(inlineForm);
+
+      addHereBtn.addEventListener("click", function () {
+        inlineForm.hidden = !inlineForm.hidden;
+        if (!inlineForm.hidden) inlineInput.focus();
+      });
+      cancelBtn.addEventListener("click", function () {
+        inlineForm.hidden = true;
+        inlineInput.value = "";
+      });
+      inlineForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var added = addDividerInPreview(inlineInput.value, entry.source, null);
+        if (added) {
+          inlineInput.value = "";
+          inlineForm.hidden = true;
+        }
+      });
     }
 
-    return { card: card, canvas: canvas };
+    return { card: card, canvas: canvas, entry: entry, outlineIndex: outlineIndex };
   }
 
-  async function paintPreviewPages(bytes, outline, token) {
-    var doc = await openMergePdf(bytes);
-
-    if (token !== previewState.token || !previewState.open) {
-      try { doc.destroy(); } catch (error) { /* تجاهل */ }
-      return;
+  function renderGridView(scrollTargetIndex) {
+    if (!els.mergePreviewPages) return;
+    if (previewState.observer) {
+      previewState.observer.disconnect();
+      previewState.observer = null;
     }
 
-    if (previewState.doc) {
-      try { previewState.doc.destroy(); } catch (error) { /* تجاهل */ }
-    }
-    previewState.doc = doc;
+    var outline = previewState.outline || [];
+    var visible = computeVisibleOutlineIndices(outline);
+    previewState.visibleIndices = visible;
 
-    if (previewState.observer) previewState.observer.disconnect();
     els.mergePreviewPages.innerHTML = "";
-    els.mergePreviewEmpty.hidden = true;
+    els.mergePreviewEmpty.hidden = visible.length > 0;
 
-    var cards = [];
-    outline.forEach(function (entry, index) {
-      var built = buildPreviewCard(entry, index);
+    var gridW = previewState.size === "lg" ? 480 : (previewState.size === "sm" ? 220 : 340);
+    var builtCards = [];
+    var targetCard = null;
+
+    visible.forEach(function (outlineIndex) {
+      var entry = outline[outlineIndex];
+      var built = buildPreviewCard(entry, outlineIndex);
       els.mergePreviewPages.appendChild(built.card);
-      cards.push(built);
+      builtCards.push(built);
+      if (outlineIndex === scrollTargetIndex) targetCard = built.card;
     });
 
-    if (!outline.length) {
-      els.mergePreviewEmpty.hidden = false;
-    }
-
-    var renderCard = function (outputPage, canvas) {
-      doc.getPage(outputPage).then(function (page) {
-        var base = page.getViewport({ scale: 1 });
-        var scale = Math.min(1, 190 / Math.max(1, base.width));
-        var viewport = page.getViewport({ scale: scale });
-        canvas.width = Math.round(viewport.width);
-        canvas.height = Math.round(viewport.height);
-        page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport });
-      }).catch(function () { /* تجاهل */ });
+    var renderCardCanvas = function (built) {
+      if (built.entry.kind === "divider") {
+        paintDividerHighRes(built.canvas, built.entry.item, gridW);
+      } else {
+        renderOriginalPageCanvas(built.entry.source, built.canvas, gridW, false);
+      }
     };
 
-    var pending = [];
-    cards.forEach(function (built, index) {
-      pending.push({ page: index + 1, canvas: built.canvas, card: built.card });
-    });
-
-    if ("IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window && els.mergePreviewBody) {
       previewState.observer = new IntersectionObserver(
         function (entries) {
-          entries.forEach(function (item) {
-            if (!item.isIntersecting) return;
-            previewState.observer.unobserve(item.target);
-            var found = pending.filter(function (p) { return p.card === item.target; })[0];
-            if (found) renderCard(found.page, found.canvas);
+          entries.forEach(function (obs) {
+            if (!obs.isIntersecting) return;
+            previewState.observer.unobserve(obs.target);
+            var idx = Number(obs.target.getAttribute("data-outline-index"));
+            for (var i = 0; i < builtCards.length; i += 1) {
+              if (builtCards[i].outlineIndex === idx) {
+                renderCardCanvas(builtCards[i]);
+                break;
+              }
+            }
           });
         },
-        { root: els.mergePreviewPages.parentElement, rootMargin: "400px" }
+        { root: els.mergePreviewBody, rootMargin: "500px" }
       );
-      pending.forEach(function (p) {
-        previewState.observer.observe(p.card);
+      builtCards.forEach(function (b) {
+        previewState.observer.observe(b.card);
       });
     } else {
-      pending.forEach(function (p) { renderCard(p.page, p.canvas); });
+      builtCards.forEach(renderCardCanvas);
     }
 
+    if (targetCard && targetCard.scrollIntoView) {
+      window.requestAnimationFrame(function () {
+        try {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (e) { /* تجاهل */ }
+      });
+    }
+  }
+
+  function renderReaderCurrent() {
+    var outline = previewState.outline || [];
+    if (!outline.length || !els.mergePreviewReaderCanvas || !els.mergePreviewReaderSide) return;
+
+    var idx = Math.max(0, Math.min(outline.length - 1, previewState.readerIndex));
+    previewState.readerIndex = idx;
+    var entry = outline[idx];
+
+    if (els.mergePreviewReaderCounter) {
+      els.mergePreviewReaderCounter.textContent = fmtNum(idx + 1) + " / " + fmtNum(outline.length);
+    }
+    if (els.mergePreviewReaderPrev) els.mergePreviewReaderPrev.disabled = idx <= 0;
+    if (els.mergePreviewReaderNext) els.mergePreviewReaderNext.disabled = idx >= outline.length - 1;
+    if (els.mergePreviewZoomVal) {
+      els.mergePreviewZoomVal.textContent = Math.round(previewState.readerZoom * 100) + "%";
+    }
+    if (els.mergePreviewZoomOut) els.mergePreviewZoomOut.disabled = previewState.readerZoom <= 0.76;
+    if (els.mergePreviewZoomIn) els.mergePreviewZoomIn.disabled = previewState.readerZoom >= 1.74;
+
+    var canvas = els.mergePreviewReaderCanvas;
+    var targetCssW = Math.round(680 * previewState.readerZoom);
+
+    if (entry.kind === "divider") {
+      var base = mergeState.pageSize || { width: 595, height: 842 };
+      canvas.style.width = targetCssW + "px";
+      canvas.style.height = Math.round(targetCssW * (base.height / Math.max(1, base.width))) + "px";
+      paintDividerHighRes(canvas, entry.item, targetCssW);
+    } else {
+      renderOriginalPageCanvas(entry.source, canvas, targetCssW, true);
+    }
+
+    /* تحديث الشريط الجانبي لوضع القراءة */
+    var side = els.mergePreviewReaderSide;
+    side.innerHTML = "";
+
+    var head = document.createElement("div");
+    head.className = "cb-merge-page-head";
+    var badge = document.createElement("span");
+    badge.className = "cb-merge-page-tag";
+    badge.textContent =
+      entry.kind === "divider"
+        ? t("mergePreviewTagDivider") + " • " + t("mergePreviewPageTag").replace("{n}", fmtNum(idx + 1))
+        : t("mergePreviewTagOriginal") + " • " + t("mergePreviewPageTag").replace("{n}", fmtNum(entry.source));
+    head.appendChild(badge);
+
+    if (entry.kind === "divider") {
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "cb-merge-page-remove";
+      delBtn.setAttribute(
+        "aria-label",
+        t("mergeRemoveAria").replace("{name}", entry.name || t("mergeDividerFallback"))
+      );
+      delBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10L18 6"/></svg>';
+      delBtn.addEventListener("click", function () {
+        removeDividerInPreview(entry.item);
+      });
+      head.appendChild(delBtn);
+      side.appendChild(head);
+
+      var divHint = document.createElement("p");
+      divHint.textContent = t("mergePreviewReaderDivHint");
+      side.appendChild(divHint);
+
+      side.appendChild(
+        buildDividerControls(entry, function () {
+          paintDividerHighRes(canvas, entry.item, targetCssW);
+        })
+      );
+    } else {
+      side.appendChild(head);
+      var origTitle = document.createElement("h3");
+      origTitle.textContent = t("mergePreviewPageTag").replace("{n}", fmtNum(entry.source));
+      side.appendChild(origTitle);
+
+      var origHint = document.createElement("p");
+      origHint.textContent = t("mergePreviewReaderOrigHint");
+      side.appendChild(origHint);
+
+      /* نموذج إضافة فاصل زيادة قبل هذه الصفحة مباشرة */
+      var readerAdd = document.createElement("form");
+      readerAdd.className = "cb-pv-inline-add";
+      readerAdd.noValidate = true;
+
+      var rLabel = document.createElement("span");
+      rLabel.className = "cb-pv-add-label";
+      rLabel.textContent = t("mergePreviewAddBeforeHere");
+
+      var rInput = document.createElement("input");
+      rInput.type = "text";
+      rInput.className = "cb-input";
+      rInput.placeholder = t("mergePreviewAddNamePlaceholder");
+      rInput.setAttribute("dir", "auto");
+
+      var rSubmit = document.createElement("button");
+      rSubmit.type = "submit";
+      rSubmit.className = "btn btn-primary cb-pv-add-submit";
+      rSubmit.textContent = t("mergePreviewAddSubmit");
+
+      readerAdd.appendChild(rLabel);
+      readerAdd.appendChild(rInput);
+      readerAdd.appendChild(rSubmit);
+      readerAdd.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var added = addDividerInPreview(rInput.value, entry.source, null);
+        if (added) rInput.value = "";
+      });
+      side.appendChild(readerAdd);
+
+      /* عرض الفواصل الموجودة قبل هذه الصفحة لسهولة التعديل السريع */
+      var hereDividers = [];
+      outline.forEach(function (e, i) {
+        if (e.kind === "divider" && e.page === entry.source) {
+          hereDividers.push({ entry: e, outlineIndex: i });
+        }
+      });
+      if (hereDividers.length) {
+        var listTitle = document.createElement("p");
+        listTitle.style.fontWeight = "700";
+        listTitle.textContent = t("mergePreviewDividersHere");
+        side.appendChild(listTitle);
+
+        hereDividers.forEach(function (d) {
+          var jumpBtn = document.createElement("button");
+          jumpBtn.type = "button";
+          jumpBtn.className = "cb-pv-mini-btn cb-pv-mini-btn--accent";
+          jumpBtn.textContent = d.entry.name;
+          jumpBtn.addEventListener("click", function () {
+            openReaderAt(d.outlineIndex);
+          });
+          side.appendChild(jumpBtn);
+        });
+      }
+    }
+  }
+
+  function refreshLivePreview(options) {
+    if (!previewState.open) return;
+    options = options || {};
+    var prevScroll = els.mergePreviewBody ? els.mergePreviewBody.scrollTop : 0;
+
+    var outline = buildPreviewOutline();
+    previewState.outline = outline;
+
+    var focusIndex = -1;
+    if (options.focusItem) {
+      focusIndex = findOutlineIndexForItem(outline, options.focusItem);
+    } else if (options.focusOriginalPage) {
+      focusIndex = findOutlineIndexForOriginalPage(outline, options.focusOriginalPage);
+    } else if (typeof options.focusOutlineIndex === "number") {
+      focusIndex = options.focusOutlineIndex;
+    }
+
+    if (previewState.mode === "reader") {
+      if (focusIndex >= 0) {
+        previewState.readerIndex = focusIndex;
+      } else {
+        previewState.readerIndex = Math.max(
+          0,
+          Math.min(outline.length - 1, previewState.readerIndex)
+        );
+      }
+    }
+
+    syncPreviewToolbar();
+
+    if (previewState.mode === "reader") {
+      renderReaderCurrent();
+    } else {
+      renderGridView(focusIndex);
+      if (focusIndex < 0 && options.keepPosition && els.mergePreviewBody) {
+        els.mergePreviewBody.scrollTop = prevScroll;
+      }
+    }
+
+    var divCount = outline.filter(function (e) { return e.kind === "divider"; }).length;
     setPreviewStatus(
       t("mergePreviewReady")
-        .replace("{n}", fmtNum(outline.filter(function (e) { return e.kind === "divider"; }).length))
-        .replace("{total}", fmtNum(doc.numPages)),
+        .replace("{n}", fmtNum(divCount))
+        .replace("{total}", fmtNum(outline.length)),
       "ok"
     );
     setPreviewBusy(false);
   }
 
-  async function renderMergePreview(rebuild) {
-    if (!previewState.open) return;
+  function openMergePreview() {
+    if (!els.mergePreviewModal) return;
+    if (!mergeState.bytes) {
+      showToast(t("mergeToastNoFile"));
+      return;
+    }
 
-    var items = mergeItemsValid(false);
-    if (!items) {
-      setPreviewStatus(t("mergeToastPageInvalid"), "error");
-      if (els.mergePreviewPages) els.mergePreviewPages.innerHTML = "";
+    previewState.lastFocus = document.activeElement;
+    previewState.open = true;
+    previewState.stale = false;
+    previewState.bytes = null;
+    previewState.highlightItem = null;
+    previewState.mode = "grid";
+    previewState.filter = "all";
+    previewState.readerIndex = 0;
+    els.mergePreviewModal.hidden = false;
+    document.body.classList.add("cb-modal-open");
+    if (els.mergePreviewClose) els.mergePreviewClose.focus();
+    renderMergePreview(true);
+  }
+
+  function closeMergePreview() {
+    if (!els.mergePreviewModal) return;
+    previewState.open = false;
+    previewState.token += 1;
+    previewState.stale = false;
+    previewState.highlightItem = null;
+    if (previewState.observer) {
+      previewState.observer.disconnect();
+      previewState.observer = null;
+    }
+    if (previewState.doc) {
+      try { previewState.doc.destroy(); } catch (error) { /* تجاهل */ }
+      previewState.doc = null;
+    }
+    els.mergePreviewModal.hidden = true;
+    if (els.mergePreviewPages) els.mergePreviewPages.innerHTML = "";
+    if (els.mergePreviewReaderSide) els.mergePreviewReaderSide.innerHTML = "";
+    document.body.classList.remove("cb-modal-open");
+
+    var target = previewState.lastFocus;
+    if (!target || target === document.body) target = els.mergePreviewBtn;
+    if (target && target.focus) {
+      try { target.focus(); } catch (error) { /* تجاهل */ }
+    }
+  }
+
+  async function renderMergePreview(reloadDoc) {
+    if (!previewState.open) return;
+    if (!mergeState.bytes) {
+      setPreviewStatus(t("mergeToastNoFile"), "error");
       return;
     }
 
     var token = ++previewState.token;
     setPreviewBusy(true);
-    setPreviewStatus(t("mergePreviewBuilding"));
+    setPreviewStatus(t("mergePreviewRendering"));
 
     try {
-      if (rebuild || !previewState.bytes || !previewState.outline) {
-        var result = await buildMergedPdf(items);
-        if (token !== previewState.token) return;
-        previewState.bytes = result.bytes;
-        previewState.outline = result.outline;
-        previewState.stale = false;
+      var design = getDesign(els.mergeDesign ? els.mergeDesign.value : state.tpl);
+      var fKey = fontKey(els.mergeFontSelect ? els.mergeFontSelect.value : state.font);
+      var opts = mergeOptions();
+      await Promise.all([ensureArtAsync(design.n), ensureFontsLoaded(fKey, opts.bold)]);
+
+      if (reloadDoc || !previewState.doc) {
+        var doc = await openMergePdf(mergeState.bytes);
+        if (token !== previewState.token || !previewState.open) {
+          try { doc.destroy(); } catch (e) { /* تجاهل */ }
+          return;
+        }
+        if (previewState.doc) {
+          try { previewState.doc.destroy(); } catch (e) { /* تجاهل */ }
+        }
+        previewState.doc = doc;
       }
 
-      setPreviewStatus(t("mergePreviewRendering"));
-      await paintPreviewPages(previewState.bytes, previewState.outline, token);
+      if (token !== previewState.token || !previewState.open) return;
+      refreshLivePreview({});
     } catch (error) {
       if (window.console && console.error) console.error("preview failed", error);
       if (token !== previewState.token) return;
@@ -7906,7 +8975,7 @@
     }
   }
 
-  function downloadFromPreview() {
+  async function downloadFromPreview() {
     var items = mergeItemsOrToast();
     if (!items) return;
 
@@ -7914,19 +8983,37 @@
       var bytes = previewState.bytes;
       var outline = previewState.outline || [];
       savePdfBytes(bytes, mergedFileName());
-      var message = t("mergeDone")
+      var cachedMsg = t("mergeDone")
         .replace(
           "{n}",
           fmtNum(outline.filter(function (e) { return e.kind === "divider"; }).length)
         )
         .replace("{total}", fmtNum(outline.length));
-      setPreviewStatus(message, "ok");
-      mergeSetStatus(message, "ok");
+      setPreviewStatus(cachedMsg, "ok");
+      mergeSetStatus(cachedMsg, "ok");
       return;
     }
 
-    closeMergePreview();
-    downloadMergedPdf();
+    setPreviewBusy(true);
+    setPreviewStatus(t("mergePreviewBuilding"));
+    try {
+      var result = await buildMergedPdf(items);
+      previewState.bytes = result.bytes;
+      previewState.stale = false;
+      savePdfBytes(result.bytes, mergedFileName());
+      var doneMsg = t("mergeDone")
+        .replace("{n}", fmtNum(result.dividers))
+        .replace("{total}", fmtNum(result.pages));
+      setPreviewStatus(doneMsg, "ok");
+      mergeSetStatus(doneMsg, "ok");
+    } catch (error) {
+      if (window.console && console.error) console.error("merge from preview failed", error);
+      var msg = mergeErrorMessage(error);
+      showToast(msg);
+      setPreviewStatus(msg, "error");
+    } finally {
+      setPreviewBusy(false);
+    }
   }
 
   /* ------------------------- ربط أحداث القسم ------------------------- */
@@ -8060,15 +9147,126 @@
     }
     if (els.mergePreviewRefresh) {
       els.mergePreviewRefresh.addEventListener("click", function () {
-        renderMergePreview(true);
+        renderMergePreview(false);
       });
     }
     if (els.mergePreviewDownload) {
       els.mergePreviewDownload.addEventListener("click", downloadFromPreview);
     }
+    if (els.mergePreviewModeGrid) {
+      els.mergePreviewModeGrid.addEventListener("click", function () {
+        previewState.mode = "grid";
+        refreshLivePreview({ focusOutlineIndex: previewState.readerIndex });
+      });
+    }
+    if (els.mergePreviewModeReader) {
+      els.mergePreviewModeReader.addEventListener("click", function () {
+        previewState.mode = "reader";
+        refreshLivePreview({});
+      });
+    }
+    if (els.mergePreviewFilterGroup) {
+      els.mergePreviewFilterGroup.addEventListener("click", function (event) {
+        var btn = event.target.closest ? event.target.closest("[data-filter]") : null;
+        if (!btn) return;
+        previewState.filter = btn.getAttribute("data-filter") || "all";
+        refreshLivePreview({});
+      });
+    }
+    if (els.mergePreviewSizeGroup) {
+      els.mergePreviewSizeGroup.addEventListener("click", function (event) {
+        var btn = event.target.closest ? event.target.closest("[data-size]") : null;
+        if (!btn) return;
+        previewState.size = btn.getAttribute("data-size") || "md";
+        refreshLivePreview({ keepPosition: true });
+      });
+    }
+    if (els.mergePreviewJumpDivider) {
+      els.mergePreviewJumpDivider.addEventListener("change", function () {
+        var raw = els.mergePreviewJumpDivider.value;
+        if (!raw) return;
+        var idx = Number(raw);
+        if (!isFinite(idx)) return;
+        var entry = previewState.outline && previewState.outline[idx];
+        previewState.highlightItem = entry && entry.kind === "divider" ? entry.item : null;
+        if (previewState.mode === "reader") {
+          openReaderAt(idx);
+        } else {
+          if (previewState.filter === "dividers" || previewState.filter === "around") {
+            refreshLivePreview({ focusOutlineIndex: idx });
+          } else {
+            refreshLivePreview({ focusOutlineIndex: idx });
+          }
+        }
+        els.mergePreviewJumpDivider.value = "";
+      });
+    }
+    if (els.mergePreviewJumpForm) {
+      els.mergePreviewJumpForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var raw = els.mergePreviewJumpPage ? els.mergePreviewJumpPage.value : "";
+        var pageNo = Number(raw);
+        if (!isFinite(pageNo) || pageNo < 1 || pageNo > mergeState.pageCount) {
+          showToast(t("mergeToastPageInvalid"));
+          return;
+        }
+        pageNo = Math.round(pageNo);
+        if (previewState.mode === "grid" && previewState.filter !== "all") {
+          previewState.filter = "all";
+        }
+        refreshLivePreview({ focusOriginalPage: pageNo });
+      });
+    }
+    if (els.mergePreviewAddForm) {
+      els.mergePreviewAddForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = els.mergePreviewAddName ? els.mergePreviewAddName.value : "";
+        var page = els.mergePreviewAddPage ? els.mergePreviewAddPage.value : "";
+        var added = addDividerInPreview(name, page, null);
+        if (added) {
+          if (els.mergePreviewAddName) els.mergePreviewAddName.value = "";
+          if (els.mergePreviewAddPage) els.mergePreviewAddPage.value = "";
+          if (els.mergePreviewAddName) els.mergePreviewAddName.focus();
+        }
+      });
+    }
+    if (els.mergePreviewReaderPrev) {
+      els.mergePreviewReaderPrev.addEventListener("click", function () {
+        openReaderAt(previewState.readerIndex - 1);
+      });
+    }
+    if (els.mergePreviewReaderNext) {
+      els.mergePreviewReaderNext.addEventListener("click", function () {
+        openReaderAt(previewState.readerIndex + 1);
+      });
+    }
+    if (els.mergePreviewZoomOut) {
+      els.mergePreviewZoomOut.addEventListener("click", function () {
+        previewState.readerZoom = Math.max(0.75, Math.round((previewState.readerZoom - 0.15) * 100) / 100);
+        renderReaderCurrent();
+      });
+    }
+    if (els.mergePreviewZoomIn) {
+      els.mergePreviewZoomIn.addEventListener("click", function () {
+        previewState.readerZoom = Math.min(1.75, Math.round((previewState.readerZoom + 0.15) * 100) / 100);
+        renderReaderCurrent();
+      });
+    }
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && previewState.open) {
+      if (!previewState.open) return;
+      if (event.key === "Escape") {
         closeMergePreview();
+        return;
+      }
+      if (previewState.mode !== "reader") return;
+      var tag = event.target && event.target.tagName ? event.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        openReaderAt(previewState.readerIndex + (state.lang === "ar" ? 1 : -1));
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        openReaderAt(previewState.readerIndex + (state.lang === "ar" ? -1 : 1));
       }
     });
   }

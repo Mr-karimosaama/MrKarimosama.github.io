@@ -9,7 +9,8 @@
     local("Rockwell Condensed"),
     local("Rockwell-Condensed"),
     local("RockwellCondensed"),
-    local("Rockwell Condensed Regular");
+    local("Rockwell Condensed Regular"),
+    url("fonts/Rockwell-Condensed.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -21,9 +22,7 @@
     local("Rockwell Condensed Bold"),
     local("Rockwell-Condensed-Bold"),
     local("RockwellCondensed-Bold"),
-    local("Rockwell-CondensedBold"),
-    local("Rockwell Condensed"),
-    local("Rockwell-Condensed");
+    local("Rockwell-CondensedBold");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -2633,13 +2632,219 @@ body.cb-modal-open {
   overflow: hidden;
 }
 
+.cb-modal-panel--wide {
+  width: min(1420px, 96vw);
+  height: min(94vh, 980px);
+  max-height: 94vh;
+}
+
 .cb-modal-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 18px 22px 12px;
+  gap: 14px;
+  padding: 14px 20px;
   border-bottom: 1px solid var(--slate-200);
+}
+
+.cb-modal-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cb-pv-view-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--slate-200);
+  border-radius: 11px;
+  background-color: var(--slate-100);
+  gap: 3px;
+}
+
+.cb-pv-switch-btn {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--slate-600);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cb-pv-switch-btn:hover {
+  color: var(--navy-900);
+}
+
+.cb-pv-switch-btn.is-active {
+  background-color: var(--white);
+  color: var(--blue-600);
+  box-shadow: 0 1px 4px rgba(15, 41, 66, 0.12);
+}
+
+/* شريط أدوات المعاينة */
+.cb-pv-toolbar {
+  display: grid;
+  gap: 10px;
+  padding: 10px 20px 12px;
+  border-bottom: 1px solid var(--slate-200);
+  background-color: #f8fafc;
+}
+
+.cb-pv-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cb-pv-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cb-pv-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--slate-600);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.cb-pv-select {
+  width: auto;
+  min-width: 170px;
+  max-width: 240px;
+  padding: 6px 32px 6px 10px;
+  font-size: 0.78rem;
+}
+
+html[dir="rtl"] .cb-pv-select {
+  padding: 6px 10px 6px 32px;
+}
+
+.cb-pv-jump-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cb-pv-num {
+  width: 68px;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  text-align: center;
+  direction: ltr;
+}
+
+.cb-pv-chip-btn {
+  padding: 6px 11px;
+  border: 1px solid var(--slate-300);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cb-pv-chip-btn:hover:not(:disabled) {
+  border-color: var(--blue-500);
+  color: var(--blue-600);
+  background-color: #eff6ff;
+}
+
+.cb-pv-chip-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cb-pv-seg {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--slate-200);
+  border-radius: 9px;
+  background-color: var(--white);
+  gap: 2px;
+}
+
+.cb-pv-seg-btn {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--slate-600);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cb-pv-seg-btn:hover {
+  color: var(--navy-900);
+}
+
+.cb-pv-seg-btn.is-active {
+  background-color: var(--blue-600);
+  color: var(--white);
+}
+
+/* شريط إضافة فاصل زيادة داخل المعاينة */
+.cb-pv-add-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px dashed #93c5fd;
+  border-radius: 12px;
+  background-color: #eff6ff;
+}
+
+.cb-pv-add-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--blue-600);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cb-pv-add-name {
+  flex: 1 1 200px;
+  min-width: 160px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  background-color: var(--white);
+}
+
+.cb-pv-add-page-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy-900);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cb-pv-add-submit {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  min-height: 0;
+  white-space: nowrap;
 }
 
 .cb-modal-head h2 {
@@ -2708,8 +2913,23 @@ body.cb-modal-open {
 
 .cb-merge-pages {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.cb-merge-pages--sm {
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 12px;
+}
+
+.cb-merge-pages--md {
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 16px;
+}
+
+.cb-merge-pages--lg {
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
 }
 
 .cb-merge-page {
@@ -2720,11 +2940,16 @@ body.cb-modal-open {
   border: 1px solid var(--slate-200);
   border-radius: 14px;
   background-color: var(--white);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cb-merge-page.is-highlight {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
 }
 
 .cb-merge-page[data-kind="divider"] {
   border: 2px solid var(--blue-500);
-  background-color: var(--blue-50);
+  background-color: #f0f7ff;
 }
 
 .cb-merge-page-thumb {
@@ -2732,16 +2957,276 @@ body.cb-modal-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 120px;
+  min-height: 150px;
   border-radius: 10px;
   background-color: #eef2f7;
   overflow: hidden;
+  cursor: zoom-in;
+}
+
+.cb-merge-page-thumb:hover .cb-pv-open-badge {
+  opacity: 1;
+}
+
+.cb-pv-open-badge {
+  position: absolute;
+  inset-block-end: 8px;
+  inset-inline-end: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: rgba(15, 41, 66, 0.85);
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
 }
 
 .cb-merge-page-thumb canvas {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* أزرار تحريك الفاصل (-2 / -1 / الصفحة / +1 / +2) */
+.cb-pv-move-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(46px, 1fr) auto auto;
+  align-items: center;
+  gap: 4px;
+  direction: ltr;
+}
+
+.cb-pv-move-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cb-pv-move-btn:hover:not(:disabled) {
+  border-color: var(--blue-500);
+  background-color: var(--blue-600);
+  color: var(--white);
+}
+
+.cb-pv-move-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.cb-pv-move-input {
+  width: 100%;
+  min-width: 44px;
+  height: 30px;
+  padding: 2px 4px !important;
+  text-align: center;
+  font-weight: 800;
+  direction: ltr;
+}
+
+/* أزرار إضافية على بطاقة الفاصل (تبديل ترتيب متتالٍ + إضافة فاصل بعده) */
+.cb-pv-div-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.cb-pv-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background-color: var(--white);
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cb-pv-mini-btn:hover:not(:disabled) {
+  border-color: var(--blue-500);
+  color: var(--blue-600);
+  background-color: #eff6ff;
+}
+
+.cb-pv-mini-btn--accent {
+  border-color: #93c5fd;
+  background-color: #eff6ff;
+  color: var(--blue-600);
+}
+
+.cb-pv-mini-btn--accent:hover {
+  background-color: var(--blue-600);
+  border-color: var(--blue-600);
+  color: var(--white);
+}
+
+/* زر وإدخال سريع لإضافة فاصل قبل أي صفحة أصلية */
+.cb-pv-orig-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cb-pv-inline-add {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #93c5fd;
+  border-radius: 10px;
+  background-color: #eff6ff;
+}
+
+.cb-pv-inline-add .cb-input {
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  background-color: var(--white);
+}
+
+.cb-pv-inline-add-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.cb-pv-inline-add-btns button {
+  flex: 1 1 0;
+}
+
+/* وضع قراءة الرسالة (صفحة كبيرة واضحة + شريط جانبي للتحكم) */
+.cb-pv-reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  height: 100%;
+  min-height: 460px;
+  align-items: start;
+}
+
+.cb-pv-reader-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cb-pv-reader-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  background-color: var(--white);
+}
+
+.cb-pv-reader-nav,
+.cb-pv-reader-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cb-pv-reader-counter,
+.cb-pv-zoom-val {
+  min-width: 58px;
+  text-align: center;
+  color: var(--navy-900);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.cb-pv-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--slate-300);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cb-pv-icon-btn:hover:not(:disabled) {
+  border-color: var(--blue-500);
+  color: var(--blue-600);
+  background-color: #eff6ff;
+}
+
+.cb-pv-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cb-pv-reader-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: auto;
+  max-height: calc(94vh - 280px);
+  padding: 14px;
+  border: 1px solid var(--slate-200);
+  border-radius: 14px;
+  background-color: #dde5f0;
+}
+
+.cb-pv-reader-canvas-wrap canvas {
+  display: block;
+  max-width: none;
+  border-radius: 6px;
+  background-color: var(--white);
+  box-shadow: 0 12px 32px rgba(15, 41, 66, 0.22);
+}
+
+.cb-pv-reader-side {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--slate-200);
+  border-radius: 14px;
+  background-color: var(--white);
+  position: sticky;
+  top: 0;
+}
+
+.cb-pv-reader-side h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--navy-900);
+}
+
+.cb-pv-reader-side p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.78rem;
+  line-height: 1.6;
 }
 
 .cb-merge-page-num {
@@ -2903,6 +3388,14 @@ html[lang="en"] .cb-merge-head .cb-kicker {
   .cb-merge-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .cb-pv-reader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cb-pv-reader-side {
+    position: static;
+  }
 }
 
 @media (max-width: 760px) {
@@ -3013,14 +3506,44 @@ html[lang="en"] .cb-merge-head .cb-kicker {
 
   .cb-modal-head,
   .cb-modal-hint,
+  .cb-pv-toolbar,
   .cb-modal-body,
   .cb-modal-foot {
-    padding-inline: 14px;
+    padding-inline: 12px;
   }
 
-  .cb-merge-pages {
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  .cb-modal-head {
+    flex-wrap: wrap;
+  }
+
+  .cb-pv-select {
+    min-width: 135px;
+    max-width: 100%;
+  }
+
+  .cb-pv-add-bar {
+    gap: 6px;
+  }
+
+  .cb-pv-add-name {
+    flex: 1 1 100%;
+  }
+
+  .cb-merge-pages,
+  .cb-merge-pages--sm,
+  .cb-merge-pages--md,
+  .cb-merge-pages--lg {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 10px;
+  }
+
+  .cb-merge-pages--lg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cb-pv-reader-canvas-wrap {
+    max-height: 55vh;
+    padding: 8px;
   }
 
   .cb-modal-foot {

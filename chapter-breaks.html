@@ -50,7 +50,7 @@
   />
 
   <link rel="stylesheet" href="style.css?v=20261225a" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261218a" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261226b" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -67,7 +67,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261226a" defer></script>
+  <script src="chapter-breaks.js?v=20261226b" defer></script>
 </head>
 
 <body class="cb-page">
@@ -856,7 +856,7 @@
     <div class="cb-modal" id="mergePreviewModal" hidden>
       <div class="cb-modal-backdrop" data-merge-modal-close></div>
       <div
-        class="cb-modal-panel"
+        class="cb-modal-panel cb-modal-panel--wide"
         role="dialog"
         aria-modal="true"
         aria-labelledby="mergePreviewModalTitle"
@@ -866,23 +866,114 @@
             <span class="cb-kicker" data-i18n="mergePreviewKicker">قبل التنزيل</span>
             <h2 id="mergePreviewModalTitle" data-i18n="mergePreviewTitle">معاينة الفواصل داخل الرسالة</h2>
           </div>
-          <button
-            type="button"
-            class="cb-modal-close"
-            id="mergePreviewClose"
-            aria-label="إغلاق المعاينة"
-            data-i18n-aria="mergePreviewCloseAria"
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
-          </button>
+          <div class="cb-modal-head-actions">
+            <div class="cb-pv-view-switch" role="group" aria-label="وضع العرض">
+              <button type="button" class="cb-pv-switch-btn is-active" id="mergePreviewModeGrid" data-i18n="mergePreviewModeGrid">عرض الشبكة</button>
+              <button type="button" class="cb-pv-switch-btn" id="mergePreviewModeReader" data-i18n="mergePreviewModeReader">قراءة الرسالة</button>
+            </div>
+            <button
+              type="button"
+              class="cb-modal-close"
+              id="mergePreviewClose"
+              aria-label="إغلاق المعاينة"
+              data-i18n-aria="mergePreviewCloseAria"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+            </button>
+          </div>
         </header>
 
-        <p class="cb-modal-hint" data-i18n="mergePreviewHint">
-          هذه هي صفحات الملف النهائي كما ستُحمَّل تمامًا. عدّل اسم الفاصل أو رقم صفحته من البطاقة ثم اضغط «تحديث المعاينة» لترى النتيجة.
-        </p>
+        <!-- شريط أدوات المعاينة: التنقل + التصفية + التكبير + إضافة فاصل جديد -->
+        <div class="cb-pv-toolbar">
+          <div class="cb-pv-toolbar-row">
+            <div class="cb-pv-group">
+              <label class="cb-pv-field" for="mergePreviewJumpDivider">
+                <span data-i18n="mergePreviewJumpDividerLabel">انتقال لفاصل</span>
+                <select id="mergePreviewJumpDivider" class="cb-input cb-select cb-pv-select"></select>
+              </label>
 
-        <div class="cb-modal-body">
-          <div class="cb-merge-pages" id="mergePreviewPages"></div>
+              <form class="cb-pv-jump-form" id="mergePreviewJumpForm" novalidate>
+                <label class="cb-pv-field" for="mergePreviewJumpPage">
+                  <span data-i18n="mergePreviewJumpPageLabel">صفحة أصلية</span>
+                  <input type="number" id="mergePreviewJumpPage" class="cb-input cb-pv-num" min="1" step="1" inputmode="numeric" placeholder="1" />
+                </label>
+                <button type="submit" class="cb-pv-chip-btn" id="mergePreviewJumpBtn" data-i18n="mergePreviewJumpGo">اذهب</button>
+              </form>
+            </div>
+
+            <div class="cb-pv-group">
+              <div class="cb-pv-seg" id="mergePreviewFilterGroup" role="group" aria-label="تصفية الصفحات">
+                <button type="button" class="cb-pv-seg-btn is-active" data-filter="all" data-i18n="mergePreviewFilterAll">كل الصفحات</button>
+                <button type="button" class="cb-pv-seg-btn" data-filter="around" data-i18n="mergePreviewFilterAround">الفواصل وما حولها</button>
+                <button type="button" class="cb-pv-seg-btn" data-filter="dividers" data-i18n="mergePreviewFilterDividers">الفواصل فقط</button>
+              </div>
+
+              <div class="cb-pv-seg" id="mergePreviewSizeGroup" role="group" aria-label="حجم الصفحات">
+                <button type="button" class="cb-pv-seg-btn" data-size="sm" data-i18n="mergePreviewSizeSm">صغير</button>
+                <button type="button" class="cb-pv-seg-btn is-active" data-size="md" data-i18n="mergePreviewSizeMd">متوسط</button>
+                <button type="button" class="cb-pv-seg-btn" data-size="lg" data-i18n="mergePreviewSizeLg">كبير</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- شريط إضافة فاصل زيادة في أي صفحة أثناء المعاينة -->
+          <form class="cb-pv-add-bar" id="mergePreviewAddForm" novalidate>
+            <span class="cb-pv-add-label">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              <span data-i18n="mergePreviewAddTitle">إضافة فاصل زيادة داخل الرسالة:</span>
+            </span>
+            <input
+              type="text"
+              id="mergePreviewAddName"
+              class="cb-input cb-pv-add-name"
+              placeholder="اكتب اسم الفاصل الجديد…"
+              data-i18n-placeholder="mergePreviewAddNamePlaceholder"
+              data-i18n-aria="mergeAddNameAria"
+              dir="auto"
+            />
+            <label class="cb-pv-add-page-wrap" for="mergePreviewAddPage">
+              <span data-i18n="mergePreviewBeforePage">قبل صفحة</span>
+              <input
+                type="number"
+                id="mergePreviewAddPage"
+                class="cb-input cb-pv-num"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                placeholder="1"
+                data-i18n-aria="mergeAddPageAria"
+              />
+            </label>
+            <button type="submit" class="btn btn-primary cb-pv-add-submit" id="mergePreviewAddSubmit" data-i18n="mergePreviewAddSubmit">+ إضافة فاصل</button>
+          </form>
+        </div>
+
+        <div class="cb-modal-body" id="mergePreviewBody">
+          <!-- وضع الشبكة -->
+          <div class="cb-merge-pages cb-merge-pages--md" id="mergePreviewPages"></div>
+
+          <!-- وضع قراءة الرسالة (صفحة كبيرة واضحة + تحكم كامل بالفاصل) -->
+          <div class="cb-pv-reader" id="mergePreviewReader" hidden>
+            <div class="cb-pv-reader-stage">
+              <div class="cb-pv-reader-bar">
+                <div class="cb-pv-reader-nav">
+                  <button type="button" class="cb-pv-chip-btn" id="mergePreviewReaderPrev" data-i18n="mergePreviewReaderPrev">السابقة</button>
+                  <span class="cb-pv-reader-counter" id="mergePreviewReaderCounter" dir="ltr">1 / 1</span>
+                  <button type="button" class="cb-pv-chip-btn" id="mergePreviewReaderNext" data-i18n="mergePreviewReaderNext">التالية</button>
+                </div>
+                <div class="cb-pv-reader-zoom">
+                  <button type="button" class="cb-pv-icon-btn" id="mergePreviewZoomOut" aria-label="تصغير">−</button>
+                  <span class="cb-pv-zoom-val" id="mergePreviewZoomVal" dir="ltr">100%</span>
+                  <button type="button" class="cb-pv-icon-btn" id="mergePreviewZoomIn" aria-label="تكبير">+</button>
+                </div>
+              </div>
+              <div class="cb-pv-reader-canvas-wrap" id="mergePreviewReaderCanvasWrap">
+                <canvas id="mergePreviewReaderCanvas"></canvas>
+              </div>
+            </div>
+            <aside class="cb-pv-reader-side" id="mergePreviewReaderSide"></aside>
+          </div>
+
           <p class="cb-merge-pages-empty" id="mergePreviewEmpty" hidden data-i18n="mergePreviewEmpty">
             لا توجد صفحات لعرضها.
           </p>
@@ -891,7 +982,7 @@
         <footer class="cb-modal-foot">
           <p class="cb-merge-status cb-modal-status" id="mergePreviewStatus" role="status" aria-live="polite"></p>
           <div class="cb-modal-actions">
-            <button type="button" class="btn btn-outline" id="mergePreviewRefresh" data-i18n="mergePreviewRefresh">تحديث المعاينة</button>
+            <button type="button" class="btn btn-outline" id="mergePreviewRefresh" data-i18n="mergePreviewRefresh">تحديث العرض</button>
             <button type="button" class="btn btn-primary" id="mergePreviewDownload" data-i18n="mergePreviewDownload">تحميل الملف النهائي</button>
           </div>
         </footer>
