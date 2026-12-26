@@ -11,7 +11,7 @@
   -->
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://gateway.umami.is https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://gateway.umami.is https://cloud.umami.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0f2942" />
@@ -55,7 +55,7 @@
   />
 
   <link rel="stylesheet" href="style.css?v=20261225a" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261226b" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261226c" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -72,7 +72,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261226b" defer></script>
+  <script src="chapter-breaks.js?v=20261226c" defer></script>
 </head>
 
 <body class="cb-page">
@@ -972,8 +972,8 @@
                   <button type="button" class="cb-pv-icon-btn" id="mergePreviewZoomIn" aria-label="تكبير">+</button>
                 </div>
               </div>
-              <div class="cb-pv-reader-canvas-wrap" id="mergePreviewReaderCanvasWrap">
-                <canvas id="mergePreviewReaderCanvas"></canvas>
+              <div class="cb-pv-reader-canvas-wrap" id="mergePreviewReaderCanvasWrap" dir="ltr">
+                <canvas id="mergePreviewReaderCanvas" dir="ltr"></canvas>
               </div>
             </div>
             <aside class="cb-pv-reader-side" id="mergePreviewReaderSide"></aside>

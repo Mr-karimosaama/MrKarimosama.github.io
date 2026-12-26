@@ -3143,16 +3143,26 @@
   }
 
   /* فتح مستند: إعادة محاولة واحدة عبر العامل المحلي إن فشل Worker المتصفح */
+  function buildPdfJsDocOptions(bytes) {
+    return {
+      data: bytes.slice(0),
+      isEvalSupported: false,
+      cMapUrl: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/",
+      cMapPacked: true,
+      standardFontDataUrl: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/",
+      useSystemFonts: true
+    };
+  }
+
   async function openMergePdf(bytes) {
     var pdfjs = await ensureMergePdfJs();
-    var options = { data: bytes.slice(0), isEvalSupported: false };
 
     try {
-      return await pdfjs.getDocument(options).promise;
+      return await pdfjs.getDocument(buildPdfJsDocOptions(bytes)).promise;
     } catch (error) {
       if (window.pdfjsWorker || isPasswordError(error)) throw error;
       await preloadPdfJsWorker();
-      return await pdfjs.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
+      return await pdfjs.getDocument(buildPdfJsDocOptions(bytes)).promise;
     }
   }
 
@@ -8079,13 +8089,22 @@
     });
   }
 
-  function renderOriginalPageCanvas(pageNo, canvas, targetCssWidth, setCssSize) {
+  var readerRenderTask = null;
+
+  function renderOriginalPageCanvas(pageNo, canvas, targetCssWidth, setCssSize, isReader) {
     var doc = previewState.doc;
     if (!doc || !canvas) return Promise.resolve();
+    canvas.setAttribute("dir", "ltr");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (isReader && readerRenderTask && typeof readerRenderTask.cancel === "function") {
+      try { readerRenderTask.cancel(); } catch (e) { /* تجاهل */ }
+      readerRenderTask = null;
+    }
+    var myRenderToken = isReader ? ++previewState.renderToken : 0;
     return doc
       .getPage(pageNo)
       .then(function (page) {
+        if (isReader && myRenderToken !== previewState.renderToken) return;
         var base = page.getViewport({ scale: 1 });
         var cssW = Math.max(160, targetCssWidth || 320);
         var scale = Math.min(3, (cssW * dpr) / Math.max(1, base.width));
@@ -8099,7 +8118,13 @@
           canvas.style.width = "";
           canvas.style.height = "";
         }
-        return page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise;
+        var ctx = canvas.getContext("2d");
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.direction = "ltr";
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        var task = page.render({ canvasContext: ctx, viewport: viewport });
+        if (isReader) readerRenderTask = task;
+        return task.promise;
       })
       .catch(function () { /* تجاهل */ });
   }
@@ -8513,6 +8538,7 @@
     thumb.title = t("mergePreviewOpenReader");
 
     var canvas = document.createElement("canvas");
+    canvas.setAttribute("dir", "ltr");
     canvas.setAttribute(
       "aria-label",
       t("mergePreviewCanvasAria").replace("{n}", fmtNum(outlineIndex + 1))
@@ -8722,15 +8748,25 @@
     if (els.mergePreviewZoomIn) els.mergePreviewZoomIn.disabled = previewState.readerZoom >= 1.74;
 
     var canvas = els.mergePreviewReaderCanvas;
-    var targetCssW = Math.round(680 * previewState.readerZoom);
+    var wrapW =
+      els.mergePreviewReaderCanvasWrap && els.mergePreviewReaderCanvasWrap.clientWidth
+        ? els.mergePreviewReaderCanvasWrap.clientWidth - 32
+        : 680;
+    var baseFitW = Math.min(680, Math.max(300, wrapW));
+    var targetCssW = Math.round(baseFitW * previewState.readerZoom);
 
     if (entry.kind === "divider") {
+      if (readerRenderTask && typeof readerRenderTask.cancel === "function") {
+        try { readerRenderTask.cancel(); } catch (e) { /* تجاهل */ }
+        readerRenderTask = null;
+      }
+      previewState.renderToken += 1;
       var base = mergeState.pageSize || { width: 595, height: 842 };
       canvas.style.width = targetCssW + "px";
       canvas.style.height = Math.round(targetCssW * (base.height / Math.max(1, base.width))) + "px";
       paintDividerHighRes(canvas, entry.item, targetCssW);
     } else {
-      renderOriginalPageCanvas(entry.source, canvas, targetCssW, true);
+      renderOriginalPageCanvas(entry.source, canvas, targetCssW, true, true);
     }
 
     /* تحديث الشريط الجانبي لوضع القراءة */
