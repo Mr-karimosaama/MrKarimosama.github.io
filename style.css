@@ -2654,6 +2654,54 @@ body.cv-modal-open {
 }
 
 /* ==========================================================================
+   زر الانتقال العائم إلى منصة مستر كريم التعليمية (فوق زر واتساب)
+   ========================================================================== */
+.floating-platform {
+  position: fixed;
+  bottom: 94px;
+  left: 24px;
+  z-index: 989;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 17px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(11, 25, 44, 0.92), rgba(15, 35, 66, 0.92));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(56, 189, 248, 0.72);
+  color: var(--white);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 0 18px rgba(14, 165, 233, 0.32), 0 8px 22px rgba(7, 18, 34, 0.34);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.floating-platform-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sky-400);
+  flex-shrink: 0;
+}
+
+.floating-platform:hover,
+.floating-platform:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--sky-400);
+  background: linear-gradient(135deg, rgba(15, 35, 66, 0.96), rgba(29, 78, 216, 0.92));
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.5), 0 12px 28px rgba(7, 18, 34, 0.42);
+  color: var(--white);
+  outline: none;
+}
+
+.floating-platform:focus-visible {
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45), 0 0 24px rgba(56, 189, 248, 0.45);
+}
+
+/* ==========================================================================
    زر الواتساب العائم (Floating WhatsApp Button — بألوان الكحلي والأزرق السماوي)
    ========================================================================== */
 .floating-wa {
@@ -3088,6 +3136,14 @@ body.cv-modal-open {
     flex-direction: column;
     align-items: stretch;
     text-align: right;
+  }
+
+  .floating-platform {
+    bottom: 84px;
+    left: 16px;
+    padding: 8px 13px;
+    font-size: 0.78rem;
+    gap: 7px;
   }
 
   .floating-wa {
