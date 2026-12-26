@@ -283,14 +283,14 @@
       mergeAutoSourceHeading: "عنوان بارز",
       mergeAutoSourceHeader: "هيدر متكرر",
       mergeAutoSourceLabel: "مصدر التقاط العناوين",
-      mergeAutoSourceBoth: "الهيدر + العنوان العلوي في المنتصف",
+      mergeAutoSourceBoth: "تلقائي شامل (الفهرس + الهيدر + العنوان العلوي)",
       mergeAutoSourceTocOption: "أول فهرس في الرسالة (فهرس العناوين الرئيسية)",
       mergeAutoSourceToc: "فهرس الرسالة",
       mergeAutoSourceHeaderOption: "الهيدر فقط",
       mergeAutoSourceCenterOption: "العنوان العلوي في المنتصف فقط",
-      mergeAutoSourceHint: "اختر من أين تُقرأ عناوين الفواصل: أول فهرس في الرسالة (فهرس العناوين الرئيسية)، شريط الهيدر أعلى الصفحة، العنوان الكبير في منتصف أعلى الصفحة، أو الاثنين معًا. لكل عنوان فاصل واحد فقط حسب أول ظهور صحيح.",
-      mergeAutoTocNotFound: "لم نعثر على فهرس رئيسي (جدول محتويات) واضح في أول صفحات الرسالة — جرّب مصدر التقاط آخر أو اكتب العناوين يدويًا.",
-      mergeAutoTocEmpty: "وُجد الفهرس الرئيسي لكن تعذّرت مطابقة عناوينه بصفحات الرسالة — جرّب مصدر التقاط آخر أو عدّل الصفحات بعد الالتقاط.",
+      mergeAutoSourceHint: "الوضع التلقائي الشامل يقرأ أول فهرس في الرسالة (فهرس العناوين الرئيسية) ثم يستكمل بالعناوين الظاهرة في شريط الهيدر أو في منتصف أعلى الصفحة، فلا يفوته عنوان رئيسي في منتصف الرسالة. ويمكنك أيضًا الالتقاط من الفهرس وحده أو الهيدر وحده أو منتصف أعلى الصفحة وحده. لكل عنوان فاصل واحد فقط حسب أول ظهور صحيح.",
+      mergeAutoTocNotFound: "لم نعثر على فهرس رئيسي (جدول محتويات) واضح في صفحات الرسالة — اختر مصدر التقاط آخر (الهيدر أو العنوان العلوي) أو اكتب العناوين يدويًا.",
+      mergeAutoTocEmpty: "وُجد الفهرس الرئيسي لكن تعذّرت مطابقة عناوينه بصفحات الرسالة — جرّب المصدر التلقائي الشامل أو الهيدر أو العنوان العلوي، أو عدّل الصفحات بعد الالتقاط.",
       mergeAutoPagePrefix: "صفحة",
       mergeAutoPageAria: "رقم صفحة الفاصل {name}",
       mergeEmbedFontLabel: "تضمين خط الفاصل في PDF (تلقائي أو ملف مخصص)",
@@ -596,14 +596,14 @@
       mergeAutoSourceHeading: "Prominent heading",
       mergeAutoSourceHeader: "Repeated header",
       mergeAutoSourceLabel: "Title source",
-      mergeAutoSourceBoth: "Header + top-centre heading",
+      mergeAutoSourceBoth: "Full automatic (contents + header + top-centre heading)",
       mergeAutoSourceTocOption: "First table of contents in the thesis (main titles)",
       mergeAutoSourceToc: "Thesis contents",
       mergeAutoSourceHeaderOption: "Header only",
       mergeAutoSourceCenterOption: "Top-centre heading only",
-      mergeAutoSourceHint: "Choose where divider titles are read from: the first table of contents in the thesis (main titles), the page header bar, the large heading centred near the top, or both. Each title gets one divider based on its first correct occurrence.",
-      mergeAutoTocNotFound: "No clear main table of contents was found in the first pages of the thesis — try another title source or enter the titles manually.",
-      mergeAutoTocEmpty: "The main table of contents was found, but its titles could not be matched to thesis pages — try another source or edit the pages after detecting.",
+      mergeAutoSourceHint: "Full automatic mode reads the first table of contents in the thesis (main titles), then adds any headings found in the page header bar or centred near the top that the contents did not cover, so no main heading in the middle of the thesis is missed. You can also read the contents only, the header only, or the top-centre heading only. Each title gets one divider based on its first correct occurrence.",
+      mergeAutoTocNotFound: "No clear main table of contents was found in the thesis pages — choose another title source (header or top-centre heading) or enter the titles manually.",
+      mergeAutoTocEmpty: "The main table of contents was found, but its titles could not be matched to thesis pages — try full automatic, header-only or top-centre mode, or edit the pages after detecting.",
       mergeAutoPagePrefix: "Page",
       mergeAutoPageAria: "Page number for {name}",
       mergeEmbedFontLabel: "Embed the divider font in the PDF (project font or custom)",
@@ -1260,6 +1260,8 @@
      9) حالة الواجهة والعناصر
      ======================================================================== */
   var MAX_TITLES = 40;
+  /* العناوين المكتشفة تلقائيًا من الرسالة قد تتجاوز حد الاستوديو (رسالة بفهرس طويل) */
+  var MAX_AUTO_TITLES = 120;
   /* حدود تكبير/تصغير نص العنوان (نسبة من الحجم التلقائي) */
   var SCALE_MIN = 0.6;
   var SCALE_MAX = 1.6;
@@ -4243,18 +4245,24 @@
 
   /* ------------------- كشف أخطاء العناوين واقتراح تصحيح ------------------- */
   var MERGE_CANONICAL_AR = [
-    "المقدمة", "الملخص", "الملخص العربي", "ملخص عربي", "شكر وتقدير",
-    "الشكر والتقدير", "الإهداء", "فهرس المحتويات", "قائمة الجداول",
-    "قائمة الأشكال", "الإطار النظري", "الدراسات السابقة", "منهجية البحث",
-    "المواد والطرق", "أهداف البحث", "أهداف الدراسة", "النتائج", "المناقشة",
-    "الخاتمة", "الخلاصة", "التوصيات", "المراجع", "الملاحق"
+    "المقدمة", "مقدمة", "الملخص", "الملخص العربي", "ملخص عربي", "ملخص البحث", "شكر وتقدير",
+    "الشكر والتقدير", "الإهداء", "فهرس المحتويات", "قائمة المحتويات", "قائمة الجداول",
+    "قائمة الأشكال", "قائمة المختصرات", "الإطار النظري", "الدراسات السابقة",
+    "منهجية البحث", "منهج البحث", "المنهج", "المواد والطرق", "أهداف البحث", "أهداف الدراسة",
+    "أهمية البحث", "مشكلة البحث", "فروض البحث", "تساؤلات البحث", "النتائج", "المناقشة",
+    "الخاتمة", "الخلاصة", "التوصيات", "المقترحات", "المراجع", "المصادر", "الملاحق", "الملحق"
   ];
 
   var MERGE_CANONICAL_EN = [
-    "Introduction", "Abstract", "Arabic Summary", "Acknowledgements",
-    "Table of Contents", "List of Tables", "List of Figures",
-    "Literature Review", "Methodology", "Materials and Methods", "Results",
-    "Discussion", "Conclusion", "Recommendations", "References", "Appendices"
+    "Introduction", "Abstract", "Arabic Summary", "English Summary", "Acknowledgements",
+    "Acknowledgment", "Table of Contents", "List of Contents", "List of Tables", "List of Figures",
+    "List of Abbreviations", "Significance of the Study", "Significance of Study",
+    "Aim of the Study", "Aims of the Study", "Aim of the Work", "Objective", "Objectives",
+    "Literature Review", "Review of Literature", "Review of the Literature", "Review of Related Literature",
+    "Methodology", "Materials and Methods", "Subjects and Methods",
+    "Patients and Methods", "Study Design", "Research Design", "Results", "Discussion",
+    "Conclusion", "Conclusions", "Recommendations", "Recommendation", "Summary",
+    "Limitations", "References", "Reference", "Bibliography", "Appendices", "Appendix"
   ];
 
   var MERGE_DIGIT_TOKEN = /^[\d\u0660-\u0669\u06F0-\u06F9]+$/;
@@ -5091,9 +5099,11 @@
   }
 
   /* ------------------- اكتشاف الفواصل التي تحتاجها الرسالة ------------------- */
-  var MERGE_AUTO_SECTION_RE = /^(chapter|section|part|unit|book|appendix|appendices|introduction|abstract|acknowledg|table of contents|list of|literature review|methodology|materials and methods|subjects and methods|patients and methods|study design|results|discussion|conclusion|summary|recommendations|references|bibliography)\b/i;
-  var MERGE_AUTO_SECTION_AR = /^(الفصل|الباب|القسم|المبحث|الملحق|الملاحق|المقدمة|الملخص|شكر|فهرس|قائمة|الإطار|الدراسات|المنهج|المواد|النتائج|المناقشة|الخاتمة|التوصيات|المراجع|موضوعات|أهداف|هدف)\b/;
-  var MERGE_AUTO_SKIP_RE = /^(figure|fig\.?|table|chart|diagram|image|source|شكل|جدول|رسم|صورة|مصدر|المرجع)\b/i;
+  var MERGE_AUTO_SECTION_RE = /^(chapter|section|part|unit|book|appendix|appendices|introduction|abstract|significance|aims?|objectives?|purpose|background|methodology|materials and methods|subjects and methods|patients and methods|study design|research design|results?|discussion|conclusions?|summary|recommendations?|limitations|implications|declarations|references?|bibliography|conclusions and recommendations)\b/i;
+  /* ملاحظة: لا نستخدم \b بعد الكلمات العربية لأن \b في JavaScript يعتمد على \w
+     الإنجليزي فقط، فلا يتحقق الحد بين حرف عربي ومسافة. نستخدم lookahead بدلًا منه. */
+  var MERGE_AUTO_SECTION_AR = /^(الفصل|الباب|القسم|المبحث|الملحق|الملاحق|المقدمة|مقدمة|الملخص|شكر|فهرس|قائمة|الإطار|الاطار|الدراسات|منهجية|منهج|المنهج|المواد|النتائج|المناقشة|الخاتمة|الخلاصة|التوصيات|المقترحات|المراجع|المصادر|أهداف|اهداف|هدف|أهمية|اهميه|مشكلة|فروض|تساؤلات|التمهيد|تمهيد|الخلفية|الخلفيه|(?:إجراءات|اجراءات|عينة|أدوات|ادوات)\s+(?:الدراسة|البحث|جمع\s+البيانات))(?![\u0621-\u064A])/;
+  var MERGE_AUTO_SKIP_RE = /^(?:(?:figure|fig\.?|table|chart|diagram|image|source)\b|(?:شكل|جدول|رسم|صورة|مصدر|المرجع)(?=\s|$|[:：.\-–—(\d]))/i;
   /* صفحات وألقاب تمهيدية لا تحتاج فاصلًا داخل الرسالة */
   var MERGE_AUTO_FRONT_RE = /^(table of contents?|contents?|list of (tables?|figures?|illustrations?|abbreviations?|symbols?|appendices)|supervisors?(?:'s)?(?: (?:sheet|page))?|approval(?: sheet)?|acknowledg(?:e)?ments?|dedication|abstract|declaration|certificate(?: of approval)?|abbreviations?|symbols?|preface|foreword)\b/i;
   var MERGE_AUTO_FRONT_AR_RE = /^(فهرس|المحتويات|قائمة المحتويات|قائمة الجداول|قائمة الأشكال|قائمة المختصرات|قائمة الرموز|شكر وتقدير|الشكر والتقدير|الشكر|الاهداء|اهداء|الملخص|ملخص|ورقة المشرف|صحيفة المشرف|ورقة الاشراف|ورقة الموافقة|الموافقة|اقرار|إقرار|تصدير|تقديم)(?=\s|$)/;
@@ -5106,7 +5116,20 @@
   }
 
   function autoCleanText(raw) {
-    var text = mergeNfkc(raw).replace(/\s+/g, " ").trim();
+    var text = mergeNfkc(raw);
+    /* تطويل وحركات عالقة داخل الكلمة (تظهر بكثرة في ملفات PDF العربية المصممة بصريًا):
+       «المقـ ِّدمة» ← «المقدمة» بدل ترك فراغ في منتصف الاسم */
+    text = text.replace(
+      /([\u0621-\u064A])([\s\u0640\u064B-\u065F\u0670\u06D6-\u06ED]+)(?=[\u0621-\u064A])/g,
+      function (match, before, mid) {
+        if (/^\u0640/.test(mid) && /[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/.test(mid)) {
+          return before;
+        }
+        return before + mid;
+      }
+    );
+    text = text.replace(/[\u0640\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, "");
+    text = text.replace(/\s+/g, " ").trim();
     text = text.replace(/^[\s•·▪◦*\-–—]+/, "");
     var parts = text.split(" ");
     if (
@@ -5194,7 +5217,8 @@
     return MERGE_AUTO_FRONT_RE.test(key) || MERGE_AUTO_FRONT_AR_RE.test(key);
   }
 
-  /* صفحة فهرس: عنوانها Contents/فهرس أو سطور بأرقام صفحات */
+  /* صفحة فهرس: عنوانها Contents/فهرس أو سطور بأرقام صفحات (حتى لو كانت أرقام
+     الصفحات في عمود منفصل عن العناوين) */
   function autoLooksLikeTocPage(page) {
     var lines = page.lines || [];
     if (!lines.length) return false;
@@ -5203,16 +5227,50 @@
       .filter(function (line) { return line.top <= page.height * 0.32; })
       .map(function (line) { return autoFrontKey(autoReadableDisplay(line)); })
       .join(" ");
-    if (/(table of contents|contents|فهرس|المحتويات)/.test(head)) return true;
+    if (/(table of contents|list of contents|contents|فهرس|المحتويات)/.test(head)) return true;
 
     var entries = 0;
+    var prose = 0;
+    var marginNumbers = [];
     lines.forEach(function (line) {
-      if (line.top > page.height * 0.9) return;
-      if (!mergeLineRegion(line, page)) return;
-      if (!lineLooksLikeTocEntry(line)) return;
-      if (mergeNormalize(autoCleanDisplay(line)).length >= 3) entries += 1;
+      if (line.top > page.height * 0.94) return;
+      var text = autoCleanDisplay(line);
+      if (!text) return;
+      var norm = mergeNormalize(text);
+      if (!norm) return;
+      /* عمود أرقام الصفحات المنفصل عن العناوين */
+      if (
+        /^[\d\u0660-\u0669\u06F0-\u06F9]{1,4}(?:\s*[-–—]\s*[\d\u0660-\u0669\u06F0-\u06F9]{1,4})?$/.test(text) &&
+        (line.left >= page.width * 0.66 || line.right <= page.width * 0.34)
+      ) {
+        marginNumbers.push(line);
+        return;
+      }
+      if (mergeLineRegion(line, page) && lineLooksLikeTocEntry(line)) {
+        if (norm.length >= 3) entries += 1;
+        return;
+      }
+      if (text.split(/\s+/).filter(Boolean).length > 16) prose += 1;
     });
-    return entries >= 4;
+
+    var pairedMargin = 0;
+    marginNumbers.forEach(function (numLine) {
+      var hasTitle = lines.some(function (line) {
+        if (line === numLine) return false;
+        if (Math.abs(line.top - numLine.top) > Math.max(3, line.h * 0.6)) return false;
+        var text = autoCleanDisplay(line);
+        if (!text) return false;
+        if (/^[\d\u0660-\u0669\u06F0-\u06F9\s.,:;\-–—/()]+$/.test(text)) return false;
+        return mergeNormalize(text).length >= 3;
+      });
+      if (hasTitle) pairedMargin += 1;
+    });
+    entries += pairedMargin;
+
+    if (entries >= 4 && prose <= 1) return true;
+    /* أرقام الصفحات في عمود جانبي منفصل تلتصق بسطور قريبة وليست بالضرورة على
+       نفس خط الأساس؛ وجود 4 أرقام/نطاقات هامشية على الأقل يكفي لتمييز صفحة الفهرس */
+    return pairedMargin >= 2 && marginNumbers.length >= 4 && prose <= 1;
   }
 
   /* صفحة تمهيدية كاملة (شكر/إهداء/ملخص/مختصرات/فهارس) لا تُنتج فواصل */
@@ -5243,7 +5301,29 @@
     return weird * 2 >= tokens.length;
   }
 
-  function mergeAutoCandidate(line, page, pageIndex, sourceMode) {
+  /* الخط الأساسي للرسالة: الوسيط الأكثر تكرارًا بين صفحات المستند.
+     نأخذ الأكبر بينه وبين وسيط الصفحة حتى لا تتحول أسطر النص العادية في
+     الصفحات المزدحمة بالجداول أو الحواشي إلى «عناوين بارزة». */
+  function autoDocBaseSize(pages) {
+    var counts = {};
+    (pages || []).forEach(function (page) {
+      if (!page || !page.median || !page.lines || !page.lines.length) return;
+      var key = (Math.round(page.median * 20) / 20).toFixed(2);
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    var bestKey = null;
+    var best = 0;
+    Object.keys(counts).forEach(function (key) {
+      var value = parseFloat(key);
+      if (!bestKey || counts[key] > best || (counts[key] === best && value < parseFloat(bestKey))) {
+        best = counts[key];
+        bestKey = key;
+      }
+    });
+    return bestKey != null ? parseFloat(bestKey) : 0;
+  }
+
+  function mergeAutoCandidate(line, page, pageIndex, sourceMode, docBase) {
     if (pageIndex === 0) return null;
     var region = mergeLineRegion(line, page);
     if (!region) return null;
@@ -5271,7 +5351,8 @@
     var canonical = !!(canon && canon.score >= 0.86);
     var sectionLike =
       MERGE_AUTO_SECTION_RE.test(name) || MERGE_AUTO_SECTION_AR.test(name);
-    var big = line.h >= page.median * 1.18;
+    var baseSize = Math.max(page.median || 0, docBase || 0) || 10;
+    var big = line.h >= baseSize * 1.16;
     var centered =
       line.center >= page.width * 0.3 &&
       line.center <= page.width * 0.7 &&
@@ -5292,7 +5373,11 @@
       canonical = false;
       sectionLike = false;
     }
-    if (sectionLike && (words.length > 10 || /[.,;:]$/.test(name))) {
+    /* فاصلة/فاصلة منقوطة عربية أو نهاية نقطة = جملة عادية وليست اسم قسم */
+    if (
+      sectionLike &&
+      (words.length > 10 || /[،؛]/.test(name) || /[.,;:]$/.test(name))
+    ) {
       sectionLike = false;
     }
     if (sectionLike && /[.;]\s/.test(name)) sectionLike = false;
@@ -5309,6 +5394,17 @@
     if (!strong && !big) return null;
     if (!strong && line.top > page.height * 0.3) return null;
     if (line.top > page.height * 0.36) return null;
+    /* في الوضع المزدوج: اسم قسم صغير غير متمركز يقع في أول سطر نصي أسفل
+       منطقة العنوان (مثل «Study Design:») عنوان فرعي وليس فاصلًا رئيسيًا */
+    if (
+      mode === "both" &&
+      !big &&
+      !centered &&
+      !line.bold &&
+      line.top > page.height * 0.105
+    ) {
+      return null;
+    }
     if (!/[A-Za-z\u0600-\u06FF]/.test(name)) return null;
 
     var score = 0;
@@ -5329,7 +5425,8 @@
       autoSource: canonical ? "canonical" : sectionLike ? "chapter" : "heading",
       score: score,
       lineTop: line.top,
-      hasAnchor: big && centered
+      hasAnchor: big && centered,
+      visual: !!(big || line.bold || centered)
     };
   }
 
@@ -5342,7 +5439,7 @@
   }
 
   /* أول سطر عنوان فعلي أسفل عنوان فصل عام مثل «Chapter I» */
-  function autoHeadingAfter(page, top) {
+  function autoHeadingAfter(page, top, docBase) {
     var best = null;
     var bestGap = Infinity;
 
@@ -5362,7 +5459,8 @@
       if (words.length === 1 && norm.length > 24) return;
       if (line.width > page.width * 0.82) return;
 
-      var big = line.h >= page.median * 1.18;
+      var headingBase = Math.max(page.median || 0, docBase || 0) || 10;
+      var big = line.h >= headingBase * 1.16;
       var centered =
         line.center >= page.width * 0.3 &&
         line.center <= page.width * 0.7 &&
@@ -5410,7 +5508,7 @@
     return mergeNfkc(raw)
       .replace(/\s+/g, " ")
       .trim()
-      .replace(/^[\s•·▪◦*\-–—]+/, "");
+      .replace(/^[\s•·▪◦*\-–—●○■□◾◽❖✦✧➢➤▶►▸▹♦◊✓✔❑❒]+/, "");
   }
 
   function mergeTocDisplay(line) {
@@ -5455,23 +5553,35 @@
       .join(" ");
   }
 
+  /* عنوان صفحة الفهرس: Contents / Table of Contents / List of Contents / فهرس المحتويات */
+  function mergeTocHeadIsContents(key) {
+    if (!key) return false;
+    var head = String(key).slice(0, 160);
+    /* صفحات «قائمة الجداول/الأشكال/المختصرات» ليست فهرس المحتويات */
+    if (
+      /^(?:(?:list|table)\s+of\s+(?:tables?|figures?|illustrations?|abbreviations?|symbols?|appendices|plates?|charts?|diagrams?)\b|(?:فهرس|قا[ئي]م[هة]|جدول)\s+(?:ال)?(?:اشكال|جداول|صور|رسوم|مختصرات|رموز|اختصارات|ملاحق|مرفقات|بيانات|ايات|احاديث|اشعار|اعلام|قوافى|قوافي|مصادر|مراجع)(?=\s|$))/.test(head)
+    ) {
+      return false;
+    }
+    return /(?:table\s+of\s+contents?|list\s+of\s+contents?|\bcontents?\b|(?:^|\s)(?:ال)?فهرس(?:\s|$)|المحتويات|قا[ئي]م[هة]\s+(?:ال)?محتويات|جدول\s+(?:ال)?محتويات)/.test(head);
+  }
+
   function mergeTocPageIsListPage(page) {
     var key = autoFrontKey(mergeTocHeadText(page, 0.2));
+    if (mergeTocHeadIsContents(key)) return false;
     return (
       MERGE_TOC_LIST_RE.test(key) ||
       MERGE_TOC_LIST_AR_RE.test(key) ||
       /^list of\b/.test(key) ||
-      /^قائمه|^قائمة/.test(key)
+      /^قا[ئي]م[هة]|^قائمه|^قائمة/.test(key) ||
+      /^(?:فهرس|جدول)\s+(?:ال)?(?:اشكال|جداول|صور|رسوم|مختصرات|رموز|اختصارات)/.test(key)
     );
   }
 
   function mergeTocPageHasHeading(page) {
     if (mergeTocPageIsListPage(page)) return false;
     var key = autoFrontKey(mergeTocHeadText(page, 0.2));
-    return (
-      /(table of contents?|contents?)/.test(key) ||
-      /(فهرس المحتويات|قائمة المحتويات|جدول المحتويات|فهرس|المحتويات)/.test(key)
-    );
+    return mergeTocHeadIsContents(key);
   }
 
   function mergeTocIsNoise(line, page) {
@@ -5512,10 +5622,16 @@
   }
 
   function mergeTocFindStart(pages) {
-    for (var i = 0; i < pages.length; i += 1) {
+    var total = pages ? pages.length : 0;
+    if (!total) return -1;
+    /* الفهرس الرئيسي يكون عادة في أول 35% من الرسالة؛ نتجاهل ما بعدها حتى لا تُلتقط
+       صفحات عادية (شعر/حواشي/جداول) فيها سطور تنتهي بأرقام كأنها فهرس */
+    var earlyLimit = Math.min(total, Math.max(15, Math.ceil(total * 0.35)));
+    var i;
+    for (i = 0; i < earlyLimit; i += 1) {
       if (mergeTocPageHasHeading(pages[i])) return i;
     }
-    for (var j = 0; j < pages.length; j += 1) {
+    for (var j = 0; j < earlyLimit; j += 1) {
       var page = pages[j];
       if (mergeTocPageIsListPage(page)) continue;
       var count = 0;
@@ -5526,6 +5642,10 @@
         if (mergeNormalize(mergeTocDisplay(line)).length >= 3) count += 1;
       });
       if (count >= 5) return j;
+    }
+    /* فهرس الموضوعات في نهاية الرسالة (شائع في الرسائل العربية) */
+    for (i = earlyLimit; i < total; i += 1) {
+      if (mergeTocPageHasHeading(pages[i])) return i;
     }
     return -1;
   }
@@ -5540,23 +5660,72 @@
       });
   }
 
+  var MERGE_TOC_DIGIT_CLASS = "[\\d\\u0660-\\u0669\\u06F0-\\u06F9]";
+
   function mergeTocParseEntryText(raw) {
     var text = mergeNfkc(raw).replace(/\s+/g, " ").trim();
     if (!text) return null;
     var printed = null;
-    var match = /^(.*?)\s*(?:\.{3,}|…{2,}|·{2,}|_{3,})\s*([\d\u0660-\u0669\u06F0-\u06F9]{1,4})\s*$/.exec(text);
+    var D = MERGE_TOC_DIGIT_CLASS;
+    var digitRange = "(" + D + "{1,4}(?:\\s*[-–—]\\s*" + D + "{1,4})?)";
+    var firstNumber = function (value) {
+      var found = String(value || "").match(new RegExp(D + "{1,4}"));
+      return found ? parseInt(mergeTocToLatinDigits(found[0]), 10) : null;
+    };
+    var lastNumber = function (value) {
+      var found = String(value || "").match(new RegExp(D + "{1,4}", "g"));
+      return found && found.length
+        ? parseInt(mergeTocToLatinDigits(found[found.length - 1]), 10)
+        : null;
+    };
+    var isMarkerOnly = function (value) {
+      return /^(chapter|ch\.?|part|section|sec\.?|unit|book|volume|vol\.?|lesson|appendix|الفصل|الباب|القسم|المبحث|الوحدة|الجزء|الكتاب|الملحق)\s+([ivxlcdm]+|\d+|[\u0621-\u064A]+)\s*[:：\-–—]?$/i.test(value);
+    };
+    var match = new RegExp(
+      "^(.*?)\\s*(?:\\.{3,}|…{2,}|·{2,}|_{3,})\\s*" + digitRange + "\\s*$"
+    ).exec(text);
     if (match) {
       text = match[1].trim();
-      printed = parseInt(mergeTocToLatinDigits(match[2]), 10);
+      printed = firstNumber(match[2]);
     } else {
-      match = /^(.*\S)\s+([\d\u0660-\u0669\u06F0-\u06F9]{1,4})\s*$/.exec(text);
+      /* نطاق أو رقم صفحة في نهاية السطر: «29 - 37» أو «1-6» أو «التمهيد 1- 27» أو «... 27» */
+      match = new RegExp(
+        "^(.*\\S)\\s+(" + D + "{1,4})(\\s*)([-–—])(\\s*)(" + D + "{1,4})\\s*$"
+      ).exec(text);
       if (match) {
         var head = match[1].trim();
-        var markerOnly = /^(chapter|ch\.?|part|section|sec\.?|unit|book|volume|vol\.?|lesson|appendix|الفصل|الباب|القسم|المبحث|الوحدة|الجزء|الكتاب|الملحق)\s+([ivxlcdm]+|\d+|[\u0621-\u064A]+)\s*[:：\-–—]?$/i.test(head);
-        if (!markerOnly) {
+        if (!isMarkerOnly(head)) {
           text = head;
-          printed = parseInt(mergeTocToLatinDigits(match[2]), 10);
+          /* «1- 27» = رقم قسم ملتصق بالشرطة ثم رقم الصفحة؛ غير ذلك بداية النطاق */
+          printed =
+            !match[3] && /\s/.test(match[5])
+              ? firstNumber(match[6])
+              : firstNumber(match[2]);
         }
+      } else {
+        match = new RegExp("^(.*\\S)\\s+" + digitRange + "\\s*$").exec(text);
+        if (match) {
+          var singleHead = match[1].trim();
+          if (!isMarkerOnly(singleHead)) {
+            text = singleHead;
+            printed = firstNumber(match[2]);
+          }
+        }
+      }
+    }
+    /* في السطور العربية المستخرجة بترتيب RTL قد يتقدم رقم الصفحة (أو نطاقها) على العنوان */
+    if (printed == null && hasArabic(text)) {
+      var leadMatch = new RegExp(
+        "^(" + D + "{1,4}(?:\\s*[-–—]\\s*" + D + "{1,4})?)\\s+(\\S.*)$"
+      ).exec(text);
+      if (
+        leadMatch &&
+        hasArabic(leadMatch[2]) &&
+        !new RegExp("^" + D).test(leadMatch[2])
+      ) {
+        text = leadMatch[2].trim();
+        /* الرقم الملاصق للعنوان هو بداية النطاق */
+        printed = lastNumber(leadMatch[1]);
       }
     }
     text = text.replace(/\s*[.。]\s*$/, "").replace(/\s+([:：,;،؛])/g, "$1").replace(/\s+/g, " ").trim();
@@ -5568,7 +5737,19 @@
     var gap = line.top - prev.lastTop;
     if (gap < -2 || gap > Math.max(avgH * 2.05, 29)) return false;
     var prevText = prev.text;
+    /* رقم صفحة منفصل في عمود الهامش ليس تكملة لعنوان السطر السابق */
+    if (
+      /^[\d\u0660-\u0669\u06F0-\u06F9]{1,4}(?:\s*[-–—]\s*[\d\u0660-\u0669\u06F0-\u06F9]{1,4})?$/.test(text)
+    ) {
+      return false;
+    }
     if (/(\.{3,}|…{2,}|·{2,}|_{3,})\s*[\d\u0660-\u0669\u06F0-\u06F9]{1,4}\s*$/.test(prevText)) return false;
+    /* عنوان انتهى برقم صفحته لا تُلحق به عناوين الصف التالي */
+    if (
+      /(?:^|\s)[\d\u0660-\u0669\u06F0-\u06F9]{1,4}(?:\s*[-–—]\s*[\d\u0660-\u0669\u06F0-\u06F9]{1,4})?\s*$/.test(prevText)
+    ) {
+      return false;
+    }
     if (/[.!?؟]\s*$/.test(prevText)) return false;
     if (MERGE_TOC_ENTRY_START_RE.test(text)) return false;
     if (/^\d+(?:\.\d+)*[.)\-:]?\s+/.test(text)) return false;
@@ -5618,12 +5799,17 @@
           duplicate = true;
           break;
         }
-        if (key.indexOf(prevKey) >= 0 && /^\d+\s*$/.test(mergeTocToLatinDigits(text.slice(prevText.length).trim()))) {
-          lines[i] = line;
-          duplicate = true;
-          break;
+        if (key.indexOf(prevKey) >= 0) {
+          var rest = mergeTocToLatinDigits(text.replace(prevText, "").trim());
+          if (/^\d{1,4}(?:\s*[-–—]\s*\d{1,4})?$/.test(rest)) {
+            lines[i] = line;
+            duplicate = true;
+            break;
+          }
         }
         if (prevKey.indexOf(key) >= 0) {
+          /* عمود عنوان مستقل بلا أرقام بجوار سطر عريض يحوي رقماً = نبقيه لدمج الصف */
+          if (/\d/.test(prevText) && !/\d/.test(text)) continue;
           duplicate = true;
           break;
         }
@@ -5683,32 +5869,174 @@
         pageIndex: pageIndex,
         left: group.firstLeft,
         right: group.firstRight,
+        top: group.firstTop,
         h: group.h
       });
     });
 
+    /* توحيد أعمدة صف الفهرس: عمود عنوان مستقل + عمود نطاق/رقم صفحة */
+    if (parsed.length > 1) {
+      var parsedSorted = parsed.slice().sort(function (a, b) {
+        return (a.top - b.top) || (a.left - b.left);
+      });
+      var rows = [];
+      parsedSorted.forEach(function (item) {
+        var last = rows[rows.length - 1];
+        if (last && Math.abs(item.top - last.top) <= 3.5) last.items.push(item);
+        else rows.push({ top: item.top, items: [item] });
+      });
+      var mergedParsed = [];
+      rows.forEach(function (row) {
+        if (row.items.length === 1) {
+          mergedParsed.push(row.items[0]);
+          return;
+        }
+        var printed = null;
+        var widest = null;
+        row.items.forEach(function (item) {
+          if (item.printed != null && printed == null) printed = item.printed;
+          if (!widest || item.norm.length > widest.norm.length) widest = item;
+        });
+        /* عمود العنوان فقط: بلا رقم صفحة، ومحتوى في السطر العريض */
+        var titlePick = null;
+        row.items.forEach(function (item) {
+          if (item.printed != null || item.norm.length < 3) return;
+          if (!titlePick) {
+            titlePick = item;
+            return;
+          }
+          var contained =
+            widest && widest !== item && widest.norm.indexOf(item.norm) >= 0;
+          var prevContained =
+            widest && widest !== titlePick && widest.norm.indexOf(titlePick.norm) >= 0;
+          if (contained && !prevContained) {
+            titlePick = item;
+          } else if (contained === prevContained) {
+            var si = autoTextScore(item.name);
+            var sp = autoTextScore(titlePick.name);
+            if (
+              si > sp + 0.001 ||
+              (Math.abs(si - sp) <= 0.001 && item.norm.length > titlePick.norm.length)
+            ) {
+              titlePick = item;
+            }
+          }
+        });
+        if (titlePick) {
+          mergedParsed.push({
+            name: titlePick.name,
+            norm: titlePick.norm,
+            contentNorm: titlePick.contentNorm,
+            printed: printed,
+            pageIndex: titlePick.pageIndex,
+            left: titlePick.left,
+            right: titlePick.right,
+            top: titlePick.top,
+            h: titlePick.h
+          });
+          return;
+        }
+        mergedParsed.push({
+          name: widest.name,
+          norm: widest.norm,
+          contentNorm: widest.contentNorm,
+          printed: printed != null ? printed : widest.printed,
+          pageIndex: widest.pageIndex,
+          left: widest.left,
+          right: widest.right,
+          top: widest.top,
+          h: widest.h
+        });
+      });
+      parsed = mergedParsed;
+    }
+
     /* عناوين المستوى الرئيسي فقط: الأقل إزاحة عن حافة الفهرس */
     if (parsed.length <= 1) return parsed;
     var baseLeft = Math.min.apply(null, parsed.map(function (entry) { return entry.left; }));
-    var baseRight = Math.max.apply(null, parsed.map(function (entry) { return entry.right; }));
+    /* حد يمين الفهرس يُحسب من عمود العناوين الرئيسي فقط حتى لا ترفعه سطور
+       الترويسة أو الأعمدة الجانبية وتُستبعد العناوين العربية المحاذية لليمين */
+    var mainCol;
+    if (isRtl) {
+      mainCol = parsed;
+    } else {
+      var seedLimit = Math.max(18, (parsed[0].h || 12) * 1.4);
+      mainCol = parsed.filter(function (entry) {
+        return entry.left - baseLeft <= seedLimit || hasArabic(entry.name);
+      });
+    }
+    var baseRight = Math.max.apply(null, mainCol.map(function (entry) { return entry.right; }));
     return parsed.filter(function (entry) {
-      var indent = isRtl ? baseRight - entry.right : entry.left - baseLeft;
+      var entryRtl = isRtl || hasArabic(entry.name);
+      var indent = entryRtl ? baseRight - entry.right : entry.left - baseLeft;
       return indent <= Math.max(18, entry.h * 1.4);
     });
   }
 
-  function mergeTocBuildHeading(page) {
-    var picked = [];
-    (page.lines || []).forEach(function (line) {
-      if (line.top > page.height * 0.36) return;
-      var region = mergeLineRegion(line, page);
-      if (!region) return;
-      var text = mergeTocDisplay(line);
-      if (!text) return;
-      picked.push({ line: line, text: text, region: region });
+  /* سطور الترويسة المتكررة (عنوان الرسالة أعلى كل صفحة) ليست عناوين أقسام.
+     قد يتغير اقتطاع السطر بين صفحة وأخرى، لذلك نعدّ البادئات الطويلة لا السطر كاملًا */
+  function mergeTocHeaderKeys(pages) {
+    var counts = {};
+    var keys = {};
+    var total = pages ? pages.length : 0;
+    if (total < 4) return keys;
+    var prefixLens = [16, 20, 24, 30, 40, 56];
+    pages.forEach(function (page) {
+      var seen = {};
+      (page.lines || []).forEach(function (line) {
+        if (line.top > page.height * 0.17) return;
+        if (line.h >= page.median * 1.3) return;
+        var norm = mergeNormalize(mergeTocDisplay(line));
+        if (norm.length < 8) return;
+        prefixLens.forEach(function (len) {
+          if (norm.length < len) return;
+          var prefix = norm.slice(0, len);
+          if (seen[prefix]) return;
+          seen[prefix] = 1;
+          counts[prefix] = (counts[prefix] || 0) + 1;
+        });
+      });
     });
+    var limit = Math.max(4, Math.ceil(total * 0.25));
+    Object.keys(counts).forEach(function (key) {
+      if (counts[key] >= limit) keys[key] = 1;
+    });
+    return keys;
+  }
+
+  function mergeTocIsHeaderLine(norm, headerKeys) {
+    if (!norm || !headerKeys) return false;
+    var prefixLens = [16, 20, 24, 30, 40, 56];
+    for (var i = 0; i < prefixLens.length; i += 1) {
+      var len = prefixLens[i];
+      if (norm.length >= len && headerKeys[norm.slice(0, len)]) return true;
+    }
+    return false;
+  }
+
+  function mergeTocIsTableCaption(text) {
+    return /^(?:contin\w*\s+table|continued\s+(?:table|figure)|table|figure|fig\.?|chart|diagram|graph|plate|جدول|شكل|رسم|مخطط|صورة|لوحة|تابع\s+(?:جدول|شكل))(?=\s|$|[(\d\u0660-\u0669.:\-–—])/i.test(String(text || ""));
+  }
+
+  function mergeTocBuildHeading(page, headerKeys) {
+    var picked = [];
+    var lines = (page.lines || []).filter(function (line) {
+      return line.top <= page.height * 0.36;
+    });
+    lines.sort(function (a, b) { return (a.top - b.top) || (a.left - b.left); });
+    for (var li = 0; li < lines.length; li += 1) {
+      var line = lines[li];
+      var region = mergeLineRegion(line, page);
+      if (!region) continue;
+      var text = mergeTocDisplay(line);
+      if (!text) continue;
+      var norm = mergeNormalize(text);
+      if (mergeTocIsHeaderLine(norm, headerKeys)) continue;
+      /* جدول/شكل في أعلى الصفحة: ما يليه خلايا جدول وليست عناوين أقسام */
+      if (mergeTocIsTableCaption(text)) break;
+      picked.push({ line: line, text: text, region: region });
+    }
     if (!picked.length) return null;
-    picked.sort(function (a, b) { return (a.line.top - b.line.top) || (a.line.left - b.line.left); });
 
     var unique = [];
     picked.forEach(function (item) {
@@ -5733,15 +6061,94 @@
     return {
       norm: mergeNormalize(joined),
       contentNorm: mergeTocContentNorm(joined),
+      text: joined,
       lines: unique.map(function (entry) {
         return {
+          text: entry.item.text,
           norm: entry.key,
-          contentNorm: mergeTocContentNorm(entry.item.text)
+          contentNorm: mergeTocContentNorm(entry.item.text),
+          h: entry.item.line.h || 0,
+          bold: !!entry.item.line.bold,
+          region: entry.item.region || ""
         };
       }),
       region: region,
-      lineTop: picked[0].line.top
+      lineTop: picked[0].line.top,
+      median: page.median || 12
     };
+  }
+
+  function mergeTocRomanValue(token) {
+    var t = String(token || "").toLowerCase();
+    if (!/^[ivx]{1,5}$/.test(t)) return 0;
+    var map = { i: 1, v: 5, x: 10 };
+    var total = 0;
+    for (var i = 0; i < t.length; i += 1) {
+      var cur = map[t.charAt(i)] || 0;
+      var next = map[t.charAt(i + 1)] || 0;
+      total += cur < next ? -cur : cur;
+    }
+    return total;
+  }
+
+  /* «Appendix (I) ...» ← «Appendix (1) ...» لمطابقة الملاحق المرقّمة بالأرقام */
+  function mergeTocRomanToDigitsName(name) {
+    return String(name || "").replace(
+      /\b(appendi(?:x|ces)|appndx)(\s*\(?\s*)([ivx]{1,5})(\s*\)?)(?=\s|$|[:：.\-–—])/gi,
+      function (found, word, pre, roman, post) {
+        var n = mergeTocRomanValue(roman);
+        return n ? word + " " + n : found;
+      }
+    );
+  }
+
+  /* رقم الملحق من نص العنوان: Appendix (I) / Appendix 1 / الملحق (1) */
+  function mergeTocAppendixMarker(text) {
+    var raw = String(text || "");
+    var m = /\b(appendi(?:x|ces)|appndx)\s*(?:no\.?\s*)?[\(\[]?\s*([0-9]{1,2}|[ivx]{1,5})(?![a-z])/i.exec(raw);
+    var num = 0;
+    if (m) {
+      num = /^[0-9]/.test(m[2])
+        ? parseInt(m[2], 10)
+        : mergeTocRomanValue(m[2]);
+    } else {
+      m = /(الملاحق|الملحق|ملحق)\s*[\(\[]?\s*([0-9\u0660-\u0669\u06F0-\u06F9]{1,2}|[\u0621-\u064A]{1,3})/.exec(raw);
+      if (m) {
+        var tok = m[2];
+        if (/^[0-9\u0660-\u0669\u06F0-\u06F9]/.test(tok)) {
+          num = parseInt(mergeTocToLatinDigits(tok), 10);
+        } else {
+          var abjad = {
+            "أ": 1, "ا": 1, "ب": 2, "ج": 3, "د": 4, "ه": 5, "ة": 5,
+            "و": 6, "ز": 7, "ح": 8, "ط": 9, "ي": 10, "ى": 10
+          };
+          num = abjad[tok.charAt(0)] || 0;
+        }
+      }
+    }
+    return num > 0 ? num : 0;
+  }
+
+  function mergeTocAppendixScore(entry, info) {
+    var marker = mergeTocAppendixMarker(entry.name);
+    if (!marker) return 0;
+    var samePage = false;
+    (info.lines || []).forEach(function (line) {
+      if (mergeTocAppendixMarker(line.text) === marker) samePage = true;
+    });
+    if (!samePage) return 0;
+    var skip = /^(appendix|appendices|appndx|arabic|english|الملحق|الملاحق|ملحق|العربي|الانجليزي|عربي|انجليزي)$/;
+    var body = String(entry.name || "")
+      .split(/[^A-Za-z\u0621-\u064A]+/)
+      .map(function (t) { return mergeNormalize(t); })
+      .filter(function (t) {
+        return t.length >= 3 && !MERGE_TOC_STOP_EN[t] && !MERGE_TOC_STOP_AR[t] && !skip.test(t);
+      });
+    if (!body.length) return 0.93;
+    var hay = info.norm || "";
+    var hits = body.filter(function (t) { return hay.indexOf(t) >= 0; }).length;
+    if (!hits) return 0;
+    return 0.9 + Math.min(0.04, (hits / body.length) * 0.04);
   }
 
   function mergeTocEntryVariants(entry) {
@@ -5752,6 +6159,11 @@
     }
     add(full, entry.norm);
     add(content, entry.contentNorm);
+    var romanName = mergeTocRomanToDigitsName(entry.name);
+    if (romanName && romanName !== entry.name) {
+      add(full, mergeNormalize(romanName));
+      add(content, mergeTocContentNorm(romanName));
+    }
     MERGE_TOC_ALIASES.forEach(function (group) {
       if (
         group.indexOf(entry.norm) >= 0 ||
@@ -5766,31 +6178,66 @@
     return { full: full, content: content };
   }
 
+  /* بقايا اسم عنوان بعد اقتطاع اسم الفهرس: ترقيم/ألقاب فصل فقط = نفس العنوان */
+  function mergeTocGenericResidual(residual) {
+    if (!residual) return true;
+    var compact = String(residual)
+      .replace(/[\d\u0660-\u0669\u06F0-\u06F9]+/g, "")
+      .replace(/[\s\-–—_.:()]+/g, "");
+    if (!compact) return true;
+    return /^(?:(?:chapter|section|sec|part|unit|book|appendix|appendices|appndx|paper|lesson|باب|الباب|فصل|الفصل|قسم|القسم|مبحث|المبحث|ملحق|الملحق|الملاحق|وحدة|الوحدة|جزء|الجزء|الاول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|اولا|أولا|ثانيا|ثالثا|رابعا|خامسا|سادسا|سابعا|ثامنا|تاسعا|عاشرا|[ivxlcdm]+))+$/.test(compact) ||
+      /^[ivxlcdm]+$/.test(compact);
+  }
+
   function mergeTocNameScore(name, hay) {
     if (!name || !hay) return 0;
     if (hay === name) return 1;
     if (name.length < 5) return 0;
-    if (hay.indexOf(name) >= 0) {
-      return 0.92 + 0.06 * Math.min(1, name.length / Math.max(hay.length, name.length));
+    var at = hay.indexOf(name);
+    if (at >= 0) {
+      var residual = hay.slice(0, at) + hay.slice(at + name.length);
+      if (mergeTocGenericResidual(residual)) {
+        return 0.9 + 0.08 * Math.min(1, name.length / Math.max(hay.length, name.length));
+      }
+      /* الاسم مجرد جزء من عنوان أطول مختلف (مثل «Creativity» داخل «Levels of creativity») */
+      return 0.7;
     }
     if (hay.length >= name.length) {
       var sim = substringSimilarity(name, hay);
-      if (sim >= 0.84) return Math.max(0, sim - 0.03);
+      if (sim >= 0.84) {
+        /* تشابه تقريبي مع سطر أطول بكثير = عنوان مختلف يشبه الاسم جزئيًا */
+        var ratio = hay.length / name.length;
+        var extra = ratio > 1.35 ? Math.min(0.22, 0.08 + (ratio - 1.35) * 0.4) : 0;
+        return Math.max(0, sim - 0.03 - extra);
+      }
     }
     return 0;
+  }
+
+  /* سطر نثر عادي (ليس أكبر من المتن ولا عريضًا) وطويل جدًا مقارنة بالعنوان:
+     ذكر عابر للعنوان داخل الفقرة وليس عنوانًا فعليًا */
+  function mergeTocProsePenalty(line, name, info) {
+    if (!line) return 1;
+    var median = (info && info.median) || 12;
+    if (line.bold || (line.h && line.h >= median * 1.12)) return 1;
+    var nameLen = String(name || "").length;
+    var lineLen = String(line.norm || "").length;
+    if (lineLen > nameLen * 1.7 + 22) return 0.68;
+    return 1;
   }
 
   function mergeTocMatchPage(entry, info) {
     if (!entry || !info) return 0;
     var variants = mergeTocEntryVariants(entry);
+    var lines = info.lines || [];
     var best = 0;
-    info.lines.forEach(function (line) {
+    lines.forEach(function (line) {
       variants.full.forEach(function (name) {
         if (line.norm === name) {
           best = Math.max(best, 1);
         } else {
           var score = mergeTocNameScore(name, line.norm);
-          if (score > 0) best = Math.max(best, score * 0.97);
+          if (score > 0) best = Math.max(best, score * mergeTocProsePenalty(line, name, info) * 0.97);
         }
       });
       variants.content.forEach(function (name) {
@@ -5798,18 +6245,34 @@
           best = Math.max(best, 0.99);
         } else {
           var contentScore = mergeTocNameScore(name, line.contentNorm);
-          if (contentScore > 0) best = Math.max(best, contentScore * 0.95);
+          if (contentScore > 0) best = Math.max(best, contentScore * mergeTocProsePenalty(line, name, info) * 0.95);
         }
       });
     });
-    variants.full.forEach(function (name) {
-      var score = mergeTocNameScore(name, info.norm);
-      if (score > 0) best = Math.max(best, score * 0.96);
-    });
-    variants.content.forEach(function (name) {
-      var score = mergeTocNameScore(name, info.contentNorm);
-      if (score > 0) best = Math.max(best, score * 0.94);
-    });
+
+    /* عنوان موزّع على عدة أسطر متتالية: نطابق نوافذ قصيرة من السطور فقط
+       (وليس كل نص أعلى الصفحة) حتى لا تُطابق عبارة العنوان داخل فقرة طويلة */
+    for (var s = 0; s < lines.length; s += 1) {
+      var joinedNorm = "";
+      var joinedContent = "";
+      for (var span = 0; span < 3 && s + span < lines.length; span += 1) {
+        joinedNorm += lines[s + span].norm || "";
+        joinedContent += lines[s + span].contentNorm || "";
+        variants.full.forEach(function (name) {
+          if (!name || joinedNorm.length > name.length * 2.2 + 24) return;
+          var score = mergeTocNameScore(name, joinedNorm);
+          if (score > 0) best = Math.max(best, score * 0.96);
+        });
+        variants.content.forEach(function (name) {
+          if (!name || joinedContent.length > name.length * 2.2 + 24) return;
+          var score = mergeTocNameScore(name, joinedContent);
+          if (score > 0) best = Math.max(best, score * 0.94);
+        });
+      }
+    }
+
+    var appendixScore = mergeTocAppendixScore(entry, info);
+    if (appendixScore > best) best = appendixScore;
     return best;
   }
 
@@ -5852,16 +6315,26 @@
       return true;
     });
 
+    /* فهرس في نهاية الرسالة (فهرس الموضوعات): نبحث عن العناوين في الصفحات التي تسبقه */
+    var tocAtEnd = start > pages.length * 0.5;
+    var scanFrom = tocAtEnd ? 1 : tocEnd + 1;
+    var scanTo = tocAtEnd ? start : pages.length;
+
+    var headerKeys = mergeTocHeaderKeys(pages);
     var headings = pages.map(function (page, index) {
-      if (index <= tocEnd) return null;
+      if (tocAtEnd) {
+        if (index === 0 || index >= start) return null;
+      } else if (index <= tocEnd) {
+        return null;
+      }
       if (mergeTocPageIsListPage(page) || autoLooksLikeTocPage(page)) return null;
-      return mergeTocBuildHeading(page);
+      return mergeTocBuildHeading(page, headerKeys);
     });
 
     entries.forEach(function (entry) {
       var bestPage = -1;
       var bestScore = 0;
-      for (var i = tocEnd + 1; i < pages.length; i += 1) {
+      for (var i = scanFrom; i < scanTo; i += 1) {
         var info = headings[i];
         if (!info) continue;
         var score = mergeTocMatchPage(entry, info);
@@ -5906,7 +6379,10 @@
       if (entry.page != null) return;
       if (entry.printed == null || offset == null) return;
       var guess = entry.printed + offset;
-      if (guess >= tocEnd + 2 && guess <= pages.length) {
+      var guessOk = tocAtEnd
+        ? guess >= 1 && guess < start
+        : guess >= tocEnd + 2 && guess <= pages.length;
+      if (guessOk) {
         entry.page = guess;
         entry.score = 0.5;
         entry.source = "heading";
@@ -5923,6 +6399,35 @@
       noMatch.autoIssue = "tocEmpty";
       return noMatch;
     }
+
+    /* فاصل واحد لكل صفحة: لو أشارت عدة عناوين في الفهرس لنفس الصفحة (عنوان رئيسي
+       وفرعي تحته) نُبقي الأرفع مكانةً (فصل/ملحق ثم عنوان قياسي ثم بقية العناوين) */
+    function mergeTocEntryTier(entry) {
+      var name = String(entry.name || "").trim();
+      if (/^(chapter|section|part|unit|book|appendix|appendices|فصل|الفصل|باب|الباب|قسم|القسم|ملحق|الملحق|الملاحق)(?=\s|$|[:：.\-–—\d])/i.test(name)) {
+        return 3;
+      }
+      var list = hasArabic(name) ? MERGE_CANONICAL_AR : MERGE_CANONICAL_EN;
+      var canon = bestCanonicalMatch(name, list);
+      if (canon && canon.score >= 0.9) return 2;
+      return 1;
+    }
+    entries.forEach(function (entry) { entry.tier = mergeTocEntryTier(entry); });
+    var bestByPage = {};
+    entries.forEach(function (entry) {
+      var prev = bestByPage[entry.page];
+      if (!prev) {
+        bestByPage[entry.page] = entry;
+        return;
+      }
+      if (
+        entry.tier > prev.tier ||
+        (entry.tier === prev.tier && entry.score > prev.score + 0.001)
+      ) {
+        bestByPage[entry.page] = entry;
+      }
+    });
+    entries = entries.filter(function (entry) { return bestByPage[entry.page] === entry; });
 
     var usedKeys = {};
     var candidates = entries.map(function (entry) {
@@ -5947,11 +6452,11 @@
         snippet: ""
       };
     });
-    return candidates.slice(0, MAX_TITLES);
+    return candidates.slice(0, MAX_AUTO_TITLES);
   }
 
-  function detectDividerCandidates(pages, sourceMode) {
-    if (sourceMode === "toc") return detectTocDividerCandidates(pages);
+  function detectVisualDividerCandidates(pages, sourceMode) {
+    var docBase = autoDocBaseSize(pages);
     var byKey = {};
     var order = [];
 
@@ -5960,7 +6465,7 @@
         return;
       }
       (page.lines || []).forEach(function (line) {
-        var cand = mergeAutoCandidate(line, page, p, sourceMode);
+        var cand = mergeAutoCandidate(line, page, p, sourceMode, docBase);
         if (!cand) return;
 
         var entry = byKey[cand.norm];
@@ -5976,6 +6481,7 @@
             score: cand.score,
             lineTop: cand.lineTop,
             hasAnchor: !!cand.hasAnchor,
+            visual: !!cand.visual,
             pagesSeen: {}
           };
           order.push(entry);
@@ -5999,7 +6505,7 @@
       var page = pages[entry.page - 1];
       if (!page) return;
 
-      var next = autoHeadingAfter(page, entry.lineTop);
+      var next = autoHeadingAfter(page, entry.lineTop, docBase);
       if (!next) return;
       var nextName = next.name.replace(/\s*[:\-–]\s*$/, "").trim();
       var nextNorm = mergeNormalize(nextName);
@@ -6041,13 +6547,21 @@
       return true;
     });
 
-    /* عنوان فرعي مكرر داخل عنوان قسم أوسع قريب منه */
+    /* عنوان فرعي مكرر داخل عنوان قسم أوسع قريب منه:
+       لا نحذف اسم قسم أصلي (canonical) ولا عنوانًا يسبق العنوان الأوسع في نفس الصفحة */
     list = list.filter(function (entry) {
       if (entry.norm.length < 8) return true;
+      if (entry.autoSource === "canonical") return true;
       for (var i = 0; i < list.length; i += 1) {
         var parent = list[i];
         if (parent === entry) continue;
         if (parent.page > entry.page || entry.page - parent.page > 3) continue;
+        if (
+          parent.page === entry.page &&
+          (parent.lineTop || 0) >= (entry.lineTop || 0)
+        ) {
+          continue;
+        }
         if (parent.norm.length <= entry.norm.length + 3) continue;
         if (parent.norm.indexOf(entry.norm) >= 0) return false;
       }
@@ -6066,6 +6580,25 @@
       return true;
     });
 
+    /* اسم قسم قياسي (مثل «Recommendation») يظهر كنص عادي غير بارز داخل القسم نفسه
+       الذي بدأ سابقًا بصيغته الأوسع (مثل «Recommendations») = عنوان فرعي وليس فاصلًا */
+    list = list.filter(function (entry) {
+      if (entry.autoSource !== "canonical" || entry.visual) return true;
+      for (var i = 0; i < list.length; i += 1) {
+        var parent = list[i];
+        if (parent === entry) continue;
+        if (parent.page > entry.page || entry.page - parent.page > 30) continue;
+        if (parent.page === entry.page && (parent.lineTop || 0) >= (entry.lineTop || 0)) continue;
+        if (parent.norm === entry.norm) continue;
+        var shorter = parent.norm.length <= entry.norm.length ? parent.norm : entry.norm;
+        var longer = parent.norm.length <= entry.norm.length ? entry.norm : parent.norm;
+        if (longer.length - shorter.length > 3) continue;
+        var isStem = longer === shorter + "s" || longer === shorter + "es" || longer.indexOf(shorter) === 0;
+        if (isStem) return false;
+      }
+      return true;
+    });
+
     /* أكثر من عنوان في نفس الصفحة = فاصل واحد فقط (الأعلى ترجيحًا) */
     var bestByPage = {};
     list.forEach(function (entry) {
@@ -6077,7 +6610,92 @@
     });
 
     list.forEach(function (entry) { delete entry.pagesSeen; });
-    return list.slice(0, MAX_TITLES);
+    return list.slice(0, MAX_AUTO_TITLES);
+  }
+
+  /* هل اسمان (من الفهرس ومن الصفحة) يشيران لنفس العنوان رغم تشوّه استخراج النص؟ */
+  function mergeTocNameTokens(text) {
+    return String(text || "")
+      .split(/[^\u0621-\u064Aa-zA-Z0-9\u0660-\u0669\u06F0-\u06F9]+/)
+      .map(function (token) { return mergeNormalize(token); })
+      .filter(function (token) {
+        return token.length >= 3 && !MERGE_TOC_STOP_EN[token] && !MERGE_TOC_STOP_AR[token];
+      });
+  }
+
+  function mergeTocTitlesOverlap(tocName, visualName) {
+    var a = mergeTocNameTokens(tocName);
+    var b = mergeTocNameTokens(visualName);
+    if (!a.length || !b.length) return 0;
+    var hits = 0;
+    a.forEach(function (token) {
+      var matched = b.some(function (other) {
+        if (other === token) return true;
+        if (token.length < 4 || other.length < 4) return false;
+        return substringSimilarity(token, other) >= 0.74;
+      });
+      if (matched) hits += 1;
+    });
+    var smaller = Math.min(a.length, b.length);
+    if (smaller === 1) return hits === 1 ? 0.75 : 0;
+    return hits / smaller;
+  }
+
+  /* الوضع التلقائي الشامل: الفهرس أولًا (لضمان التقاط كل العناوين الرئيسية
+     ومنها ما يقع في منتصف صفحات الرسالة) ثم عناوين الهيدر/المنتصف غير المغطاة */
+  function detectDividerCandidates(pages, sourceMode) {
+    if (sourceMode === "toc") return detectTocDividerCandidates(pages);
+    var visual = detectVisualDividerCandidates(pages, sourceMode);
+    if (sourceMode !== "both") return visual;
+
+    var toc = detectTocDividerCandidates(pages);
+    if (!toc.length) return visual;
+
+    var byPage = {};
+    var byName = {};
+    var merged = [];
+    toc.forEach(function (entry) {
+      if (!entry || entry.page == null) return;
+      if (!byPage[entry.page]) byPage[entry.page] = entry;
+      if (entry.norm) byName[entry.norm] = 1;
+    });
+    visual.forEach(function (entry) {
+      if (!entry || entry.page == null) return;
+      if (entry.norm && byName[entry.norm]) return;
+      var existing = byPage[entry.page];
+      if (existing) {
+        /* تقدير صفحة من أرقام الفهرس المطبوعة (ثقة منخفضة) لا يحجب عنوانًا مرئيًا مؤكدًا */
+        if (existing.score >= 0.8 || entry.score <= existing.score) return;
+        if (mergeTocTitlesOverlap(existing.name, entry.name) >= 0.6) {
+          /* العنوان المرئي يؤكد أن تخمين صفحة الفهرس صحيح: نأخذ الاسم النظيف من الفهرس
+             ونُبقي بيانات الالتقاط المرئي (المصدر وموضع السطر) */
+          byPage[entry.page] = {
+            key: existing.key,
+            norm: existing.norm,
+            name: existing.name,
+            page: entry.page,
+            source: entry.source,
+            autoSource: "toc",
+            score: existing.score,
+            lineTop: entry.lineTop || 0,
+            hasAnchor: !!entry.hasAnchor,
+            snippet: entry.snippet || "",
+            visual: !!entry.visual
+          };
+          return;
+        }
+        byPage[entry.page] = entry;
+        return;
+      }
+      byPage[entry.page] = entry;
+    });
+    Object.keys(byPage).forEach(function (page) {
+      merged.push(byPage[page]);
+    });
+    merged.sort(function (a, b) {
+      return a.page - b.page || (a.lineTop || 0) - (b.lineTop || 0);
+    });
+    return merged.slice(0, MAX_AUTO_TITLES);
   }
 
   async function loadMergePages(token) {
@@ -6327,7 +6945,8 @@
         var emptyText = t("mergeAutoNone");
         if (autoList.autoIssue === "noToc") emptyText = t("mergeAutoTocNotFound");
         else if (autoList.autoIssue === "tocEmpty") emptyText = t("mergeAutoTocEmpty");
-        mergeSetStatus(emptyText, autoList.autoIssue ? "error" : "");
+        /* عدم وجود فهرس/عناوين قابلة للالتقاط ليس خطأً في الملف: رسالة إرشادية محايدة */
+        mergeSetStatus(emptyText, "");
       } else {
         mergeSetStatus(
           t("mergeAutoFound").replace(
@@ -6427,7 +7046,7 @@
     var removedDup = 0;
 
     list.forEach(function (candidate) {
-      if (titles.length >= MAX_TITLES) return;
+      if (titles.length >= MAX_AUTO_TITLES) return;
       var page = candidate.page;
       if (
         page == null ||

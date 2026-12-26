@@ -67,7 +67,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261218f" defer></script>
+  <script src="chapter-breaks.js?v=20261226a" defer></script>
 </head>
 
 <body class="cb-page">
@@ -585,16 +585,18 @@
                   <div class="cb-merge-auto-source">
                     <label for="mergeAutoSource" data-i18n="mergeAutoSourceLabel">مصدر التقاط العناوين</label>
                     <select id="mergeAutoSource" class="cb-input cb-select">
-                      <option value="both" data-i18n="mergeAutoSourceBoth">الهيدر + العنوان العلوي في المنتصف</option>
+                      <option value="both" data-i18n="mergeAutoSourceBoth">تلقائي شامل (الفهرس + الهيدر + العنوان العلوي)</option>
                       <option value="toc" data-i18n="mergeAutoSourceTocOption">أول فهرس في الرسالة (فهرس العناوين الرئيسية)</option>
                       <option value="header" data-i18n="mergeAutoSourceHeaderOption">الهيدر فقط</option>
                       <option value="center" data-i18n="mergeAutoSourceCenterOption">العنوان العلوي في المنتصف فقط</option>
                     </select>
                     <p class="cb-merge-hint" data-i18n="mergeAutoSourceHint">
-                      اختر من أين تُقرأ عناوين الفواصل: أول فهرس في الرسالة
-                      (فهرس العناوين الرئيسية)، شريط الهيدر أعلى الصفحة، العنوان
-                      الكبير في منتصف أعلى الصفحة، أو الاثنين معًا. لكل عنوان
-                      فاصل واحد فقط حسب أول ظهور صحيح.
+                      الوضع التلقائي الشامل يقرأ أول فهرس في الرسالة (فهرس
+                      العناوين الرئيسية) ثم يستكمل بالعناوين الظاهرة في شريط
+                      الهيدر أو في منتصف أعلى الصفحة، فلا يفوته عنوان رئيسي في
+                      منتصف الرسالة. ويمكنك أيضًا الالتقاط من الفهرس وحده أو
+                      الهيدر وحده أو منتصف أعلى الصفحة وحده. لكل عنوان فاصل
+                      واحد فقط حسب أول ظهور صحيح.
                     </p>
                   </div>
                   <div class="cb-merge-auto-row">
