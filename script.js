@@ -1008,13 +1008,11 @@ function initPlatformOverview() {
         "أدوات فحص وتحويل وتجهيز مجانية تمنحك مراجعة فورية ودقيقة لملفاتك قبل الإرسال أو الطباعة.",
       card2Item1:
         "فحص توافق السيرة الذاتية مع أنظمة ATS وتحليل الكلمات المفتاحية",
-      card2Item2: "فحص وتقييم تنسيق ملفات Word وPDF واكتشاف الملاحظات",
       card2Item3:
         "تحويل الصور وملفات PDF إلى Word بمعايير منضبطة (A4 وهوامش)",
       card2Item4:
         "استوديو فواصل الرسالة العلمية (13 تصميماً بصيغتي PDF وWord)",
       card2Chip1: "فحص ATS",
-      card2Chip2: "فحص التنسيق",
       card2Chip3: "تحويل إلى Word",
       card2Chip4: "فواصل الرسالة",
       card2Chip5: "فحص البروتوكولات",
@@ -1097,14 +1095,11 @@ function initPlatformOverview() {
         "Free checking, conversion, and prep tools that give you instant feedback before submitting.",
       card2Item1:
         "ATS resume compatibility checker with job keyword analysis",
-      card2Item2:
-        "Word & PDF formatting checker to catch layout and text issues early",
       card2Item3:
         "Convert images & PDFs to structured Word (.docx) with clean A4 standards",
       card2Item4:
         "Thesis chapter-break studio (13 designs exported as PDF & editable Word)",
       card2Chip1: "ATS Checker",
-      card2Chip2: "File Checker",
       card2Chip3: "Convert to Word",
       card2Chip4: "Chapter Breaks",
       card2Chip5: "Protocol Checker",
