@@ -252,7 +252,7 @@
       footerLinksTitle: "روابط سريعة",
       footerLinkHome: "الموقع الرئيسي",
       footerLinkAts: "فحص جاهزية السيرة ATS",
-      footerLinkBreaks: "استوديو فواصل الرسالة",
+      footerLinkBreaks: "قسم فواصل الرسالة",
       footerLinkWord: "تحويل الصور وPDF إلى Word",
       footerContactTitle: "تواصل مباشر",
       footerContactText: "محتاج تنسيق الرسالة كاملة أو مراجعة الملف بعد المعالجة؟",

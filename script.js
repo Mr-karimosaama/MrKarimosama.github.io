@@ -1011,7 +1011,7 @@ function initPlatformOverview() {
       card2Item3:
         "تحويل الصور وملفات PDF إلى Word بمعايير منضبطة (A4 وهوامش)",
       card2Item4:
-        "استوديو فواصل الرسالة العلمية (13 تصميماً بصيغتي PDF وWord)",
+        "قسم فواصل الرسالة العلمية (بصيغتي PDF وWord)",
       card2Chip1: "فحص ATS",
       card2Chip3: "تحويل إلى Word",
       card2Chip4: "فواصل الرسالة",

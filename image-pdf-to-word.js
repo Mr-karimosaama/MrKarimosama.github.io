@@ -102,7 +102,7 @@
       footerLinksTitle: "روابط سريعة",
       footerLinkHome: "الموقع الرئيسي",
       footerLinkAts: "فحص جاهزية السيرة ATS",
-      footerLinkBreaks: "استوديو فواصل الرسالة",
+      footerLinkBreaks: "قسم فواصل الرسالة",
       footerLinkCv: "نموذج بيانات السيرة",
       footerContactTitle: "تواصل مباشر",
       footerContactText: "محتاج تنسيق الرسالة كاملة أو مراجعة الملف بعد التحويل؟",

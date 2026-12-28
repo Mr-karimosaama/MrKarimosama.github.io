@@ -65,7 +65,7 @@
       footerLinkAts: "فحص جاهزية السيرة ATS",
       footerLinkForm: "نموذج بيانات السيرة الذاتية",
       footerLinkPdf: "أدوات PDF الجاهزة للطباعة",
-      footerLinkBreaks: "استوديو فواصل الرسالة",
+      footerLinkBreaks: "قسم فواصل الرسالة",
       footerContactTitle: "تواصل مباشر",
       footerContactText: "جاهزون لمساعدتك في صياغة وتنسيق سيرتك الذاتية باحترافية.",
       footerWa: "تواصل عبر واتساب",
