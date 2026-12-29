@@ -463,6 +463,12 @@
       mergePreviewDividerAdded: "تمت إضافة الفاصل «{name}» قبل الصفحة {n}.",
       mergePreviewDividerMoved: "تم نقل الفاصل «{name}» ليُدرج قبل الصفحة {n}.",
       mergePreviewMovedOrder: "تم تبديل ترتيب الفواصل المتتالية على الصفحة {n}.",
+      mergePreviewDragHandle: "اسحب للنقل",
+      mergePreviewDragHint: "اضغط واسحب بالماوس لنقل الفاصل لأي مكان في الرسالة، أو انقر للقراءة",
+      mergePreviewDropBefore: "سيُدرج قبل صفحة {n}",
+      mergePreviewDropReorder: "إعادة ترتيب قبل صفحة {n}",
+      mergePreviewScrollTop: "التمرير لأعلى الرسالة",
+      mergePreviewScrollBottom: "التمرير لأسفل الرسالة",
       mergePreviewReaderOrigHint: "يمكنك قراءة الصفحة بوضوح أو إضافة فاصل جديد قبلها مباشرة.",
       mergePreviewReaderDivHint: "عدّل اسم الفاصل أو حرّكه للخلف أو للأمام بحرية — التغيير يظهر فورًا.",
       mergePreviewDividersHere: "الفواصل المدرجة قبل هذه الصفحة:",
@@ -832,6 +838,12 @@
       mergePreviewDividerAdded: "Added divider “{name}” before page {n}.",
       mergePreviewDividerMoved: "Moved divider “{name}” before page {n}.",
       mergePreviewMovedOrder: "Swapped consecutive divider order on page {n}.",
+      mergePreviewDragHandle: "Drag to move",
+      mergePreviewDragHint: "Click and drag to move this divider anywhere in the thesis, or click to read",
+      mergePreviewDropBefore: "Insert before page {n}",
+      mergePreviewDropReorder: "Reorder before page {n}",
+      mergePreviewScrollTop: "Scroll to top",
+      mergePreviewScrollBottom: "Scroll to bottom",
       mergePreviewReaderOrigHint: "Read this page clearly or insert a new divider right before it.",
       mergePreviewReaderDivHint: "Edit the divider name or move it backward/forward freely — changes apply immediately.",
       mergePreviewDividersHere: "Dividers inserted before this page:",
@@ -1462,7 +1474,15 @@
     renderToken: 0,
     observer: null,
     lastFocus: null,
-    count: 0
+    count: 0,
+    thumbCache: {},
+    thumbCacheOrder: [],
+    renderQueue: [],
+    activeRenders: 0,
+    isScrolling: false,
+    scrollIdleTimer: 0,
+    scrollDockRaf: 0,
+    gridGeneration: 0
   };
   var mergePreviewTimer = 0;
   var mergeScripts = {};
@@ -1632,6 +1652,9 @@
     els.mergePreviewUnifiedScaleUp = document.getElementById("mergePreviewUnifiedScaleUp");
     els.mergePreviewApplyUnified = document.getElementById("mergePreviewApplyUnified");
     els.mergePreviewEmpty = document.getElementById("mergePreviewEmpty");
+    els.mergePreviewScrollDock = document.getElementById("mergePreviewScrollDock");
+    els.mergePreviewScrollTop = document.getElementById("mergePreviewScrollTop");
+    els.mergePreviewScrollBottom = document.getElementById("mergePreviewScrollBottom");
     els.mergePreviewStatus = document.getElementById("mergePreviewStatus");
     els.mergePreviewClose = document.getElementById("mergePreviewClose");
     els.mergePreviewRefresh = document.getElementById("mergePreviewRefresh");
@@ -8922,7 +8945,7 @@
     return -1;
   }
 
-  function paintDividerHighRes(canvas, item, targetWidth) {
+  function paintDividerHighRes(canvas, item, targetWidth, thumbEl) {
     if (!canvas || !item) return;
     var design = getDesign(els.mergeDesign ? els.mergeDesign.value : state.tpl);
     var fKey = fontKey(els.mergeFontSelect ? els.mergeFontSelect.value : state.font);
@@ -8949,14 +8972,177 @@
       var layerCtx = mergeLayerContext(canvas);
       paintTitle(layerCtx, design, title, fKey, itemScale, itemOpts);
       layerCtx.restore();
+      if (thumbEl) thumbEl.classList.remove("is-loading");
     });
   }
 
   var readerRenderTask = null;
+  var PREVIEW_THUMB_CACHE_MAX = 96;
+  var PREVIEW_RENDER_CONCURRENCY = 2;
+
+  function clearPreviewThumbCache() {
+    previewState.thumbCache = {};
+    previewState.thumbCacheOrder = [];
+  }
+
+  function resetGridRenderQueue() {
+    previewState.gridGeneration += 1;
+    previewState.renderQueue = [];
+    if (previewState.scrollIdleTimer) {
+      window.clearTimeout(previewState.scrollIdleTimer);
+      previewState.scrollIdleTimer = 0;
+    }
+    previewState.isScrolling = false;
+  }
+
+  function getCachedThumb(cacheKey) {
+    return previewState.thumbCache[cacheKey] || null;
+  }
+
+  function putCachedThumb(cacheKey, sourceCanvas) {
+    if (!sourceCanvas || !sourceCanvas.width || !sourceCanvas.height) return;
+    var copy = document.createElement("canvas");
+    copy.width = sourceCanvas.width;
+    copy.height = sourceCanvas.height;
+    var cctx = copy.getContext("2d");
+    if (!cctx) return;
+    cctx.drawImage(sourceCanvas, 0, 0);
+    if (!previewState.thumbCache[cacheKey]) {
+      previewState.thumbCacheOrder.push(cacheKey);
+    }
+    previewState.thumbCache[cacheKey] = copy;
+    while (previewState.thumbCacheOrder.length > PREVIEW_THUMB_CACHE_MAX) {
+      var oldest = previewState.thumbCacheOrder.shift();
+      if (oldest) delete previewState.thumbCache[oldest];
+    }
+  }
+
+  function blitCanvasFromCache(targetCanvas, cachedCanvas, thumbEl) {
+    if (!targetCanvas || !cachedCanvas) return false;
+    targetCanvas.width = cachedCanvas.width;
+    targetCanvas.height = cachedCanvas.height;
+    var ctx = targetCanvas.getContext("2d");
+    if (!ctx) return false;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
+    ctx.drawImage(cachedCanvas, 0, 0);
+    if (thumbEl) thumbEl.classList.remove("is-loading");
+    return true;
+  }
+
+  function pumpGridRenderQueue() {
+    if (!previewState.open || previewState.mode !== "grid") return;
+    if (previewState.isScrolling) return;
+    var gen = previewState.gridGeneration;
+
+    while (
+      previewState.activeRenders < PREVIEW_RENDER_CONCURRENCY &&
+      previewState.renderQueue.length > 0
+    ) {
+      /* اختيار البطاقة الأقرب لمنتصف منطقة العرض الحالية حتى تظهر الصفحات المرئية فورًا */
+      var body = els.mergePreviewBody;
+      var bestIdx = 0;
+      if (body && previewState.renderQueue.length > 1) {
+        var bRect = body.getBoundingClientRect();
+        var centerY = bRect.top + bRect.height * 0.5;
+        var bestDist = Infinity;
+        for (var i = previewState.renderQueue.length - 1; i >= 0; i -= 1) {
+          var qJob = previewState.renderQueue[i];
+          if (qJob.generation !== gen || !qJob.card || !qJob.card.isConnected) {
+            previewState.renderQueue.splice(i, 1);
+            continue;
+          }
+          var r = qJob.card.getBoundingClientRect();
+          var dist = Math.abs((r.top + r.bottom) * 0.5 - centerY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+        if (!previewState.renderQueue.length) break;
+      }
+
+      var job = previewState.renderQueue.splice(bestIdx, 1)[0];
+      if (!job || job.generation !== gen || !job.card || !job.card.isConnected) continue;
+
+      var cacheKey = job.size + ":" + job.pageNo;
+      var cached = getCachedThumb(cacheKey);
+      if (cached) {
+        blitCanvasFromCache(job.canvas, cached, job.thumbEl);
+        continue;
+      }
+
+      previewState.activeRenders += 1;
+      (function (currentJob, currentKey) {
+        renderOriginalPageCanvas(currentJob.pageNo, currentJob.canvas, currentJob.gridW, false)
+          .then(function (ok) {
+            if (currentJob.generation === previewState.gridGeneration) {
+              if (ok) putCachedThumb(currentKey, currentJob.canvas);
+              if (currentJob.thumbEl) currentJob.thumbEl.classList.remove("is-loading");
+            }
+          })
+          .finally(function () {
+            previewState.activeRenders = Math.max(0, previewState.activeRenders - 1);
+            if (!previewState.isScrolling && previewState.renderQueue.length > 0) {
+              window.requestAnimationFrame(pumpGridRenderQueue);
+            }
+          });
+      })(job, cacheKey);
+    }
+  }
+
+  function scheduleGridCanvasRender(built, gridW, size) {
+    if (!built) return;
+    if (built.entry.kind === "divider") {
+      paintDividerHighRes(built.canvas, built.entry.item, gridW, built.thumb);
+      return;
+    }
+    var cacheKey = size + ":" + built.entry.source;
+    var cached = getCachedThumb(cacheKey);
+    if (cached && blitCanvasFromCache(built.canvas, cached, built.thumb)) {
+      return;
+    }
+    previewState.renderQueue.push({
+      generation: previewState.gridGeneration,
+      pageNo: built.entry.source,
+      canvas: built.canvas,
+      thumbEl: built.thumb,
+      card: built.card,
+      gridW: gridW,
+      size: size
+    });
+    if (!previewState.isScrolling) {
+      pumpGridRenderQueue();
+    }
+  }
+
+  function updatePreviewScrollDock() {
+    var dock = els.mergePreviewScrollDock;
+    var body = els.mergePreviewBody;
+    if (!dock || !body) return;
+    if (!previewState.open || previewState.mode !== "grid") {
+      dock.hidden = true;
+      return;
+    }
+    var maxScroll = body.scrollHeight - body.clientHeight;
+    if (maxScroll < 140) {
+      dock.hidden = true;
+      return;
+    }
+    dock.hidden = false;
+    if (els.mergePreviewScrollTop) {
+      els.mergePreviewScrollTop.disabled = body.scrollTop <= 24;
+      els.mergePreviewScrollTop.title = t("mergePreviewScrollTop");
+    }
+    if (els.mergePreviewScrollBottom) {
+      els.mergePreviewScrollBottom.disabled = body.scrollTop >= maxScroll - 24;
+      els.mergePreviewScrollBottom.title = t("mergePreviewScrollBottom");
+    }
+  }
 
   function renderOriginalPageCanvas(pageNo, canvas, targetCssWidth, setCssSize, isReader) {
     var doc = previewState.doc;
-    if (!doc || !canvas) return Promise.resolve();
+    if (!doc || !canvas) return Promise.resolve(false);
     canvas.setAttribute("dir", "ltr");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (isReader && readerRenderTask && typeof readerRenderTask.cancel === "function") {
@@ -8967,7 +9153,7 @@
     return doc
       .getPage(pageNo)
       .then(function (page) {
-        if (isReader && myRenderToken !== previewState.renderToken) return;
+        if (isReader && myRenderToken !== previewState.renderToken) return false;
         var base = page.getViewport({ scale: 1 });
         var cssW = Math.max(160, targetCssWidth || 320);
         var scale = Math.min(3, (cssW * dpr) / Math.max(1, base.width));
@@ -8987,9 +9173,9 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         var task = page.render({ canvasContext: ctx, viewport: viewport });
         if (isReader) readerRenderTask = task;
-        return task.promise;
+        return task.promise.then(function () { return true; });
       })
-      .catch(function () { /* تجاهل */ });
+      .catch(function () { return false; });
   }
 
   function syncPreviewToolbar() {
@@ -9343,6 +9529,8 @@
     wrap.appendChild(wrapLabel);
     wrap.appendChild(optsBar);
 
+    var nameSyncTimer = 0;
+    var namePaintRaf = 0;
     var onNameChange = function () {
       autoGrow(nameInput);
       var clean = cleanTitle(nameInput.value);
@@ -9359,10 +9547,19 @@
         syncMergeTitleLine(item, item.name);
       }
       invalidateMergedCache();
-      if (onVisualRepaint) onVisualRepaint();
-      renderMergeRows();
-      updateMergeSummary();
-      syncPreviewToolbar();
+      if (onVisualRepaint && !namePaintRaf) {
+        namePaintRaf = window.requestAnimationFrame(function () {
+          namePaintRaf = 0;
+          onVisualRepaint();
+        });
+      }
+      if (nameSyncTimer) window.clearTimeout(nameSyncTimer);
+      nameSyncTimer = window.setTimeout(function () {
+        nameSyncTimer = 0;
+        renderMergeRows();
+        updateMergeSummary();
+        syncPreviewToolbar();
+      }, 180);
     };
     var onPageChange = function () {
       var raw = pageInput.value.trim();
@@ -9397,14 +9594,450 @@
     return wrap;
   }
 
+  /* سحب الفاصل بالماوس وإفلاته في أي موضع داخل الرسالة */
+  var previewDragState = {
+    active: false,
+    dragging: false,
+    pointerId: null,
+    item: null,
+    sourceCard: null,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    threshold: 7,
+    ghost: null,
+    ghostDest: null,
+    dropInfo: null,
+    dropCard: null,
+    dropSide: "",
+    autoScrollRaf: 0,
+    suppressClickUntil: 0
+  };
+
+  function clearPreviewDropVisual() {
+    if (previewDragState.dropCard) {
+      previewDragState.dropCard.classList.remove("is-drop-before", "is-drop-after");
+      previewDragState.dropCard = null;
+      previewDragState.dropSide = "";
+    }
+    previewDragState.dropInfo = null;
+  }
+
+  function dropDividerInPreview(item, dropInfo) {
+    if (!item || !dropInfo) return;
+    var targetPage = clampPreviewPage(dropInfo.targetPage);
+    var prevPage = item.page;
+    var prevIdx = mergeState.items.indexOf(item);
+    if (prevIdx < 0) return;
+
+    /* التحقق إن كان الموضع الجديد مختلفًا فعلًا */
+    var nextItems = mergeState.items.slice();
+    nextItems.splice(prevIdx, 1);
+
+    var insertIdx = nextItems.length;
+    if (dropInfo.anchorItem && dropInfo.anchorItem !== item) {
+      var aIdx = nextItems.indexOf(dropInfo.anchorItem);
+      if (aIdx >= 0) {
+        insertIdx = dropInfo.anchorPos === "after" ? aIdx + 1 : aIdx;
+      }
+    } else if (dropInfo.insertAt === "start") {
+      var firstOnPage = -1;
+      for (var i = 0; i < nextItems.length; i += 1) {
+        if (nextItems[i].page === targetPage) {
+          firstOnPage = i;
+          break;
+        }
+      }
+      if (firstOnPage >= 0) insertIdx = firstOnPage;
+    } else {
+      var lastOnPage = -1;
+      for (var j = 0; j < nextItems.length; j += 1) {
+        if (nextItems[j].page === targetPage) lastOnPage = j;
+      }
+      if (lastOnPage >= 0) insertIdx = lastOnPage + 1;
+    }
+
+    nextItems.splice(insertIdx, 0, item);
+
+    var orderChanged = false;
+    if (prevPage !== targetPage) {
+      orderChanged = true;
+    } else {
+      for (var k = 0; k < nextItems.length; k += 1) {
+        if (nextItems[k] !== mergeState.items[k]) {
+          orderChanged = true;
+          break;
+        }
+      }
+    }
+    if (!orderChanged) return;
+
+    item.page = targetPage;
+    mergeState.items = nextItems;
+    if (!item.manual && item.source !== "missing") item.edited = true;
+    invalidateMergedCache();
+    renderMergeRows();
+    updateMergeSummary();
+    previewState.highlightItem = item;
+    refreshLivePreview({ keepPosition: true });
+    setPreviewStatus(
+      (prevPage === targetPage
+        ? t("mergePreviewMovedOrder").replace("{n}", fmtNum(targetPage))
+        : t("mergePreviewDividerMoved")
+            .replace("{name}", item.name || t("mergeDividerFallback"))
+            .replace("{n}", fmtNum(targetPage))),
+      "ok"
+    );
+  }
+
+  function computePreviewDropTarget(clientX, clientY) {
+    if (!els.mergePreviewPages || !els.mergePreviewBody) return null;
+    var bodyRect = els.mergePreviewBody.getBoundingClientRect();
+    if (
+      clientX < bodyRect.left - 40 ||
+      clientX > bodyRect.right + 40 ||
+      clientY < bodyRect.top - 40 ||
+      clientY > bodyRect.bottom + 40
+    ) {
+      return null;
+    }
+
+    var cards = els.mergePreviewPages.querySelectorAll(".cb-merge-page");
+    if (!cards.length) return null;
+
+    var hitCard = null;
+    var rowBest = null;
+    var rowBestDist = Infinity;
+    var anyBest = null;
+    var anyBestDist = Infinity;
+
+    for (var i = 0; i < cards.length; i += 1) {
+      var card = cards[i];
+      var rect = card.getBoundingClientRect();
+      if (rect.bottom < bodyRect.top - 60 || rect.top > bodyRect.bottom + 60) continue;
+
+      if (
+        clientX >= rect.left &&
+        clientX <= rect.right &&
+        clientY >= rect.top &&
+        clientY <= rect.bottom
+      ) {
+        hitCard = card;
+        break;
+      }
+
+      var dx = clientX < rect.left ? rect.left - clientX : (clientX > rect.right ? clientX - rect.right : 0);
+      var dy = clientY < rect.top ? rect.top - clientY : (clientY > rect.bottom ? clientY - rect.bottom : 0);
+      var dist = Math.hypot(dx, dy);
+
+      if (clientY >= rect.top - 12 && clientY <= rect.bottom + 12) {
+        if (dx < rowBestDist) {
+          rowBestDist = dx;
+          rowBest = card;
+        }
+      }
+      if (dist < anyBestDist) {
+        anyBestDist = dist;
+        anyBest = card;
+      }
+    }
+
+    var targetCard = hitCard || rowBest || anyBest;
+    if (!targetCard || targetCard === previewDragState.sourceCard) return null;
+
+    var idx = Number(targetCard.getAttribute("data-outline-index"));
+    var entry = previewState.outline && previewState.outline[idx];
+    if (!entry) return null;
+
+    var tRect = targetCard.getBoundingClientRect();
+    var isRtl =
+      document.documentElement.dir === "rtl" ||
+      window.getComputedStyle(els.mergePreviewPages).direction === "rtl";
+    var midX = tRect.left + tRect.width * 0.5;
+    var side = isRtl ? (clientX >= midX ? "before" : "after") : (clientX <= midX ? "before" : "after");
+
+    var targetPage = 1;
+    var anchorItem = null;
+    var anchorPos = "";
+    var insertAt = "end";
+
+    if (entry.kind === "original") {
+      if (side === "after") {
+        if (entry.source < mergeState.pageCount) {
+          targetPage = entry.source + 1;
+          insertAt = "start";
+        } else {
+          side = "before";
+          targetPage = entry.source;
+          insertAt = "end";
+        }
+      } else {
+        targetPage = entry.source;
+        insertAt = "end";
+      }
+    } else if (entry.kind === "divider" && entry.item) {
+      targetPage = clampPreviewPage(entry.item.page);
+      anchorItem = entry.item;
+      anchorPos = side;
+    } else {
+      return null;
+    }
+
+    return {
+      card: targetCard,
+      side: side,
+      targetPage: targetPage,
+      anchorItem: anchorItem,
+      anchorPos: anchorPos,
+      insertAt: insertAt
+    };
+  }
+
+  function updatePreviewDragAt(clientX, clientY) {
+    previewDragState.lastX = clientX;
+    previewDragState.lastY = clientY;
+
+    if (previewDragState.ghost) {
+      var gw = previewDragState.ghost.offsetWidth || 220;
+      var gh = previewDragState.ghost.offsetHeight || 72;
+      var gx = Math.min(window.innerWidth - gw - 12, Math.max(12, clientX - gw * 0.5));
+      var gy = Math.min(window.innerHeight - gh - 12, Math.max(12, clientY - gh - 14));
+      previewDragState.ghost.style.transform = "translate3d(" + Math.round(gx) + "px," + Math.round(gy) + "px,0)";
+    }
+
+    var next = computePreviewDropTarget(clientX, clientY);
+    if (!next) {
+      clearPreviewDropVisual();
+      if (previewDragState.ghostDest && previewDragState.item) {
+        previewDragState.ghostDest.textContent = t("mergePreviewDropBefore").replace(
+          "{n}",
+          fmtNum(previewDragState.item.page || 1)
+        );
+      }
+      return;
+    }
+
+    if (previewDragState.dropCard !== next.card || previewDragState.dropSide !== next.side) {
+      if (previewDragState.dropCard) {
+        previewDragState.dropCard.classList.remove("is-drop-before", "is-drop-after");
+      }
+      next.card.classList.add(next.side === "before" ? "is-drop-before" : "is-drop-after");
+      previewDragState.dropCard = next.card;
+      previewDragState.dropSide = next.side;
+    }
+    previewDragState.dropInfo = next;
+
+    if (previewDragState.ghostDest && previewDragState.item) {
+      var isReorder = next.anchorItem && next.targetPage === previewDragState.item.page;
+      previewDragState.ghostDest.textContent = t(
+        isReorder ? "mergePreviewDropReorder" : "mergePreviewDropBefore"
+      ).replace("{n}", fmtNum(next.targetPage));
+    }
+  }
+
+  function tickPreviewDragAutoScroll() {
+    previewDragState.autoScrollRaf = 0;
+    if (!previewDragState.dragging || !els.mergePreviewBody) return;
+
+    var body = els.mergePreviewBody;
+    var rect = body.getBoundingClientRect();
+    var zone = Math.min(110, Math.max(56, rect.height * 0.2));
+    var y = previewDragState.lastY;
+    var delta = 0;
+
+    if (y < rect.top + zone) {
+      var upRatio = Math.min(1, Math.max(0, (rect.top + zone - y) / zone));
+      delta = -(2.5 + upRatio * upRatio * 18);
+    } else if (y > rect.bottom - zone) {
+      var downRatio = Math.min(1, Math.max(0, (y - (rect.bottom - zone)) / zone));
+      delta = 2.5 + downRatio * downRatio * 18;
+    }
+
+    if (delta !== 0) {
+      var before = body.scrollTop;
+      body.scrollTop = Math.max(0, Math.min(body.scrollHeight - body.clientHeight, before + delta));
+      if (body.scrollTop !== before) {
+        updatePreviewDragAt(previewDragState.lastX, previewDragState.lastY);
+      }
+    }
+
+    previewDragState.autoScrollRaf = window.requestAnimationFrame(tickPreviewDragAutoScroll);
+  }
+
+  function buildPreviewDragGhost(item, sourceCard) {
+    var ghost = document.createElement("div");
+    ghost.className = "cb-pv-drag-ghost";
+
+    var srcCanvas = sourceCard ? sourceCard.querySelector("canvas") : null;
+    if (srcCanvas && srcCanvas.width && srcCanvas.height) {
+      var mini = document.createElement("canvas");
+      mini.className = "cb-pv-drag-ghost-thumb";
+      mini.width = 80;
+      mini.height = Math.max(80, Math.round(80 * (srcCanvas.height / Math.max(1, srcCanvas.width))));
+      var mctx = mini.getContext("2d");
+      if (mctx) mctx.drawImage(srcCanvas, 0, 0, mini.width, mini.height);
+      ghost.appendChild(mini);
+    }
+
+    var info = document.createElement("div");
+    info.className = "cb-pv-drag-ghost-info";
+
+    var title = document.createElement("span");
+    title.className = "cb-pv-drag-ghost-title";
+    title.textContent = String((item && item.name) || t("mergeDividerFallback")).replace(/\s*\n+\s*/g, " ");
+
+    var dest = document.createElement("span");
+    dest.className = "cb-pv-drag-ghost-dest";
+    dest.textContent = t("mergePreviewDropBefore").replace("{n}", fmtNum((item && item.page) || 1));
+
+    info.appendChild(title);
+    info.appendChild(dest);
+    ghost.appendChild(info);
+    document.body.appendChild(ghost);
+    return { ghost: ghost, dest: dest };
+  }
+
+  function endPreviewDrag(commit) {
+    var wasDragging = previewDragState.dragging;
+    var dragItem = previewDragState.item;
+    var dropInfo = previewDragState.dropInfo;
+
+    if (previewDragState.autoScrollRaf) {
+      window.cancelAnimationFrame(previewDragState.autoScrollRaf);
+      previewDragState.autoScrollRaf = 0;
+    }
+    if (previewDragState.ghost && previewDragState.ghost.parentNode) {
+      previewDragState.ghost.parentNode.removeChild(previewDragState.ghost);
+    }
+    if (previewDragState.sourceCard) {
+      previewDragState.sourceCard.classList.remove("is-dragging");
+    }
+    clearPreviewDropVisual();
+    if (els.mergePreviewBody) {
+      els.mergePreviewBody.classList.remove("is-dragging");
+    }
+    document.body.classList.remove("cb-pv-dragging-active");
+
+    window.removeEventListener("pointermove", onPreviewDragMove);
+    window.removeEventListener("pointerup", onPreviewDragUp);
+    window.removeEventListener("pointercancel", onPreviewDragCancel);
+
+    previewDragState.active = false;
+    previewDragState.dragging = false;
+    previewDragState.pointerId = null;
+    previewDragState.item = null;
+    previewDragState.sourceCard = null;
+    previewDragState.ghost = null;
+    previewDragState.ghostDest = null;
+
+    if (wasDragging) {
+      previewDragState.suppressClickUntil = Date.now() + 350;
+      if (commit && dragItem && dropInfo) {
+        dropDividerInPreview(dragItem, dropInfo);
+      }
+    }
+  }
+
+  function cancelPreviewDrag() {
+    if (previewDragState.active || previewDragState.dragging) {
+      endPreviewDrag(false);
+    }
+  }
+
+  function onPreviewDragMove(event) {
+    if (!previewDragState.active || event.pointerId !== previewDragState.pointerId) return;
+    var dx = event.clientX - previewDragState.startX;
+    var dy = event.clientY - previewDragState.startY;
+
+    if (!previewDragState.dragging) {
+      if (Math.hypot(dx, dy) < previewDragState.threshold) return;
+      previewDragState.dragging = true;
+      if (previewDragState.sourceCard) {
+        previewDragState.sourceCard.classList.add("is-dragging");
+      }
+      if (els.mergePreviewBody) {
+        els.mergePreviewBody.classList.add("is-dragging");
+      }
+      document.body.classList.add("cb-pv-dragging-active");
+      var builtGhost = buildPreviewDragGhost(previewDragState.item, previewDragState.sourceCard);
+      previewDragState.ghost = builtGhost.ghost;
+      previewDragState.ghostDest = builtGhost.dest;
+      if (!previewDragState.autoScrollRaf) {
+        previewDragState.autoScrollRaf = window.requestAnimationFrame(tickPreviewDragAutoScroll);
+      }
+    }
+
+    event.preventDefault();
+    updatePreviewDragAt(event.clientX, event.clientY);
+  }
+
+  function onPreviewDragUp(event) {
+    if (!previewDragState.active || event.pointerId !== previewDragState.pointerId) return;
+    endPreviewDrag(true);
+  }
+
+  function onPreviewDragCancel(event) {
+    if (!previewDragState.active || event.pointerId !== previewDragState.pointerId) return;
+    endPreviewDrag(false);
+  }
+
+  function initPreviewDragAndDrop() {
+    if (!els.mergePreviewPages) return;
+    els.mergePreviewPages.addEventListener("pointerdown", function (event) {
+      if (!previewState.open || previewState.mode !== "grid") return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+
+      var target = event.target;
+      if (!target || !target.closest) return;
+
+      var handle = target.closest(".cb-pv-drag-handle");
+      /* لا نبدأ السحب أبدًا عند الضغط داخل حقول الكتابة أو الأزرار حتى لا يتعارض مع تعديل العنوان */
+      if (!handle && target.closest("input, textarea, select, option, button, a, label")) {
+        return;
+      }
+
+      /* على اللمس نسمح بالتمرير الطبيعي للبطاقة ولا نسحب إلا من مقبض السحب */
+      if (event.pointerType === "touch" && !handle) {
+        return;
+      }
+
+      var card = target.closest('.cb-merge-page[data-kind="divider"]');
+      if (!card) return;
+
+      var outlineIdx = Number(card.getAttribute("data-outline-index"));
+      var entry = previewState.outline && previewState.outline[outlineIdx];
+      if (!entry || entry.kind !== "divider" || !entry.item) return;
+
+      if (handle) event.preventDefault();
+
+      previewDragState.active = true;
+      previewDragState.dragging = false;
+      previewDragState.pointerId = event.pointerId;
+      previewDragState.item = entry.item;
+      previewDragState.sourceCard = card;
+      previewDragState.startX = event.clientX;
+      previewDragState.startY = event.clientY;
+      previewDragState.lastX = event.clientX;
+      previewDragState.lastY = event.clientY;
+      previewDragState.threshold = handle ? 3 : 7;
+
+      window.addEventListener("pointermove", onPreviewDragMove, { passive: false });
+      window.addEventListener("pointerup", onPreviewDragUp);
+      window.addEventListener("pointercancel", onPreviewDragCancel);
+    });
+  }
+
   function openReaderAt(outlineIndex) {
     var outline = previewState.outline || [];
     if (!outline.length) return;
+    cancelPreviewDrag();
     var clamped = Math.max(0, Math.min(outline.length - 1, outlineIndex));
     previewState.mode = "reader";
     previewState.readerIndex = clamped;
     syncPreviewToolbar();
     renderReaderCurrent();
+    updatePreviewScrollDock();
   }
 
   function buildPreviewCard(entry, outlineIndex) {
@@ -9417,8 +10050,8 @@
     }
 
     var thumb = document.createElement("div");
-    thumb.className = "cb-merge-page-thumb";
-    thumb.title = t("mergePreviewOpenReader");
+    thumb.className = "cb-merge-page-thumb is-loading";
+    thumb.title = entry.kind === "divider" ? t("mergePreviewDragHint") : t("mergePreviewOpenReader");
 
     var canvas = document.createElement("canvas");
     canvas.setAttribute("dir", "ltr");
@@ -9440,6 +10073,7 @@
     thumb.appendChild(num);
     thumb.appendChild(openBadge);
     thumb.addEventListener("click", function () {
+      if (Date.now() < previewDragState.suppressClickUntil) return;
       openReaderAt(outlineIndex);
     });
     card.appendChild(thumb);
@@ -9455,7 +10089,21 @@
       var item = entry.item;
       var head = document.createElement("div");
       head.className = "cb-merge-page-head";
-      head.appendChild(tag);
+
+      var headStart = document.createElement("div");
+      headStart.className = "cb-merge-page-head-start";
+      headStart.appendChild(tag);
+
+      var dragHandle = document.createElement("span");
+      dragHandle.className = "cb-pv-drag-handle";
+      dragHandle.title = t("mergePreviewDragHint");
+      dragHandle.setAttribute("role", "button");
+      dragHandle.setAttribute("aria-label", t("mergePreviewDragHandle"));
+      dragHandle.innerHTML =
+        '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>' +
+        '<span>' + t("mergePreviewDragHandle") + "</span>";
+      headStart.appendChild(dragHandle);
+      head.appendChild(headStart);
 
       var removeBtn = document.createElement("button");
       removeBtn.type = "button";
@@ -9475,7 +10123,7 @@
       var gridW = previewState.size === "lg" ? 480 : (previewState.size === "sm" ? 240 : 340);
       card.appendChild(
         buildDividerControls(entry, function () {
-          paintDividerHighRes(canvas, item, gridW);
+          paintDividerHighRes(canvas, item, gridW, thumb);
         })
       );
     } else {
@@ -9541,14 +10189,24 @@
       });
     }
 
-    return { card: card, canvas: canvas, entry: entry, outlineIndex: outlineIndex };
+    return { card: card, thumb: thumb, canvas: canvas, entry: entry, outlineIndex: outlineIndex };
   }
 
   function renderGridView(scrollTargetIndex) {
     if (!els.mergePreviewPages) return;
+    cancelPreviewDrag();
+    resetGridRenderQueue();
     if (previewState.observer) {
       previewState.observer.disconnect();
       previewState.observer = null;
+    }
+
+    var base = mergeState.pageSize || { width: 595, height: 842 };
+    if (base.width > 0 && base.height > 0) {
+      els.mergePreviewPages.style.setProperty(
+        "--cb-page-ratio",
+        Math.round(base.width) + " / " + Math.round(base.height)
+      );
     }
 
     var outline = previewState.outline || [];
@@ -9558,25 +10216,22 @@
     els.mergePreviewPages.innerHTML = "";
     els.mergePreviewEmpty.hidden = visible.length > 0;
 
-    var gridW = previewState.size === "lg" ? 480 : (previewState.size === "sm" ? 220 : 340);
+    var sizeKey = previewState.size || "md";
+    var gridW = sizeKey === "lg" ? 480 : (sizeKey === "sm" ? 220 : 340);
     var builtCards = [];
+    var builtByIndex = {};
     var targetCard = null;
+    var frag = document.createDocumentFragment();
 
     visible.forEach(function (outlineIndex) {
       var entry = outline[outlineIndex];
       var built = buildPreviewCard(entry, outlineIndex);
-      els.mergePreviewPages.appendChild(built.card);
+      frag.appendChild(built.card);
       builtCards.push(built);
+      builtByIndex[outlineIndex] = built;
       if (outlineIndex === scrollTargetIndex) targetCard = built.card;
     });
-
-    var renderCardCanvas = function (built) {
-      if (built.entry.kind === "divider") {
-        paintDividerHighRes(built.canvas, built.entry.item, gridW);
-      } else {
-        renderOriginalPageCanvas(built.entry.source, built.canvas, gridW, false);
-      }
-    };
+    els.mergePreviewPages.appendChild(frag);
 
     if ("IntersectionObserver" in window && els.mergePreviewBody) {
       previewState.observer = new IntersectionObserver(
@@ -9585,21 +10240,19 @@
             if (!obs.isIntersecting) return;
             previewState.observer.unobserve(obs.target);
             var idx = Number(obs.target.getAttribute("data-outline-index"));
-            for (var i = 0; i < builtCards.length; i += 1) {
-              if (builtCards[i].outlineIndex === idx) {
-                renderCardCanvas(builtCards[i]);
-                break;
-              }
-            }
+            var built = builtByIndex[idx];
+            if (built) scheduleGridCanvasRender(built, gridW, sizeKey);
           });
         },
-        { root: els.mergePreviewBody, rootMargin: "500px" }
+        { root: els.mergePreviewBody, rootMargin: "320px 0px" }
       );
       builtCards.forEach(function (b) {
         previewState.observer.observe(b.card);
       });
     } else {
-      builtCards.forEach(renderCardCanvas);
+      builtCards.forEach(function (b) {
+        scheduleGridCanvasRender(b, gridW, sizeKey);
+      });
     }
 
     if (targetCard && targetCard.scrollIntoView) {
@@ -9607,7 +10260,10 @@
         try {
           targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
         } catch (e) { /* تجاهل */ }
+        updatePreviewScrollDock();
       });
+    } else {
+      window.requestAnimationFrame(updatePreviewScrollDock);
     }
   }
 
@@ -9790,10 +10446,15 @@
 
     if (previewState.mode === "reader") {
       renderReaderCurrent();
+      updatePreviewScrollDock();
     } else {
       renderGridView(focusIndex);
       if (focusIndex < 0 && options.keepPosition && els.mergePreviewBody) {
+        var prevBehavior = els.mergePreviewBody.style.scrollBehavior;
+        els.mergePreviewBody.style.scrollBehavior = "auto";
         els.mergePreviewBody.scrollTop = prevScroll;
+        els.mergePreviewBody.style.scrollBehavior = prevBehavior;
+        window.requestAnimationFrame(updatePreviewScrollDock);
       }
     }
 
@@ -9830,6 +10491,9 @@
 
   function closeMergePreview() {
     if (!els.mergePreviewModal) return;
+    cancelPreviewDrag();
+    resetGridRenderQueue();
+    clearPreviewThumbCache();
     previewState.open = false;
     previewState.token += 1;
     previewState.stale = false;
@@ -9843,6 +10507,7 @@
       previewState.doc = null;
     }
     els.mergePreviewModal.hidden = true;
+    if (els.mergePreviewScrollDock) els.mergePreviewScrollDock.hidden = true;
     if (els.mergePreviewPages) els.mergePreviewPages.innerHTML = "";
     if (els.mergePreviewReaderSide) els.mergePreviewReaderSide.innerHTML = "";
     document.body.classList.remove("cb-modal-open");
@@ -9872,6 +10537,7 @@
       await Promise.all([ensureArtAsync(design.n), ensureFontsLoaded(fKey, opts.bold)]);
 
       if (reloadDoc || !previewState.doc) {
+        clearPreviewThumbCache();
         var doc = await openMergePdf(mergeState.bytes);
         if (token !== previewState.token || !previewState.open) {
           try { doc.destroy(); } catch (e) { /* تجاهل */ }
@@ -10238,9 +10904,53 @@
         renderReaderCurrent();
       });
     }
+    if (els.mergePreviewBody) {
+      els.mergePreviewBody.addEventListener(
+        "scroll",
+        function () {
+          if (!previewState.open) return;
+          previewState.isScrolling = true;
+          if (previewState.scrollIdleTimer) {
+            window.clearTimeout(previewState.scrollIdleTimer);
+          }
+          previewState.scrollIdleTimer = window.setTimeout(function () {
+            previewState.scrollIdleTimer = 0;
+            previewState.isScrolling = false;
+            pumpGridRenderQueue();
+          }, 65);
+          if (!previewState.scrollDockRaf) {
+            previewState.scrollDockRaf = window.requestAnimationFrame(function () {
+              previewState.scrollDockRaf = 0;
+              updatePreviewScrollDock();
+            });
+          }
+        },
+        { passive: true }
+      );
+    }
+    if (els.mergePreviewScrollTop) {
+      els.mergePreviewScrollTop.addEventListener("click", function () {
+        if (!els.mergePreviewBody) return;
+        els.mergePreviewBody.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    if (els.mergePreviewScrollBottom) {
+      els.mergePreviewScrollBottom.addEventListener("click", function () {
+        if (!els.mergePreviewBody) return;
+        els.mergePreviewBody.scrollTo({
+          top: els.mergePreviewBody.scrollHeight,
+          behavior: "smooth"
+        });
+      });
+    }
+    initPreviewDragAndDrop();
     document.addEventListener("keydown", function (event) {
       if (!previewState.open) return;
       if (event.key === "Escape") {
+        if (previewDragState.dragging || previewDragState.active) {
+          cancelPreviewDrag();
+          return;
+        }
         closeMergePreview();
         return;
       }

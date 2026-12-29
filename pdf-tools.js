@@ -45,6 +45,7 @@
       heroPoint1: "ضغط خفيف للطباعة، متوسط متوازن، وقوي لأقصى تصغير",
       heroPoint2: "دمج ومعاينة الصفحات، إعادة ترتيبها، إضافة صفحة بيضاء، القص، والرسم والكتابة",
       heroPoint3: "تخطيط طباعة 2، 3، 4، 6، 8، 9، 16، 25 صفحة/صورة في الورقة أو شبكة مخصصة",
+      heroPoint4: "قراءة ملفات Excel الكبيرة واقتراح أفضل أشكال الطباعة وتقسيم الأعمدة تلقائيًا",
       privacyTitle: "خصوصيتك أولًا",
       privacyItem1: "ملفاتك لا تترك جهازك ولا تُرفع لأي خادم.",
       privacyItem2: "لا تثبيت ولا تسجيل — كل شيء يعمل داخل المتصفح.",
@@ -57,6 +58,8 @@
       tabMergeHint: "معاينة، ترتيب، صفحة بيضاء، قص، ورسم/كتابة",
       tabNup: "تخطيط الطباعة المتعدد",
       tabNupHint: "2 إلى 25+ صفحة أو صورة في ورقة واحدة",
+      tabExcel: "طباعة Excel إلى PDF",
+      tabExcelHint: "تحليل الجداول الكبيرة واقتراح أشكال طباعة",
 
       compressKicker: "ضغط ملفات PDF",
       compressTitle: "قلّل حجم الملف مع الحفاظ على وضوح الطباعة",
@@ -306,6 +309,7 @@
       heroPoint1: "Light for print, balanced for everyday, strong for maximum reduction",
       heroPoint2: "Merge with live page preview, reorder pages, insert blank pages, crop, draw & add text",
       heroPoint3: "Flexible N-up print layouts: 2, 3, 4, 6, 8, 9, 16, 25 per sheet or custom grids (PDF + images)",
+      heroPoint4: "Read large Excel workbooks and suggest smart print layouts & column splitting automatically",
       privacyTitle: "Your privacy first",
       privacyItem1: "Your files never leave your device or reach any server.",
       privacyItem2: "No installs and no sign-up — everything runs in the browser.",
@@ -318,6 +322,8 @@
       tabMergeHint: "Preview, reorder, blank page, crop & draw/text",
       tabNup: "Multi-page & photo print",
       tabNupHint: "2 to 25+ pages or photos per sheet",
+      tabExcel: "Excel Smart Print",
+      tabExcelHint: "Analyze large sheets & suggest print layouts",
 
       compressKicker: "Compress PDF files",
       compressTitle: "Cut the file size while keeping print clarity",
@@ -3503,6 +3509,9 @@
       panel.hidden = panel.dataset.panel !== name;
     });
     if (name === "nup") renderNupPreview();
+    try {
+      window.dispatchEvent(new CustomEvent("pt:tabchange", { detail: { tab: name } }));
+    } catch (e) { /* تجاهل */ }
   }
 
   function switchMergeMode(mode) {
@@ -3597,6 +3606,9 @@
       els.nStatPages.textContent = fmtNum(state.nup.result.pages);
       els.nStatSize.textContent = formatBytes(state.nup.result.size);
     }
+    try {
+      window.dispatchEvent(new CustomEvent("pt:langchange", { detail: { lang: state.lang } }));
+    } catch (e) { /* تجاهل */ }
   }
 
   function setLang(lang) {
@@ -4265,7 +4277,19 @@
     } catch (e) { /* تخزين غير متاح */ }
     state.lang = saved;
 
-    switchTab("compress");
+    var initialTab = "compress";
+    var rawHash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+    if (["compress", "merge", "nup", "excel"].indexOf(rawHash) !== -1) {
+      initialTab = rawHash;
+    }
+
+    window.__pdfToolsBridge = {
+      getLang: function () { return state.lang; },
+      toast: showToast,
+      switchTab: switchTab
+    };
+
+    switchTab(initialTab);
     switchMergeMode("merge");
     applyTexts();
     renderNupPreview();

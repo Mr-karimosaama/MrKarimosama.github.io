@@ -55,7 +55,7 @@
   />
 
   <link rel="stylesheet" href="style.css?v=20261225a" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261229a" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261229b" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -72,7 +72,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261229a" defer></script>
+  <script src="chapter-breaks.js?v=20261229b" defer></script>
 </head>
 
 <body class="cb-page">
@@ -1052,6 +1052,30 @@
           <p class="cb-merge-pages-empty" id="mergePreviewEmpty" hidden data-i18n="mergePreviewEmpty">
             لا توجد صفحات لعرضها.
           </p>
+        </div>
+
+        <!-- أزرار تمرير سريع سلس بين أعلى وأسفل الرسالة أثناء المعاينة -->
+        <div class="cb-pv-scroll-dock" id="mergePreviewScrollDock" hidden aria-label="التمرير السريع">
+          <button
+            type="button"
+            class="cb-pv-scroll-btn"
+            id="mergePreviewScrollTop"
+            aria-label="التمرير لأعلى الرسالة"
+            data-i18n-aria="mergePreviewScrollTop"
+            title="التمرير لأعلى الرسالة"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6" /></svg>
+          </button>
+          <button
+            type="button"
+            class="cb-pv-scroll-btn"
+            id="mergePreviewScrollBottom"
+            aria-label="التمرير لأسفل الرسالة"
+            data-i18n-aria="mergePreviewScrollBottom"
+            title="التمرير لأسفل الرسالة"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
         </div>
 
         <footer class="cb-modal-foot">
