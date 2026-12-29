@@ -55,7 +55,7 @@
   />
 
   <link rel="stylesheet" href="style.css?v=20261225a" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261229b" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261229c" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -72,7 +72,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261229b" defer></script>
+  <script src="chapter-breaks.js?v=20261229c" defer></script>
 </head>
 
 <body class="cb-page">
@@ -916,6 +916,7 @@
           <div class="cb-modal-head-actions">
             <div class="cb-pv-view-switch" role="group" aria-label="وضع العرض">
               <button type="button" class="cb-pv-switch-btn is-active" id="mergePreviewModeGrid" data-i18n="mergePreviewModeGrid">عرض الشبكة</button>
+              <button type="button" class="cb-pv-switch-btn" id="mergePreviewModeSpread" data-i18n="mergePreviewModeSpread">نظام صفحتين</button>
               <button type="button" class="cb-pv-switch-btn" id="mergePreviewModeReader" data-i18n="mergePreviewModeReader">قراءة الرسالة</button>
             </div>
             <button
@@ -992,6 +993,7 @@
               />
             </label>
             <button type="submit" class="btn btn-primary cb-pv-add-submit" id="mergePreviewAddSubmit" data-i18n="mergePreviewAddSubmit">+ إضافة فاصل</button>
+            <button type="button" class="cb-pv-add-blank-btn" id="mergePreviewAddBlankBtn" data-i18n="mergePreviewAddBlankBtn">+ صفحة بيضاء فارغة</button>
           </form>
 
           <!-- شريط تطبيق نظام موحّد على كل الفواصل من داخل المعاينة -->
@@ -1024,8 +1026,8 @@
         </div>
 
         <div class="cb-modal-body" id="mergePreviewBody">
-          <!-- وضع الشبكة -->
-          <div class="cb-merge-pages cb-merge-pages--md" id="mergePreviewPages"></div>
+          <!-- وضع الشبكة ونظام الصفحتين (من اليسار إلى اليمين دائمًا) -->
+          <div class="cb-merge-pages cb-merge-pages--md" id="mergePreviewPages" dir="ltr"></div>
 
           <!-- وضع قراءة الرسالة (صفحة كبيرة واضحة + تحكم كامل بالفاصل) -->
           <div class="cb-pv-reader" id="mergePreviewReader" hidden>
