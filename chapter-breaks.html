@@ -55,7 +55,7 @@
   />
 
   <link rel="stylesheet" href="style.css?v=20261225a" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261229c" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20261229d" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -72,7 +72,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261229c" defer></script>
+  <script src="chapter-breaks.js?v=20261229d" defer></script>
 </head>
 
 <body class="cb-page">
@@ -961,6 +961,13 @@
                 <button type="button" class="cb-pv-seg-btn is-active" data-size="md" data-i18n="mergePreviewSizeMd">متوسط</button>
                 <button type="button" class="cb-pv-seg-btn" data-size="lg" data-i18n="mergePreviewSizeLg">كبير</button>
               </div>
+
+              <div class="cb-pv-spread-zoom" id="mergePreviewSpreadZoomGroup" role="group" aria-label="التقريب والبعد في نظام الصفحتين" hidden>
+                <span class="cb-pv-spread-zoom-lbl" data-i18n="mergePreviewSpreadZoomLabel">البُعد</span>
+                <button type="button" class="cb-pv-icon-btn" id="mergePreviewSpreadZoomOut" aria-label="تصغير العرض" data-i18n-aria="mergePreviewSpreadZoomOut">−</button>
+                <button type="button" class="cb-pv-zoom-reset" id="mergePreviewSpreadZoomVal" dir="ltr" aria-label="إعادة التكبير إلى 100%">100%</button>
+                <button type="button" class="cb-pv-icon-btn" id="mergePreviewSpreadZoomIn" aria-label="تكبير العرض" data-i18n-aria="mergePreviewSpreadZoomIn">+</button>
+              </div>
             </div>
           </div>
 
@@ -994,6 +1001,7 @@
             </label>
             <button type="submit" class="btn btn-primary cb-pv-add-submit" id="mergePreviewAddSubmit" data-i18n="mergePreviewAddSubmit">+ إضافة فاصل</button>
             <button type="button" class="cb-pv-add-blank-btn" id="mergePreviewAddBlankBtn" data-i18n="mergePreviewAddBlankBtn">+ صفحة بيضاء فارغة</button>
+            <span class="cb-pv-kbd-hint" data-i18n="mergePreviewInsertHint">اضغط على أي صفحة ثم زر Insert لإضافة صفحة بيضاء بعدها</span>
           </form>
 
           <!-- شريط تطبيق نظام موحّد على كل الفواصل من داخل المعاينة -->

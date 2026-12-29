@@ -2872,6 +2872,57 @@ html[dir="rtl"] .cb-pv-select {
   box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
 }
 
+.cb-pv-kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid #cbd5e1;
+  color: var(--slate-600);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cb-pv-spread-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border: 1px solid var(--slate-200);
+  border-radius: 9px;
+  background-color: var(--white);
+  direction: ltr;
+}
+
+.cb-pv-spread-zoom-lbl {
+  color: var(--slate-600);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding-inline: 4px;
+}
+
+.cb-pv-zoom-reset {
+  min-width: 48px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cb-pv-zoom-reset:hover {
+  background-color: #eff6ff;
+  color: var(--blue-600);
+}
+
 .cb-modal-head h2 {
   margin: 4px 0 0;
   font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
@@ -2970,39 +3021,19 @@ html[dir="rtl"] .cb-pv-select {
   gap: 20px;
 }
 
-/* نظام الصفحتين (صفحتان متقابلتان من الشمال لليمين) */
+/* نظام الصفحتين (صفحتان متقابلتان من الشمال لليمين مع دعم التكبير والتصغير من بعيد) */
 .cb-merge-pages--spread {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 14px;
-  row-gap: 28px;
-  max-width: 1060px;
+  column-gap: 12px;
+  row-gap: 26px;
+  max-width: min(100%, calc(1060px * var(--cb-spread-zoom, 1)));
   margin-inline: auto;
   direction: ltr;
-}
-
-.cb-merge-pages--spread.cb-merge-pages--sm {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 780px;
-  column-gap: 10px;
-  row-gap: 20px;
-}
-
-.cb-merge-pages--spread.cb-merge-pages--md {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 1060px;
-  column-gap: 14px;
-  row-gap: 26px;
-}
-
-.cb-merge-pages--spread.cb-merge-pages--lg {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 1320px;
-  column-gap: 18px;
-  row-gap: 30px;
+  transition: max-width 0.14s ease;
 }
 
 .cb-merge-pages--spread .cb-merge-page {
-  padding: 12px;
+  padding: 11px;
   box-shadow: 0 6px 20px rgba(15, 41, 66, 0.08);
 }
 
@@ -3016,6 +3047,114 @@ html[dir="rtl"] .cb-pv-select {
   border-top-left-radius: 6px;
   border-bottom-left-radius: 6px;
   box-shadow: 4px 8px 20px rgba(15, 41, 66, 0.07), inset 8px 0 14px -10px rgba(15, 41, 66, 0.14);
+}
+
+/* عند عمل Zoom Out متوسط (<= 75%): ضغط المسافات والحشوات لرؤية صفحتين أو أكثر بوضوح */
+.cb-merge-pages--spread.cb-spread-compact {
+  column-gap: 8px;
+  row-gap: 16px;
+}
+
+.cb-merge-pages--spread.cb-spread-compact .cb-merge-page {
+  padding: 8px;
+  gap: 6px;
+}
+
+/* عند عمل Zoom Out لـ 60%–50%: عرض زوجين (4 صفحات) في كل صف مع فاصل واضح بين كل زوجين */
+.cb-merge-pages--spread.cb-spread-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: min(100%, 1260px);
+  column-gap: 6px;
+  row-gap: 16px;
+}
+
+.cb-merge-pages--spread.cb-spread-cols-4 .cb-merge-page:nth-child(odd) {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+.cb-merge-pages--spread.cb-spread-cols-4 .cb-merge-page:nth-child(even) {
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+/* عند عمل Zoom Out بعيد (<= 40%): عرض 3 أزواج (6 صفحات) في كل صف لرؤية الرسالة كاملة من بعيد */
+.cb-merge-pages--spread.cb-spread-cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: min(100%, 1360px);
+  column-gap: 5px;
+  row-gap: 14px;
+}
+
+.cb-merge-pages--spread.cb-spread-cols-6 .cb-merge-page:nth-child(odd) {
+  margin-left: 7px;
+  margin-right: 0;
+}
+
+.cb-merge-pages--spread.cb-spread-cols-6 .cb-merge-page:nth-child(even) {
+  margin-left: 0;
+  margin-right: 7px;
+}
+
+/* وضع الرؤية من بعيد: إخفاء حقول التحرير الطويلة مع إبقاء المعاينة والنقل والحذف والتحديد لـ Insert */
+.cb-pv-divider-compact-title {
+  display: none;
+  color: var(--navy-900);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-merge-page {
+  padding: 6px;
+  gap: 5px;
+  border-radius: 10px;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-merge-page-fields,
+.cb-merge-pages--spread.cb-spread-far .cb-pv-orig-actions,
+.cb-merge-pages--spread.cb-spread-far .cb-pv-inline-add,
+.cb-merge-pages--spread.cb-spread-far .cb-pv-drag-handle span {
+  display: none;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-pv-divider-compact-title {
+  display: block;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-pv-drag-handle {
+  padding: 3px 5px;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-merge-page-tag {
+  font-size: 0.62rem;
+  padding: 1px 6px;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-pv-order-btn,
+.cb-merge-pages--spread.cb-spread-far .cb-merge-page-remove {
+  width: 21px;
+  height: 21px;
+  font-size: 0.68rem;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-merge-page-num {
+  font-size: 0.64rem;
+  padding: 1px 5px;
+  min-width: 20px;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-pv-blank-watermark {
+  font-size: 0.64rem;
+  gap: 3px;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-pv-blank-watermark svg {
+  width: 18px;
+  height: 18px;
 }
 
 .cb-merge-page {
@@ -3041,6 +3180,15 @@ html[dir="ltr"] .cb-merge-page {
 
 .cb-merge-page.is-highlight {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}
+
+.cb-merge-page.is-selected {
+  border-color: var(--blue-600) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.34), 0 10px 24px rgba(37, 99, 235, 0.18) !important;
+}
+
+.cb-merge-page.is-selected .cb-merge-page-num {
+  background-color: var(--blue-600);
 }
 
 .cb-merge-page[data-kind="divider"] {
@@ -3163,15 +3311,26 @@ html[dir="ltr"] .cb-merge-page {
   position: absolute;
   inset-block-end: 8px;
   inset-inline-end: 8px;
-  padding: 3px 8px;
+  padding: 4px 9px;
+  border: 0;
   border-radius: 999px;
-  background-color: rgba(15, 41, 66, 0.85);
+  background-color: rgba(15, 41, 66, 0.88);
   color: var(--white);
+  font: inherit;
   font-size: 0.68rem;
   font-weight: 700;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.cb-pv-open-badge:hover {
+  background-color: var(--blue-600);
+}
+
+.cb-merge-page.is-selected .cb-pv-open-badge {
+  opacity: 0.92;
 }
 
 .cb-merge-page-thumb canvas {
@@ -3991,13 +4150,18 @@ html[lang="en"] .cb-merge-head .cb-kicker {
   }
 
   .cb-merge-pages--spread,
-  .cb-merge-pages--spread.cb-merge-pages--sm,
-  .cb-merge-pages--spread.cb-merge-pages--md,
-  .cb-merge-pages--spread.cb-merge-pages--lg {
+  .cb-merge-pages--spread.cb-spread-cols-4,
+  .cb-merge-pages--spread.cb-spread-cols-6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 8px;
     row-gap: 14px;
-    max-width: 100%;
+    max-width: min(100%, calc(100% * var(--cb-spread-zoom, 1)));
+  }
+
+  .cb-merge-pages--spread.cb-spread-cols-4 .cb-merge-page,
+  .cb-merge-pages--spread.cb-spread-cols-6 .cb-merge-page {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
   }
 
   .cb-merge-pages--spread .cb-merge-page {
