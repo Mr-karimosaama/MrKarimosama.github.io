@@ -2975,6 +2975,19 @@ html[dir="rtl"] .cb-pv-select {
   scroll-behavior: auto;
   user-select: none;
   -webkit-user-select: none;
+  cursor: grabbing;
+}
+
+.cb-modal-body.is-dragging .cb-merge-pages {
+  pointer-events: none;
+}
+
+.cb-modal-body.is-dragging .cb-merge-page {
+  transition: none !important;
+}
+
+.cb-modal-body.is-dragging .cb-merge-page-thumb.is-loading {
+  animation-play-state: paused !important;
 }
 
 .cb-modal-foot {
@@ -3386,8 +3399,7 @@ html[dir="ltr"] .cb-merge-page {
 }
 
 /* البطاقة العائمة أثناء سحب الفاصل بالماوس */
-body.cb-pv-dragging-active,
-body.cb-pv-dragging-active * {
+body.cb-pv-dragging-active {
   cursor: grabbing !important;
   user-select: none !important;
   -webkit-user-select: none !important;
