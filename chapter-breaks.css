@@ -3179,7 +3179,7 @@ html[dir="rtl"] .cb-pv-select {
   border: 1px solid var(--slate-200);
   border-radius: 14px;
   background-color: var(--white);
-  contain: layout style;
+  contain: layout style paint;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 
@@ -3297,6 +3297,10 @@ html[dir="ltr"] .cb-merge-page {
 }
 
 .cb-merge-page-thumb.is-loading {
+  background-color: #eef2f7;
+}
+
+.cb-merge-page-thumb.is-loading.is-inview {
   background: linear-gradient(110deg, #eef2f7 25%, #f8fafc 45%, #eef2f7 65%);
   background-size: 220% 100%;
   animation: cbThumbShimmer 1.3s ease-in-out infinite;
