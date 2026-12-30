@@ -25,6 +25,7 @@
   const downloadBtn = document.getElementById("cvDownloadBtn");
   const photoHint = document.getElementById("cvPhotoHint");
   const resetBtn = document.getElementById("cvResetBtn");
+  const clearCvStyleBtn = document.getElementById("clearCvStyle");
   const yearEl = document.getElementById("cvYear");
 
   let lastMessage = "";
@@ -123,6 +124,14 @@
     const cvLang =
       langValue === "en" ? "English" : langValue === "ar" ? "العربية" : "غير محددة";
 
+    const styleValue = getRadioValue("cvStyle");
+    const cvStyle =
+      styleValue === "ats"
+        ? "نظام الـ ATS"
+        : styleValue === "regular"
+          ? "النظام العادي (الألوان)"
+          : "";
+
     const phone1 = cleanPhone(getValue("phone1"));
     const phone2 = cleanPhone(getValue("phone2"));
     const phones = [phone1, phone2].filter(Boolean).join(" / ");
@@ -133,6 +142,10 @@
       "",
       "*لغة السيرة الذاتية:* " + cvLang,
     ];
+
+    if (cvStyle) {
+      lines.push("*نظام السيرة الذاتية:* " + cvStyle);
+    }
 
     let hasDetails = false;
 
@@ -288,6 +301,11 @@
     }, 1200);
   }
 
+  function syncClearStyleButton() {
+    if (!clearCvStyleBtn) return;
+    clearCvStyleBtn.hidden = !getRadioValue("cvStyle");
+  }
+
   /* --------------------------------------------------------------------------
      الأحداث
      -------------------------------------------------------------------------- */
@@ -296,8 +314,20 @@
   });
 
   form.addEventListener("change", function (event) {
-    if (event.target && event.target.name) clearError(event.target.name);
+    if (event.target && event.target.name) {
+      clearError(event.target.name);
+      if (event.target.name === "cvStyle") syncClearStyleButton();
+    }
   });
+
+  if (clearCvStyleBtn) {
+    clearCvStyleBtn.addEventListener("click", function () {
+      form.querySelectorAll('input[name="cvStyle"]').forEach(function (input) {
+        input.checked = false;
+      });
+      syncClearStyleButton();
+    });
+  }
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -334,6 +364,7 @@
         if (result) result.hidden = true;
         if (photoHint) photoHint.hidden = true;
         if (copyBtn) copyBtn.textContent = "نسخ البيانات";
+        syncClearStyleButton();
       }, 0);
     });
   }
@@ -345,6 +376,8 @@
     const message = link.getAttribute("data-wa-message");
     if (message) link.setAttribute("href", buildWhatsAppUrl(message));
   });
+
+  syncClearStyleButton();
 
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
