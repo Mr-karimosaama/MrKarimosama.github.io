@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    سياسة أمان المحتوى (CSP):
+    - تعمل الأداة 100% داخل المتصفح دون رفع أي ملفات أو صور إلى أي سيرفر.
+    - Fabric.js 6.7.0 للرسم التفاعلي + تحميل كسول لـ pdf.js (محلي/CDN) و jsPDF 4.2.1 عند الحاجة فقط.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com; script-src 'self' https://cloud.umami.is https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; connect-src 'self' blob: data: https://gateway.umami.is https://cloud.umami.is https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#071222" />
+
+  <meta
+    name="description"
+    content="أداة تصميم أغلفة الكتب والملازم والرسائل العلمية داخل المتصفح: حساب تلقائي دقيق لعرض الكعب من PDF، مقاسات طباعة مخصصة، أدوات تحرير ومسح وتغطية، وخطوط إرشادية مع تصدير PDF وPNG بدقة 300 DPI."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="Mr/ Karim Osama" />
+  <meta property="og:title" content="تصميم أغلفة كتب للطباعة | Mr/ Karim Osama" />
+  <meta
+    property="og:description"
+    content="صمّم غلاف كتابك أو ملزمتك بالكامل داخل المتصفح بحساب دقيق للكعب، أدوات فوتوشوب سريعة، وتصدير PDF للطباعة 300 DPI."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>تصميم أغلفة كتب للطباعة | Mr/ Karim Osama</title>
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+
+  <!-- الخطوط الرسمية للواجهة والتصميم (Cairo, Tajawal, Amiri, Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../style.css?v=20261226a" />
+  <link rel="stylesheet" href="book-cover.css?v=20270101a" />
+
+  <!-- Umami Analytics -->
+  <script
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id="13ddcbb4-361e-4507-b253-f2e53678ce14"
+  ></script>
+
+  <!-- Fabric.js 6.7.0 (محرك التصميم الخفيف فقط عند تحميل الصفحة؛ pdf.js و jsPDF يُحمّلان كسولاً عند الحاجة) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/fabric@6.7.0/dist/index.min.js"
+    defer
+  ></script>
+  <script src="book-cover-codes.js?v=20270101a" defer></script>
+  <script src="book-cover.js?v=20270101a" defer></script>
+</head>
+
+<body class="bc-page">
+  <!-- ======================================================================
+       الشريط العلوي (Topbar)
+       ====================================================================== -->
+  <header class="bc-topbar">
+    <div class="bc-topbar-inner">
+      <div class="bc-topbar-brand">
+        <a href="../index.html" class="brand" aria-label="Mr/ Karim Osama — العودة للرئيسية">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M7 13.5V22.5C7 22.5 11 26 16 26C21 26 25 22.5 25 22.5V13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M29 10.5V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name" dir="ltr">Mr/ Karim Osama</span>
+        </a>
+        <span class="bc-topbar-divider" aria-hidden="true"></span>
+        <div class="bc-tool-title-wrap">
+          <h1 class="bc-tool-title">تصميم أغلفة كتب</h1>
+          <span class="bc-privacy-chip" title="جميع ملفاتك وصورك تُعالج محلياً على جهازك دون رفع لأي سيرفر">
+            <span class="bc-dot" aria-hidden="true"></span>
+            100% داخل المتصفح
+          </span>
+        </div>
+      </div>
+
+      <div class="bc-topbar-actions">
+        <a href="../index.html" class="bc-back-link">العودة للموقع</a>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bc-btn bc-btn-cyan bc-top-wa"
+          id="bcTopWa"
+          data-umami-event="BookCover_WhatsApp_Topbar"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>طلب تصميم</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       شريط الأوامر والتصدير العلوي (Studio Command Bar)
+       ====================================================================== -->
+  <div class="bc-cmdbar" role="toolbar" aria-label="أدوات المشروع والتصدير">
+    <div class="bc-cmdbar-group">
+      <button type="button" class="bc-icon-btn" id="btnUndo" title="تراجع (Ctrl+Z)" disabled>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        <span class="bc-btn-lbl">تراجع</span>
+      </button>
+      <button type="button" class="bc-icon-btn" id="btnRedo" title="إعادة (Ctrl+Y)" disabled>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+        <span class="bc-btn-lbl">إعادة</span>
+      </button>
+      <span class="bc-sep" aria-hidden="true"></span>
+      <button type="button" class="bc-icon-btn is-active" id="btnToggleGuides" title="إظهار أو إخفاء الخطوط الإرشادية" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21" stroke-dasharray="3 2"/><line x1="15" y1="3" x2="15" y2="21" stroke-dasharray="3 2"/></svg>
+        <span class="bc-btn-lbl">الإرشادات</span>
+      </button>
+      <span class="bc-sep" aria-hidden="true"></span>
+      <div class="bc-zoom-ctrl" aria-label="التحكم في التكبير">
+        <button type="button" class="bc-icon-btn bc-icon-only" id="btnZoomOut" title="تصغير (-)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+        <span class="bc-zoom-val" id="zoomValue" dir="ltr">100%</span>
+        <button type="button" class="bc-icon-btn bc-icon-only" id="btnZoomIn" title="تكبير (+)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+        <button type="button" class="bc-icon-btn" id="btnZoomFit" title="ملاءمة الشاشة">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span class="bc-btn-lbl">ملاءمة</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bc-cmdbar-group bc-cmdbar-export">
+      <button type="button" class="bc-icon-btn" id="btnSaveJson" title="حفظ ملف المشروع JSON للتعديل لاحقاً">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span class="bc-btn-lbl">حفظ مشروع</span>
+      </button>
+      <label class="bc-icon-btn bc-file-label" title="فتح ملف مشروع JSON محفوظ">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="bc-btn-lbl">فتح مشروع</span>
+        <input type="file" id="inputLoadJson" accept=".json,application/json" hidden />
+      </label>
+      <span class="bc-sep" aria-hidden="true"></span>
+
+      <select id="exportDpiSelect" class="bc-select-mini" aria-label="دقة التصدير" title="اختر دقة التصدير">
+        <option value="300" selected>300 DPI (طباعة)</option>
+        <option value="150">150 DPI (خفيف)</option>
+      </select>
+
+      <label class="bc-crop-check" title="إضافة علامات القص وثني الكعب في ملف الـ PDF فقط">
+        <input type="checkbox" id="chkPdfCropMarks" />
+        <span>علامات القص/الثني</span>
+      </label>
+
+      <button type="button" class="bc-btn bc-btn-outline" id="btnExportPng" data-umami-event="BookCover_Export_PNG">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>تحميل PNG</span>
+      </button>
+
+      <button type="button" class="bc-btn bc-btn-cyan" id="btnExportPdf" data-umami-event="BookCover_Export_PDF">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+        <span>تحميل PDF للطباعة</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- تنبيه تجاوز عرض الكعب للمقاس الثابت -->
+  <div class="bc-overflow-alert" id="bcOverflowAlert" hidden role="alert">
+    <div class="bc-overflow-text">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span id="bcOverflowMsg">عرض الكعب المحسوب يتجاوز المساحة المتاحة في المقاس الثابت الحالي، مما يقلل عرض الغلاف الواحد.</span>
+    </div>
+    <button type="button" class="bc-btn bc-btn-warn" id="btnAutoExpandWidth">
+      توسيع العرض تلقائياً ليحافظ على مقاس الغلاف الواحد
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       بيئة التصميم الرئيسية (Studio Workspace)
+       ====================================================================== -->
+  <main class="bc-main">
+    <div class="bc-studio">
+      <!-- 1) شريط الأدوات الجانبي المدمج (Tool Rail) -->
+      <aside class="bc-tool-rail" aria-label="شريط أدوات التصميم">
+        <button type="button" class="bc-rail-btn is-active" data-tool="select" title="تحديد وتحريك العناصر (V)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+          <span>تحديد</span>
+        </button>
+
+        <button type="button" class="bc-rail-btn" data-tool="setup" title="حساب الكعب والمقاسات">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="10" y1="7" x2="16" y2="7"/><line x1="10" y1="11" x2="16" y2="11"/></svg>
+          <span>الكعب</span>
+        </button>
+
+        <button type="button" class="bc-rail-btn" data-tool="images" title="صور الغلاف والخلفية">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>الصور</span>
+        </button>
+
+        <button type="button" class="bc-rail-btn" data-tool="text" title="إضافة وتحرير النصوص (T)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span>نص</span>
+        </button>
+
+        <span class="bc-rail-div" aria-hidden="true"></span>
+
+        <button type="button" class="bc-rail-btn" data-tool="eyedropper" title="قطّارة لون لالتقاط لون الخلفية (I)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22l1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="M15 6l3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z"/></svg>
+          <span>قطّارة</span>
+        </button>
+
+        <button type="button" class="bc-rail-btn" data-tool="brush" title="فرشاة تغطية ومسح ناعمة (B)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+          <span>فرشاة</span>
+        </button>
+
+        <button type="button" class="bc-rail-btn" data-tool="coverbox" title="مستطيل تغطية سريع لإخفاء الكلام">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2" fill="currentColor" fill-opacity="0.22"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+          <span>تغطية</span>
+        </button>
+
+        <button type="button" class="bc-rail-btn" data-tool="clone" title="أداة Clone Stamp للنسخ ومطابقة الخامات (Alt+Click)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13"/></svg>
+          <span>ختم</span>
+        </button>
+
+        <button type="button" class="bc-rail-btn" data-tool="eraser" title="ممحاة للطبقات والرسومات المضافة فقط (E)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.4 2.8c.8-.8 2-.8 2.8 0L21 7.6c.8.8.8 2 0 2.8L11 20"/><path d="M6 11l7 7"/></svg>
+          <span>ممحاة</span>
+        </button>
+
+        <span class="bc-rail-div" aria-hidden="true"></span>
+
+        <button type="button" class="bc-rail-btn" data-tool="shapes" title="أشكال هندسية وأشرطة سفلية">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><circle cx="17" cy="7" r="4"/><path d="M3 16h18v5H3z"/></svg>
+          <span>أشكال</span>
+        </button>
+
+        <button type="button" class="bc-rail-btn" data-tool="assets" title="لوجو وصور صغيرة وأيقونات">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>أيقونات</span>
+        </button>
+
+        <button type="button" class="bc-rail-btn" data-tool="codes" title="توليد رمز QR أو Barcode">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/></svg>
+          <span>QR/كود</span>
+        </button>
+      </aside>
+
+      <!-- 2) لوحة الإعدادات والخصائص المتبدّلة (Inspector Panel) -->
+      <aside class="bc-inspector" aria-label="لوحة الإعدادات والخصائص">
+        <div class="bc-tabs" role="tablist">
+          <button type="button" class="bc-tab is-active" role="tab" aria-selected="true" data-tab="setup" id="tabSetup">
+            الكعب والمقاس
+          </button>
+          <button type="button" class="bc-tab" role="tab" aria-selected="false" data-tab="tools" id="tabTools">
+            الأداة والخصائص
+          </button>
+          <button type="button" class="bc-tab" role="tab" aria-selected="false" data-tab="layers" id="tabLayers">
+            الطبقات <span class="bc-badge-count" id="layersCount">0</span>
+          </button>
+        </div>
+
+        <div class="bc-panel-scroll">
+          <!-- ===== تبويب 1: حساب الكعب والمقاسات ===== -->
+          <section class="bc-tab-pane is-active" id="paneSetup" role="tabpanel" aria-labelledby="tabSetup">
+            <!-- بطاقة حساب الكعب الثابتة -->
+            <div class="bc-card">
+              <div class="bc-card-head">
+                <h2>حاسبة الكعب التلقائية</h2>
+                <span class="bc-pill-cyan">100 ورقة = 1 سم</span>
+              </div>
+
+              <!-- رفع PDF -->
+              <label class="bc-dropzone" id="pdfDropzone" for="pdfFileInput">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 12v6"/><path d="M9 15l3-3 3 3"/></svg>
+                <div class="bc-dropzone-copy">
+                  <strong>ارفع ملف PDF لحساب الصفحات تلقائياً</strong>
+                  <span>أو اسحب الملف هنا (تُقرأ الصفحات محلياً فقط)</span>
+                </div>
+                <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" hidden />
+              </label>
+
+              <div class="bc-pdf-badge" id="pdfFileInfo" hidden>
+                <span id="pdfFileName"></span>
+                <button type="button" id="btnClearPdf" title="إزالة الملف" aria-label="إزالة ملف PDF">×</button>
+              </div>
+
+              <!-- عدد الصفحات + نظام الطباعة -->
+              <div class="bc-field-row">
+                <div class="bc-field">
+                  <label for="pdfPagesInput">عدد صفحات الـ PDF</label>
+                  <input type="number" id="pdfPagesInput" class="bc-input" min="1" max="5000" step="1" value="200" />
+                </div>
+
+                <div class="bc-field">
+                  <label>نظام الطباعة</label>
+                  <div class="bc-segmented" role="radiogroup" aria-label="نظام الطباعة">
+                    <button type="button" class="bc-seg-btn is-active" data-print-mode="duplex">وش وضهر</button>
+                    <button type="button" class="bc-seg-btn" data-print-mode="simplex">وش بس</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- عرض المعادلة بوضوح -->
+              <div class="bc-spine-pipeline" aria-live="polite">
+                <div class="bc-pipe-step">
+                  <span class="bc-pipe-lbl">صفحات PDF</span>
+                  <strong id="pipePages">200</strong>
+                </div>
+                <span class="bc-pipe-arrow" aria-hidden="true">←</span>
+                <div class="bc-pipe-step">
+                  <span class="bc-pipe-lbl">الورق الفعلي</span>
+                  <strong id="pipeSheets">100 ورقة</strong>
+                </div>
+                <span class="bc-pipe-arrow" aria-hidden="true">←</span>
+                <div class="bc-pipe-step bc-pipe-step--accent">
+                  <span class="bc-pipe-lbl">عرض الكعب</span>
+                  <strong id="pipeSpineCm">1.00 سم</strong>
+                  <small id="pipeSpineMm">10.0 مم</small>
+                </div>
+              </div>
+
+              <!-- أزرار التجربة السريعة -->
+              <div class="bc-quick-tests">
+                <span class="bc-mini-lbl">تجربة سريعة:</span>
+                <div class="bc-chip-row">
+                  <button type="button" class="bc-chip-btn" data-quick-pages="100" data-quick-mode="duplex">100 ص وش وضهر = 0.5 سم</button>
+                  <button type="button" class="bc-chip-btn" data-quick-pages="200" data-quick-mode="duplex">200 ص وش وضهر = 1 سم</button>
+                  <button type="button" class="bc-chip-btn" data-quick-pages="200" data-quick-mode="simplex">200 ص وش بس = 2 سم</button>
+                </div>
+              </div>
+
+              <!-- تعديل يدوي إضافي بالمليمتر -->
+              <div class="bc-extra-spine">
+                <label for="extraSpineMm">تعديل يدوي إضافي (مم) للورق الأثقل:</label>
+                <div class="bc-inline-group">
+                  <input type="number" id="extraSpineMm" class="bc-input bc-input-sm" value="0" min="-15" max="40" step="0.5" />
+                  <button type="button" class="bc-btn-xs" id="btnResetExtraSpine">إعادة للصفر</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- بطاقة المقاسات وتوزيع الغلاف -->
+            <div class="bc-card">
+              <div class="bc-card-head">
+                <h2>المقاسات وتوزيع الغلاف</h2>
+                <div class="bc-unit-toggle" role="radiogroup" aria-label="وحدة القياس">
+                  <button type="button" class="bc-unit-btn is-active" data-unit="cm">سم</button>
+                  <button type="button" class="bc-unit-btn" data-unit="mm">مم</button>
+                </div>
+              </div>
+
+              <div class="bc-field">
+                <label for="sizePresetSelect">اختر المقاس أو الوضع</label>
+                <select id="sizePresetSelect" class="bc-select">
+                  <option value="a4_open" selected>فرخ A4 مفتوح (44 × 29.7 سم)</option>
+                  <option value="a5_open">فرخ A5 مفتوح (31 × 21 سم)</option>
+                  <option value="b5_open">فرخ B5 مفتوح (36 × 25 سم)</option>
+                  <option value="custom_full">مقاس مخصص كامل (العرض الكلي × الارتفاع)</option>
+                  <option value="single_cover">مقاس الغلاف الواحد (حساب العرض الكلي تلقائياً)</option>
+                </select>
+              </div>
+
+              <!-- حقول المقاس الكامل -->
+              <div class="bc-field-row" id="fullSizeFields">
+                <div class="bc-field">
+                  <label for="totalWidthInput">العرض الكلي (<span class="bc-unit-txt">سم</span>)</label>
+                  <input type="number" id="totalWidthInput" class="bc-input" step="0.1" min="5" max="150" value="44" />
+                </div>
+                <div class="bc-field">
+                  <label for="totalHeightInput">الارتفاع الكلي (<span class="bc-unit-txt">سم</span>)</label>
+                  <input type="number" id="totalHeightInput" class="bc-input" step="0.1" min="5" max="150" value="29.7" />
+                </div>
+              </div>
+
+              <!-- حقول مقاس الغلاف الواحد -->
+              <div class="bc-field-row" id="singleSizeFields" hidden>
+                <div class="bc-field">
+                  <label for="singleWidthInput">عرض الوش الواحد (<span class="bc-unit-txt">سم</span>)</label>
+                  <input type="number" id="singleWidthInput" class="bc-input" step="0.1" min="5" max="80" value="21" />
+                </div>
+                <div class="bc-field">
+                  <label for="singleHeightInput">ارتفاع الكتاب (<span class="bc-unit-txt">سم</span>)</label>
+                  <input type="number" id="singleHeightInput" class="bc-input" step="0.1" min="5" max="80" value="29.7" />
+                </div>
+              </div>
+
+              <div class="bc-field-row">
+                <div class="bc-field">
+                  <label for="bleedMmInput">هامش القص Bleed (مم)</label>
+                  <input type="number" id="bleedMmInput" class="bc-input" step="0.5" min="0" max="20" value="3" />
+                </div>
+                <div class="bc-field">
+                  <label>مقاس الوش الصافي</label>
+                  <div class="bc-readonly-pill" id="computedCoverDim">21.2 × 29.1 سم</div>
+                </div>
+              </div>
+
+              <!-- اتجاه الغلاف -->
+              <div class="bc-field">
+                <label>اتجاه الغلاف للطباعة</label>
+                <div class="bc-segmented" role="radiogroup" aria-label="اتجاه الغلاف">
+                  <button type="button" class="bc-seg-btn is-active" data-direction="rtl">عربي (RTL)</button>
+                  <button type="button" class="bc-seg-btn" data-direction="ltr">إنجليزي (LTR)</button>
+                </div>
+                <div class="bc-dir-hint" id="directionHint">
+                  الغلاف الأمامي يسار | الكعب بالمنتصف | الخلفي يمين
+                </div>
+                <button type="button" class="bc-btn bc-btn-ghost bc-btn-sm bc-mt-6" id="btnFlipCovers">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                  <span>تبديل أماكن الغلافين (Flip)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- بطاقة نص الكعب واتجاهه -->
+            <div class="bc-card">
+              <div class="bc-card-head">
+                <h2>نص الكعب وهـوامش الأمان</h2>
+              </div>
+              <div class="bc-field">
+                <label for="spineTextInput">نص الكعب (عنوان الكتاب أو المؤلف)</label>
+                <input type="text" id="spineTextInput" class="bc-input" placeholder="مثال: أساسيات البحث العلمي — د. كريم أسامة" />
+              </div>
+
+              <div class="bc-field">
+                <label>اتجاه نص الكعب</label>
+                <div class="bc-segmented bc-segmented-3" role="radiogroup" aria-label="اتجاه نص الكعب">
+                  <button type="button" class="bc-seg-btn is-active" data-spine-orient="90">فوق ← تحت +90°</button>
+                  <button type="button" class="bc-seg-btn" data-spine-orient="-90">تحت ← فوق -90°</button>
+                  <button type="button" class="bc-seg-btn" data-spine-orient="stacked">عمودي متراص</button>
+                </div>
+              </div>
+
+              <div class="bc-field-row">
+                <div class="bc-field">
+                  <label for="spineSafeMarginCm">هامش أمان علوي/سفلي (سم)</label>
+                  <input type="number" id="spineSafeMarginCm" class="bc-input" min="0" max="8" step="0.2" value="2" />
+                </div>
+                <div class="bc-field bc-field-end">
+                  <button type="button" class="bc-btn bc-btn-cyan bc-btn-sm bc-w-full" id="btnAddOrUpdateSpineText">
+                    إضافة / تحديث نص الكعب
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== تبويب 2: خصائص الأداة والعنصر ===== -->
+          <section class="bc-tab-pane" id="paneTools" role="tabpanel" aria-labelledby="tabTools">
+            <!-- صور الغلاف والخلفية -->
+            <div class="bc-ctx-block" data-ctx="images">
+              <div class="bc-card">
+                <div class="bc-card-head">
+                  <h2>خلفية الغلاف</h2>
+                </div>
+                <div class="bc-segmented" role="radiogroup" aria-label="نوع الخلفية">
+                  <button type="button" class="bc-seg-btn is-active" data-bg-type="solid">لون ثابت</button>
+                  <button type="button" class="bc-seg-btn" data-bg-type="gradient">تدرج لوني</button>
+                </div>
+
+                <div class="bc-field-row bc-mt-8" id="bgSolidRow">
+                  <div class="bc-field">
+                    <label for="bgColor1">لون الخلفية</label>
+                    <div class="bc-color-row">
+                      <input type="color" id="bgColor1" value="#ffffff" />
+                      <input type="text" id="bgColor1Hex" class="bc-input bc-input-sm" value="#ffffff" dir="ltr" />
+                    </div>
+                  </div>
+                </div>
+
+                <div id="bgGradientRows" hidden>
+                  <div class="bc-field-row bc-mt-8">
+                    <div class="bc-field">
+                      <label for="bgGradStart">اللون الأول</label>
+                      <input type="color" id="bgGradStart" class="bc-color-full" value="#0b192c" />
+                    </div>
+                    <div class="bc-field">
+                      <label for="bgGradEnd">اللون الثاني</label>
+                      <input type="color" id="bgGradEnd" class="bc-color-full" value="#0891b2" />
+                    </div>
+                  </div>
+                  <div class="bc-field bc-mt-8">
+                    <label for="bgGradAngle">زاوية التدرج: <span id="bgGradAngleVal">135°</span></label>
+                    <input type="range" id="bgGradAngle" class="bc-range" min="0" max="360" value="135" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="bc-card">
+                <div class="bc-card-head">
+                  <h2>صور الغلاف (أمامي / خلفي / مفرود)</h2>
+                </div>
+
+                <!-- الغلاف الأمامي -->
+                <div class="bc-upload-slot">
+                  <div class="bc-slot-head">
+                    <strong>صورة الغلاف الأمامي</strong>
+                    <div class="bc-slot-actions">
+                      <select class="bc-select-xs" data-slot-fit="front" aria-label="طريقة ملاءمة الأمامي">
+                        <option value="cover" selected>ملء (Cover)</option>
+                        <option value="contain">احتواء (Contain)</option>
+                      </select>
+                      <button type="button" class="bc-btn-xs bc-btn-danger-xs" data-slot-clear="front" title="حذف صورة الأمامي">حذف</button>
+                    </div>
+                  </div>
+                  <label class="bc-upload-btn">
+                    <span>رفع صورة الغلاف الأمامي</span>
+                    <input type="file" id="inputFrontImg" accept="image/*" hidden />
+                  </label>
+                </div>
+
+                <!-- الغلاف الخلفي -->
+                <div class="bc-upload-slot">
+                  <div class="bc-slot-head">
+                    <strong>صورة الغلاف الخلفي</strong>
+                    <div class="bc-slot-actions">
+                      <select class="bc-select-xs" data-slot-fit="back" aria-label="طريقة ملاءمة الخلفي">
+                        <option value="cover" selected>ملء (Cover)</option>
+                        <option value="contain">احتواء (Contain)</option>
+                      </select>
+                      <button type="button" class="bc-btn-xs bc-btn-danger-xs" data-slot-clear="back" title="حذف صورة الخلفي">حذف</button>
+                    </div>
+                  </div>
+                  <label class="bc-upload-btn">
+                    <span>رفع صورة الغلاف الخلفي</span>
+                    <input type="file" id="inputBackImg" accept="image/*" hidden />
+                  </label>
+                </div>
+
+                <!-- صورة خلفية كاملة مفرودة -->
+                <div class="bc-upload-slot">
+                  <div class="bc-slot-head">
+                    <strong>صورة خلفية كاملة مفرودة (Spread)</strong>
+                    <div class="bc-slot-actions">
+                      <select class="bc-select-xs" data-slot-fit="spread" aria-label="طريقة ملاءمة الخلفية المفرودة">
+                        <option value="cover" selected>ملء (Cover)</option>
+                        <option value="contain">احتواء (Contain)</option>
+                      </select>
+                      <button type="button" class="bc-btn-xs bc-btn-danger-xs" data-slot-clear="spread" title="حذف الخلفية المفرودة">حذف</button>
+                    </div>
+                  </div>
+                  <label class="bc-upload-btn">
+                    <span>رفع صورة تغطي الغلاف بالكامل</span>
+                    <input type="file" id="inputSpreadImg" accept="image/*" hidden />
+                  </label>
+                </div>
+
+                <p class="bc-hint">
+                  يتم توليد معاينة خفيفة تلقائياً للصور الضخمة مع الاحتفاظ بالجودة الأصلية الكاملة وقت التصدير فقط.
+                </p>
+              </div>
+            </div>
+
+            <!-- أداة النصوص -->
+            <div class="bc-ctx-block" data-ctx="text" hidden>
+              <div class="bc-card">
+                <div class="bc-card-head">
+                  <h2>إضافة وتحرير النصوص</h2>
+                </div>
+
+                <div class="bc-btn-grid">
+                  <button type="button" class="bc-btn bc-btn-cyan bc-btn-sm" id="btnAddHeading">+ عنوان رئيسي</button>
+                  <button type="button" class="bc-btn bc-btn-outline bc-btn-sm" id="btnAddBodyText">+ فقرة / نص فرعي</button>
+                </div>
+
+                <div class="bc-field bc-mt-10">
+                  <label for="txtFontFamily">نوع الخط</label>
+                  <select id="txtFontFamily" class="bc-select">
+                    <option value="Cairo" selected>Cairo (كايرو — عصري)</option>
+                    <option value="Tajawal">Tajawal (تجوال — ناعم)</option>
+                    <option value="Amiri">Amiri (أميري — كلاسيكي أكاديمي)</option>
+                    <option value="Inter">Inter (إنجليزي احترافي)</option>
+                  </select>
+                </div>
+
+                <div class="bc-field-row">
+                  <div class="bc-field">
+                    <label for="txtFontSize">حجم الخط</label>
+                    <input type="number" id="txtFontSize" class="bc-input" min="8" max="240" value="36" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="txtLineHeight">تباعد الأسطر</label>
+                    <input type="number" id="txtLineHeight" class="bc-input" min="0.8" max="3" step="0.05" value="1.25" />
+                  </div>
+                </div>
+
+                <div class="bc-toolbar-mini">
+                  <button type="button" class="bc-mini-toggle" id="btnTxtBold" title="عريض (Bold)"><strong>B</strong></button>
+                  <button type="button" class="bc-mini-toggle" id="btnTxtItalic" title="مائل (Italic)"><em>I</em></button>
+                  <span class="bc-sep-sm"></span>
+                  <button type="button" class="bc-mini-toggle" data-align="right" title="محاذاة لليمين">يمين</button>
+                  <button type="button" class="bc-mini-toggle is-active" data-align="center" title="توسيط">وسط</button>
+                  <button type="button" class="bc-mini-toggle" data-align="left" title="محاذاة لليسار">يسار</button>
+                  <span class="bc-sep-sm"></span>
+                  <button type="button" class="bc-mini-toggle is-active" id="btnTxtDirRtl" title="اتجاه عربي RTL">RTL</button>
+                  <button type="button" class="bc-mini-toggle" id="btnTxtDirLtr" title="اتجاه إنجليزي LTR">LTR</button>
+                </div>
+
+                <div class="bc-field-row bc-mt-8">
+                  <div class="bc-field">
+                    <label for="txtFillColor">لون النص</label>
+                    <input type="color" id="txtFillColor" class="bc-color-full" value="#0f172a" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="txtStrokeColor">لون الحد الخارجي</label>
+                    <input type="color" id="txtStrokeColor" class="bc-color-full" value="#ffffff" />
+                  </div>
+                </div>
+
+                <div class="bc-field-row">
+                  <div class="bc-field">
+                    <label for="txtStrokeWidth">سُمك الحد: <span id="txtStrokeWidthVal">0</span></label>
+                    <input type="range" id="txtStrokeWidth" class="bc-range" min="0" max="10" step="0.5" value="0" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="txtOpacity">الشفافية: <span id="txtOpacityVal">100%</span></label>
+                    <input type="range" id="txtOpacity" class="bc-range" min="10" max="100" value="100" />
+                  </div>
+                </div>
+
+                <!-- ظل النص -->
+                <div class="bc-subbox">
+                  <label class="bc-check-row">
+                    <input type="checkbox" id="chkTxtShadow" />
+                    <span>تفعيل ظل النص (Shadow)</span>
+                  </label>
+                  <div class="bc-field-row bc-mt-6" id="txtShadowOpts">
+                    <div class="bc-field">
+                      <label for="txtShadowColor">لون الظل</label>
+                      <input type="color" id="txtShadowColor" class="bc-color-full" value="#000000" />
+                    </div>
+                    <div class="bc-field">
+                      <label for="txtShadowBlur">النعومة: <span id="txtShadowBlurVal">8</span></label>
+                      <input type="range" id="txtShadowBlur" class="bc-range" min="0" max="30" value="8" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- أدوات المسح والتغطية والختم (Photoshop-like Retouch) -->
+            <div class="bc-ctx-block" data-ctx="retouch" hidden>
+              <div class="bc-card">
+                <div class="bc-card-head">
+                  <h2 id="retouchPanelTitle">أدوات مسح وتغطية الكلام</h2>
+                </div>
+
+                <!-- اللون الملتقط بالقطارة -->
+                <div class="bc-picked-color-bar">
+                  <div class="bc-swatch-preview" id="retouchColorSwatch" style="background-color:#ffffff;"></div>
+                  <div class="bc-picked-meta">
+                    <label for="retouchColorInput">لون التغطية / القطّارة</label>
+                    <div class="bc-inline-group">
+                      <input type="color" id="retouchColorInput" value="#ffffff" />
+                      <input type="text" id="retouchColorHex" class="bc-input bc-input-sm" value="#ffffff" dir="ltr" />
+                    </div>
+                  </div>
+                  <button type="button" class="bc-btn bc-btn-ghost bc-btn-xs" id="btnQuickEyedropper" title="التقاط لون من الصورة">قطّارة</button>
+                </div>
+
+                <!-- خيارات القطّارة -->
+                <div class="bc-retouch-sub" id="subEyedropper" hidden>
+                  <div class="bc-field">
+                    <label for="eyedropperRadius">نطاق الالتقاط (لتعامل أدق مع الألوان القريبة)</label>
+                    <select id="eyedropperRadius" class="bc-select">
+                      <option value="0">بكسل واحد دقيق (1×1)</option>
+                      <option value="2" selected>متوسط ذكي للمنطقة القريبة (5×5)</option>
+                      <option value="4">متوسط ناعم للخامات (9×9)</option>
+                    </select>
+                  </div>
+                  <p class="bc-hint">انقر على أي مكان في الصورة لالتقاط لونه وتطبيقه مباشرة على الفرشاة ومستطيل التغطية.</p>
+                </div>
+
+                <!-- خيارات فرشاة التغطية -->
+                <div class="bc-retouch-sub" id="subBrush" hidden>
+                  <div class="bc-field">
+                    <label for="brushSizeRange">حجم الفرشاة: <span id="brushSizeVal">24</span> px</label>
+                    <input type="range" id="brushSizeRange" class="bc-range" min="4" max="120" value="24" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="brushBlurRange">نعومة الحواف (Blur/Feather): <span id="brushBlurVal">8</span></label>
+                    <input type="range" id="brushBlurRange" class="bc-range" min="0" max="40" value="8" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="brushOpacityRange">الشفافية: <span id="brushOpacityVal">100%</span></label>
+                    <input type="range" id="brushOpacityRange" class="bc-range" min="15" max="100" value="100" />
+                  </div>
+                  <p class="bc-hint">اسحب بالماوس أو اللمس فوق الكلام المراد إخفاؤه. كل ضربة تُحفظ كطبقة مستقلة يمكن مسحها أو التراجع عنها.</p>
+                </div>
+
+                <!-- خيارات مستطيل التغطية -->
+                <div class="bc-retouch-sub" id="subCoverbox" hidden>
+                  <div class="bc-field">
+                    <label for="coverBoxBlur">نعومة حواف المستطيل (تمويه): <span id="coverBoxBlurVal">4</span></label>
+                    <input type="range" id="coverBoxBlur" class="bc-range" min="0" max="30" value="4" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="coverBoxRadius">تدوير الزوايا: <span id="coverBoxRadiusVal">4</span> px</label>
+                    <input type="range" id="coverBoxRadius" class="bc-range" min="0" max="30" value="4" />
+                  </div>
+                  <button type="button" class="bc-btn bc-btn-cyan bc-btn-sm bc-w-full" id="btnInsertCoverBox">
+                    إدراج مستطيل تغطية سريع
+                  </button>
+                  <p class="bc-hint bc-mt-6">يمكنك أيضاً السحب مباشرة على مساحة الغلاف لرسم مستطيل التغطية بالمقاس المطلوب فوق أي سطر أو رقم.</p>
+                </div>
+
+                <!-- خيارات Clone Stamp -->
+                <div class="bc-retouch-sub" id="subClone" hidden>
+                  <div class="bc-clone-status" id="cloneSourceStatus">
+                    لم يتم تحديد نقطة المصدر بعد — اضغط <strong>Alt + نقرة</strong> على خلفية نظيفة (أو استخدم الزر أدناه).
+                  </div>
+                  <div class="bc-btn-grid bc-mt-6">
+                    <button type="button" class="bc-btn bc-btn-cyan bc-btn-sm" id="btnPickCloneSource">تحديد المصدر بنقرة</button>
+                    <button type="button" class="bc-btn bc-btn-ghost bc-btn-sm" id="btnClearCloneSource">مسح المصدر</button>
+                  </div>
+                  <div class="bc-field bc-mt-8">
+                    <label for="cloneSizeRange">حجم فرشاة الختم: <span id="cloneSizeVal">34</span> px</label>
+                    <input type="range" id="cloneSizeRange" class="bc-range" min="10" max="120" value="34" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="cloneFeatherRange">نعومة الدمج: <span id="cloneFeatherVal">50%</span></label>
+                    <input type="range" id="cloneFeatherRange" class="bc-range" min="0" max="100" value="50" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="cloneOpacityRange">الشفافية: <span id="cloneOpacityVal">100%</span></label>
+                    <input type="range" id="cloneOpacityRange" class="bc-range" min="20" max="100" value="100" />
+                  </div>
+                </div>
+
+                <!-- خيارات الممحاة -->
+                <div class="bc-retouch-sub" id="subEraser" hidden>
+                  <p class="bc-hint">
+                    انقر أو اسحب فوق أي ضربة فرشاة أو مستطيل تغطية أو ختم أو عنصر مضاف لحذفه فوراً، مع حماية كاملة لصور الغلاف الخلفية الأصلية.
+                  </p>
+                  <button type="button" class="bc-btn bc-btn-outline bc-btn-sm bc-w-full bc-mt-8" id="btnClearAllRetouch">
+                    مسح جميع ضربات الفرشاة والختم المضافة
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- أشكال هندسية وأشرطة سفلية -->
+            <div class="bc-ctx-block" data-ctx="shapes" hidden>
+              <div class="bc-card">
+                <div class="bc-card-head">
+                  <h2>أشكال وأشرطة للكتب والملازم</h2>
+                </div>
+                <div class="bc-field-row">
+                  <div class="bc-field">
+                    <label for="shapeFillColor">لون التعبئة</label>
+                    <input type="color" id="shapeFillColor" class="bc-color-full" value="#06b6d4" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="shapeStrokeColor">لون الإطار</label>
+                    <input type="color" id="shapeStrokeColor" class="bc-color-full" value="#0b192c" />
+                  </div>
+                </div>
+                <div class="bc-field">
+                  <label for="shapeStrokeWidth">سُمك الإطار: <span id="shapeStrokeWidthVal">0</span> px</label>
+                  <input type="range" id="shapeStrokeWidth" class="bc-range" min="0" max="12" value="0" />
+                </div>
+
+                <div class="bc-btn-grid bc-mt-8">
+                  <button type="button" class="bc-btn bc-btn-outline bc-btn-sm" data-add-shape="rect">مستطيل</button>
+                  <button type="button" class="bc-btn bc-btn-outline bc-btn-sm" data-add-shape="roundrect">مستطيل ناعم</button>
+                  <button type="button" class="bc-btn bc-btn-outline bc-btn-sm" data-add-shape="circle">دائرة</button>
+                  <button type="button" class="bc-btn bc-btn-outline bc-btn-sm" data-add-shape="line">خط فاصل</button>
+                </div>
+
+                <div class="bc-subbox bc-mt-10">
+                  <span class="bc-mini-lbl">أشرطة جاهزة للملازم والكتب:</span>
+                  <div class="bc-btn-stack bc-mt-6">
+                    <button type="button" class="bc-btn bc-btn-cyan bc-btn-sm bc-w-full" data-add-shape="bottom-ribbon">
+                      + شريط سفلي على عرض الغلاف بالكامل
+                    </button>
+                    <button type="button" class="bc-btn bc-btn-ghost bc-btn-sm bc-w-full" data-add-shape="front-ribbon">
+                      + شريط سفلي على الغلاف الأمامي فقط
+                    </button>
+                    <button type="button" class="bc-btn bc-btn-ghost bc-btn-sm bc-w-full" data-add-shape="spine-band">
+                      + شريط زخرفي للكعب
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- لوجوهات وصور صغيرة وأيقونات -->
+            <div class="bc-ctx-block" data-ctx="assets" hidden>
+              <div class="bc-card">
+                <div class="bc-card-head">
+                  <h2>إضافة شعار / صورة صغيرة</h2>
+                </div>
+                <div class="bc-field">
+                  <label>شكل القص للصورة المرفوعة</label>
+                  <div class="bc-segmented bc-segmented-3" role="radiogroup" aria-label="شكل قص الشعار">
+                    <button type="button" class="bc-seg-btn is-active" data-logo-crop="none">أصلي</button>
+                    <button type="button" class="bc-seg-btn" data-logo-crop="square">مربع</button>
+                    <button type="button" class="bc-seg-btn" data-logo-crop="circle">دائري</button>
+                  </div>
+                </div>
+                <label class="bc-upload-btn bc-mt-8">
+                  <span>رفع شعار أو صورة (PNG/JPG/SVG)</span>
+                  <input type="file" id="inputLogoImg" accept="image/*" hidden />
+                </label>
+
+                <div class="bc-subbox bc-mt-10">
+                  <div class="bc-field-row">
+                    <div class="bc-field">
+                      <label for="iconColorInput">لون الأيقونة الجاهزة</label>
+                      <input type="color" id="iconColorInput" class="bc-color-full" value="#06b6d4" />
+                    </div>
+                  </div>
+                  <div class="bc-icons-grid bc-mt-8">
+                    <button type="button" class="bc-icon-preset" data-add-icon="whatsapp" title="أيقونة واتساب">واتساب</button>
+                    <button type="button" class="bc-icon-preset" data-add-icon="phone" title="أيقونة هاتف">هاتف</button>
+                    <button type="button" class="bc-icon-preset" data-add-icon="gradcap" title="شعار جامعة/تخرج">جامعة</button>
+                    <button type="button" class="bc-icon-preset" data-add-icon="book" title="أيقونة كتاب">كتاب</button>
+                    <button type="button" class="bc-icon-preset" data-add-icon="globe" title="موقع / منصة">منصة</button>
+                    <button type="button" class="bc-icon-preset" data-add-icon="location" title="عنوان / موقع">عنوان</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- QR Code & Barcode -->
+            <div class="bc-ctx-block" data-ctx="codes" hidden>
+              <div class="bc-card">
+                <div class="bc-card-head">
+                  <h2>توليد رمز QR Code</h2>
+                </div>
+                <div class="bc-field">
+                  <label for="qrDataInput">الرابط أو رقم الهاتف أو رابط واتساب</label>
+                  <input type="text" id="qrDataInput" class="bc-input" dir="ltr" placeholder="https://wa.me/201158430402" value="https://wa.me/201158430402" />
+                </div>
+                <div class="bc-field-row">
+                  <div class="bc-field">
+                    <label for="qrFgColor">لون الرمز</label>
+                    <input type="color" id="qrFgColor" class="bc-color-full" value="#0b192c" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="qrBgColor">لون الخلفية</label>
+                    <input type="color" id="qrBgColor" class="bc-color-full" value="#ffffff" />
+                  </div>
+                </div>
+                <button type="button" class="bc-btn bc-btn-cyan bc-btn-sm bc-w-full bc-mt-6" id="btnAddQrCode">
+                  + إدراج QR Code على الغلاف
+                </button>
+              </div>
+
+              <div class="bc-card">
+                <div class="bc-card-head">
+                  <h2>توليد Barcode للكتب</h2>
+                </div>
+                <div class="bc-field">
+                  <label for="barcodeDataInput">الرقم أو الكود (مثل ISBN أو كود الملزمة)</label>
+                  <input type="text" id="barcodeDataInput" class="bc-input" dir="ltr" placeholder="978-977-0012-34" value="978-977-0012-34" />
+                </div>
+                <div class="bc-field-row">
+                  <div class="bc-field">
+                    <label for="bcFgColor">لون الخطوط</label>
+                    <input type="color" id="bcFgColor" class="bc-color-full" value="#0b192c" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="bcBgColor">لون الخلفية</label>
+                    <input type="color" id="bcBgColor" class="bc-color-full" value="#ffffff" />
+                  </div>
+                </div>
+                <button type="button" class="bc-btn bc-btn-outline bc-btn-sm bc-w-full bc-mt-6" id="btnAddBarcode">
+                  + إدراج Barcode على الغلاف
+                </button>
+              </div>
+            </div>
+
+            <!-- خصائص العنصر المحدد حالياً -->
+            <div class="bc-card" id="selectedObjectCard">
+              <div class="bc-card-head">
+                <h2>العنصر المحدد</h2>
+                <span class="bc-pill-muted" id="selObjLabel">لا يوجد تحديد</span>
+              </div>
+
+              <div id="selObjControls" hidden>
+                <div class="bc-field-row">
+                  <div class="bc-field">
+                    <label for="selAngle">الدوران (°)</label>
+                    <input type="number" id="selAngle" class="bc-input bc-input-sm" step="1" min="-360" max="360" value="0" />
+                  </div>
+                  <div class="bc-field">
+                    <label for="selOpacity">الشفافية: <span id="selOpacityVal">100%</span></label>
+                    <input type="range" id="selOpacity" class="bc-range" min="5" max="100" value="100" />
+                  </div>
+                </div>
+
+                <!-- محاذاة سريعة على أقسام الغلاف -->
+                <div class="bc-field">
+                  <label>توسيط سريع داخل:</label>
+                  <div class="bc-chip-row">
+                    <button type="button" class="bc-chip-btn" data-center-in="front">الأمامي</button>
+                    <button type="button" class="bc-chip-btn" data-center-in="spine">الكعب</button>
+                    <button type="button" class="bc-chip-btn" data-center-in="back">الخلفي</button>
+                    <button type="button" class="bc-chip-btn" data-center-in="canvas">المنتصف الكلي</button>
+                  </div>
+                </div>
+
+                <!-- تبديل قص الصور الصغيرة/اللوجو إن كان المحدد صورة لوجو -->
+                <div class="bc-field" id="selImgCropRow" hidden>
+                  <label>شكل قص الصورة المحددة:</label>
+                  <div class="bc-chip-row">
+                    <button type="button" class="bc-chip-btn" data-apply-crop="none">أصلي</button>
+                    <button type="button" class="bc-chip-btn" data-apply-crop="square">مربع</button>
+                    <button type="button" class="bc-chip-btn" data-apply-crop="circle">دائري</button>
+                  </div>
+                </div>
+
+                <div class="bc-btn-grid bc-mt-8">
+                  <button type="button" class="bc-btn bc-btn-ghost bc-btn-xs" id="btnSelForward">للأمام</button>
+                  <button type="button" class="bc-btn bc-btn-ghost bc-btn-xs" id="btnSelBackward">للخلف</button>
+                  <button type="button" class="bc-btn bc-btn-ghost bc-btn-xs" id="btnSelDuplicate">تكرار</button>
+                  <button type="button" class="bc-btn bc-btn-ghost bc-btn-xs" id="btnSelLock">قفل / فتح</button>
+                </div>
+                <button type="button" class="bc-btn bc-btn-danger bc-btn-xs bc-w-full bc-mt-6" id="btnSelDelete">
+                  حذف العنصر المحدد (Delete)
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== تبويب 3: الطبقات ===== -->
+          <section class="bc-tab-pane" id="paneLayers" role="tabpanel" aria-labelledby="tabLayers">
+            <div class="bc-card">
+              <div class="bc-card-head">
+                <h2>إدارة الطبقات</h2>
+                <button type="button" class="bc-btn-xs bc-btn-danger-xs" id="btnClearCanvas">تفريغ الكل</button>
+              </div>
+              <p class="bc-hint">رتّب الطبقات للأمام أو الخلف، أو أخفِ واقفل أي عنصر بسهولة.</p>
+              <ul class="bc-layers-list" id="layersList" aria-label="قائمة الطبقات"></ul>
+              <div class="bc-empty-layers" id="emptyLayersMsg">
+                لا توجد عناصر بعد — ارفع صور الغلاف أو أضف نصوصاً وأشكالاً من شريط الأدوات.
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- 3) مساحة العمل التفاعلية الوسطى (Canvas Stage) -->
+      <section class="bc-stage-area" aria-label="مساحة تصميم الغلاف">
+        <div class="bc-viewport" id="bcViewport">
+          <div class="bc-canvas-frame" id="bcCanvasFrame">
+            <canvas id="bcCanvas"></canvas>
+            <canvas id="bcGuidesCanvas" class="bc-overlay-canvas" aria-hidden="true"></canvas>
+            <canvas id="bcToolCanvas" class="bc-overlay-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <!-- شريط الحالة السفلي لمساحة العمل -->
+        <div class="bc-statusbar">
+          <div class="bc-status-items">
+            <span class="bc-status-pill"><strong>المقاس:</strong> <span id="stTotalSize">44.0 × 29.7 سم</span></span>
+            <span class="bc-status-pill"><strong>الكعب:</strong> <span id="stSpineSize">1.00 سم (10.0 مم)</span></span>
+            <span class="bc-status-pill"><strong>الاتجاه:</strong> <span id="stDirLabel">عربي RTL</span></span>
+          </div>
+          <div class="bc-status-hint" id="stToolHint">
+            اسحب العناصر للتحريك • الأسهم 1px (مع Shift 10px) • Ctrl+عجلة الماوس للتكبير • Space+سحب للتنقل
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         قسم طلب تنفيذ غلاف احترافي عبر واتساب
+         ==================================================================== -->
+    <section class="bc-wa-section" aria-label="طلب تنفيذ غلاف احترافي">
+      <div class="bc-wa-box">
+        <div class="bc-wa-copy">
+          <span class="bc-pill-cyan">خدمة التنفيذ الاحترافي</span>
+          <h2>تحتاج غلاف كتاب أو ملزمة احترافي جاهز للمطبعة بالكامل؟</h2>
+          <p>
+            إذا كنت ترغب في تصميم فني مبتكر من الصفر أو تجهيز ملفات طباعة CMYK احترافية، أرسل مقاسات كتابك المحسوبة مباشرة عبر واتساب وسيتم تجهيز عرض وتنفيذ فوري.
+          </p>
+          <div class="bc-wa-summary" id="waSpecSummary"></div>
+        </div>
+        <a
+          href="https://wa.me/201158430402"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bc-btn bc-btn-wa-lg"
+          id="btnOrderWhatsapp"
+          data-umami-event="BookCover_WhatsApp_Order"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35 .12 11.94c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>اطلب تنفيذ غلاف احترافي عبر واتساب</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تقدم التصدير وقراءة PDF (غير متزامنة) -->
+  <div class="bc-progress-modal" id="bcProgressModal" hidden role="dialog" aria-modal="true" aria-labelledby="bcProgressTitle">
+    <div class="bc-progress-card">
+      <div class="bc-spinner" aria-hidden="true"></div>
+      <h3 id="bcProgressTitle">جاري تجهيز الملف...</h3>
+      <p id="bcProgressDesc">يرجى الانتظار لحظات، تتم المعالجة محلياً بدقة الطباعة.</p>
+      <div class="bc-progress-track">
+        <div class="bc-progress-fill" id="bcProgressFill" style="width:0%"></div>
+      </div>
+      <span class="bc-progress-pct" id="bcProgressPct">0%</span>
+    </div>
+  </div>
+
+  <!-- إشعار سريع (Toast) -->
+  <div class="bc-toast" id="bcToast" role="status" aria-live="polite"></div>
+</body>
+</html>
