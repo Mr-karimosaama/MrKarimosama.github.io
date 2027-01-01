@@ -55,7 +55,7 @@
   />
 
   <link rel="stylesheet" href="style.css?v=20261225a" />
-  <link rel="stylesheet" href="chapter-breaks.css?v=20261230b" />
+  <link rel="stylesheet" href="chapter-breaks.css?v=20270101a" />
 
   <!-- Umami Analytics: قياس الزيارات والأحداث داخل المتصفح (بدون كوكيز) -->
   <script
@@ -72,7 +72,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
     defer
   ></script>
-  <script src="chapter-breaks.js?v=20261230b" defer></script>
+  <script src="chapter-breaks.js?v=20270101a" defer></script>
 </head>
 
 <body class="cb-page">
@@ -1053,7 +1053,10 @@
                 </div>
               </div>
               <div class="cb-pv-reader-canvas-wrap" id="mergePreviewReaderCanvasWrap" dir="ltr">
-                <canvas id="mergePreviewReaderCanvas" dir="ltr"></canvas>
+                <div class="cb-pv-reader-page" id="mergePreviewReaderPage" dir="ltr">
+                  <canvas id="mergePreviewReaderCanvas" dir="ltr"></canvas>
+                  <div class="cb-pv-text-layer" id="mergePreviewReaderTextLayer" dir="ltr" hidden></div>
+                </div>
               </div>
             </div>
             <aside class="cb-pv-reader-side" id="mergePreviewReaderSide"></aside>
@@ -1085,6 +1088,18 @@
             title="التمرير لأسفل الرسالة"
           >
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+        </div>
+
+        <!-- شريط عائم عند تحديد نص بالماوس من صفحات PDF لنسخه أو إضافته كفاصل فورًا -->
+        <div class="cb-pv-sel-bar" id="mergePreviewSelBar" hidden role="toolbar" aria-label="إجراءات النص المحدد">
+          <button type="button" class="cb-pv-sel-btn" id="mergePreviewSelCopy">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+            <span data-i18n="mergePreviewSelCopy">نسخ النص</span>
+          </button>
+          <button type="button" class="cb-pv-sel-btn cb-pv-sel-btn--accent" id="mergePreviewSelAdd">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            <span id="mergePreviewSelAddLabel" data-i18n="mergePreviewSelAdd">إضافة كفاصل هنا</span>
           </button>
         </div>
 

@@ -43,6 +43,7 @@
 
   <link rel="stylesheet" href="style.css?v=20261226a" />
   <link rel="stylesheet" href="cv-templates.css?v=20261225a" />
+  <link rel="stylesheet" href="ppt-scanner.css?v=20270101a" />
 </head>
 <body>
   <!-- ======================================================================
@@ -2273,85 +2274,51 @@
          ==================================================================== -->
     <section class="section before-after-section" id="before-after">
       <div class="container">
-        <div class="before-after-block">
+        <div class="before-after-block ppt-scanner-block" id="pptScannerBlock">
           <div class="before-after-header">
-            <span class="section-eyebrow">مقارنة تفاعلية مباشرة</span>
-            <h3 class="before-after-title">شاهد الفرق الحقيقي في تنسيق صفحات الرسائل العلمية</h3>
+            <span class="section-eyebrow">عروض حقيقية من معرض أعمال الموقع • 16:9</span>
+            <h3 class="before-after-title">
+              من نصوص خام مزدحمة… إلى <span class="ppt-title-accent">شرائح احترافية</span> تبهر لجنة المناقشة
+            </h3>
             <p class="before-after-desc">
-              اسحب المؤشر يميناً أو يساراً لمقارنة نفس الصفحة العلمية <strong>قبل التنسيق</strong> (مسودة غير موحدة) و<strong>بعد التنسيق الاحترافي</strong> (هوامش دقيقة، جداول أكاديمية، ترويسة وترقيم وتوثيق سليم).
+              جرّب سحب الشرائح بالماوس أو بإصبعك يميناً ويساراً فوق خط المسح الليزري، أو اختر أي شريحة من الأسفل لتشاهد الفرق اللحظي بين النص الأكاديمي التقليدي <strong>قبل التصميم</strong> و<strong>شرائحنا الفعلية بعد التصميم</strong>.
             </p>
           </div>
 
-          <!--
-            لتغيير صورتي "قبل وبعد" بأعمالك الخاصة:
-            1. ضع صورة الصفحة قبل التنسيق في مجلد images باسم: thesis-before.jpg
-            2. ضع صورة نفس الصفحة بعد التنسيق في مجلد images باسم: thesis-after.jpg
-            3. احرص أن تكون الصورتان بنفس الأبعاد تماماً (مثال: 1200×840 بكسل) ثم حدّث المسارين أدناه.
-          -->
-          <div class="ba-wrapper">
-            <div class="ba-slider" id="baSlider">
-              <!-- الطبقة السفلية: بعد التنسيق (تظهر في الجانب الأيسر من الفاصل) -->
-              <img
-                src="images/thesis-after.svg"
-                alt="صفحة رسالة علمية بعد التنسيق الأكاديمي الاحترافي"
-                class="ba-img ba-img-after"
-                draggable="false"
-              />
+          <div class="ppt-toolbar">
+            <div class="ppt-hints">
+              <span class="ppt-hint-pill">↔ اسحب للمقارنة اليدوية</span>
+              <span class="ppt-hint-pill">مرّر الماوس للتبطيء</span>
+            </div>
+            <button type="button" class="ppt-play-btn" id="pptTogglePlay" aria-pressed="false">
+              <span id="pptPlayIcon" aria-hidden="true">❚❚</span>
+              <span id="pptPlayText">إيقاف مؤقت</span>
+            </button>
+          </div>
 
-              <!-- الطبقة العلوية المقصوصة: قبل التنسيق (تظهر في الجانب الأيمن من الفاصل) -->
-              <div class="ba-before-layer" id="baBeforeLayer">
-                <img
-                  src="images/thesis-before.svg"
-                  alt="مسودة صفحة رسالة علمية قبل التنسيق"
-                  class="ba-img ba-img-before"
-                  draggable="false"
-                />
-              </div>
-
-              <!-- الشارات التوضيحية -->
-              <span class="ba-label ba-label-before">قبل التنسيق</span>
-              <span class="ba-label ba-label-after">بعد التنسيق (APA 7)</span>
-
-              <!-- خط ومقبض السحب -->
-              <div class="ba-divider" id="baDivider" aria-hidden="true">
-                <div class="ba-handle">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </div>
-              </div>
-
-              <!-- عنصر تحكم رقمي متوافق مع لوحة المفاتيح واللمس (اتجاه LTR لمطابقة الحركة الفيزيائية بدقة) -->
-              <input
-                type="range"
-                id="baRange"
-                class="ba-range-input"
-                dir="ltr"
-                min="0"
-                max="100"
-                value="50"
-                aria-label="اسحب للمقارنة بين الصفحة قبل التنسيق وبعد التنسيق"
-              />
+          <div class="ppt-stage" id="pptStage" aria-label="مقارنة تفاعلية لشرائح الباوربوينت قبل وبعد التصميم">
+            <div class="ppt-side-labels" aria-hidden="true">
+              <span class="ppt-side-pill ppt-side-before">قبل التنسيق (نص خام / شريحة تقليدية) ←</span>
+              <span class="ppt-side-pill ppt-side-after">→ بعد التصميم (باوربوينت احترافي)</span>
             </div>
 
-            <div class="ba-highlights">
-              <div class="ba-point">
-                <span class="ba-check" aria-hidden="true">✓</span>
-                <span>توحيد الخطوط وتباعد الأسطر والمحاذاة</span>
+            <div class="ppt-badge-wrap" aria-live="polite">
+              <div class="ppt-badge-title" id="pptBadgeTitle">Clinical Implantology — Sinus Floor Elevation</div>
+              <div class="ppt-badge-pill">
+                <span class="ppt-badge-num" id="pptBadgeNum">−78% نص</span>
+                <span class="ppt-badge-tag" id="pptBadgeTag">بورتفوليو كلينيكال</span>
               </div>
-              <div class="ba-point">
-                <span class="ba-check" aria-hidden="true">✓</span>
-                <span>إعادة بناء الجداول بهوية أكاديمية رسمية</span>
-              </div>
-              <div class="ba-point">
-                <span class="ba-check" aria-hidden="true">✓</span>
-                <span>إضافة الترويسة، الترقيم، والحواشي السفلية</span>
-              </div>
+            </div>
+
+            <div class="ppt-belt" id="pptBelt" dir="ltr">
+              <div class="ppt-track ppt-track-before" id="pptTrackBefore"></div>
+              <div class="ppt-track ppt-track-after" id="pptTrackAfter"></div>
+              <canvas class="ppt-fx" id="pptFx" aria-hidden="true"></canvas>
+              <div class="ppt-scan" aria-hidden="true"><i></i><b></b></div>
             </div>
           </div>
+
+          <nav class="ppt-dots-bar" id="pptDotsBar" aria-label="الانتقال السريع بين عروض الباوربوينت"></nav>
         </div>
       </div>
     </section>
@@ -2807,6 +2774,7 @@
   <div class="cvt-toast" id="cvtToast" role="status" aria-live="polite"></div>
 
   <script src="script.js?v=20261226a"></script>
+  <script src="ppt-scanner.js?v=20270101a" defer></script>
   <script src="cv-templates-data.js?v=20261225a" defer></script>
   <script src="cv-templates.js?v=20261225a" defer></script>
   <script src="whatsapp-profile.js" defer></script>

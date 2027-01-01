@@ -89,6 +89,26 @@
   // مخزن الصور عالية الدقة للطباعة (يُحرّر عبر URL.revokeObjectURL عند الحذف/الاستبدال)
   const imageStore = new Map();
 
+  // حالة التجهيز التلقائي للغلاف من ملف PDF الكتاب
+  const autoBook = {
+    active: false,
+    sessionToken: 0,
+    fileName: '',
+    numPages: 0,
+    frontThumbUrl: '',
+    backThumbUrl: '',
+    hasLastPage: false,
+    detectedBackCover: false,
+    detectReason: '',
+    backMode: 'auto',    // 'auto' | 'page' | 'solid'
+    swatchMode: 'edge',  // 'edge' | 'dominant' | 'white' | 'black' | 'custom'
+    leftEdgeHex: '#ffffff',
+    rightEdgeHex: '#ffffff',
+    dominantHex: '#ffffff',
+    customHex: '#ffffff',
+    lastPagePrepared: null,
+  };
+
   // سجل التراجع والإعادة الخفيف
   const history = {
     stack: [],
@@ -482,6 +502,7 @@
 
     scheduleDrawGuides();
     updateWhatsappLinks();
+    if (autoBook.active) syncAutoBookUI();
   }
 
   /* ------------------------------------------------------------------------
@@ -811,6 +832,79 @@
     } catch (err) {
       showToast('تعذر تحميل الصورة: ' + (err.message || 'صيغة غير مدعومة'));
     }
+  }
+
+  async function placePreparedCoverSlot(slotName, prepared, options = {}) {
+    if (!prepared || !prepared.origBlob) return null;
+    const origBlobUrl = URL.createObjectURL(prepared.origBlob);
+    const previewBlobUrl = prepared.previewBlob && prepared.previewBlob !== prepared.origBlob
+      ? URL.createObjectURL(prepared.previewBlob)
+      : origBlobUrl;
+    const key = generateId('pdfcover');
+
+    imageStore.set(key, {
+      origBlobUrl,
+      previewBlobUrl,
+      origW: prepared.origW,
+      origH: prepared.origH,
+      previewW: prepared.previewW,
+      previewH: prepared.previewH,
+      isPngLike: false,
+    });
+
+    const existing = findCoverSlotObject(slotName);
+    if (existing) {
+      revokeImageKey(existing.bcOrigKey);
+      canvas.remove(existing);
+    }
+
+    const fitSel = qs(`[data-slot-fit="${slotName}"]`);
+    const fitMode = options.fitMode || (fitSel ? fitSel.value : 'cover');
+    if (fitSel && options.fitMode) fitSel.value = options.fitMode;
+
+    const fabricImg = await FabricImage.fromURL(previewBlobUrl, { crossOrigin: 'anonymous' });
+    const labels = {
+      front: 'غلاف أمامي (ص 1 من PDF)',
+      back: 'غلاف خلفي (آخر صفحة من PDF)',
+      spread: 'صورة خلفية مفرودة',
+    };
+
+    fabricImg.set({
+      bcId: generateId('slot'),
+      bcName: options.label || labels[slotName] || 'صورة غلاف',
+      bcRole: 'cover-slot',
+      bcSlot: slotName,
+      bcFitMode: fitMode,
+      bcOrigKey: key,
+      bcAutoBackToken: options.autoBackToken || 0,
+      objectCaching: true,
+    });
+
+    fitSlotImageToRegion(fabricImg, slotName, fitMode);
+    canvas.add(fabricImg);
+
+    if (slotName === 'spread') {
+      canvas.sendObjectToBack(fabricImg);
+    } else {
+      const spreadObj = findCoverSlotObject('spread');
+      canvas.sendObjectToBack(fabricImg);
+      if (spreadObj) canvas.sendObjectToBack(spreadObj);
+    }
+
+    if (!options.silent) {
+      canvas.requestRenderAll();
+      refreshLayers();
+      pushHistory();
+    }
+    return fabricImg;
+  }
+
+  function removeCoverSlotSilent(slotName) {
+    const existing = findCoverSlotObject(slotName);
+    if (!existing) return false;
+    revokeImageKey(existing.bcOrigKey);
+    canvas.remove(existing);
+    return true;
   }
 
   function clearCoverSlot(slotName) {
@@ -1964,6 +2058,568 @@
   }
 
   /* ------------------------------------------------------------------------
+     التجهيز التلقائي للغلاف الكامل من ملف PDF الكتاب
+     - يأخذ الصفحة الأولى للغلاف الأمامي بدقة طباعة عالية
+     - يحلّل الصفحة الأخيرة لاكتشاف هل هي غلاف خلفي أم صفحة محتوى/بيضاء
+     - يلتقط لون حافة الوش واللون الغالب لتلوين الكعب والضهر بتناسق تلقائي
+     - يحسب مقاس الغلاف الواحد وعرض الكعب واتجاه الكتاب (عربي/إنجليزي) أوتوماتيكياً
+     ------------------------------------------------------------------------ */
+  function hexToRgbObj(hex) {
+    const clean = (hex || '#ffffff').replace('#', '');
+    const full = clean.length === 3
+      ? clean.split('').map((c) => c + c).join('')
+      : clean.padEnd(6, '0').slice(0, 6);
+    const num = parseInt(full, 16);
+    return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+  }
+
+  function colorLuminance(hex) {
+    const { r, g, b } = hexToRgbObj(hex);
+    return 0.299 * r + 0.587 * g + 0.114 * b;
+  }
+
+  function colorDistance(hexA, hexB) {
+    const a = hexToRgbObj(hexA);
+    const b = hexToRgbObj(hexB);
+    return Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
+  }
+
+  function sampleDominantBucketColor(ctx, x0, y0, x1, y1, skipNearWhite = false) {
+    const sx = clamp(Math.floor(x0), 0, ctx.canvas.width - 1);
+    const sy = clamp(Math.floor(y0), 0, ctx.canvas.height - 1);
+    const sw = Math.max(1, clamp(Math.ceil(x1), sx + 1, ctx.canvas.width) - sx);
+    const sh = Math.max(1, clamp(Math.ceil(y1), sy + 1, ctx.canvas.height) - sy);
+    const data = ctx.getImageData(sx, sy, sw, sh).data;
+    const buckets = new Map();
+
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 128) continue;
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      if (skipNearWhite && r > 236 && g > 236 && b > 236) continue;
+      const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+      let entry = buckets.get(key);
+      if (!entry) {
+        entry = { count: 0, r: 0, g: 0, b: 0 };
+        buckets.set(key, entry);
+      }
+      entry.count += 1;
+      entry.r += r;
+      entry.g += g;
+      entry.b += b;
+    }
+
+    let best = null;
+    buckets.forEach((entry) => {
+      if (!best || entry.count > best.count) best = entry;
+    });
+    if (!best || best.count === 0) return null;
+    return rgbToHex(best.r / best.count, best.g / best.count, best.b / best.count);
+  }
+
+  function extractFrontCoverColors(analysisCanvas) {
+    const w = analysisCanvas.width;
+    const h = analysisCanvas.height;
+    const ctx = analysisCanvas.getContext('2d', { willReadFrequently: true });
+    const leftEdgeHex = sampleDominantBucketColor(ctx, w * 0.008, h * 0.08, w * 0.06, h * 0.92, false) || '#ffffff';
+    const rightEdgeHex = sampleDominantBucketColor(ctx, w * 0.94, h * 0.08, w * 0.992, h * 0.92, false) || '#ffffff';
+    const overallDom = sampleDominantBucketColor(ctx, w * 0.04, h * 0.04, w * 0.96, h * 0.96, false) || '#ffffff';
+    const accentDom = sampleDominantBucketColor(ctx, w * 0.04, h * 0.04, w * 0.96, h * 0.96, true);
+    const activeEdge = isFrontOnLeft() ? rightEdgeHex : leftEdgeHex;
+    const dominantHex = (accentDom && colorDistance(overallDom, activeEdge) < 26)
+      ? accentDom
+      : overallDom;
+    return { leftEdgeHex, rightEdgeHex, dominantHex };
+  }
+
+  function parseArabicOrLatinDigits(str) {
+    const normalized = String(str || '').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (ch) => {
+      const code = ch.charCodeAt(0);
+      if (code >= 0x0660 && code <= 0x0669) return String(code - 0x0660);
+      return String(code - 0x06F0);
+    });
+    const m = normalized.trim().match(/^[-–—(\[\s]*(\d{1,4})[\s)\]\-–—]*$/);
+    return m ? parseInt(m[1], 10) : null;
+  }
+
+  async function analyzeLastPageIsCover(page, analysisCanvas, numPages) {
+    const w = analysisCanvas.width;
+    const h = analysisCanvas.height;
+    const ctx = analysisCanvas.getContext('2d', { willReadFrequently: true });
+    const data = ctx.getImageData(0, 0, w, h).data;
+
+    let totalPx = 0;
+    let nonWhitePx = 0;
+    let colorfulPx = 0;
+    let darkPx = 0;
+    let edgeTotalPx = 0;
+    let edgeNonWhitePx = 0;
+
+    const borderX = Math.max(3, Math.round(w * 0.055));
+    const borderY = Math.max(3, Math.round(h * 0.055));
+
+    for (let y = 0; y < h; y += 1) {
+      const isEdgeY = y < borderY || y >= h - borderY;
+      for (let x = 0; x < w; x += 1) {
+        const idx = (y * w + x) * 4;
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+        const isNonWhite = r < 238 || g < 238 || b < 238;
+        const maxC = Math.max(r, g, b);
+        const minC = Math.min(r, g, b);
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+        totalPx += 1;
+        if (isNonWhite) nonWhitePx += 1;
+        if (maxC - minC > 28) colorfulPx += 1;
+        if (lum < 190) darkPx += 1;
+
+        if (isEdgeY || x < borderX || x >= w - borderX) {
+          edgeTotalPx += 1;
+          if (isNonWhite) edgeNonWhitePx += 1;
+        }
+      }
+    }
+
+    const nonWhiteRatio = nonWhitePx / Math.max(1, totalPx);
+    const colorfulRatio = colorfulPx / Math.max(1, totalPx);
+    const edgeNonWhiteRatio = edgeNonWhitePx / Math.max(1, edgeTotalPx);
+    const darkRatio = darkPx / Math.max(1, totalPx);
+
+    let charCount = 0;
+    let lineCount = 0;
+    let hasPageNumber = false;
+    try {
+      const vp1 = page.getViewport({ scale: 1 });
+      const tc = await page.getTextContent();
+      const lineYs = [];
+      (tc.items || []).forEach((item) => {
+        const str = String(item.str || '').trim();
+        if (!str) return;
+        charCount += str.length;
+        const yPt = item.transform ? item.transform[5] : 0;
+        const matchedLine = lineYs.some((ly) => Math.abs(ly - yPt) < 5);
+        if (!matchedLine) lineYs.push(yPt);
+
+        // التحقق من وجود رقم صفحة تسلسلي في الهامش العلوي أو السفلي
+        const yNorm = yPt / Math.max(1, vp1.height);
+        if (yNorm < 0.13 || yNorm > 0.87) {
+          const num = parseArabicOrLatinDigits(str);
+          if (num !== null && num >= Math.max(1, numPages - 25) && num <= numPages + 2) {
+            hasPageNumber = true;
+          }
+        }
+      });
+      lineCount = lineYs.length;
+    } catch (_) {
+      // صفحة مصورة بدون طبقة نصية
+    }
+
+    const isBlank = nonWhiteRatio < 0.012 && charCount < 15;
+    if (isBlank) {
+      return {
+        isCover: false,
+        reason: 'آخر صفحة فارغة (بيضاء) — تم عمل الضهر بلون سادة متناسق مع الوش.',
+      };
+    }
+
+    if (edgeNonWhiteRatio >= 0.22) {
+      return {
+        isCover: true,
+        reason: 'تم اكتشاف آخر صفحة كغلاف خلفي (تصميم وخلفية ممتدة للحواف) وتم وضعها في الضهر تلقائياً.',
+      };
+    }
+
+    if (colorfulRatio >= 0.14 && !hasPageNumber && lineCount < 28) {
+      return {
+        isCover: true,
+        reason: 'تم اكتشاف آخر صفحة كغلاف خلفي (ألوان وعناصر تصميم غلاف) وتم وضعها في الضهر تلقائياً.',
+      };
+    }
+
+    if (colorfulRatio >= 0.05 && nonWhiteRatio >= 0.1 && charCount < 350 && !hasPageNumber && lineCount <= 14) {
+      return {
+        isCover: true,
+        reason: 'تم اكتشاف آخر صفحة كغلاف خلفي (تصميم يحتوي على شعارات/عناصر غلاف) وتم وضعها في الضهر.',
+      };
+    }
+
+    if (hasPageNumber || charCount >= 220 || lineCount >= 12) {
+      return {
+        isCover: false,
+        reason: 'آخر صفحة تبدو صفحة محتوى نصية عادية (ليست غلافاً) — تم تلوين الضهر والكعب تلقائياً حسب الوش.',
+      };
+    }
+
+    if ((nonWhiteRatio >= 0.18 || darkRatio >= 0.15) && charCount < 120) {
+      return {
+        isCover: true,
+        reason: 'تم اكتشاف آخر صفحة كغلاف خلفي (صورة/تصميم) وتم وضعها في الضهر تلقائياً.',
+      };
+    }
+
+    return {
+      isCover: false,
+      reason: 'آخر صفحة لا تبدو غلافاً خلفياً — تم تلوين الضهر والكعب تلقائياً حسب الوش (ويمكنك تبديلها بنقرة).',
+    };
+  }
+
+  async function renderPdfPageToPreparedBlobs(page, maxPrintPx = 2400, maxPreviewPx = 1300) {
+    const baseVp = page.getViewport({ scale: 1 });
+    const maxBase = Math.max(baseVp.width, baseVp.height, 1);
+
+    // 1) تصيير عالي الدقة للطباعة (300 DPI)
+    const printScale = clamp(maxPrintPx / maxBase, 1.5, 4.0);
+    const printVp = page.getViewport({ scale: printScale });
+    const printCanvas = document.createElement('canvas');
+    printCanvas.width = Math.max(1, Math.round(printVp.width));
+    printCanvas.height = Math.max(1, Math.round(printVp.height));
+    const pCtx = printCanvas.getContext('2d', { alpha: false });
+    pCtx.fillStyle = '#ffffff';
+    pCtx.fillRect(0, 0, printCanvas.width, printCanvas.height);
+    await page.render({ canvasContext: pCtx, viewport: printVp, background: '#ffffff' }).promise;
+
+    const origBlob = await new Promise((res) => printCanvas.toBlob(res, 'image/jpeg', 0.94));
+
+    // 2) نسخة معاينة خفيفة وسلسة للكانفاس
+    const prevScale = Math.min(1, maxPreviewPx / Math.max(printCanvas.width, printCanvas.height));
+    const previewW = Math.max(1, Math.round(printCanvas.width * prevScale));
+    const previewH = Math.max(1, Math.round(printCanvas.height * prevScale));
+    let previewBlob = origBlob;
+    if (prevScale < 0.95) {
+      const prevCanvas = document.createElement('canvas');
+      prevCanvas.width = previewW;
+      prevCanvas.height = previewH;
+      const pvCtx = prevCanvas.getContext('2d', { alpha: false });
+      pvCtx.imageSmoothingEnabled = true;
+      pvCtx.imageSmoothingQuality = 'high';
+      pvCtx.fillStyle = '#ffffff';
+      pvCtx.fillRect(0, 0, previewW, previewH);
+      pvCtx.drawImage(printCanvas, 0, 0, previewW, previewH);
+      previewBlob = (await new Promise((res) => prevCanvas.toBlob(res, 'image/jpeg', 0.9))) || origBlob;
+    }
+
+    // 3) نسخة تحليل ألوان ومصغرة سريعة (~240px)
+    const analysisScale = Math.min(1, 240 / Math.max(printCanvas.width, printCanvas.height));
+    const analysisCanvas = document.createElement('canvas');
+    analysisCanvas.width = Math.max(24, Math.round(printCanvas.width * analysisScale));
+    analysisCanvas.height = Math.max(24, Math.round(printCanvas.height * analysisScale));
+    const aCtx = analysisCanvas.getContext('2d', { alpha: false, willReadFrequently: true });
+    aCtx.fillStyle = '#ffffff';
+    aCtx.fillRect(0, 0, analysisCanvas.width, analysisCanvas.height);
+    aCtx.drawImage(printCanvas, 0, 0, analysisCanvas.width, analysisCanvas.height);
+    const thumbBlob = await new Promise((res) => analysisCanvas.toBlob(res, 'image/jpeg', 0.85));
+    const thumbUrl = thumbBlob ? URL.createObjectURL(thumbBlob) : '';
+
+    return {
+      origBlob,
+      previewBlob,
+      thumbUrl,
+      origW: printCanvas.width,
+      origH: printCanvas.height,
+      previewW,
+      previewH,
+      analysisCanvas,
+      widthCm: round2((baseVp.width * 2.54) / 72),
+      heightCm: round2((baseVp.height * 2.54) / 72),
+    };
+  }
+
+  async function detectBookDirectionAndTitle(doc, page1) {
+    let arCount = 0;
+    let enCount = 0;
+    let bestTitle = '';
+
+    const scanText = async (p, captureTitle) => {
+      try {
+        const tc = await p.getTextContent();
+        let maxFont = 0;
+        const lines = [];
+        (tc.items || []).forEach((it) => {
+          const s = String(it.str || '').trim();
+          if (!s) return;
+          const arMatches = s.match(/[\u0600-\u06FF]/g);
+          const enMatches = s.match(/[A-Za-z]/g);
+          if (arMatches) arCount += arMatches.length;
+          if (enMatches) enCount += enMatches.length;
+          if (captureTitle) {
+            const fs = it.transform ? Math.hypot(it.transform[2], it.transform[3]) : (it.height || 10);
+            if (fs > maxFont) maxFont = fs;
+            lines.push({ s, fs });
+          }
+        });
+        if (captureTitle && maxFont >= 14) {
+          const big = lines
+            .filter((l) => l.fs >= maxFont * 0.8 && l.s.length >= 2)
+            .map((l) => l.s)
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (big.length >= 3 && big.length <= 90) bestTitle = big;
+        }
+      } catch (_) {
+        // تجاهل صفحات الصور الخالصة
+      }
+    };
+
+    await scanText(page1, true);
+    if (arCount + enCount < 20 && doc.numPages >= 2) {
+      try {
+        const p2 = await doc.getPage(2);
+        await scanText(p2, false);
+        if (p2.cleanup) p2.cleanup();
+      } catch (_) {
+        // تجاهل
+      }
+    }
+
+    if (!bestTitle) {
+      try {
+        const meta = await doc.getMetadata();
+        const metaTitle = meta && meta.info && meta.info.Title ? String(meta.info.Title).trim() : '';
+        if (metaTitle && metaTitle.length >= 3 && metaTitle.length <= 90 && !/microsoft word|\.docx?$|\.pdf$/i.test(metaTitle)) {
+          bestTitle = metaTitle;
+        }
+      } catch (_) {
+        // تجاهل
+      }
+    }
+
+    let detectedDir = state.direction;
+    if (arCount >= 3 && arCount >= enCount * 0.2) {
+      detectedDir = 'rtl';
+    } else if (enCount >= 8 && arCount === 0) {
+      detectedDir = 'ltr';
+    }
+    return { direction: detectedDir, title: bestTitle };
+  }
+
+  function getAutoActiveEdgeHex() {
+    return isFrontOnLeft() ? autoBook.rightEdgeHex : autoBook.leftEdgeHex;
+  }
+
+  function getAutoChosenColor() {
+    if (autoBook.swatchMode === 'dominant') return autoBook.dominantHex;
+    if (autoBook.swatchMode === 'white') return '#ffffff';
+    if (autoBook.swatchMode === 'black') return '#111827';
+    if (autoBook.swatchMode === 'custom') return autoBook.customHex;
+    return getAutoActiveEdgeHex();
+  }
+
+  function syncAutoBookUI() {
+    const resEl = $('autoBookResult');
+    if (!resEl) return;
+    resEl.hidden = !autoBook.active;
+    if (!autoBook.active) return;
+
+    const edgeHex = getAutoActiveEdgeHex();
+    const chosenHex = getAutoChosenColor();
+    const usePageBack = autoBook.hasLastPage &&
+      (autoBook.backMode === 'page' || (autoBook.backMode === 'auto' && autoBook.detectedBackCover));
+
+    $('autoBookFileSummary').textContent = `${autoBook.fileName} • ${autoBook.numPages} ص • كعب ${state.spineCm.toFixed(2)} سم`;
+
+    if (autoBook.frontThumbUrl) {
+      $('autoFrontThumb').src = autoBook.frontThumbUrl;
+    }
+
+    const backImg = $('autoBackThumb');
+    const backSolid = $('autoBackSolidPreview');
+    const backTag = $('autoBackThumbTag');
+    const btnBackPage = $('btnAutoBackPage');
+    if (btnBackPage) btnBackPage.disabled = !autoBook.hasLastPage;
+
+    if (usePageBack && autoBook.backThumbUrl) {
+      backImg.src = autoBook.backThumbUrl;
+      backImg.hidden = false;
+      backSolid.hidden = true;
+      backTag.textContent = `الضهر (ص ${autoBook.numPages})`;
+      backTag.className = 'bc-auto-thumb-tag bc-auto-tag--ok';
+    } else {
+      backImg.hidden = true;
+      backSolid.hidden = false;
+      backSolid.style.backgroundColor = chosenHex;
+      backSolid.style.color = colorLuminance(chosenHex) < 135 ? '#f8fafc' : '#0f172a';
+      backTag.textContent = 'الضهر (لون سادة)';
+      backTag.className = 'bc-auto-thumb-tag bc-auto-tag--solid';
+    }
+
+    $('autoBookDetectNote').textContent = autoBook.detectReason;
+    $('autoSwatchEdgeDot').style.backgroundColor = edgeHex;
+    $('autoSwatchDomDot').style.backgroundColor = autoBook.dominantHex;
+    $('autoCustomBackColor').value = chosenHex;
+
+    qsa('[data-auto-back-mode]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.autoBackMode === autoBook.backMode);
+    });
+    qsa('[data-auto-swatch]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.autoSwatch === autoBook.swatchMode);
+    });
+    const pickerWrap = $('autoCustomBackColor') && $('autoCustomBackColor').closest('.bc-swatch-picker');
+    if (pickerWrap) pickerWrap.classList.toggle('is-active', autoBook.swatchMode === 'custom');
+  }
+
+  async function applyAutoBookBackAndColors(commitHistory = true) {
+    if (!autoBook.active) return;
+    const chosenHex = getAutoChosenColor();
+    state.bgType = 'solid';
+    state.bgColor1 = chosenHex;
+    syncSetupInputsFromState();
+    applyBackground(false);
+
+    // ضبط لون النص المقترح للكعب ليكون واضحاً فوق لون الخلفية
+    const contrastText = colorLuminance(chosenHex) < 135 ? '#ffffff' : '#0f172a';
+    if ($('txtFillColor')) $('txtFillColor').value = contrastText;
+    const spineTxtObj = canvas.getObjects().find((o) => o.bcSpineText === true);
+    if (spineTxtObj) {
+      spineTxtObj.set('fill', contrastText);
+    }
+
+    const usePageBack = autoBook.hasLastPage &&
+      (autoBook.backMode === 'page' || (autoBook.backMode === 'auto' && autoBook.detectedBackCover));
+
+    if (usePageBack && autoBook.lastPagePrepared) {
+      const existingBack = findCoverSlotObject('back');
+      if (!existingBack || existingBack.bcAutoBackToken !== autoBook.sessionToken) {
+        await placePreparedCoverSlot('back', autoBook.lastPagePrepared, {
+          fitMode: 'cover',
+          silent: true,
+          autoBackToken: autoBook.sessionToken,
+        });
+      }
+    } else {
+      removeCoverSlotSilent('back');
+    }
+
+    syncAutoBookUI();
+    canvas.requestRenderAll();
+    refreshLayers();
+    if (commitHistory) pushHistory();
+  }
+
+  function clearAutoBookSession() {
+    if (autoBook.frontThumbUrl) URL.revokeObjectURL(autoBook.frontThumbUrl);
+    if (autoBook.backThumbUrl) URL.revokeObjectURL(autoBook.backThumbUrl);
+    autoBook.active = false;
+    autoBook.fileName = '';
+    autoBook.numPages = 0;
+    autoBook.frontThumbUrl = '';
+    autoBook.backThumbUrl = '';
+    autoBook.hasLastPage = false;
+    autoBook.detectedBackCover = false;
+    autoBook.detectReason = '';
+    autoBook.backMode = 'auto';
+    autoBook.swatchMode = 'edge';
+    autoBook.lastPagePrepared = null;
+    if ($('autoBookResult')) $('autoBookResult').hidden = true;
+  }
+
+  async function handleAutoBookPdfUpload(file) {
+    if (!file) return;
+    showProgress('جاري تحليل PDF الكتاب...', 'يتم تحميل قارئ PDF وفحص الصفحات محلياً على جهازك...', 15);
+    let doc = null;
+    try {
+      const pdfjs = await ensurePdfJs();
+      const buf = await file.arrayBuffer();
+      doc = await pdfjs.getDocument({ data: buf }).promise;
+      const numPages = doc.numPages || 1;
+
+      showProgress('جاري تجهيز الغلاف الأمامي (ص 1)...', `${file.name} (${numPages} صفحة)`, 38);
+      await nextFrame();
+      const page1 = await doc.getPage(1);
+      const frontPrepared = await renderPdfPageToPreparedBlobs(page1, 2400, 1300);
+
+      showProgress('جاري تحديد اتجاه الكتاب وألوان الغلاف...', 'مطابقة لون الكعب والاتجاه تلقائياً...', 55);
+      const metaGuess = await detectBookDirectionAndTitle(doc, page1);
+      if (page1.cleanup) page1.cleanup();
+
+      // ضبط عدد الصفحات، المقاس الفعلي لصفحة الكتاب، الاتجاه، وعرض الكعب أوتوماتيكياً
+      state.pdfPages = numPages;
+      state.pdfFileName = file.name;
+      state.direction = metaGuess.direction;
+      state.flipped = false;
+      state.preset = 'single_cover';
+      state.singleWCm = clamp(frontPrepared.widthCm || 21, 8, 60);
+      state.singleHCm = clamp(frontPrepared.heightCm || 29.7, 8, 60);
+
+      $('pdfPagesInput').value = numPages;
+      $('pdfFileName').textContent = `${file.name} (${numPages} صفحة)`;
+      $('pdfFileInfo').hidden = false;
+
+      if (metaGuess.title && $('spineTextInput') && !$('spineTextInput').value.trim()) {
+        $('spineTextInput').value = metaGuess.title;
+      }
+
+      syncSetupInputsFromState();
+      recalculateGeometry(true);
+
+      const frontColors = extractFrontCoverColors(frontPrepared.analysisCanvas);
+
+      let lastPrepared = null;
+      let backCheck = {
+        isCover: false,
+        reason: 'الملف صفحة واحدة فقط — تم عمل الضهر والكعب بلون مطابق للوش.',
+      };
+
+      if (numPages >= 2) {
+        showProgress('جاري فحص الصفحة الأخيرة للغلاف الخلفي...', `فحص الصفحة ${numPages} تلقائياً...`, 76);
+        await nextFrame();
+        const lastPage = await doc.getPage(numPages);
+        lastPrepared = await renderPdfPageToPreparedBlobs(lastPage, 2400, 1300);
+        backCheck = await analyzeLastPageIsCover(lastPage, lastPrepared.analysisCanvas, numPages);
+        if (lastPage.cleanup) lastPage.cleanup();
+      }
+
+      showProgress('جاري تطبيق الغلاف وضبط الكعب...', 'توزيع الوش والضهر ولون الكعب...', 92);
+      await nextFrame();
+
+      clearAutoBookSession();
+      autoBook.active = true;
+      autoBook.sessionToken += 1;
+      autoBook.fileName = file.name;
+      autoBook.numPages = numPages;
+      autoBook.frontThumbUrl = frontPrepared.thumbUrl;
+      autoBook.backThumbUrl = lastPrepared ? lastPrepared.thumbUrl : '';
+      autoBook.hasLastPage = !!lastPrepared;
+      autoBook.detectedBackCover = !!backCheck.isCover;
+      autoBook.detectReason = backCheck.reason;
+      autoBook.backMode = 'auto';
+      autoBook.swatchMode = 'edge';
+      autoBook.leftEdgeHex = frontColors.leftEdgeHex;
+      autoBook.rightEdgeHex = frontColors.rightEdgeHex;
+      autoBook.dominantHex = frontColors.dominantHex;
+      autoBook.customHex = getAutoActiveEdgeHex();
+      autoBook.lastPagePrepared = lastPrepared;
+
+      // إزالة أي خلفية مفرودة قديمة حتى يظهر الوش والضهر والكعب بوضوح
+      removeCoverSlotSilent('spread');
+      await placePreparedCoverSlot('front', frontPrepared, { fitMode: 'cover', silent: true });
+      await applyAutoBookBackAndColors(false);
+
+      applyZoom(null);
+      canvas.discardActiveObject();
+      canvas.requestRenderAll();
+      refreshLayers();
+      syncSelectionPanel();
+      pushHistory();
+
+      const backSummary = autoBook.detectedBackCover
+        ? `وآخر صفحة كغلاف خلفي`
+        : `وضهر بلون متناسق مع الوش`;
+      showToast(`تم تجهيز الغلاف (${numPages} صفحة • كعب ${state.spineCm.toFixed(2)} سم • ${backSummary})`);
+    } catch (err) {
+      showToast('تعذر تجهيز الغلاف من ملف PDF. تأكد أن الملف غير محمي بكلمة مرور.');
+    } finally {
+      if (doc) {
+        try { await doc.destroy(); } catch (_) { /* تجاهل */ }
+      }
+      hideProgress();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      حفظ وتحميل ملف المشروع (JSON خفيف مع تضمين الصور المرفوعة للعودة لاحقاً)
      ------------------------------------------------------------------------ */
   function convertBlobImageToDataUrl(imgObj) {
@@ -2500,6 +3156,64 @@
     $('btnExportPng').addEventListener('click', exportPng);
     $('btnExportPdf').addEventListener('click', exportPdf);
 
+    // التجهيز التلقائي للغلاف الكامل من PDF الكتاب (اختيار أو سحب وإفلات)
+    const autoPdfZone = $('autoBookPdfDropzone');
+    const autoPdfInput = $('autoBookPdfInput');
+    if (autoPdfInput && autoPdfZone) {
+      autoPdfInput.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) handleAutoBookPdfUpload(f);
+        e.target.value = '';
+      });
+      autoPdfZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        autoPdfZone.classList.add('is-dragover');
+      });
+      autoPdfZone.addEventListener('dragleave', () => autoPdfZone.classList.remove('is-dragover'));
+      autoPdfZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        autoPdfZone.classList.remove('is-dragover');
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f && /pdf/i.test(f.type || f.name)) handleAutoBookPdfUpload(f);
+      });
+    }
+
+    if ($('btnClearAutoBook')) {
+      $('btnClearAutoBook').addEventListener('click', () => {
+        clearAutoBookSession();
+        showToast('تم مسح حالة PDF الكتاب التلقائي (العناصر على اللوحة ما زالت قابلة للتعديل)');
+      });
+    }
+
+    qsa('[data-auto-back-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!autoBook.active) return;
+        const mode = btn.dataset.autoBackMode;
+        if (mode === 'page' && !autoBook.hasLastPage) return;
+        autoBook.backMode = mode;
+        applyAutoBookBackAndColors(true);
+      });
+    });
+
+    qsa('[data-auto-swatch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!autoBook.active) return;
+        autoBook.swatchMode = btn.dataset.autoSwatch;
+        applyAutoBookBackAndColors(true);
+      });
+    });
+
+    const onAutoColorCommit = debounce(() => pushHistory(), 120);
+    if ($('autoCustomBackColor')) {
+      $('autoCustomBackColor').addEventListener('input', (e) => {
+        if (!autoBook.active) return;
+        autoBook.swatchMode = 'custom';
+        autoBook.customHex = e.target.value;
+        applyAutoBookBackAndColors(false);
+        onAutoColorCommit();
+      });
+    }
+
     // رفع PDF (اختيار أو سحب وإفلات)
     const pdfZone = $('pdfDropzone');
     $('pdfFileInput').addEventListener('change', (e) => {
@@ -2621,12 +3335,18 @@
         state.flipped = false;
         syncSetupInputsFromState();
         recalculateGeometry(true);
+        if (autoBook.active && autoBook.swatchMode === 'edge') {
+          applyAutoBookBackAndColors(true);
+        }
       });
     });
 
     $('btnFlipCovers').addEventListener('click', () => {
       state.flipped = !state.flipped;
       recalculateGeometry(true);
+      if (autoBook.active && autoBook.swatchMode === 'edge') {
+        applyAutoBookBackAndColors(true);
+      }
       showToast('تم تبديل أماكن الغلاف الأمامي والخلفي');
     });
 
@@ -2941,6 +3661,7 @@
       if (!window.confirm('هل تريد حذف جميع العناصر من مساحة الغلاف؟')) return;
       canvas.getObjects().forEach((o) => revokeImageKey(o.bcOrigKey));
       canvas.clear();
+      clearAutoBookSession();
       applyBackground(false);
       refreshLayers();
       syncSelectionPanel();

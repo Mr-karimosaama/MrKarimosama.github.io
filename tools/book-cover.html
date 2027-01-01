@@ -47,7 +47,7 @@
   />
 
   <link rel="stylesheet" href="../style.css?v=20261226a" />
-  <link rel="stylesheet" href="book-cover.css?v=20270101a" />
+  <link rel="stylesheet" href="book-cover.css?v=20270101b" />
 
   <!-- Umami Analytics -->
   <script
@@ -62,7 +62,7 @@
     defer
   ></script>
   <script src="book-cover-codes.js?v=20270101a" defer></script>
-  <script src="book-cover.js?v=20270101a" defer></script>
+  <script src="book-cover.js?v=20270101b" defer></script>
 </head>
 
 <body class="bc-page">
@@ -279,6 +279,93 @@
         <div class="bc-panel-scroll">
           <!-- ===== تبويب 1: حساب الكعب والمقاسات ===== -->
           <section class="bc-tab-pane is-active" id="paneSetup" role="tabpanel" aria-labelledby="tabSetup">
+            <!-- بطاقة التجهيز التلقائي للغلاف بالكامل من ملف PDF الكتاب -->
+            <div class="bc-card bc-auto-card" id="autoBookCard">
+              <div class="bc-card-head">
+                <h2>تجهيز الغلاف تلقائياً من PDF الكتاب</h2>
+                <span class="bc-pill-cyan">تلقائي ذكي</span>
+              </div>
+
+              <label class="bc-dropzone bc-dropzone--auto" id="autoBookPdfDropzone" for="autoBookPdfInput">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  <path d="M12 7v6" />
+                  <path d="M9 10l3-3 3 3" />
+                </svg>
+                <div class="bc-dropzone-copy">
+                  <strong>ارفع ملف PDF الكتاب لتجهيز الغلاف فوراً</strong>
+                  <span>أول صفحة للوش + فحص آخر صفحة للضهر + لون وكعب أوتوماتيك</span>
+                </div>
+                <input type="file" id="autoBookPdfInput" accept=".pdf,application/pdf" hidden />
+              </label>
+
+              <div class="bc-auto-result" id="autoBookResult" hidden>
+                <div class="bc-pdf-badge bc-auto-file-badge">
+                  <span id="autoBookFileSummary"></span>
+                  <button type="button" id="btnClearAutoBook" title="إزالة كتاب PDF" aria-label="إزالة كتاب PDF">×</button>
+                </div>
+
+                <!-- معاينة سريعة لأول وآخر صفحة -->
+                <div class="bc-auto-thumbs">
+                  <div class="bc-auto-thumb-item">
+                    <div class="bc-auto-thumb-box">
+                      <img id="autoFrontThumb" alt="معاينة أول صفحة (الغلاف الأمامي)" />
+                      <span class="bc-auto-thumb-tag bc-auto-tag--ok">الوش (ص 1)</span>
+                    </div>
+                  </div>
+                  <div class="bc-auto-thumb-item">
+                    <div class="bc-auto-thumb-box" id="autoBackThumbBox">
+                      <img id="autoBackThumb" alt="معاينة آخر صفحة" hidden />
+                      <div class="bc-auto-solid-preview" id="autoBackSolidPreview" hidden>
+                        <span>ضهر بلون سادة</span>
+                      </div>
+                      <span class="bc-auto-thumb-tag" id="autoBackThumbTag">الضهر</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="bc-auto-detect-note" id="autoBookDetectNote"></p>
+
+                <!-- اختيار وضع الغلاف الخلفي -->
+                <div class="bc-field bc-mt-8">
+                  <label>الغلاف الخلفي (الضهر)</label>
+                  <div class="bc-segmented bc-segmented-3" role="radiogroup" aria-label="وضع الغلاف الخلفي">
+                    <button type="button" class="bc-seg-btn is-active" data-auto-back-mode="auto">تلقائي</button>
+                    <button type="button" class="bc-seg-btn" data-auto-back-mode="page" id="btnAutoBackPage">آخر صفحة</button>
+                    <button type="button" class="bc-seg-btn" data-auto-back-mode="solid">لون سادة</button>
+                  </div>
+                </div>
+
+                <!-- ألوان الكعب والضهر المقترحة من الغلاف الأمامي -->
+                <div class="bc-field bc-mt-8">
+                  <label>لون الكعب والضهر (مأخوذ تلقائياً من الوش)</label>
+                  <div class="bc-auto-swatches" id="autoColorSwatches">
+                    <button type="button" class="bc-swatch-btn is-active" data-auto-swatch="edge" title="لون حافة الغلاف الملاصقة للكعب">
+                      <span class="bc-swatch-dot" id="autoSwatchEdgeDot"></span>
+                      <span>حافة الوش</span>
+                    </button>
+                    <button type="button" class="bc-swatch-btn" data-auto-swatch="dominant" title="اللون الغالب في الغلاف الأمامي">
+                      <span class="bc-swatch-dot" id="autoSwatchDomDot"></span>
+                      <span>لون الغلاف</span>
+                    </button>
+                    <button type="button" class="bc-swatch-btn" data-auto-swatch="white" title="أبيض سادة">
+                      <span class="bc-swatch-dot bc-swatch-dot--white"></span>
+                      <span>أبيض</span>
+                    </button>
+                    <button type="button" class="bc-swatch-btn" data-auto-swatch="black" title="أسود سادة">
+                      <span class="bc-swatch-dot bc-swatch-dot--black"></span>
+                      <span>أسود</span>
+                    </button>
+                    <label class="bc-swatch-btn bc-swatch-picker" title="اختيار أي لون مخصص">
+                      <input type="color" id="autoCustomBackColor" value="#ffffff" />
+                      <span>لون آخر</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- بطاقة حساب الكعب الثابتة -->
             <div class="bc-card">
               <div class="bc-card-head">

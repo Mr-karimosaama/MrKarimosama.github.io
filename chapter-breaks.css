@@ -3320,6 +3320,29 @@ html[dir="ltr"] .cb-merge-page {
   cursor: grabbing;
 }
 
+.cb-merge-page[data-kind="original"] .cb-merge-page-thumb {
+  cursor: default;
+}
+
+.cb-merge-page[data-kind="original"] .cb-merge-page-thumb:active {
+  cursor: default;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-merge-page[data-kind="original"] .cb-merge-page-thumb {
+  cursor: grab;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-merge-page[data-kind="original"] .cb-merge-page-thumb:active {
+  cursor: grabbing;
+}
+
+.cb-merge-pages--spread.cb-spread-far .cb-pv-thumb-text-host,
+.cb-merge-pages--spread.cb-spread-far .cb-pv-text-layer {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .cb-merge-page-thumb:hover .cb-pv-open-badge {
   opacity: 1;
 }
@@ -3328,6 +3351,7 @@ html[dir="ltr"] .cb-merge-page {
   position: absolute;
   inset-block-end: 8px;
   inset-inline-end: 8px;
+  z-index: 4;
   padding: 4px 9px;
   border: 0;
   border-radius: 999px;
@@ -3339,6 +3363,8 @@ html[dir="ltr"] .cb-merge-page {
   opacity: 0;
   pointer-events: auto;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
@@ -3818,13 +3844,158 @@ body.cb-pv-dragging-active {
   -webkit-overflow-scrolling: touch;
 }
 
+.cb-pv-reader-page {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  line-height: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--white);
+  box-shadow: 0 12px 32px rgba(15, 41, 66, 0.22);
+  direction: ltr;
+}
+
 .cb-pv-reader-canvas-wrap canvas {
   display: block;
   max-width: none;
   border-radius: 6px;
   background-color: var(--white);
-  box-shadow: 0 12px 32px rgba(15, 41, 66, 0.22);
   direction: ltr;
+}
+
+/* طبقة النص القابلة للتحديد والنسخ بالماوس فوق صفحات PDF (في القارئ والشبكة ونظام الصفحتين) */
+.cb-pv-thumb-text-host {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: hidden;
+  direction: ltr;
+  pointer-events: auto;
+}
+
+.cb-pv-text-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  text-align: initial;
+  overflow: hidden;
+  opacity: 1;
+  line-height: 1;
+  -webkit-text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  isolation: isolate;
+  direction: ltr;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.cb-pv-text-layer[data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+
+.cb-pv-text-layer[data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+
+.cb-pv-text-layer[data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
+}
+
+.cb-pv-text-layer span,
+.cb-pv-text-layer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  z-index: 1;
+}
+
+.cb-pv-text-layer span.markedContent {
+  top: 0;
+  height: 0;
+}
+
+.cb-pv-text-layer ::selection {
+  background: rgba(37, 99, 235, 0.34);
+  color: transparent;
+}
+
+.cb-pv-text-layer br::selection {
+  background: transparent;
+}
+
+.cb-pv-text-layer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cb-pv-text-layer .endOfContent.active {
+  top: 0;
+}
+
+/* شريط عائم سريع عند تحديد نص من PDF داخل المعاينة */
+.cb-pv-sel-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border: 1px solid rgba(15, 41, 66, 0.16);
+  border-radius: 11px;
+  background-color: rgba(15, 41, 66, 0.96);
+  box-shadow: 0 12px 30px rgba(7, 18, 34, 0.32), 0 0 0 2px rgba(255, 255, 255, 0.14);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cb-pv-sel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cb-pv-sel-btn:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.cb-pv-sel-btn--accent {
+  border-color: var(--blue-500);
+  background-color: var(--blue-600);
+  color: var(--white);
+}
+
+.cb-pv-sel-btn--accent:hover {
+  background-color: #1d4ed8;
+  border-color: #60a5fa;
 }
 
 .cb-pv-reader-side {
@@ -3857,6 +4028,7 @@ body.cb-pv-dragging-active {
   position: absolute;
   top: 6px;
   left: 6px;
+  z-index: 4;
   min-width: 26px;
   padding: 2px 7px;
   border-radius: 999px;
@@ -3866,6 +4038,9 @@ body.cb-pv-dragging-active {
   font-weight: 700;
   text-align: center;
   direction: ltr;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .cb-merge-page-tag {
