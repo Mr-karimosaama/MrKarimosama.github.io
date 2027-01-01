@@ -57,9 +57,11 @@
     zoom: 1,
     showGuides: true,
 
-    activeTool: 'select',      // select | setup | images | text | eyedropper | brush | coverbox | clone | eraser | shapes | assets | codes
+    activeTool: 'select',      // select | setup | images | crop | text | eyedropper | brush | coverbox | clone | eraser | shapes | assets | codes
     retouchColor: '#ffffff',
     eyedropperRadius: 2,
+    eyedropperTarget: 'retouch', // retouch | bgColor1 | bgGradStart | bgGradEnd | autoBg
+    cropRatio: 'free',           // free | cover | 1:1 | 3:4 | 2:3 | 16:9
     brushSize: 24,
     brushBlur: 8,
     brushOpacity: 1,
@@ -122,9 +124,12 @@
     jspdfPromise: null,
   };
 
-  // تفاعلات مؤقتة (CoverBox / Clone Stamp / Pan / Eraser)
+  // تفاعلات مؤقتة (CoverBox / Clone Stamp / Crop / Pan / Eraser)
   let coverBoxDrag = null;
   let cloneStroke = null;
+  let cropBox = null;            // { x, y, w, h } in scene px
+  let cropDrag = null;           // { mode, startX, startY, origBox }
+  let lastSelectedImageObj = null;
   let eraserActive = false;
   let isSpaceDown = false;
   let panDrag = null;
@@ -1230,6 +1235,16 @@
         }),
         bcCropShape: 'circle',
       });
+    } else if (cropShape === 'oval') {
+      imgObj.set({
+        clipPath: new F.Ellipse({
+          rx: w / 2,
+          ry: h / 2,
+          originX: 'center',
+          originY: 'center',
+        }),
+        bcCropShape: 'oval',
+      });
     } else if (cropShape === 'square') {
       imgObj.set({
         clipPath: new F.Rect({
@@ -1241,6 +1256,44 @@
           originY: 'center',
         }),
         bcCropShape: 'square',
+      });
+    } else if (cropShape === 'roundrect') {
+      const r = side * 0.14;
+      imgObj.set({
+        clipPath: new F.Rect({
+          width: w,
+          height: h,
+          rx: r,
+          ry: r,
+          originX: 'center',
+          originY: 'center',
+        }),
+        bcCropShape: 'roundrect',
+      });
+    } else if (cropShape === 'diamond') {
+      const half = side / 2;
+      imgObj.set({
+        clipPath: new F.Polygon(
+          [
+            { x: 0, y: -half },
+            { x: half, y: 0 },
+            { x: 0, y: half },
+            { x: -half, y: 0 },
+          ],
+          { originX: 'center', originY: 'center' }
+        ),
+        bcCropShape: 'diamond',
+      });
+    } else if (cropShape === 'hexagon') {
+      const rad = side / 2;
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const ang = (Math.PI / 3) * i - Math.PI / 2;
+        pts.push({ x: Math.cos(ang) * rad, y: Math.sin(ang) * rad });
+      }
+      imgObj.set({
+        clipPath: new F.Polygon(pts, { originX: 'center', originY: 'center' }),
+        bcCropShape: 'hexagon',
       });
     } else {
       imgObj.set({ clipPath: null, bcCropShape: 'none' });
@@ -1431,6 +1484,79 @@
       : null;
   }
 
+  function applyPickedColorToTarget(hex, target = 'retouch') {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+    const clean = hex.toLowerCase();
+
+    if (target === 'bgColor1' || target === 'autoBg') {
+      state.bgType = 'solid';
+      state.bgColor1 = clean;
+      if (autoBook.active) {
+        autoBook.swatchMode = 'custom';
+        autoBook.customHex = clean;
+        applyAutoBookBackAndColors(true);
+      } else {
+        syncSetupInputsFromState();
+        applyBackground(true);
+      }
+      showToast(`تم اقتباس اللون ${clean.toUpperCase()} وتطبيقه كلون للخلفية`);
+      return;
+    }
+
+    if (target === 'bgGradStart') {
+      state.bgType = 'gradient';
+      state.bgGradStart = clean;
+      syncSetupInputsFromState();
+      applyBackground(true);
+      showToast(`تم تطبيق اللون ${clean.toUpperCase()} كاللون الأول للتدرج`);
+      return;
+    }
+
+    if (target === 'bgGradEnd') {
+      state.bgType = 'gradient';
+      state.bgGradEnd = clean;
+      syncSetupInputsFromState();
+      applyBackground(true);
+      showToast(`تم تطبيق اللون ${clean.toUpperCase()} كاللون الثاني للتدرج`);
+      return;
+    }
+
+    setRetouchColor(clean);
+    showToast(`تم التقاط اللون ${clean.toUpperCase()} وتطبيقه على أدوات التغطية`);
+  }
+
+  function activateCanvasEyedropperFor(target = 'retouch') {
+    state.eyedropperTarget = target;
+    setActiveTool('eyedropper', target === 'retouch');
+    const msgs = {
+      bgColor1: 'انقر على أي نقطة في الغلاف لاقتباس لونها وجعله لون الخلفية',
+      autoBg: 'انقر على أي نقطة في الغلاف لاقتباس لونها وتطبيقه على الكعب والضهر',
+      bgGradStart: 'انقر على أي نقطة في الغلاف لالتقاط اللون الأول للتدرج',
+      bgGradEnd: 'انقر على أي نقطة في الغلاف لالتقاط اللون الثاني للتدرج',
+      retouch: 'انقر على أي نقطة في الصورة لالتقاط لونها بدقة',
+    };
+    const hint = msgs[target] || msgs.retouch;
+    $('stToolHint').textContent = hint;
+    showToast(hint);
+  }
+
+  async function openScreenEyedropperFor(target = 'bgColor1') {
+    if (typeof window.EyeDropper === 'function') {
+      try {
+        const dropper = new window.EyeDropper();
+        const result = await dropper.open();
+        if (result && result.sRGBHex) {
+          applyPickedColorToTarget(result.sRGBHex, target);
+        }
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    // متصفح لا يدعم EyeDropper للشاشة الخارجية ← نتحول تلقائياً لقطّارة الغلاف
+    activateCanvasEyedropperFor(target);
+  }
+
   function pickColorAtScenePoint(pt) {
     const snap = canvas.toCanvasElement(1);
     const ctx = snap.getContext('2d', { willReadFrequently: true });
@@ -1453,8 +1579,12 @@
       count++;
     }
     const hex = count > 0 ? rgbToHex(r / count, g / count, b / count) : '#ffffff';
-    setRetouchColor(hex);
-    showToast(`تم التقاط اللون ${hex.toUpperCase()} وتطبيقه على أدوات التغطية`);
+    const target = state.eyedropperTarget || 'retouch';
+    applyPickedColorToTarget(hex, target);
+    if (target !== 'retouch') {
+      state.eyedropperTarget = 'retouch';
+      setActiveTool('select', false);
+    }
   }
 
   function insertCoverRect(left, top, width, height) {
@@ -1536,6 +1666,530 @@
       ctx.stroke();
       ctx.restore();
     }
+
+    // معاينة مربع القص متعدد المهام مع تعتيم الخارج وشبكة التثليث ومقابض الزوايا
+    if (state.activeTool === 'crop' && cropBox && cropBox.w > 2 && cropBox.h > 2) {
+      const x = cropBox.x * z;
+      const y = cropBox.y * z;
+      const w = cropBox.w * z;
+      const h = cropBox.h * z;
+
+      ctx.save();
+      // تعتيم المناطق خارج مربع القص
+      ctx.fillStyle = 'rgba(7, 18, 34, 0.56)';
+      ctx.fillRect(0, 0, cssW, Math.max(0, y));
+      ctx.fillRect(0, y + h, cssW, Math.max(0, cssH - (y + h)));
+      ctx.fillRect(0, y, Math.max(0, x), h);
+      ctx.fillRect(x + w, y, Math.max(0, cssW - (x + w)), h);
+
+      // شبكة التثليث داخل مربع القص
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + w / 3, y);
+      ctx.lineTo(x + w / 3, y + h);
+      ctx.moveTo(x + (w * 2) / 3, y);
+      ctx.lineTo(x + (w * 2) / 3, y + h);
+      ctx.moveTo(x, y + h / 3);
+      ctx.lineTo(x + w, y + h / 3);
+      ctx.moveTo(x, y + (h * 2) / 3);
+      ctx.lineTo(x + w, y + (h * 2) / 3);
+      ctx.stroke();
+
+      // الإطار الرئيسي
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, w, h);
+
+      // مقابض الزوايا الأربع
+      const hs = 9;
+      const corners = [
+        [x, y],
+        [x + w, y],
+        [x, y + h],
+        [x + w, y + h],
+      ];
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#0891b2';
+      ctx.lineWidth = 2;
+      corners.forEach(([cx, cy]) => {
+        ctx.fillRect(cx - hs / 2, cy - hs / 2, hs, hs);
+        ctx.strokeRect(cx - hs / 2, cy - hs / 2, hs, hs);
+      });
+
+      // شارة المقاس المباشر بالسنتيمتر
+      const wCm = (cropBox.w / Math.max(1, state.pxPerCm)).toFixed(1);
+      const hCm = (cropBox.h / Math.max(1, state.pxPerCm)).toFixed(1);
+      const lbl = `${wCm} × ${hCm} سم`;
+      ctx.font = '700 11.5px Cairo, sans-serif';
+      const tw = ctx.measureText(lbl).width + 14;
+      const lx = clamp(x + w / 2 - tw / 2, 6, Math.max(6, cssW - tw - 6));
+      const ly = y > 28 ? y - 24 : y + 6;
+      ctx.fillStyle = 'rgba(7, 18, 34, 0.9)';
+      ctx.beginPath();
+      ctx.roundRect(lx, ly, tw, 20, 6);
+      ctx.fill();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(lbl, lx + tw / 2, ly + 10.5);
+      ctx.restore();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     محرك القص متعدد المهام (قص فعلي 300 DPI + استخراج كطبقة + قص هوامش بيضاء + تدوير/قلب)
+     ------------------------------------------------------------------------ */
+  function isFabricImageObj(obj) {
+    if (!obj) return false;
+    const t = (obj.type || '').toLowerCase();
+    return t === 'image' || obj instanceof FabricImage;
+  }
+
+  function resolveCropTargetImage() {
+    if (!canvas) return null;
+    const sel = $('cropTargetSelect') ? $('cropTargetSelect').value : 'auto';
+    if (sel === 'front' || sel === 'back' || sel === 'spread') {
+      return findCoverSlotObject(sel);
+    }
+    const active = canvas.getActiveObject();
+    if (sel === 'active') {
+      if (isFabricImageObj(active)) return active;
+      if (lastSelectedImageObj && canvas.getObjects().includes(lastSelectedImageObj)) {
+        return lastSelectedImageObj;
+      }
+      return null;
+    }
+    // تلقائي: العنصر المحدد ← آخر صورة محددة ← الأمامي ← الخلفي ← المفرود ← أعلى صورة
+    if (isFabricImageObj(active)) return active;
+    if (lastSelectedImageObj && canvas.getObjects().includes(lastSelectedImageObj)) {
+      return lastSelectedImageObj;
+    }
+    return (
+      findCoverSlotObject('front') ||
+      findCoverSlotObject('back') ||
+      findCoverSlotObject('spread') ||
+      canvas.getObjects().slice().reverse().find(isFabricImageObj) ||
+      null
+    );
+  }
+
+  function getCropAspectRatioValue() {
+    const r = state.cropRatio || 'free';
+    if (r === '1:1') return 1;
+    if (r === '3:4') return 3 / 4;
+    if (r === '2:3') return 2 / 3;
+    if (r === '16:9') return 16 / 9;
+    if (r === 'cover') {
+      const reg = getRegionsPx();
+      return reg.front.w / Math.max(1, reg.front.h);
+    }
+    return null;
+  }
+
+  function updateCropStatusUI() {
+    const statusEl = $('cropBoxStatus');
+    const hasBox = !!(cropBox && cropBox.w > 8 && cropBox.h > 8);
+    if ($('btnApplyCropImage')) $('btnApplyCropImage').disabled = !hasBox;
+    if ($('btnExtractCropLayer')) $('btnExtractCropLayer').disabled = !hasBox;
+    if ($('btnClearCropRegion')) $('btnClearCropRegion').disabled = !hasBox;
+    if ($('btnCancelCropBox')) $('btnCancelCropBox').disabled = !hasBox;
+    if (!statusEl) return;
+
+    const target = resolveCropTargetImage();
+    const targetName = target ? (target.bcName || 'صورة') : 'لا توجد صورة بعد';
+    if (hasBox) {
+      const wCm = (cropBox.w / Math.max(1, state.pxPerCm)).toFixed(1);
+      const hCm = (cropBox.h / Math.max(1, state.pxPerCm)).toFixed(1);
+      statusEl.textContent = `التحديد: ${wCm} × ${hCm} سم • المستهدف: ${targetName} (اضغط Enter للتطبيق)`;
+    } else {
+      statusEl.textContent = `المستهدف: ${targetName} — اسحب بالماوس على الغلاف لتحديد منطقة القص.`;
+    }
+  }
+
+  function clearCropBox() {
+    cropBox = null;
+    cropDrag = null;
+    updateCropStatusUI();
+    renderToolOverlay();
+  }
+
+  function hitTestCropBox(pt) {
+    if (!cropBox || cropBox.w < 4 || cropBox.h < 4) return null;
+    const tol = Math.max(10, 14 / Math.max(0.25, state.zoom));
+    const { x, y, w, h } = cropBox;
+    const corners = [
+      { mode: 'nw', cx: x, cy: y },
+      { mode: 'ne', cx: x + w, cy: y },
+      { mode: 'sw', cx: x, cy: y + h },
+      { mode: 'se', cx: x + w, cy: y + h },
+    ];
+    for (let i = 0; i < corners.length; i++) {
+      if (Math.abs(pt.x - corners[i].cx) <= tol && Math.abs(pt.y - corners[i].cy) <= tol) {
+        return corners[i].mode;
+      }
+    }
+    if (pt.x >= x && pt.x <= x + w && pt.y >= y && pt.y <= y + h) {
+      return 'move';
+    }
+    return null;
+  }
+
+  function normalizeBoxWithRatio(x0, y0, x1, y1, ratio) {
+    const sx = x1 >= x0 ? 1 : -1;
+    const sy = y1 >= y0 ? 1 : -1;
+    let w = Math.abs(x1 - x0);
+    let h = Math.abs(y1 - y0);
+    if (ratio && ratio > 0) {
+      if (w / Math.max(1, h) > ratio) {
+        h = w / ratio;
+      } else {
+        w = h * ratio;
+      }
+    }
+    let rx = sx >= 0 ? x0 : x0 - w;
+    let ry = sy >= 0 ? y0 : y0 - h;
+    // إبقاء المربع داخل حدود مساحة الغلاف
+    if (rx < 0) { w += rx; rx = 0; }
+    if (ry < 0) { h += ry; ry = 0; }
+    if (rx + w > state.previewW) w = state.previewW - rx;
+    if (ry + h > state.previewH) h = state.previewH - ry;
+    return { x: Math.max(0, rx), y: Math.max(0, ry), w: Math.max(0, w), h: Math.max(0, h) };
+  }
+
+  function sceneToImageLocalPx(imgObj, sx, sy) {
+    const m = imgObj.calcTransformMatrix();
+    const det = m[0] * m[3] - m[1] * m[2];
+    if (Math.abs(det) < 1e-8) return { x: 0, y: 0 };
+    const dx = sx - m[4];
+    const dy = sy - m[5];
+    const lx = (dx * m[3] - dy * m[2]) / det;
+    const ly = (-dx * m[1] + dy * m[0]) / det;
+    return {
+      x: lx + (imgObj.width || 0) / 2,
+      y: ly + (imgObj.height || 0) / 2,
+    };
+  }
+
+  async function loadFullResElementForImage(imgObj) {
+    const entry = imgObj && imgObj.bcOrigKey ? imageStore.get(imgObj.bcOrigKey) : null;
+    if (entry && entry.origBlobUrl) {
+      try {
+        const el = await loadHtmlImage(entry.origBlobUrl);
+        return { el, isPngLike: !!entry.isPngLike };
+      } catch (_) {
+        // نستخدم العنصر الحالي كبديل
+      }
+    }
+    const el = imgObj && imgObj.getElement ? imgObj.getElement() : null;
+    return { el, isPngLike: imgObj && imgObj.bcRole !== 'cover-slot' };
+  }
+
+  async function buildPreparedBlobsFromCanvas(srcCanvas, isPngLike) {
+    const origW = srcCanvas.width;
+    const origH = srcCanvas.height;
+    const mime = isPngLike ? 'image/png' : 'image/jpeg';
+    const quality = isPngLike ? undefined : 0.94;
+    const origBlob = await new Promise((res) => srcCanvas.toBlob(res, mime, quality));
+
+    let previewBlob = origBlob;
+    let previewW = origW;
+    let previewH = origH;
+    const maxDim = Math.max(origW, origH);
+    if (maxDim > 1400) {
+      const sc = 1350 / maxDim;
+      previewW = Math.max(1, Math.round(origW * sc));
+      previewH = Math.max(1, Math.round(origH * sc));
+      const pv = document.createElement('canvas');
+      pv.width = previewW;
+      pv.height = previewH;
+      const pctx = pv.getContext('2d');
+      pctx.imageSmoothingEnabled = true;
+      pctx.imageSmoothingQuality = 'high';
+      pctx.drawImage(srcCanvas, 0, 0, previewW, previewH);
+      previewBlob = (await new Promise((res) => pv.toBlob(res, mime, isPngLike ? undefined : 0.9))) || origBlob;
+    }
+    return { origBlob, previewBlob, origW, origH, previewW, previewH, isPngLike };
+  }
+
+  async function cropImageObjByNormalizedRect(imgObj, u0, v0, u1, v1, targetSceneBox = null) {
+    const nu0 = clamp(Math.min(u0, u1), 0, 0.98);
+    const nv0 = clamp(Math.min(v0, v1), 0, 0.98);
+    const nu1 = clamp(Math.max(u0, u1), nu0 + 0.02, 1);
+    const nv1 = clamp(Math.max(v0, v1), nv0 + 0.02, 1);
+
+    const { el, isPngLike } = await loadFullResElementForImage(imgObj);
+    if (!el) throw new Error('تعذر قراءة الصورة للقص.');
+
+    const fullW = el.naturalWidth || el.width || imgObj.width || 1;
+    const fullH = el.naturalHeight || el.height || imgObj.height || 1;
+    const sx = Math.round(nu0 * fullW);
+    const sy = Math.round(nv0 * fullH);
+    const sw = Math.max(4, Math.round((nu1 - nu0) * fullW));
+    const sh = Math.max(4, Math.round((nv1 - nv0) * fullH));
+
+    const out = document.createElement('canvas');
+    out.width = sw;
+    out.height = sh;
+    const octx = out.getContext('2d');
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = 'high';
+    octx.drawImage(el, sx, sy, sw, sh, 0, 0, sw, sh);
+
+    const prepared = await buildPreparedBlobsFromCanvas(out, isPngLike);
+
+    if (imgObj.bcRole === 'cover-slot') {
+      await placePreparedCoverSlot(imgObj.bcSlot, prepared, {
+        fitMode: imgObj.bcFitMode || 'cover',
+        silent: false,
+      });
+      return;
+    }
+
+    // تحديث صورة/شعار مضاف مع الحفاظ على موقعه بدقة
+    const origBlobUrl = URL.createObjectURL(prepared.origBlob);
+    const previewBlobUrl = prepared.previewBlob !== prepared.origBlob
+      ? URL.createObjectURL(prepared.previewBlob)
+      : origBlobUrl;
+    const key = generateId('cropimg');
+    imageStore.set(key, {
+      origBlobUrl,
+      previewBlobUrl,
+      origW: prepared.origW,
+      origH: prepared.origH,
+      previewW: prepared.previewW,
+      previewH: prepared.previewH,
+      isPngLike: prepared.isPngLike,
+    });
+
+    const newEl = await loadHtmlImage(previewBlobUrl);
+    revokeImageKey(imgObj.bcOrigKey);
+    const prevLeft = imgObj.left;
+    const prevTop = imgObj.top;
+    const prevScaleX = imgObj.scaleX || 1;
+    const prevScaleY = imgObj.scaleY || 1;
+
+    imgObj.setElement(newEl);
+    imgObj.set({
+      bcOrigKey: key,
+      left: targetSceneBox ? targetSceneBox.x + targetSceneBox.w / 2 : prevLeft,
+      top: targetSceneBox ? targetSceneBox.y + targetSceneBox.h / 2 : prevTop,
+      scaleX: targetSceneBox ? targetSceneBox.w / Math.max(1, newEl.naturalWidth || newEl.width) : prevScaleX,
+      scaleY: targetSceneBox ? targetSceneBox.h / Math.max(1, newEl.naturalHeight || newEl.height) : prevScaleY,
+      dirty: true,
+    });
+    if (imgObj.bcCropShape && imgObj.bcCropShape !== 'none') {
+      applyCropShapeToImage(imgObj, imgObj.bcCropShape);
+    }
+    imgObj.setCoords();
+    canvas.setActiveObject(imgObj);
+    canvas.requestRenderAll();
+    refreshLayers();
+    pushHistory();
+  }
+
+  async function applyCropToTargetImage() {
+    if (!cropBox || cropBox.w < 8 || cropBox.h < 8) {
+      showToast('اسحب أولاً لتحديد مربع القص على اللوحة.');
+      return;
+    }
+    const target = resolveCropTargetImage();
+    if (!target) {
+      showToast('لا توجد صورة مستهدفة للقص — ارفع صورة غلاف أو حدّد شعاراً أولاً.');
+      return;
+    }
+
+    const corners = [
+      sceneToImageLocalPx(target, cropBox.x, cropBox.y),
+      sceneToImageLocalPx(target, cropBox.x + cropBox.w, cropBox.y),
+      sceneToImageLocalPx(target, cropBox.x, cropBox.y + cropBox.h),
+      sceneToImageLocalPx(target, cropBox.x + cropBox.w, cropBox.y + cropBox.h),
+    ];
+    const iw = Math.max(1, target.width || 1);
+    const ih = Math.max(1, target.height || 1);
+    const minX = Math.max(0, Math.min(...corners.map((c) => c.x)));
+    const maxX = Math.min(iw, Math.max(...corners.map((c) => c.x)));
+    const minY = Math.max(0, Math.min(...corners.map((c) => c.y)));
+    const maxY = Math.min(ih, Math.max(...corners.map((c) => c.y)));
+
+    if (maxX - minX < 8 || maxY - minY < 8) {
+      showToast('مربع القص خارج حدود الصورة المستهدفة — حرّكه فوق الصورة.');
+      return;
+    }
+
+    try {
+      await cropImageObjByNormalizedRect(target, minX / iw, minY / ih, maxX / iw, maxY / ih, cropBox);
+      clearCropBox();
+      setActiveTool('select', false);
+      showToast('تم قص الصورة بدقة الطباعة بنجاح');
+    } catch (err) {
+      showToast('تعذر قص الصورة: ' + (err.message || ''));
+    }
+  }
+
+  async function extractCropRegionToNewLayer() {
+    if (!cropBox || cropBox.w < 8 || cropBox.h < 8) {
+      showToast('اسحب أولاً لتحديد الجزء المراد استخراجه.');
+      return;
+    }
+    const mult = 2;
+    canvas.discardActiveObject();
+    const snap = canvas.toCanvasElement(mult);
+    const sx = clamp(Math.round(cropBox.x * mult), 0, snap.width - 1);
+    const sy = clamp(Math.round(cropBox.y * mult), 0, snap.height - 1);
+    const sw = clamp(Math.round(cropBox.w * mult), 4, snap.width - sx);
+    const sh = clamp(Math.round(cropBox.h * mult), 4, snap.height - sy);
+
+    const out = document.createElement('canvas');
+    out.width = sw;
+    out.height = sh;
+    out.getContext('2d').drawImage(snap, sx, sy, sw, sh, 0, 0, sw, sh);
+
+    const prepared = await buildPreparedBlobsFromCanvas(out, true);
+    const origBlobUrl = URL.createObjectURL(prepared.origBlob);
+    const previewBlobUrl = prepared.previewBlob !== prepared.origBlob
+      ? URL.createObjectURL(prepared.previewBlob)
+      : origBlobUrl;
+    const key = generateId('extract');
+    imageStore.set(key, {
+      origBlobUrl,
+      previewBlobUrl,
+      origW: prepared.origW,
+      origH: prepared.origH,
+      previewW: prepared.previewW,
+      previewH: prepared.previewH,
+      isPngLike: true,
+    });
+
+    const img = await FabricImage.fromURL(previewBlobUrl, { crossOrigin: 'anonymous' });
+    const scX = cropBox.w / Math.max(1, img.width || 1);
+    const scY = cropBox.h / Math.max(1, img.height || 1);
+    img.set({
+      left: clamp(cropBox.x + cropBox.w / 2 + 14, 20, state.previewW - 20),
+      top: clamp(cropBox.y + cropBox.h / 2 + 14, 20, state.previewH - 20),
+      originX: 'center',
+      originY: 'center',
+      scaleX: scX,
+      scaleY: scY,
+      bcId: generateId('extract'),
+      bcName: 'جزء مقصوص',
+      bcRole: 'asset',
+      bcOrigKey: key,
+      bcCropShape: 'none',
+      objectCaching: true,
+    });
+    canvas.add(img);
+    canvas.setActiveObject(img);
+    lastSelectedImageObj = img;
+    clearCropBox();
+    setActiveTool('select', false);
+    canvas.requestRenderAll();
+    refreshLayers();
+    pushHistory();
+    showToast('تم استخراج الجزء المحدد كصورة مستقلة يمكنك تحريكها وتكبيرها بحرية');
+  }
+
+  function clearCropRegionWithBackground() {
+    if (!cropBox || cropBox.w < 6 || cropBox.h < 6) return;
+    const fillHex = state.bgType === 'solid' ? state.bgColor1 : state.bgGradStart;
+    const rect = new F.Rect({
+      left: cropBox.x + cropBox.w / 2,
+      top: cropBox.y + cropBox.h / 2,
+      originX: 'center',
+      originY: 'center',
+      width: cropBox.w,
+      height: cropBox.h,
+      fill: fillHex,
+      rx: 2,
+      ry: 2,
+      bcId: generateId('cropmask'),
+      bcName: 'تفريغ منطقة (قص)',
+      bcRole: 'retouch',
+      objectCaching: true,
+    });
+    canvas.add(rect);
+    clearCropBox();
+    setActiveTool('select', false);
+    canvas.setActiveObject(rect);
+    canvas.requestRenderAll();
+    refreshLayers();
+    pushHistory();
+    showToast('تم مسح المنطقة المحددة وملؤها بلون الخلفية');
+  }
+
+  async function autoTrimWhiteMarginsOnTarget() {
+    const target = resolveCropTargetImage();
+    if (!target) {
+      showToast('اختر أو ارفع صورة أولاً لقص الهوامش البيضاء منها.');
+      return;
+    }
+    try {
+      const { el } = await loadFullResElementForImage(target);
+      if (!el) throw new Error('تعذر قراءة الصورة.');
+      const origW = el.naturalWidth || el.width || 1;
+      const origH = el.naturalHeight || el.height || 1;
+      const scale = Math.min(1, 600 / Math.max(origW, origH));
+      const aw = Math.max(16, Math.round(origW * scale));
+      const ah = Math.max(16, Math.round(origH * scale));
+      const c = document.createElement('canvas');
+      c.width = aw;
+      c.height = ah;
+      const actx = c.getContext('2d', { willReadFrequently: true });
+      actx.fillStyle = '#ffffff';
+      actx.fillRect(0, 0, aw, ah);
+      actx.drawImage(el, 0, 0, aw, ah);
+      const data = actx.getImageData(0, 0, aw, ah).data;
+
+      let minX = aw, minY = ah, maxX = -1, maxY = -1;
+      for (let y = 0; y < ah; y++) {
+        for (let x = 0; x < aw; x++) {
+          const idx = (y * aw + x) * 4;
+          if (data[idx + 3] > 20 && (data[idx] < 242 || data[idx + 1] < 242 || data[idx + 2] < 242)) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX <= minX || maxY <= minY) {
+        showToast('الصورة بيضاء بالكامل ولا توجد هوامش قابلة للقص.');
+        return;
+      }
+      const pad = 1;
+      const u0 = Math.max(0, (minX - pad) / aw);
+      const v0 = Math.max(0, (minY - pad) / ah);
+      const u1 = Math.min(1, (maxX + 1 + pad) / aw);
+      const v1 = Math.min(1, (maxY + 1 + pad) / ah);
+
+      if (u0 < 0.008 && v0 < 0.008 && u1 > 0.992 && v1 > 0.992) {
+        showToast('الصورة لا تحتوي على هوامش بيضاء زائدة.');
+        return;
+      }
+
+      await cropImageObjByNormalizedRect(target, u0, v0, u1, v1, null);
+      showToast('تم قص الهوامش البيضاء تلقائياً بدقة عالية');
+    } catch (err) {
+      showToast('تعذر قص الهوامش البيضاء: ' + (err.message || ''));
+    }
+  }
+
+  function transformCropTarget(action) {
+    const target = resolveCropTargetImage();
+    if (!target) {
+      showToast('لا توجد صورة محددة لتطبيق التحويل عليها.');
+      return;
+    }
+    if (action === 'rot90') {
+      target.set('angle', ((target.angle || 0) + 90) % 360);
+    } else if (action === 'flipX') {
+      target.set('flipX', !target.flipX);
+    } else if (action === 'flipY') {
+      target.set('flipY', !target.flipY);
+    }
+    target.setCoords();
+    canvas.requestRenderAll();
+    pushHistory();
   }
 
   function dabCloneStamp(stroke, dstX, dstY) {
@@ -1680,13 +2334,20 @@
     });
 
     const vp = $('bcViewport');
-    vp.classList.remove('cursor-eyedropper', 'cursor-clone', 'cursor-coverbox', 'cursor-eraser');
+    vp.classList.remove('cursor-eyedropper', 'cursor-clone', 'cursor-coverbox', 'cursor-eraser', 'cursor-crop');
+
+    if (tool !== 'crop') {
+      cropBox = null;
+      cropDrag = null;
+    } else if (canvas && isFabricImageObj(canvas.getActiveObject())) {
+      lastSelectedImageObj = canvas.getActiveObject();
+    }
 
     if (canvas) {
       canvas.isDrawingMode = tool === 'brush';
       const interactiveSelect = tool === 'select' || tool === 'text' || tool === 'images' || tool === 'setup' || tool === 'shapes' || tool === 'assets' || tool === 'codes';
       canvas.selection = interactiveSelect;
-      canvas.skipTargetFind = tool === 'eyedropper' || tool === 'coverbox' || tool === 'clone';
+      canvas.skipTargetFind = tool === 'eyedropper' || tool === 'coverbox' || tool === 'clone' || tool === 'crop';
       if (tool === 'brush') {
         configureBrush();
       }
@@ -1707,9 +2368,10 @@
     const hints = {
       select: 'اسحب العناصر للتحريك • الأسهم 1px (مع Shift 10px) • Ctrl+عجلة الماوس للتكبير • Space+سحب للتنقل',
       setup: 'عدّل عدد الصفحات والمقاسات لتحديث الكعب والخطوط الإرشادية فوراً',
-      images: 'ارفع صور الأمامي والخلفي أو خلفية كاملة مفرودة، أو اضبط لون وتدرج الخلفية',
+      images: 'ارفع صور الأمامي والخلفي أو خلفية كاملة مفرودة، أو اقتبس لون الخلفية من الغلاف أو الشاشة',
+      crop: 'اسحب بالماوس لتحديد منطقة القص (Enter للتطبيق • Esc للإلغاء) أو قص الهوامش البيضاء والأشكال',
       text: 'أضف عناوين أو نصوصاً وعدّل الخط العربي/الإنجليزي والاتجاه والظل',
-      eyedropper: 'انقر على أي نقطة في الصورة لالتقاط لونها بدقة وتطبيقه على أدوات التغطية',
+      eyedropper: 'انقر على أي نقطة في الصورة لالتقاط لونها بدقة وتطبيقه على الخلفية أو أدوات التغطية',
       brush: 'اسحب فوق النص غير المرغوب لتغطيته بفرشاة ناعمة قابلة للتراجع',
       coverbox: 'اسحب مباشرة على الغلاف لرسم مستطيل تغطية سريع فوق أي سطر أو رقم',
       clone: 'اضغط Alt + نقرة لتحديد مصدر نظيف، ثم اسحب بالفرشاة لنسخ الخامة أو التدرج',
@@ -1724,6 +2386,7 @@
     if (tool === 'clone') vp.classList.add('cursor-clone');
     if (tool === 'coverbox') vp.classList.add('cursor-coverbox');
     if (tool === 'eraser') vp.classList.add('cursor-eraser');
+    if (tool === 'crop') vp.classList.add('cursor-crop');
 
     if (switchTab) {
       if (tool === 'setup') {
@@ -1732,6 +2395,9 @@
         switchInspectorTab('tools');
         if (tool === 'images' || tool === 'select') {
           showContextBlock('images');
+        } else if (tool === 'crop') {
+          showContextBlock('crop');
+          updateCropStatusUI();
         } else if (tool === 'text') {
           showContextBlock('text');
         } else if (retouchSubMap[tool]) {
@@ -1783,6 +2449,9 @@
     $('selOpacityVal').textContent = opPct + '%';
 
     const objType = (obj.type || '').toLowerCase();
+    if (objType === 'image' || obj instanceof FabricImage) {
+      lastSelectedImageObj = obj;
+    }
     imgCropRow.hidden = !(obj.bcRole === 'asset' && (objType === 'image' || obj instanceof FabricImage));
 
     // إذا كان المحدد نصاً، اعرض خصائص النص ومزامن قيمه
@@ -3010,6 +3679,28 @@
         return;
       }
 
+      if (state.activeTool === 'crop') {
+        const hit = hitTestCropBox(pt);
+        if (hit && cropBox) {
+          cropDrag = {
+            mode: hit,
+            startX: pt.x,
+            startY: pt.y,
+            origBox: { ...cropBox },
+          };
+        } else {
+          cropBox = { x: pt.x, y: pt.y, w: 0, h: 0 };
+          cropDrag = {
+            mode: 'draw',
+            startX: pt.x,
+            startY: pt.y,
+            origBox: { x: pt.x, y: pt.y, w: 0, h: 0 },
+          };
+        }
+        renderToolOverlay();
+        return;
+      }
+
       if (state.activeTool === 'coverbox') {
         coverBoxDrag = { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
         renderToolOverlay();
@@ -3064,6 +3755,36 @@
     });
 
     canvas.on('mouse:move', (opt) => {
+      if (cropDrag) {
+        const pt = canvas.getScenePoint(opt.e);
+        const ratio = getCropAspectRatioValue();
+        const ob = cropDrag.origBox;
+
+        if (cropDrag.mode === 'draw') {
+          cropBox = normalizeBoxWithRatio(cropDrag.startX, cropDrag.startY, pt.x, pt.y, ratio);
+        } else if (cropDrag.mode === 'move') {
+          const dx = pt.x - cropDrag.startX;
+          const dy = pt.y - cropDrag.startY;
+          cropBox = {
+            x: clamp(ob.x + dx, 0, Math.max(0, state.previewW - ob.w)),
+            y: clamp(ob.y + dy, 0, Math.max(0, state.previewH - ob.h)),
+            w: ob.w,
+            h: ob.h,
+          };
+        } else {
+          let anchorX = ob.x;
+          let anchorY = ob.y;
+          if (cropDrag.mode === 'nw') { anchorX = ob.x + ob.w; anchorY = ob.y + ob.h; }
+          if (cropDrag.mode === 'ne') { anchorX = ob.x; anchorY = ob.y + ob.h; }
+          if (cropDrag.mode === 'sw') { anchorX = ob.x + ob.w; anchorY = ob.y; }
+          if (cropDrag.mode === 'se') { anchorX = ob.x; anchorY = ob.y; }
+          cropBox = normalizeBoxWithRatio(anchorX, anchorY, pt.x, pt.y, ratio);
+        }
+        updateCropStatusUI();
+        renderToolOverlay();
+        return;
+      }
+
       if (coverBoxDrag) {
         const pt = canvas.getScenePoint(opt.e);
         coverBoxDrag.x1 = pt.x;
@@ -3097,6 +3818,16 @@
     });
 
     canvas.on('mouse:up', () => {
+      if (cropDrag) {
+        cropDrag = null;
+        if (!cropBox || cropBox.w < 8 || cropBox.h < 8) {
+          cropBox = null;
+        }
+        updateCropStatusUI();
+        renderToolOverlay();
+        return;
+      }
+
       if (coverBoxDrag) {
         const d = coverBoxDrag;
         coverBoxDrag = null;
@@ -3123,7 +3854,10 @@
   function bindUiEvents() {
     // شريط الأدوات الجانبي
     qsa('.bc-rail-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setActiveTool(btn.dataset.tool, true));
+      btn.addEventListener('click', () => {
+        if (btn.dataset.tool === 'eyedropper') state.eyedropperTarget = 'retouch';
+        setActiveTool(btn.dataset.tool, true);
+      });
     });
 
     // تبويبات اللوحة
@@ -3211,6 +3945,97 @@
         autoBook.customHex = e.target.value;
         applyAutoBookBackAndColors(false);
         onAutoColorCommit();
+      });
+    }
+    if ($('btnAutoPickColor')) {
+      $('btnAutoPickColor').addEventListener('click', () => openScreenEyedropperFor('autoBg'));
+    }
+
+    // أزرار اقتباس اللون للخلفية والتدرج (من الغلاف أو من أي مكان بالشاشة)
+    if ($('btnBgPickCanvas')) {
+      $('btnBgPickCanvas').addEventListener('click', () => activateCanvasEyedropperFor('bgColor1'));
+    }
+    if ($('btnBgPickScreen')) {
+      $('btnBgPickScreen').addEventListener('click', () => openScreenEyedropperFor('bgColor1'));
+    }
+    qsa('[data-pick-canvas]').forEach((btn) => {
+      btn.addEventListener('click', () => activateCanvasEyedropperFor(btn.dataset.pickCanvas));
+    });
+    qsa('[data-pick-screen]').forEach((btn) => {
+      btn.addEventListener('click', () => openScreenEyedropperFor(btn.dataset.pickScreen));
+    });
+    if ($('btnApplyPickedToBg')) {
+      $('btnApplyPickedToBg').addEventListener('click', () => applyPickedColorToTarget(state.retouchColor, 'bgColor1'));
+    }
+    if ($('btnScreenEyedropperRetouch')) {
+      $('btnScreenEyedropperRetouch').addEventListener('click', () => openScreenEyedropperFor('retouch'));
+    }
+
+    // أداة القص متعدد المهام
+    if ($('cropTargetSelect')) {
+      $('cropTargetSelect').addEventListener('change', updateCropStatusUI);
+    }
+    qsa('[data-crop-ratio]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.cropRatio = btn.dataset.cropRatio || 'free';
+        qsa('[data-crop-ratio]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (cropBox && cropBox.w > 8 && cropBox.h > 8) {
+          const ratio = getCropAspectRatioValue();
+          if (ratio) {
+            cropBox = normalizeBoxWithRatio(cropBox.x, cropBox.y, cropBox.x + cropBox.w, cropBox.y + cropBox.h, ratio);
+            updateCropStatusUI();
+            renderToolOverlay();
+          }
+        }
+      });
+    });
+    if ($('btnApplyCropImage')) {
+      $('btnApplyCropImage').addEventListener('click', applyCropToTargetImage);
+    }
+    if ($('btnExtractCropLayer')) {
+      $('btnExtractCropLayer').addEventListener('click', extractCropRegionToNewLayer);
+    }
+    if ($('btnClearCropRegion')) {
+      $('btnClearCropRegion').addEventListener('click', clearCropRegionWithBackground);
+    }
+    if ($('btnCancelCropBox')) {
+      $('btnCancelCropBox').addEventListener('click', clearCropBox);
+    }
+    if ($('btnAutoTrimWhite')) {
+      $('btnAutoTrimWhite').addEventListener('click', autoTrimWhiteMarginsOnTarget);
+    }
+    qsa('[data-crop-transform]').forEach((btn) => {
+      btn.addEventListener('click', () => transformCropTarget(btn.dataset.cropTransform));
+    });
+    if ($('btnCropSelectFull')) {
+      $('btnCropSelectFull').addEventListener('click', () => {
+        const target = resolveCropTargetImage();
+        if (target && target.bcRole === 'cover-slot') {
+          const reg = getRegionsPx()[target.bcSlot];
+          if (reg) cropBox = { x: reg.x, y: reg.y, w: reg.w, h: reg.h };
+        } else if (target) {
+          const br = target.getBoundingRect();
+          cropBox = {
+            x: clamp(br.left, 0, state.previewW),
+            y: clamp(br.top, 0, state.previewH),
+            w: clamp(br.width, 10, state.previewW),
+            h: clamp(br.height, 10, state.previewH),
+          };
+        } else {
+          cropBox = { x: 0, y: 0, w: state.previewW, h: state.previewH };
+        }
+        updateCropStatusUI();
+        renderToolOverlay();
+      });
+    }
+    if ($('btnOpenCropForSelected')) {
+      $('btnOpenCropForSelected').addEventListener('click', () => {
+        const obj = canvas ? canvas.getActiveObject() : null;
+        if (isFabricImageObj(obj)) {
+          lastSelectedImageObj = obj;
+          if ($('cropTargetSelect')) $('cropTargetSelect').value = 'active';
+        }
+        setActiveTool('crop', true);
       });
     }
 
@@ -3628,10 +4453,18 @@
     });
     qsa('[data-apply-crop]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const obj = canvas.getActiveObject();
+        const active = canvas.getActiveObject();
+        const obj = (active && active.bcRole === 'asset' && isFabricImageObj(active))
+          ? active
+          : (lastSelectedImageObj && lastSelectedImageObj.bcRole === 'asset' && canvas.getObjects().includes(lastSelectedImageObj)
+            ? lastSelectedImageObj
+            : null);
         if (obj) {
           applyCropShapeToImage(obj, btn.dataset.applyCrop);
           pushHistory();
+          showToast('تم تطبيق شكل القص الهندسي على الصورة');
+        } else {
+          showToast('القص بالأشكال الهندسية متاح للشعارات والصور المضافة (أو استخرج جزءاً مقصوصاً أولاً ثم قصّه بشكل هندسي).');
         }
       });
     });
@@ -3724,6 +4557,20 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
         e.preventDefault();
         restoreHistoryAt(history.index + 1);
+        return;
+      }
+
+      if (e.key === 'Escape' && state.activeTool === 'crop') {
+        clearCropBox();
+        return;
+      }
+      if (e.key === 'Enter' && state.activeTool === 'crop' && cropBox && cropBox.w > 8 && cropBox.h > 8) {
+        e.preventDefault();
+        applyCropToTargetImage();
+        return;
+      }
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'c') {
+        setActiveTool('crop', true);
         return;
       }
 
